@@ -283,11 +283,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #musicB{background:#1b2140;color:#e4eaff;font-size:15px}#music{z-index:8}#music .list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}.song{display:flex;align-items:center;gap:12px;background:#1b2140;border-radius:14px;padding:8px 12px;border:2px solid transparent;flex:none}.song.on{border-color:#79dcff}.song.no{opacity:.6}.song>div{flex:1;min-width:0}.song b{display:block;font-size:17px;color:#fff}.song small{display:block;font-size:13.5px;font-weight:500;color:#aebcf0}.song .mid{width:92px;padding:0;font-size:15px}.song .mid:disabled{background:#2a3157;color:#8b99cf}.song .switch{background:none;padding:0 4px}.how{display:flex;align-items:center;gap:6px;flex:none;padding:8px 0 10px 24px}.how>b{flex:1;font-size:17px;margin-left:12px;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.how .orb{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle,#f4fdff 30%,#79dcff 62%,#2f8fd0);box-shadow:0 0 12px 2px rgba(90,200,255,.5)}.pick{display:flex;gap:2px;margin-left:8px}.how button{position:static;height:40px;min-width:58px;padding:0 9px;border-radius:9px;background:#1b2140;color:#aebcf0;font-size:14.5px;font-weight:700}.how button.on{background:#79dcff;color:#0a1420}
 
 #labs .list{margin-top:10px;overflow-y:auto}#labs .list p{font-size:14px;font-weight:500;line-height:1.3;color:#aebcf0}.lab{background:#1b2140;border-radius:14px;padding:10px 12px;border:2px solid transparent;display:flex;flex-direction:column;gap:7px}.lab.on{border-color:#6fd96a}.lab>b,.lab .pair>b{font-size:16px;color:#fff;flex:1}.lab .pair>span{font-size:14.5px;font-weight:700;color:#a6ff7a;font-variant-numeric:tabular-nums;white-space:nowrap}.lab .bar{height:8px;border-radius:4px;background:#0e1226;overflow:hidden}.lab .bar i{display:block;height:100%;background:#6fd96a}.lab .sp{position:static;flex:1;min-width:0;height:44px;border-radius:10px;background:#2a3157;color:#c9d6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700}.lab .sp small{font-size:11.5px;font-weight:600;white-space:nowrap}.lab .sp.on{background:#2c5a37;box-shadow:inset 0 0 0 2px #6fd96a;color:#fff}.lab .stop{background:#2c3a78;color:#e4eaff;padding:0 10px;font-size:14px;margin-left:auto}#labs .shut{align-self:center;padding:8px}#labs .boffer em{font-style:normal;font-size:13px;font-weight:700;color:#9fb0e6;margin-left:8px}#labs .boffer .mid:disabled{background:#2a3157;color:#8b99cf}
-#maps #labsB{font-weight:700;flex:1 0 100%;min-height:36px;border-color:#3b4780;position:relative}#labsB.wait{border-color:#6fd96a;color:#a6ff7a}
+#maps #labsB,#maps #missionsB{font-weight:700;flex:1 0 100%;min-height:36px;border-color:#3b4780;position:relative}#labsB.wait,#missionsB.wait{border-color:#6fd96a;color:#a6ff7a}
 #feedback{z-index:9}#feedback .list{display:flex;flex-direction:column;gap:10px;margin-top:10px;overflow-y:auto}.kinds{display:flex;gap:8px;flex-wrap:wrap;flex:none}.kinds button{position:static;min-height:44px;padding:0 18px;border-radius:12px;background:#1b2140;color:#c9d6ff;font-size:16px;font-weight:700}.kinds button.on{background:#79dcff;color:#08202e}#fbText,#fbName{border-radius:12px;border:2px solid #4d5d99;background:#141a33;color:#eef2ff;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;user-select:text;-webkit-user-select:text}#fbText{flex:1 0 110px;resize:none;width:100%;touch-action:pan-y}#feedback .pair{display:flex;gap:10px;flex:none;align-items:center}#fbName{flex:1;height:52px;min-width:0}#fbSend{margin:0;height:52px;min-width:130px;font-size:20px;padding:0 20px}#fbSend:disabled{opacity:.6}#fbNote{min-height:20px;flex:none;font-size:15px;font-weight:600;color:#ffd35c}#feedback .fine{flex:none;font-size:13.5px;font-weight:500;color:#aebcf0;line-height:1.35}#fbSee{flex:none;align-self:flex-start;padding:0}#fbAll{flex:none;height:min(260px,60cqh);overflow:auto;touch-action:pan-x pan-y;margin:0;padding:10px;border-radius:12px;background:#141a33;color:#c9d6ff;font:13px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 
 /* maps in one row that slides sideways; the two buttons below them share a row */
-#maps>div{display:flex;gap:6px;flex:1 0 100%;width:100%;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;position:relative}#maps>div::-webkit-scrollbar{display:none}#maps>div button{flex:1 0 82px}#maps #backB,#maps #labsB{flex:1 1 40%;min-width:0;line-height:1.15}#maps #labsB{font-size:14px}#backB{flex-wrap:wrap;gap:0 8px!important}
+#maps>div{display:flex;gap:6px;flex:1 0 100%;width:100%;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;position:relative}#maps>div::-webkit-scrollbar{display:none}#maps>div button{flex:1 0 82px}#maps #backB,#maps #labsB,#maps #missionsB{flex:1 1 40%;min-width:0;line-height:1.15}#maps #labsB,#maps #missionsB{font-size:14px}#backB{flex-wrap:wrap;gap:0 8px!important}
 @container (min-width:960px) and (min-height:560px){#maps>div{flex-wrap:wrap}#maps>div button{flex:1 0 120px}}
 
 /* the few milestones with Orb Shards stand out */
@@ -296,6 +296,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .mrew .coin{justify-self:end}
 
 #load{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0d18;color:#79dcff;font-size:26px}#load[hidden]{display:none}#load span{width:220px;height:8px;border-radius:4px;background:#2a3152;overflow:hidden}#load i{display:block;height:100%;background:#79dcff;transform:scaleX(0);transform-origin:0 50%}#load p{font-size:15px;color:#aab6e8}
+#maps:has(#missionsB):has(#labsB)>#backB,#maps:has(#missionsB):has(#labsB)>#labsB,#maps:has(#missionsB):has(#labsB)>#missionsB{flex:1 1 auto;min-width:min-content;font-size:12px;padding:0 3px;text-align:center;justify-content:center}
+#missions .list{margin-top:10px;overflow-y:auto}#missions .week{background:#1b2140;border-radius:14px;padding:14px 18px 12px;margin-bottom:12px}#missions .week>p{font-size:16px;font-weight:700;color:#fff}#missions .week>small{font-size:14px;color:#aebcf0}#missions .road{position:relative;height:96px;margin:10px 34px 0 6px}#missions .road>span{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:6px;background:#0e1226;overflow:hidden}#missions .road>span i{display:block;height:100%;background:#6fd96a;border-radius:6px}
+#missions .box{position:absolute;top:0;width:72px;margin-left:-36px;height:62px;border-radius:12px;border:2px solid #3b4780;background:#232b55;color:#d9b8ff;display:grid;place-content:center;font-weight:800;font-size:18px;line-height:1.1}#missions .box small{font-size:12px;font-weight:600;color:#aebcf0}#missions .box::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:20px;background:#3b4780}#missions .box.can{border-color:#6fd96a;background:#2c4a3c;color:#fff;box-shadow:0 0 18px rgba(111,217,106,.45)}#missions .box.can small{color:#a6ff7a}#missions .box.took{opacity:.5}
+#missions .quest{background:#1b2140;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:7px}#missions .quest>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;font-weight:700;color:#fff}#missions .quest span{font-variant-numeric:tabular-nums;color:#aebcf0;white-space:nowrap}#missions .quest .bar{height:8px;border-radius:4px;background:#0e1226;overflow:hidden}#missions .quest .bar i{display:block;height:100%;background:#79dcff}#missions .quest.done span{color:#a6ff7a}#missions .quest.done .bar i{background:#6fd96a}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -324,6 +328,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="backs" class="cover sheet" hidden><header><h2>Background maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="labs" class="cover sheet" hidden><header><h2>Research labs</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="missions" class="cover sheet" hidden><header><h2>Missions</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="queen" class="cover sheet" hidden><header><h2>Feed the Queen</h2><p></p><button class="mid">Done</button></header><div class="list"></div></section>
 <section id="music" class="cover sheet" hidden><header><h2>Music</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -336,7 +341,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2126","v":"0.6.21","notes":"The game's text now looks the same on every device."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2133","v":"0.6.22","notes":"Small things under the hood, ready for what's coming with map 4."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -483,6 +488,15 @@ G.data = {
   // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
   speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
   presets: ['preset2', 'preset3', 'preset4'],   // the first preset is free, and each of these unlocks opens one more
+  // Weekly missions: every finished daily quest fills the bar, and a box pays Orb Shards at so many quests. They open with map number `map`.
+  // The quests below are an idea that isn't approved yet, so `on` stays false and players never see them.
+  // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, at least `least` and at most `most`
+  missions: {
+    map: 4, boxes: [{ at: 7, pay: 5 }, { at: 13, pay: 10 }, { at: 18, pay: 15 }],
+    quests: { on: false, aDay: 3, wait: 3, minutes: 10, runs: 5, special: ['tank', 'shielder', 'ranger', 'fast'], kinds: {
+      kills: { text: 'Defeat # enemies', least: 50 }, special: { text: 'Defeat # @', least: 5, names: { tank: 'tanks', shielder: 'shielders', ranger: 'shooters', fast: 'fast enemies' } }, coins: { text: 'Earn # coins in runs', least: 100 },
+      waves: { text: 'Survive # waves', least: 5 }, buys: { text: 'Buy # upgrades with cash', least: 5, most: 200 }, spend: { text: 'Spend # coins on permanent stats', least: 100, like: 'coins' } } },
+  },
   // Research labs. Everything opens with the number of maps a player has. open: the maps that bring a lab, at their wave `wave` (the unlocks with lab: true); cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
   labs: {
     cell: 'Cell', cells: 'Cells', open: [3, 5, 7, 9, 12], wave: 10, auto: 6, drops: [[12, 3], [8, 2], [4, 1]], every: 40, speeds: [{ x: 1, cells: 0, maps: 0 }, { x: 2, cells: 2, maps: 4 }, { x: 3, cells: 6, maps: 7 }, { x: 4, cells: 18, maps: 10 }],
@@ -848,7 +862,7 @@ G.Sim = class {
   get dmg() { return (1 + this.S.boost.all) * this.lab('dmg') * this.stat('dmg') * this.mods.dmg; }
   cost(k) { return U.runCost(k, this.S.up[k] || 0); }
   lot(k, want = 1) { return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash); }
-  buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; this.tws = {}; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
+  buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; S.buys = (S.buys || 0) + n; this.tws = {}; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
   // automatic runs. 'turrets' stands for all upgrades of the towers that stand. Three ways to choose (S.auto.mode):
   // cheap: the cheapest that isn't in skip. order: the first in the list that can be paid, then the next. share: all cash is split into pots by weight, and each buys from its own
   autoNext(k) { let b = null, m = Infinity; for (const q of k === 'turrets' ? TUPS : [k]) if (this.opened(q) && this.lvl(q) < D.stats[q].max && (q === k || this.countOf(D.stats[q].turret))) { const c = this.cost(q); if (c < m) { m = c; b = q; } } return b && { k: b, c: m }; }
@@ -908,7 +922,7 @@ G.Sim = class {
     for (const [far, e] of near) { if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius) / D.enemies[e.type].mass; e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
     const kills = S.kills - before; S.bombKills += kills; S.topBoom = Math.max(S.topBoom || 0, kills); if (!near.length) S.missed = 1; this.ev.push({ k: 'boom', x: b.x, y: b.y, kills, hit: Math.min(n, near.length) });
   }
-  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S; if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]); const T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash') * this.lab('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay; if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: e.cell }); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
+  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S; if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]); const T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash') * this.lab('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay; if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: e.cell }); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
   sweep() { const E = this.S.enemies; let n = 0; for (const e of E) if (e.hp > 0) E[n++] = e; E.length = n; }
   spawn(w, x, y, type = 'basic') {
     const S = this.S, T = D.enemies[type], hp = U.enemyHp(w, this.map) * T.hp * this.tough;
@@ -1095,7 +1109,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, path: 2, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, path: 2, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, count: {}, recent: [], week: { id: 0, n: 0, took: [] }, quests: { day: 0, list: [] }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1154,7 +1168,7 @@ G.gems = (d, id) => { const m = d.maps[id]; return m ? G.shardWaves(tierOf(id)).
 G.waits = (d, id) => d.maps[id] ? [...new Set([...G.gifts(d.maps[id]), ...G.gems(d, id)])] : [];
 // Adds a finished run to the save
 G.bank = (d, r) => {
-  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0, shards = 0; G.queen.win(d, r); if (r.fed?.length >= 5 && r.wave < 10 && r.hp <= 0) d.spoilt = 1; if (r.preset >= 0 && r.wave >= 100) (m.worn ??= {})[r.preset] = 1; // Costume Change: which presets got to wave 100 here
+  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = (G.missions?.ended(d, r), d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }), old = m.best, wait = G.gifts(m); let gift = 0, shards = 0; G.queen.win(d, r); if (r.fed?.length >= 5 && r.wave < 10 && r.hp <= 0) d.spoilt = 1; if (r.preset >= 0 && r.wave >= 100) (m.worn ??= {})[r.preset] = 1; // Costume Change: which presets got to wave 100 here
   d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) { const now = coins / r.t; d.rate = Math.max(d.rate * .9, now); if (r.byAuto && d.rate > 0) d.autoPart = Math.max((d.autoPart || 0) * .9, now / d.rate); m.rate = Math.max((m.rate || 0) * .9, now); m.at = Date.now(); m.pow = G.rules.stat.dmg(d.stats.dmg || 0); } // coins per second of game time, lately: for all maps together, and for this one. autoPart: what whole runs played by Auto earn, as a share of that
   for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); shards += G.rules.shards(w, tierOf(r.map)); } m.lump = Math.max(m.lump, m.best);
   for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.tanks = (T.tanks || 0) + (r.tanks || 0); d.most = Math.max(d.most || 0, (r.towers || []).length); T.time += r.t || 0;
@@ -1224,6 +1238,35 @@ const Q = D.queen, queen = G.queen = {
   meal: (d, m) => queen.open(d, m) ? (d.maps[m].meal || []).filter(id => Q.foods[id] && !queen.why(d, id)) : [],
   // first wins this run has reached. Gives the reward and says which
   win(d, S) { const out = [], m = d.maps[S?.map]; if (!m) return out; for (const id of S.fed || []) if (Q.foods[id] && !m.queen?.[id] && S.wave >= queen.target(S.map, id)) { (m.queen ??= {})[id] = 1; const n = Q.shards; d.rare += n; d.rareEver += n; out.push(id); } return out; },
+};
+// ---- weekly missions and daily quests. The save keeps: count (everything done in played runs, ever), recent (what the last runs did, and how long they took), week (id, n: quests finished, took: boxes opened),
+// quests (day: the last day that brought new ones, list of { k, kind, goal, from: the count when it began, done }). A run keeps `told`, what has been counted already, and `secs`, the seconds really played
+const M = D.missions, MQ = M.quests, dayOf = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), weekOf = day => Math.floor((day + 3) / 7); // weeks begin on Monday
+const did = S => ({ kills: S.kills || 0, ...Object.fromEntries(MQ.special.map(k => [k, S.kinds?.[k] || 0])), coins: S.coins || 0, waves: Math.max(0, (S.wave || 0) - 1), buys: S.buys || 0 });
+const tidy = n => { const z = 10 ** Math.floor(Math.log10(Math.max(1, n))), q = n / z; return Math.max(1, Math.round([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a) * z)); };
+const missions = G.missions = {
+  open: d => !!(D.maps['map' + M.map] && d.got['map' + M.map]) || !!d.tryMissions, asks: d => missions.open(d) && (MQ.on || !!d.tryQuests),
+  add(d, k, n) { if (n > 0 && Number.isFinite(n)) d.count[k] = (d.count[k] || 0) + n; },
+  // counts what this run did since the last look. Only runs that are really played come here, so time away and background maps never count
+  tally(d, S) { const now = did(S), old = S.told ??= {}; for (const k in now) { missions.add(d, k, now[k] - (old[k] || 0)); old[k] = now[k]; } },
+  ended(d, S) { missions.tally(d, S); if (S.secs > 5) d.recent = [...d.recent, { ...did(S), secs: S.secs }].slice(-MQ.runs); },
+  goal(d, S, k, kind) { const q = MQ.kinds[k], l = d.recent.length ? d.recent : S?.secs > 5 ? [{ ...did(S), secs: S.secs }] : [], secs = l.reduce((a, r) => a + r.secs, 0), sum = l.reduce((a, r) => a + (r[kind || q.like || k] || 0), 0); return Math.min(q.most || Infinity, Math.max(q.least, secs ? tidy(sum / secs * MQ.minutes * 60) : 0)); },
+  has: (d, q) => Math.min(q.goal, Math.max(0, (d.count[q.kind || q.k] || 0) - q.from)), text: q => MQ.kinds[q.k].text.replace('#', G.num ? G.num(q.goal) : q.goal).replace('@', MQ.kinds[q.k].names?.[q.kind] || ''),
+  boxes: d => M.boxes.map((b, i) => ({ ...b, i, full: d.week.n >= b.at, took: !!d.week.took[i] })), waiting: d => missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length : 0,
+  take(d, i) { const b = missions.boxes(d)[i]; if (!b || !b.full || b.took) return 0; d.week.took[i] = 1; d.rare += b.pay; d.rareEver += b.pay; return b.pay; },
+  left: now => { const t = new Date(now), e = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 7 - (t.getDay() + 6) % 7); return (e - t) / 1000; }, // seconds until the week ends
+  // brings everything up to date: a new week, new quests, finished quests. Gives back { paid: shards from boxes nobody opened, done: quests finished just now, fresh: new quests }
+  look(d, S, now = Date.now()) {
+    const out = { paid: 0, done: [], fresh: 0 }; if (S) missions.tally(d, S); if (!missions.open(d)) return out; const day = dayOf(now), week = weekOf(day), Z = d.quests;
+    if (d.week.id !== week) { if (week > d.week.id) { for (const b of missions.boxes(d)) out.paid += missions.take(d, b.i); d.week = { id: week, n: 0, took: [] }; } else d.week.id = week; } // a clock that went back changes nothing else
+    if (!missions.asks(d)) return out; if (Z.day > day + 1) Z.day = day;
+    for (const q of Z.list) if (!q.done && missions.has(d, q) >= q.goal) { q.done = day; d.week.n++; out.done.push(q); }
+    if (day > Z.day) {
+      const days = Z.day ? Math.min(MQ.wait, day - Z.day) : 1; Z.day = day; Z.list = Z.list.filter(q => !q.done);
+      for (let i = 0; i < days && Z.list.length + MQ.aDay <= MQ.aDay * MQ.wait; i++) { const used = Z.list.map(q => q.k), mix = Object.keys(MQ.kinds).map(k => [used.filter(u => u === k).length + Math.random() * .9, k]).sort((a, b) => a[0] - b[0]).slice(0, MQ.aDay); // the kinds that wait least often come first
+        for (const [, k] of mix) { const can = k === 'special' ? MQ.special.filter(s => missions.goal(d, S, k, s) > MQ.kinds.special.least) : [], kind = k === 'special' ? can[Math.floor(Math.random() * can.length)] || 'fast' : ''; Z.list.push({ k, ...(kind && { kind }), goal: missions.goal(d, S, k, kind), from: d.count[kind || k] || 0 }); out.fresh++; } }
+    } return out;
+  },
 };
 // ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
 // cells, at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
@@ -1746,7 +1789,7 @@ app.open = (key, fallback) => { const old = V.get(key); let d = V.read(key); if 
 app.screen = () => app.playing ? 'run' : app.waiting ? 'auto' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
 app.mark = () => { if (!app.locked) V.put(G.saveKey + '.screen', JSON.stringify({ key: app.key, screen: app.screen(), at: Date.now(), build: G.build.id })); };
 app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && nextRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
-app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'backs', 'queen', 'music', 'labs', 'welcome']) $(i).hidden = true; dressUp(); check(true); paceB(); titleScreen(); };
+app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'backs', 'queen', 'music', 'labs', 'missions', 'welcome']) $(i).hidden = true; dressUp(); check(true); paceB(); titleScreen(); };
 
 // ---- screens
 function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
@@ -1804,10 +1847,11 @@ $('musicB').onclick = () => { music(); mix(); }; $('music').querySelector('heade
 
 // ---- choosing a map, once there is more than one
 const mapsOpen = () => Object.keys(D.maps).filter(k => k === 'map1' || app.save.got[k]);
-function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2 && !G.labs.open(app.save); box.textContent = ''; const strip = document.createElement('div'); if (!only) box.append(strip); if (!only) for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; strip.append(b); }
+function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2 && !G.labs.open(app.save) && !G.missions.open(app.save); box.textContent = ''; const strip = document.createElement('div'); if (!only) box.append(strip); if (!only) for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; strip.append(b); }
   { const on = strip.querySelector('.on'); if (on) strip.scrollLeft = on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2; } // many maps: one row that slides, with the chosen one in view
   if (list.length > 1) { const b = document.createElement('button'), n = G.back.rate(app.save) * app.pace * 60; b.id = 'backB'; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = 'Background maps'; b.lastChild.textContent = n ? `+${G.num(n)}/min` : ''; b.setAttribute('aria-label', 'Background maps'); b.onclick = () => backs(); box.append(b); }
-  if (G.labs.open(app.save)) { const b = document.createElement('button'); b.id = 'labsB'; b.textContent = 'Research labs'; b.classList.toggle('wait', G.labs.free(app.save) >= 0); b.onclick = () => app.labs(); box.append(b); } }
+  if (G.labs.open(app.save)) { const b = document.createElement('button'); b.id = 'labsB'; b.textContent = 'Research labs'; b.classList.toggle('wait', G.labs.free(app.save) >= 0); b.onclick = () => app.labs(); box.append(b); }
+  if (G.missions.open(app.save)) { const b = document.createElement('button'); b.id = 'missionsB'; b.textContent = 'Missions'; b.classList.toggle('wait', G.missions.waiting(app.save) > 0); b.onclick = () => app.missions(); box.append(b); } }
 
 // ---- goals: pinned ones on the upgrade screen, the whole list on its own screen
 const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
@@ -1997,7 +2041,7 @@ const LOTS = [1, 10, 100, 'max'], lotText = w => 'Buy ' + (w === 'max' ? 'max' :
 const nextLot = where => { const L = app.save.lots; L[where] = LOTS[(LOTS.indexOf(L[where]) + 1) % LOTS.length]; app.persist(); };
 const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; return U.lot(q => G.labs.haggle(s, U.statCost(k, q)), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins); };
 $('lotS').onclick = () => { nextLot('shop'); price(); };
-function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; if (k === 'pace') { s.pace = U.stat.pace(l + n); paceB(); } c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
+function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; G.missions.add(s, 'spend', cost); s.stats[k] = l + n; if (k === 'pace') { s.pace = U.stat.pace(l + n); paceB(); } c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
 function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
   const act = f; f = () => { const ok = act(); G.sound.play(ok ? 'buy' : 'no'); return ok; };
@@ -2178,7 +2222,7 @@ app.light('');
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
 addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
-addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden || !$('labs').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
+addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden || !$('labs').hidden || !$('missions').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && !$('bomb').hidden && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
@@ -2236,6 +2280,34 @@ app.labTick = () => {
   if (!sheet.hidden) done.length ? paint() : tell();
 };
 setInterval(app.labTick, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// The Missions screen: the weekly bar with its boxes, and the daily quests once those are on. The rules are G.missions in goals.js. This also keeps count while a run is played
+(() => {
+const G = globalThis.G, app = G.app, D = G.data, M = G.missions, $ = id => document.getElementById(id), sheet = $('missions'), box = sheet.querySelector('.list');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const time = s => { const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.ceil(s / 60) % 60; return d ? `${d} ${d === 1 ? 'day' : 'days'} ${h} h` : h ? `${h} h ${m} min` : `${Math.max(1, m)} min`; };
+const top = D.missions.boxes.at(-1).at; let rows = [];
+const tell = () => { sheet.querySelector('header p').textContent = `This week ends in ${time(M.left(Date.now()))}. A full box opens by itself then.`; for (const r of rows) r(); };
+function paint() {
+  const d = app.save, was = sheet.hidden ? 0 : box.scrollTop, n = Math.min(top, d.week.n), next = M.boxes(d).find(b => !b.full); sheet.hidden = false; box.textContent = ''; rows = [];
+  const week = el('div', 'week'), road = el('div', 'road'), bar = el('span'), fill = el('i'); fill.style.width = n / top * 100 + '%'; bar.append(fill); road.append(bar);
+  for (const b of M.boxes(d)) { const can = b.full && !b.took, e = el(can ? 'button' : 'div', 'box' + (can ? ' can' : b.took ? ' took' : '')); e.dataset.box = b.i; e.style.left = b.at / top * 100 + '%'; e.append(el('b', '', '◆ ' + b.pay), el('small', '', can ? 'Tap to open' : b.took ? 'Opened' : `${b.at} quests`)); if (can) { e.setAttribute('aria-label', `Open the box with ${b.pay} Orb Shards`); e.onclick = () => { const got = M.take(d, b.i); G.sound.play('gift'); app.persist(); paint(); sheet.querySelector('header p').textContent = `You got ${got} Orb Shards. You have ${G.num(d.rare)}.`; }; } road.append(e); }
+  week.append(el('p', '', `${d.week.n} ${d.week.n === 1 ? 'quest' : 'quests'} finished this week`), el('small', '', next ? `${next.at - d.week.n} more for the next box.` : 'Every box is full. Well done!'), road); box.append(week);
+  if (M.asks(d)) { const list = el('div', 'bmaps'); for (const q of d.quests.list) { const c = el('div', 'quest' + (q.done ? ' done' : '')), head = el('div'), num = el('span'), line = el('div', 'bar'), i = el('i'); c.dataset.quest = q.kind || q.k; head.append(el('b', '', M.text(q)), num); line.append(i); c.append(head, line); list.append(c); rows.push(() => { const h = q.done ? q.goal : M.has(d, q); num.textContent = q.done ? 'Done' : `${G.num(h)} / ${G.num(q.goal)}`; i.style.width = h / q.goal * 100 + '%'; }); } box.append(el('h3', '', 'Daily quests'), list); }
+  tell(); box.scrollTop = was;
+}
+app.missions = paint; sheet.querySelector('header .mid').onclick = () => { sheet.hidden = true; app.prices(); };
+let last = performance.now();
+app.missionTick = () => {
+  const now = performance.now(), secs = Math.min(2, (now - last) / 1000), d = app.save; last = now; if (!d || app.locked || document.hidden) return;
+  const S = app.playing && !app.sim.S.over ? app.sim.S : null; if (S && !app.paused && !app.view.placing?.free) S.secs = (S.secs || 0) + secs;
+  const r = M.look(d, S); if (!r.paid && !r.done.length && !r.fresh) { if (!sheet.hidden) tell(); return; }
+  app.persist(); const t = [...(r.paid ? [`Last week's boxes opened: ◆ ${r.paid}.`] : []), ...(r.done.length ? [`Quest done: ${r.done.map(M.text).join(', ')}.` + (M.waiting(d) ? ' A box is ready in Missions!' : '')] : [])].join(' ');
+  if (t) { G.sound.play('gift'); if (app.playing) app.say(t, 6); else if (sheet.hidden) app.hint(t); } if (!sheet.hidden) paint(); else app.prices();
+};
+setInterval(app.missionTick, 1000);
 })();
 });</script>
 <script>G.later(() => {
