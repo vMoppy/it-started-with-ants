@@ -159,8 +159,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bomb{width:112px;height:112px;right:16px;bottom:16px;font-size:20px}#bomb span{font-size:17px}
 }
 /* a small screen with many towers: they share the row so that every price can be read */
-@container (max-width:959.9px) or (max-height:559.9px){#deck.tabbed #tows{flex:1 1 0;gap:5px}#deck.tabbed #tows button{flex:0 1 84px;min-width:0;padding:0 2px}#deck.tabbed #tows button span:before{display:none}}
-@container (max-width:760px){#deck.tabbed #tows button{font-size:13px}#deck.tabbed #tows button span{font-size:12px}}
+@container (max-width:959.9px) or (max-height:559.9px){#deck.tabbed.many #tows{flex:1 1 0;gap:5px}#deck.tabbed.many #tows button{flex:0 1 84px;min-width:0;padding:0 2px}#deck.tabbed.many #tows button span:before{display:none}}
+@container (max-width:760px){#deck.tabbed.many #tows button{font-size:13px}#deck.tabbed.many #tows button span{font-size:12px}}
 
 /* Milestones: one column per tier. Each column scrolls by itself; on a small screen the columns slide sideways */
 #goal{text-align:left;padding:0}
@@ -198,6 +198,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* the line of help under the coins keeps the same height, so nothing moves under a finger */
 @container (max-width:959.9px) or (max-height:559.9px){#purse{flex-wrap:wrap;gap:2px 14px;align-items:center;padding-right:0}#purse #lotS{margin-left:auto;margin-right:56px}#purse p{flex:0 0 100%;height:36px;font-size:14.5px;line-height:18px;overflow:hidden}}
 @container (max-width:760px){#purse b{font-size:20px}#purse #rare{margin-left:0}#purse #lotS{min-width:0;padding:0 8px;font-size:14px}}
+
+/* automatic runs */
+#autoB{top:0;right:172px;height:calc(var(--top) - 2px);padding:0 8px;border-color:transparent;background:none;font-size:15px;font-weight:700;color:#aab6e2}#autoB.on{color:#74e0a4}#autoB.on:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#74e0a4;margin-right:5px}#hud.arr #autoB{display:none}
+#stage:has(#pauseB.end) #autoB{right:118px}#stage:has(#pace[hidden]) #autoB{right:120px}#stage:has(#pace[hidden]):has(#pauseB.end) #autoB{right:66px}
+#stage:has(#autoB:not([hidden])) #bar{padding-right:234px}
+#autoP{right:10px;top:calc(var(--top) + 8px);max-height:calc(100% - var(--top) - 20px);width:min(420px,calc(100% - 20px));padding:12px 14px;overflow-y:auto;touch-action:pan-y;z-index:8;background:#0d101f;border-color:#79dcff}#autoP header{display:flex;align-items:center;justify-content:space-between}#autoP header b{font-size:18px}#autoP p{font-size:14.5px;font-weight:500;line-height:1.35;color:#c9d6ff;margin:6px 0}#autoP h3{font-size:14px;color:#9fb0e6;margin:8px 0 6px}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.ticks button{position:static;height:44px;border-radius:10px;background:#1b2140;text-align:left;padding:0 10px;font-size:14.5px;font-weight:600;color:#8b99cf}.ticks button:before{content:'';display:inline-block;width:16px;height:16px;border-radius:5px;border:2px solid #5a6aa8;margin-right:8px;vertical-align:-3px;text-align:center;line-height:13px;font-size:13px;font-weight:800}.ticks button.on{color:#fff}.ticks button.on:before{content:'✓';background:#3fbf7c;border-color:#3fbf7c}
+@container (min-width:960px) and (min-height:560px){#autoB,#autoP{--top:64px}#autoB{font-size:18px}#stage:has(#autoB:not([hidden])) #bar{padding-right:260px}}
+@container (max-width:760px){#stage:has(#autoB:not([hidden])) #bar{padding-right:232px;gap:9px}#hpbox{min-width:60px!important}#bar b{font-size:17px}}
+#autoP{z-index:12}.ticks button{display:flex;align-items:center}.ticks button:before{flex:none;display:grid;place-items:center;line-height:1}
+@container (max-height:559.9px){#autoP{width:min(570px,calc(100% - 20px))}#autoP .ticks{grid-template-columns:1fr 1fr 1fr;margin-bottom:8px}#autoP p{margin:3px 0}#autoP h3{margin:4px 0}.ticks button{height:42px;padding:0 8px;font-size:14px}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -207,6 +218,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Get ready</b><span></span></div><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Begin</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
+<button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
@@ -223,13 +235,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="welcome" class="cover" hidden><h2>Welcome back</h2><p></p><b></b><div class="pins"></div><p class="next"></p><button class="go">Collect</button></section>
+<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><h3>Spend cash on</h3><div class="ticks"></div><button class="mid" id="autoU">Open upgrades</button></div>
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="banner" hidden></div>
 <div id="info" class="panel" role="tooltip" hidden></div>
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0943","v":"0.6.3","notes":"Coin bonus is now a small extra, and deeper waves pay much more. Each stat has one level: coins raise it for good, and cash carries on from there in a run."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0953","v":"0.6.4","notes":"New: automatic runs. Reach wave 50, press Auto at the top, and the next run starts by itself."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -325,6 +338,7 @@ G.data = {
   autoTap: 1 / 3,
   sellBack: 0.75, openBack: 0.5, moveWait: 4, moveFee: 0.25, movePebble: 3,   // a moved tower needs a few seconds before it shoots again
   // Tiers that are decided but not in the game yet, for the Milestones screen. Take one out when its map arrives.
+  again: { wait: 3 },   // automatic runs: seconds between the orb falling and the next run
   soon: [{ name: 'The tiny goblins', on: 'map2', wave: 250 }],
   // Reached by best wave on map 1, or on `map` if it names one. orRuns: or after this many runs.
   unlocks: [
@@ -332,6 +346,7 @@ G.data = {
     { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
     { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
     { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
+    { id: 'again.map1', wave: 50, goal: 'automatic runs', news: 'New: automatic runs! Press Auto at the top, and the next run starts by itself.' },
     { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of the most levels you bought in a run.' },
     { id: 'frost', wave: 100, goal: 'the Frost Tower', news: 'New: the Frost Tower! It slows everything near it.' },
     { id: 'auto', wave: 125, goal: 'auto-tap', news: 'New: auto-tap! Hold on the map and it taps for you.' },
@@ -346,6 +361,7 @@ G.data = {
     { id: 'speed3', wave: 1000, speed: 3, goal: '3x speed', news: 'New: 3x speed!' },
     { id: 'speed4', wave: 2000, speed: 4, goal: '4x speed', news: 'New: 4x speed!' },
     { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower', news: 'New: the Fire Tower! Its fire spreads through a packed crowd.' },
+    { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the squirrel forest too!' },
     { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower', news: 'New: the Squirrel Tower! Its nuts bounce between enemies.' },
   ],
   // Achievements. Each step reached gives goalGain more coins, damage and orb health for good. '#' is the step's number.
@@ -1100,7 +1116,7 @@ const once = (k, f) => { if (!app.save.told[k]) { app.save.told[k] = 1; f(); ret
 const map = () => app.save.maps[app.save.map], here = () => app.playing || app.arranging ? app.sim.map : D.maps[app.save.map];
 const words = t => { const o = app.save?.wear.horde, m = o ? D.maps[Object.keys(D.maps).find(k => D.maps[k].skin.look === o)] : here(); return m.many ? t.replace(/\ban ant\b/g, 'a ' + m.one).replace(/\bants\b/g, m.many).replace(/\bant\b/g, m.one) : t; }; // the same sentence on every map
 // the switches in Settings
-const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; for (const b of document.querySelectorAll('.switch')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
+const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
 function fit() {
   const W = innerWidth, H = innerHeight; app.turned = H > W && matchMedia('(pointer:coarse)').matches; // a phone held upright plays the game turned on its side
   const w = app.turned ? H : W, h = app.turned ? W : H; stage.style.width = w + 'px'; stage.style.height = h + 'px'; stage.style.transform = app.turned ? `translateX(${W}px) rotate(90deg)` : 'none'; app.w = w; app.h = h; R.inset = (app.roomy = w >= 960 && h >= 560) ? [64, 116] : [40, 62]; R.resize(w, h, app.sim);
@@ -1112,26 +1128,26 @@ app.persist = () => { if (!app.save || app.locked) return; app.save.seen = Date.
   if (!V.write(app.key, app.save)) app.noStore = true; app.onSave?.(); };
 app.open = (key, fallback) => { const old = V.get(key); let d = V.read(key); if (d?.newer) { app.locked = true; d = V.fresh(); say('This save is from a newer version of the game. Reopen the game with a connection to continue it.', 999); } app.key = key; d ||= fallback || V.fresh(); const got = old && !app.locked ? G.goals.away(d) : null; app.use(d); if (got) { welcome(got); V.write(key, d); } };
 // remembers the open screen, so an update can bring you back to it
-app.screen = () => app.playing ? 'run' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
+app.screen = () => app.playing ? 'run' : app.waiting ? 'auto' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
 app.mark = () => { if (!app.locked) V.put(G.saveKey + '.screen', JSON.stringify({ key: app.key, screen: app.screen(), at: Date.now(), build: G.build.id })); };
-app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return app.pause(true); } $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
-app.use = d => { app.save = d; app.playing = app.paused = app.arranging = false; $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'welcome']) $(i).hidden = true; dressUp(); check(true); titleScreen(); };
+app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && app.newRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
+app.use = d => { app.save = d; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'welcome']) $(i).hidden = true; dressUp(); check(true); titleScreen(); };
 
 // ---- screens
 function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
 function titleScreen() { if (!app.demo) demo(); $('title').hidden = false; const r = app.save.run; $('play').textContent = r ? `Continue wave ${r.wave}` : 'Play'; }
 app.start = () => { $('title').hidden = true; if (app.save.run) resumeRun(app.save.run); else if (app.save.runs) base(); else app.arrange(true); };
-app.toTitle = () => { tip(null); app.arranging = false; $('hud').classList.remove('arr'); for (const i of ['base', 'pause', 'settings', 'hud']) $(i).hidden = true; R.placing = null; choose(null); hush(); demo(); titleScreen(); app.mark(); G.update?.safe?.(); };
-const enter = () => { tip(null); app.demo = app.arranging = false; $('hud').classList.remove('arr'); show2(); app.playing = true; app.paused = false; acc = 0; R.sim = app.sim; R.reset(); R.placing = null; choose(null); for (const i of ['title', 'base', 'pause']) $(i).hidden = true; $('hud').hidden = false; hudT = 0; ups(); paceB(); };
-function resumeRun(state) { app.save.map = state.map; app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length && !app.sim.S.wave) pick(null, starter(), true); for (const f of app.hooks) f('run'); }
+app.toTitle = () => { tip(null); app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); for (const i of ['base', 'pause', 'settings', 'hud']) $(i).hidden = true; R.placing = null; choose(null); hush(); demo(); titleScreen(); app.mark(); G.update?.safe?.(); };
+const enter = () => { tip(null); app.demo = app.arranging = false; $('hud').classList.remove('arr'); show2(); app.playing = true; app.paused = app.waiting = false; acc = 0; app.sim.S.auto = autoOn() ? app.save.auto : null; awake(); R.sim = app.sim; R.reset(); R.placing = null; choose(null); for (const i of ['title', 'base', 'pause']) $(i).hidden = i !== 'base' || !app.peeking; $('hud').hidden = app.peeking; hudT = 0; tows(); ups(); paceB(); autoB(); };
+function resumeRun(state) { app.save.map = state.map; app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length && !app.sim.S.wave && !autoOn()) pick(null, starter(), true); for (const f of app.hooks) f('run'); }
 const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9)); return o; };
 app.newRun = () => {
   if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ map: app.save.map, seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart(), boost: G.goals.boost(app.save) }); enter();
-  for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
+  for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length && !autoOn()) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) }; check(); app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
 function base() {
-  const s = app.save; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
+  const s = app.save; app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
   $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
   $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` Milestone gift: ${G.num(result.gift)} coins!` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
   $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = mapsOpen().length > 1 && !(result && result.old && result.best > result.old) && !!map().best; goal(); mapPick(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
@@ -1212,11 +1228,27 @@ function looks() {
 const paces = () => [1, ...D.unlocks.filter(u => u.speed && app.save.got[u.id]).map(u => u.speed)], paceB = () => { const l = paces(); if (!l.includes(app.save.pace)) app.save.pace = l[l.length - 1] < app.save.pace ? l[l.length - 1] : 1; app.pace = app.save.pace; $('pace').hidden = l.length < 2; $('pace').textContent = app.pace + 'x'; $('pace').classList.toggle('on', app.pace > 1); };
 $('pace').onclick = () => { const l = paces(); app.save.pace = l[(l.indexOf(app.save.pace) + 1) % l.length]; paceB(); app.persist(); };
 
+// ---- automatic runs: the next run starts by itself and cash is spent for you. Earned on each map
+const autoOpen = () => !!app.save.got['again.' + app.save.map], autoOn = () => autoOpen() && app.save.auto.on;
+const autoB = () => { $('autoB').hidden = !autoOpen(); $('autoB').classList.toggle('on', autoOn()); };
+// a screen that goes to sleep would stop the runs
+let lock = null; const awake = async () => { try { if (autoOn() && !document.hidden && navigator.wakeLock) { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } else if (lock) { lock.release(); lock = null; } } catch { } };
+function autoPanel(on) {
+  const P = $('autoP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, A = s.auto, set = () => { app.sim.S.auto = autoOn() ? A : null; app.persist(); autoB(); awake(); autoPanel(true); };
+  P.querySelector('p').textContent = A.on ? 'The next run starts by itself, and your cash is spent on the cheapest upgrade you ticked. You can still place towers, tap and drop Bombs.' : 'Turn this on and the next run starts by itself, with your cash spent for you.';
+  $('autoS').classList.toggle('on', A.on); $('autoS').setAttribute('aria-checked', A.on); $('autoS').lastChild.textContent = A.on ? 'On' : 'Off'; $('autoS').onclick = () => { A.on = !A.on; set(); };
+  const box = P.querySelector('.ticks'); box.textContent = ''; for (const k of RUN) if (D.stats[k].always || s.stats[k]) { const b = document.createElement('button'), yes = !A.skip.includes(k); b.dataset.tick = k; b.className = yes ? 'on' : ''; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); b.textContent = D.stats[k].name; b.onclick = () => { A.skip = yes ? [...A.skip, k] : A.skip.filter(q => q !== k); set(); }; box.append(b); }
+}
+$('autoB').onclick = () => autoPanel($('autoP').hidden); $('autoU').onclick = () => { autoPanel(false); peek(); };
+// the upgrade screen on top of a run that goes on
+function peek() { cancel(); choose(null); arm(false); app.peeking = true; $('hud').hidden = true; $('base').hidden = false; $('overWave').textContent = 'Your run goes on'; $('overText').textContent = 'What you buy with coins now counts from the next run.'; $('overBest').hidden = $('maps').hidden = true; $('again').textContent = 'Back to run'; $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(app.save).length; goal(); hint(''); shop(); }
+function unpeek() { app.peeking = false; $('again').textContent = 'Go again'; if (!app.playing && !app.waiting) return base(); $('base').hidden = true; $('hud').hidden = false; hudT = 0; }
+
 // ---- back after time away
 const long = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, dd = Math.floor(h / 24); return dd > 1 ? dd + ' days' : h ? h + (h === 1 ? ' hour' : ' hours') + (m && h < 8 ? ` ${m} min` : '') : m + ' minutes'; };
 function welcome(g) { const W = $('welcome'), d = app.save; W.children[1].textContent = `You were away for ${long(g.secs)}. ` + (g.full ? 'The orb kept earning for the first 8 hours:' : 'Meanwhile the orb earned:'); W.children[2].textContent = G.num(g.coins) + ' coins'; W.querySelector('.pins').textContent = ''; if (goalsOpen()) { pinBox(W.querySelector('.pins')); for (const b of W.querySelectorAll('.pin')) b.onclick = null; } goal(); W.querySelector('.next').textContent = $('goal').firstElementChild.textContent + `. Your best is ${map().best}.`; W.hidden = false; }
 $('welcome').querySelector('.go').onclick = () => { $('welcome').hidden = true; if (!$('base').hidden) price(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden || !app.save || app.locked) return; const g = G.goals.away(app.save); if (g) { if (app.playing) app.pause(true); welcome(g); } app.persist(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden || !app.save || app.locked) return; const g = G.goals.away(app.save); if (g) { if (app.playing && !autoOn()) app.pause(true); welcome(g); } app.persist(); awake(); });
 
 // ---- permanent upgrades
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
@@ -1314,9 +1346,13 @@ function events() {
   for (const e of ev) {
     if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.shortcut?.wave - 5 && s.S.towers.some(t => s.map.grid[t.r][t.c] === 's')) say(`The shortcut opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling now pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
     else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say('The shortcut is open! Half the ants go that way now.' + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
-    else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
+    else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); autoB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
   }
-  ev.length = 0; if (dead) { app.finish(); const mine = result; setTimeout(() => { if (result === mine && !app.playing) base(); }, 1000); }
+  ev.length = 0; if (dead) {
+    app.finish(); const mine = result; if (!autoOn()) return void setTimeout(() => { if (result === mine && !app.playing) base(); }, 1000);
+    app.waiting = true; app.mark(); say(`Wave ${mine.wave}: ${G.num(mine.coins + mine.gift)} coins. The next run starts in a moment.`, 5); if (app.peeking) price(); G.update?.safe?.();
+    setTimeout(() => { if (result !== mine || !app.waiting) return; app.waiting = false; if (autoOn()) app.newRun(); else if (!app.peeking) base(); else unpeek(); }, D.again.wait * 1000);
+  }
 }
 const arm = on => { if (on) { choose(null); if (R.placing && !R.placing.free) cancel(); } $('bomb').classList.toggle('armed', on); R.aim = on ? R.aim || [app.sim.F.C * .5, 5] : null; hudT = 0; };
 $('bomb').onclick = () => { const S = app.sim.S; if ($('bomb').classList.contains('armed')) return arm(false); if (S.bombCd > 0) return say(`The Bomb is ready in ${Math.ceil(S.bombCd)} seconds.`, 2); arm(true); };
@@ -1331,7 +1367,7 @@ function loop(now) {
   if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), c = Math.floor(x), r = Math.floor(y), s = app.sim, P = R.placing;
+  if (!$('autoP').hidden && !e.target.closest?.('#autoP,#autoB')) autoPanel(false); if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), c = Math.floor(x), r = Math.floor(y), s = app.sim, P = R.placing;
   if (P) { const ok = P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r); if (ok) { keep(); cancel(); if (app.arranging) again(); else if (P.free) say('It will be here every run.', 3); app.persist(); } else if (P.moving) { cancel(); if (app.arranging) again(); } else say(!s.F.ground(c, r) ? 'That is the path. Pick solid ground beside it.' : 'That spot is taken.', 999); return; }
   if ($('bomb').classList.contains('armed')) { s.bomb(x, y); return arm(false); }
   const t = s.S.towers.find(t => t.c === c && t.r === r); if (t) return choose(chosen === t ? null : t); if (chosen) choose(null); if (app.arranging) return app.tipAt(e); s.tap(x, y); held = { id: e.pointerId, p: [x, y], at: s.S.t }; // holding does nothing until auto-tap is earned
@@ -1347,11 +1383,11 @@ stage.addEventListener('pointerleave', e => e.pointerType === 'mouse' && tip(nul
 app.tipAt = e => { const p = toStage(e); if (!onCut(...R.toMap(...p))) return; tip(p); tipT = setTimeout(() => tip(null), 6000); };
 
 // ---- pause, settings, copying the save
-app.pause = on => { if (!app.playing || app.sim.S.over) return; app.paused = on; held = null; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.`; $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
+app.pause = on => { if (!app.playing || app.sim.S.over) return; autoPanel(false); app.paused = on; held = null; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.`; $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
 $('pauseB').onclick = () => app.pause(true); $('resume').onclick = () => app.pause(false); $('endRun').onclick = e => { if (!/again/.test(e.target.textContent)) { e.target.textContent = 'Tap again to end this run'; return; } app.finish(); $('pause').hidden = true; app.paused = false; base(); };
 let undo = null, ready = null; const note = t => { $('saveNote').textContent = t; };
 const settings = on => { $('settings').hidden = !on; if (on) { $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = `Version ${G.build.v} (${G.build.id})`; } };
-$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
+$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch[data-set]')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
 $('copySave').onclick = () => { app.persist(); const t = V.toText(app.save), done = () => note('Copied. Paste it somewhere safe, like a note or a message to yourself.' + (app.playing ? ' The run you are in now is not part of it.' : '')); $('saveText').value = t; ready = null; $('loadSave').hidden = true; (navigator.clipboard?.writeText(t) || Promise.reject()).then(done).catch(() => { $('saveText').select(); note('Your save is in the box. Select all of it and copy it.'); }); };
 $('saveText').oninput = () => { const t = $('saveText').value.trim(); ready = null; $('loadSave').hidden = true; if (!t) return note(''); try { ready = V.fromText(t); $('loadSave').hidden = false; note(`This save has best wave ${Math.max(...Object.values(ready.maps).map(m => m.best || 0))} and ${G.num(ready.coins)} coins. Loading it replaces your game here.`); } catch (e) { note(e.message === 'newer' ? 'This save is from a newer version. Reopen the game to update it, then try again.' : "That isn't a complete save. Check that you copied all of it."); } };
 $('loadSave').onclick = () => { if (!ready) return; app.persist(); undo = JSON.stringify(app.save); V.put(app.key + '.beforePaste', undo); ready.seen = Date.now(); app.use(ready); app.persist(); say('Save loaded.', 3); }; $('undoSave').onclick = () => { if (!undo) return; app.use(V.checkRun(V.upgrade(JSON.parse(undo)))); undo = null; app.persist(); say('Your earlier game is back.', 3); };
@@ -1364,12 +1400,12 @@ app.light('');
 // ---- everything else
 addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (e.target.nodeName !== 'TEXTAREA') e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
-addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (e.key === 'Escape' || e.key === 'p') { if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
+addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
-$('play').onclick = () => app.start(); $('again').onclick = () => { if (performance.now() - overAt > 1100) app.arrange(true); };
+$('play').onclick = () => app.start(); $('again').onclick = () => { if (app.peeking) return unpeek(); if (performance.now() - overAt > 1100) app.arrange(true); };
 if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => say('Full screen is not available here.', 3)); }; } else $('pauseB').classList.add('end');
 document.addEventListener('visibilitychange', () => { if (document.hidden) app.persist(); }); addEventListener('pagehide', app.persist); addEventListener('resize', fit);
-app.idle = () => !app.playing && !app.arranging; app.base = base; app.result = () => result;
+app.idle = () => !app.playing && !app.arranging && !app.waiting; app.base = base; app.result = () => result;
 demo(); fit(); app.open(app.key);
 { let m = null; try { m = JSON.parse(V.get(G.saveKey + '.screen')); } catch { } // straight after an update, or a reload moments ago, go back to where the player was
   if (m && !app.locked && (m.build !== G.build.id ? Date.now() - m.at < 6e5 : Date.now() - m.at < 15000)) { if (m.key !== app.key && m.key === G.saveKey.replace('save', 'test')) app.open(m.key); app.comeBack(m); } }
@@ -1385,7 +1421,7 @@ const G = globalThis.G, B = G.build; let ready = null;
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 const seen = store('iswa.build'); if (seen && seen !== B.id) setTimeout(() => G.app.say('Updated. ' + B.notes, 7), 400); store('iswa.build', B.id);
 async function look() { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const v = await r.json(); G.app.light(v.id > B.id ? 'old' : 'ok', v.v); if (v.id && v.id !== B.id) { ready = v.id; G.update.safe(); } } catch { if (!ready) G.app.light(''); } }
-G.update = { look, now() { G.app.mark(); G.app.locked = true; location.reload(); }, safe() { if (!ready || !(G.app.screen() === 'title' || (G.app.screen() !== 'run' && document.hidden)) || !document.getElementById('settings').hidden) return; G.app.persist(); G.app.mark(); let tried; try { tried = JSON.parse(sessionStorage.getItem('iswa.tried') || 'null'); } catch { } if (tried && tried.id === ready && Date.now() - tried.at < 6e5) return; try { sessionStorage.setItem('iswa.tried', JSON.stringify({ id: ready, at: Date.now() })); } catch { return; } setTimeout(() => location.reload(), 1200); } };
+G.update = { look, now() { G.app.mark(); G.app.locked = true; location.reload(); }, safe() { if (!ready || !(G.app.screen() === 'title' || G.app.screen() === 'auto' || (G.app.screen() !== 'run' && document.hidden)) || !document.getElementById('settings').hidden) return; G.app.persist(); G.app.mark(); let tried; try { tried = JSON.parse(sessionStorage.getItem('iswa.tried') || 'null'); } catch { } if (tried && tried.id === ready && Date.now() - tried.at < 6e5) return; try { sessionStorage.setItem('iswa.tried', JSON.stringify({ id: ready, at: Date.now() })); } catch { return; } setTimeout(() => location.reload(), 1200); } };
 look(); setInterval(look, 60000); addEventListener('offline', () => { if (!ready) G.app.light(''); }); addEventListener('online', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); else G.update.safe(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
