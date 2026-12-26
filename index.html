@@ -275,6 +275,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* the test version notice, on the main menu and above the save tools */
 #stage p.testing{flex:none;font-size:15px;line-height:1.35;font-weight:500;color:#e6dcc0;max-width:min(36em,92%);padding:8px 16px;border-radius:12px;background:rgba(58,44,14,.82);border:1.5px solid #b98a2e;text-wrap:balance}#stage p.testing b{color:#ffd35c}
 @container (max-height:559.9px){#stage p.testing{font-size:13.5px;padding:6px 12px}#title{gap:6px}}
+
+#mutesB{background:#1b2140;color:#e4eaff;font-size:15px;flex:none}#mutes{max-width:820px}#mutes[hidden]{display:none}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -295,7 +297,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="right"><div id="purse"><b></b><b id="rare" hidden></b><button id="lotS" class="panel" aria-label="How many levels to buy at once" hidden></button><p id="hint"></p></div><div id="shop"></div></div>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
-<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
+<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -312,7 +314,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1845","v":"0.6.13","notes":"A notice that this is a test version, and that everyone's progress will be reset before the full release."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1930","v":"0.6.14","notes":"Sounds during runs, each with its own switch. Repeated sounds change a little every time. Songs have a calm and a full version."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -899,7 +901,7 @@ G.Sim = class {
     if (s.kind === 'cannon' && m.packed && near.length >= N.packedAt) d *= U.form.packed(m.packed);
     if (T.burn) { let n = T.hits; for (const [, e] of near) if (n) { if (!(e.bt > S.t)) this.light(e, T.spread); else if (m.blue && !e.blue) { e.blue = 1; e.bt = S.t + T.burn; S.hot = Math.max(S.hot, e.bt); } else continue; n--; } return; }
     if (s.kind === 'cannon' && m.crater) { const old = S.craters.find(c => (c.x - s.tx) ** 2 + (c.y - s.ty) ** 2 < 0.1); if (old) old.t = N.craterTime; else S.craters.push({ x: s.tx, y: s.ty, t: N.craterTime }); }
-    for (const [, e] of near.slice(0, T.hits)) { this.hurt(e, d, s.kind); if (s.kind === 'frost' && m.freeze && !(e.frW > S.t) && this.rnd() < U.form.freeze(m.freeze)) for (const o of S.enemies) if (o.hp > 0 && !(o.frW > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 < N.freezeSize ** 2) { o.frz = S.t + N.freezeTime * (o.type === 'tank' ? 0.5 : 1); o.frW = S.t + N.freezeWait; } }
+    for (const [, e] of near.slice(0, T.hits)) { this.hurt(e, d, s.kind); if (s.kind === 'frost' && m.freeze && !(e.frW > S.t) && this.rnd() < U.form.freeze(m.freeze) && this.ev.push({ k: 'ice', x: e.x, y: e.y })) for (const o of S.enemies) if (o.hp > 0 && !(o.frW > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 < N.freezeSize ** 2) { o.frz = S.t + N.freezeTime * (o.type === 'tank' ? 0.5 : 1); o.frW = S.t + N.freezeWait; } }
   }
   fly() {
     const Q = this.S.shots; let n = 0;
@@ -925,7 +927,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {} }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1338,17 +1340,23 @@ function tune(c, song, beat) {
   }
   song.plan.forEach((p, i) => { if (p >= 0) for (const [b, m, long] of song.tunes[p]) depth.connect(note(c, chip, pulse, hz(m), (i * 32 + b) * beat, long * beat * .9, .15, .012, .12).detune); });
 }
-function drums(c, beat) { // eight bars: a soft two-step break
+function drums(c, beat, song) { // eight bars: a soft two-step break, with what only the full version of a song has: quick rising notes, a second bass and a high shimmer
+  const lift = filter(c, 'lowpass', 3800, level(c, .55, c.destination)), deep = filter(c, 'lowpass', 700, level(c, .5, c.destination)), air = c.createDelay(1), again = level(c, .3, air); air.delayTime.value = beat * .75; air.connect(again); air.connect(level(c, .35, lift));
+  for (let bar = 0; bar < 8; bar++) { const [low, ...top] = song.chords[bar >> 1], root = low > 52 ? low - 12 : low, at = bar * 4 * beat;
+    for (let i = 0; i < 16; i++) if ((i * 7 + bar) % 16 < 10) { const g = level(c, 1, lift); g.connect(air); note(c, g, 'square', hz(top[(i * 3 + (bar % 2 ? i >> 2 : 0)) % top.length] + (i % 8 > 4 ? 24 : 12)), at + i * .25 * beat, .1 * beat, i % 4 ? .028 : .045, .003, .05); }
+    for (const [b, up] of [[.5, 0], [1.5, 12], [3, 0], [3.5, 7]]) note(c, deep, 'square', hz(root + up), at + b * beat, .22 * beat, .13, .006, .06);
+    if (bar % 2 === 0) for (const m of top.slice(-2)) note(c, lift, 'triangle', hz(m + 12), at + .02, 5 * beat, .035, .5, 1);
+  }
   const out = filter(c, 'lowpass', 7000, level(c, .8, c.destination)), N = noise(c), hiss = (at, f, type, v, long) => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = N; g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0005, at + long); s.connect(filter(c, type, f, g)); g.connect(out); s.start(at, at * 7 % .5, long + .02); };
   const kick = (at, v) => { const o = note(c, out, 'sine', 48, at, .12, v, .002, .1); o.frequency.setValueAtTime(130, at); o.frequency.exponentialRampToValueAtTime(48, at + .07); }, snare = (at, v) => { hiss(at, 1900, 'bandpass', v, .16); hiss(at, 5200, 'highpass', v * .35, .1); note(c, out, 'triangle', 190, at, .05, v * .5, .002, .06); };
   for (let bar = 0; bar < 8; bar++) { const at = b => (bar * 4 + b) * beat, last = bar % 4 === 3;
     kick(at(0), .6); kick(at(2.5), .5); if (bar % 2) kick(at(1.75), .22); snare(at(1), .42); snare(at(3), .42); snare(at(last ? 3.75 : 2.25), .09); if (last) snare(at(3.5), .16);
     for (let i = 0; i < 8; i++) hiss(at(i * .5 + (i % 2 ? .04 : 0)), 7000, 'highpass', i % 2 ? .1 : .055, i === 5 ? .12 : .04); }
 }
-let ctx = null, music, menu, fx, beatBus, muffle, vol = { music: 2, sounds: 2 }, scene = 'menu', made = [], now = null, swap = 0, busy = false, last = 0;
-const make = i => made[i] ??= (async () => { const s = SONGS[i], n = Math.round(8 * 4 * 60 / s.bpm * RATE), beat = n / RATE / 32; return { song: await loop(n * BARS / 8, c => tune(c, s, beat)), drums: await loop(n, c => drums(c, beat)) }; })();
+let ctx = null, music, menu, fx, field, beatBus, muffle, vol = { music: 2, sounds: 2, run: 2, mute: {} }, scene = 'menu', made = [], now = null, swap = 0, busy = false, last = 0;
+const make = i => made[i] ??= (async () => { const s = SONGS[i], n = Math.round(8 * 4 * 60 / s.bpm * RATE), beat = n / RATE / 32; return { song: await loop(n * BARS / 8, c => tune(c, s, beat)), drums: await loop(n, c => drums(c, beat, s)) }; })();
 const ease = (p, v, t = .5) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, t); };
-function set() { if (!ctx) return; const run = scene === 'run'; ease(music.gain, LOUD[vol.music] * .5, .2); ease(fx.gain, LOUD[vol.sounds] * .5, .02); ease(muffle.frequency, run ? 15000 : 1500); ease(beatBus.gain, run ? 1 : 0); }
+function set() { if (!ctx) return; const run = scene === 'run'; ease(music.gain, LOUD[vol.music] * .5, .2); ease(fx.gain, LOUD[vol.sounds] * .5, .02); ease(field.gain, LOUD[vol.run] * .5, .02); ease(muffle.frequency, run ? 15000 : 1300, run ? .7 : .9); ease(beatBus.gain, run ? 1 : 0, run ? .6 : .9); }
 async function start(i) {
   if (busy || !vol.music) return; busy = true; try {
     const m = await make(i), g = ctx.createGain(), at = ctx.currentTime + .05; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 2); g.connect(muffle); const d = ctx.createGain(); d.gain.setValueAtTime(0, at); d.gain.linearRampToValueAtTime(1, at + 2); d.connect(beatBus);
@@ -1357,16 +1365,51 @@ async function start(i) {
   } catch { } busy = false;
 }
 const stop = () => { if (now) for (const s of now.src) s.stop(); now = null; };
-const SOUNDS = { // [note, starts after, length, loudness]
+const MENU = { // [note, starts after, length, loudness]
   tick: [[76, 0, .03, .22]], buy: [[76, 0, .05, .22], [83, .05, .08, .22]], no: [[52, 0, .07, .28]], gift: [[72, 0, .07, .22], [76, .07, .07, .22], [79, .14, .07, .22], [84, .21, .18, .24]], big: [[60, 0, .1, .22], [67, .1, .1, .22], [72, .2, .1, .22], [79, .3, .3, .24]],
 };
+// Sounds during a run: only for things that happen now and then. Each has its own switch in Settings, and gap is the least number of seconds between two of the same.
+// play(o): o.tone(wave, note or [from, to, seconds], after, length, loudness, fade) and o.hiss([from, to] in Hz, after, length, loudness, type). Every value is shifted a little each time
+const RUN = {
+  bomb: { name: 'Bomb', gap: .3, play: o => { o.tone('sine', [52, 26, .3], 0, .3, .85, .35); o.hiss([1400, 160], 0, .55, .6); o.hiss([4000, 900], 0, .09, .22, 'bandpass'); } },
+  fall: { name: 'The orb falls', gap: 1, play: o => { [71, 67, 64, 59].forEach((m, i) => o.tone('triangle', m, i * .16, i === 3 ? .7 : .16, .26, .5)); o.tone('sine', [50, 28, .9], .1, .9, .5, .5); o.hiss([700, 120], .1, 1.1, .22); } },
+  low: { name: 'Orb in danger', gap: 6, play: o => { for (const t of [0, .22]) { o.tone('triangle', 62, t, .1, .3, .1); o.tone('sine', 50, t, .1, .3, .1); } } },
+  best: { name: 'New best wave', gap: 5, play: o => [76, 79, 83, 88].forEach((m, i) => o.tone('triangle', m, i * .09, i === 3 ? .4 : .1, .22, .3)) },
+  news: { name: 'Unlocks and goals', gap: 2, play: o => [79, 84, 91].forEach((m, i) => { o.tone('triangle', m, i * .1, i === 2 ? .35 : .1, .2, .35); o.tone('sine', m + 12, i * .1, .08, .05, .2); }) },
+  place: { name: 'Placing and selling towers', gap: .1, play: o => { o.tone('sine', [62, 48, .07], 0, .06, .5, .08); o.hiss([2600, 1200], 0, .04, .12, 'bandpass'); } },
+  open: { name: 'Shortcut opens', gap: 1, play: o => { o.hiss([300, 90], 0, 1, .55); o.tone('sine', [38, 30, .8], 0, .7, .5, .4); for (const t of [.05, .19, .31, .5]) o.hiss([900, 300], t, .1, .3, 'bandpass'); } },
+  clap: { name: 'Thunderclap', gap: .35, form: 'clap', play: o => { o.hiss([5000, 700], 0, .16, .32, 'bandpass'); o.hiss([500, 120], .03, .35, .3); o.tone('sine', [50, 34, .2], .01, .15, .35, .2); } },
+  ice: { name: 'Deep Freeze', gap: .45, form: 'freeze', play: o => { [95, 100, 103].forEach((m, i) => o.tone('sine', m, i * .03, .05, .09, .25)); o.hiss([7000, 9000], 0, .06, .05, 'highpass'); } },
+  acorn: { name: 'Acorn Bomb', gap: .35, form: 'acorn', play: o => { o.tone('triangle', [74, 62, .05], 0, .05, .4, .06); o.tone('triangle', [69, 57, .05], .05, .04, .25, .06); o.hiss([1800, 500], 0, .12, .25, 'bandpass'); } },
+  bolt: { name: 'Gravity Ballista', gap: .5, ult: 'ballista', play: o => { o.tone('sine', [74, 43, .32], 0, .28, .3, .15); o.tone('triangle', [62, 38, .32], .02, .26, .16, .15); o.hiss([400, 1600], 0, .2, .1, 'bandpass'); } },
+  gold: { name: 'Midas', gap: .8, ult: 'midas', play: o => [88, 91, 95, 100].forEach((m, i) => o.tone('sine', m, i * .045, .06, .1, .3)) },
+  giant: { name: 'Turncoat', gap: .6, ult: 'turncoat', play: o => { o.tone('triangle', [40, 45, .25], 0, .35, .5, .25); o.tone('triangle', [47, 52, .25], .02, .33, .22, .25); o.hiss([260, 420], 0, .3, .2); } },
+};
+// nobody should hear the same sound twice: pitch, brightness, bass, length and loudness all move a little, and never by nearly the same as last time
+const shifts = {}, roll = k => { let p; do p = Math.random() * 2 - 1; while (Math.abs(p - (shifts[k] ?? 9)) < .25); shifts[k] = p; const r = a => 1 + (Math.random() * 2 - 1) * a; return { pitch: Math.pow(2, p * 45 / 1200), tone: r(.16), long: r(.09), loud: r(.1), bass: (Math.random() * 2 - 1) * 2.5 }; };
+let hissOf = new WeakMap();
+function voice(c, to, k, at, v = roll(k)) { // one sound, into any audio context
+  const low = c.createBiquadFilter(), out = filter(c, 'lowpass', 6500 * v.tone, low); low.type = 'lowshelf'; low.frequency.value = 180; low.gain.value = v.bass; const end = level(c, v.loud, to); low.connect(end); let long = 0;
+  if (MENU[k]) { for (const [m, t, l, a] of MENU[k]) { note(c, out, 'square', hz(m) * v.pitch, at + t * v.long, l * v.long, a, .003, .05); long = Math.max(long, t + l); } out.frequency.value = 3500 * v.tone; }
+  else RUN[k].play({
+    tone(wave, m, t, l, a, fade) { const [from, over, secs] = Array.isArray(m) ? m : [m], s = at + t * v.long, o = note(c, out, wave, hz(from) * v.pitch, s, l * v.long, a, .004, fade); if (over) { o.frequency.setValueAtTime(hz(from) * v.pitch, s); o.frequency.exponentialRampToValueAtTime(hz(over) * v.pitch, s + secs * v.long); } long = Math.max(long, t + l + fade * 2.5); },
+    hiss([from, over], t, l, a, type = 'lowpass') { if (!hissOf.has(c)) hissOf.set(c, noise(c)); const s = c.createBufferSource(), g = c.createGain(), at2 = at + t * v.long, end = at2 + l * v.long; s.buffer = hissOf.get(c); g.gain.setValueAtTime(a, at2); g.gain.exponentialRampToValueAtTime(.0005, end); const f = filter(c, type, from, g); f.frequency.setValueAtTime(from * v.tone, at2); f.frequency.exponentialRampToValueAtTime(over * v.tone, end); s.connect(f); g.connect(out); s.start(at2, Math.random() * .5 * (l < .5)); s.stop(end + .02); long = Math.max(long, t + l); },
+  });
+  return { long, end };
+}
+const lastRun = {}, one = (to, k, t) => { const v = voice(ctx, to, k, t + .005); setTimeout(() => v.end.disconnect(), v.long * 1200 + 500); };
 G.sound = {
   // browsers only allow sound after a tap, so this is called on each one until it runs
-  wake() { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C || document.hidden || !(vol.music || vol.sounds)) return; if (!ctx) { try { ctx = new C(); } catch { return; } music = level(ctx, 0, ctx.destination); fx = level(ctx, 0, ctx.destination); menu = filter(ctx, 'lowpass', 3500, fx); muffle = filter(ctx, 'lowpass', 1500, music); beatBus = level(ctx, 0, muffle); set(); }
+  wake() { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C || document.hidden || !(vol.music || vol.sounds || vol.run)) return; if (!ctx) { try { ctx = new C(); } catch { return; } music = level(ctx, 0, ctx.destination); fx = level(ctx, 0, ctx.destination); menu = level(ctx, 1, fx); field = level(ctx, 0, ctx.destination); muffle = filter(ctx, 'lowpass', 1500, music); beatBus = level(ctx, 0, muffle); set(); }
     if (ctx.state !== 'running') ctx.resume().catch(() => {}); if (!now && vol.music) start(0); },
-  volume(v) { vol = { music: v.music, sounds: v.sounds }; set(); if (!ctx) return; if (!vol.music) stop(); else if (!now) start(0); },
+  volume(v) { vol = { music: v.music, sounds: v.sounds, run: v.run, mute: v.mute }; set(); if (!ctx) return; if (!vol.music) stop(); else if (!now) start(0); },
   scene(s) { if (s !== scene) { scene = s; set(); } if (now && ctx.currentTime > swap && !busy) start((now.i + 1) % SONGS.length); },
-  play(k) { if (!ctx || ctx.state !== 'running' || !vol.sounds) return; const t = ctx.currentTime; if (t - last < .05) return; last = t; for (const [m, at, long, v] of SOUNDS[k]) note(ctx, menu, 'square', hz(m), t + at + .005, long, v, .003, .05); },
+  play(k) { if (!ctx || ctx.state !== 'running' || !vol.sounds) return; const t = ctx.currentTime; if (t - last < .05) return; last = t; one(menu, k, t); },
+  // something happened in the run. try: play it even if its switch is off
+  run(k, always) { if (!ctx || ctx.state !== 'running' || !vol.run || (vol.mute[k] && !always)) return false; const t = ctx.currentTime; if (!always && t - (lastRun[k] ?? -9) < RUN[k].gap) return false; lastRun[k] = t; G.sound.played[k] = (G.sound.played[k] || 0) + 1; one(field, k, t); return true; },
+  played: {}, RUN, MENU,
+  // for the tests: one sound worked out into a buffer
+  async sample(k) { const c = new OfflineAudioContext(1, RATE * 3, RATE); voice(c, c.destination, k, .01); return c.startRendering(); },
   get on() { return !!now && ctx.state === 'running'; }, make, SONGS,
 };
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume().catch(() => {}); });
@@ -1446,7 +1489,7 @@ function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = 
 // ---- goals: pinned ones on the upgrade screen, the whole list on its own screen
 const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
 const bar = (id, d, S) => { const s = D.goals[id].steps, i = G.goals.done(id, d); return i >= s.length ? 1 : Math.min(1, G.goals.value(id, d, S) / s[i]); };
-let toasts = [], toastT = 0; const toast = () => { if (toastT || !toasts.length) return; const g = D.goals[toasts.shift()]; $('toast').innerHTML = '<b></b><span></span>'; $('toast').firstChild.textContent = g.name; $('toast').lastChild.textContent = '+0.5% coins, damage and orb health'; $('toast').hidden = false; toastT = setTimeout(() => { $('toast').hidden = true; toastT = setTimeout(() => { toastT = 0; toast(); }, 300); }, 3500); };
+let toasts = [], toastT = 0; const toast = () => { if (toastT || !toasts.length) return; const g = D.goals[toasts.shift()]; if (app.playing) hear('news'); $('toast').innerHTML = '<b></b><span></span>'; $('toast').firstChild.textContent = g.name; $('toast').lastChild.textContent = '+0.5% coins, damage and orb health'; $('toast').hidden = false; toastT = setTimeout(() => { $('toast').hidden = true; toastT = setTimeout(() => { toastT = 0; toast(); }, 300); }, 3500); };
 // looks for goals just reached. quiet: when a save is opened, for goals added since
 const check = quiet => { if (!app.save || app.locked) return; if (app.playing) { const w = G.queen.win(app.save, app.sim.S); if (w.length) { G.sound.play('gift'); app.persist(); say(`First win without ${w.map(k => G.queen.name(k).replace('Your', 'your').replace('All ', '')).join(' and ')}! +${w.length * D.queen.first * 100}% coins on this map for good, and ${RARE} ${w.length * D.queen.shards * (Object.keys(D.maps).indexOf(app.sim.S.map) + 1)}.`, 9); } } const n = G.goals.look(app.save, app.playing ? app.sim.S : null); if (!n.length) return; if (!quiet || n.length < 3) toasts.push(...n); else setTimeout(() => $('base').hidden ? say(`Your progress already earned ${n.length} goals. See them between runs.`, 6) : hint(`Your progress already earned ${n.length} goals.`), 600); toast(); };
 app.check = check;
@@ -1730,8 +1773,15 @@ function hud(dt) {
   if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if (chosen) tUps(); if (!$('speedP').hidden) speedCash(); if (!$('pace').hidden && $('speedP').hidden && S.cash >= nextPace()?.cost) once('pace' + app.save.speeds, () => say(`You can buy ${nextPace().x}x speed now, for good. Press ${app.pace}x at the top.`, 8)); if ((goalT = (goalT + 1) % 5) === 0) check();
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb || s.fed.has('hands'); b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
+// which sound goes with what happens in a run
+const HEAR = { boom: 'bomb', over: 'fall', place: 'place', sold: 'place', unlock: 'news', open: 'open', clap: 'clap', ice: 'ice', acorn: 'acorn', bolt: 'bolt', gold: 'gold', giant: 'giant' }, hear = k => { if (!document.hidden) G.sound.run(k); };
+// the switches in Settings: one for each sound this player can already hear
+const mutes = () => { const s = app.save, box = $('mutes'), L = G.sound.RUN; box.textContent = ''; for (const k in L) { const q = L[k]; if (q.ult ? !s.ults[q.ult] : q.form ? !Object.keys(D.forms).some(t => s.stats['form.' + t] && D.forms[t].some(f => f.id === q.form)) : k === 'bomb' && !s.got.bomb) continue; const b = document.createElement('button'), on = !s.set.mute[k]; b.className = 'switch' + (on ? ' on' : ''); b.dataset.mute = k; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on); b.append(document.createElement('i'), q.name); b.onclick = () => { if (on) s.set.mute[k] = 1; else { delete s.set.mute[k]; G.sound.run(k, true); } show2(); mutes(); app.persist(); }; box.append(b); } };
+$('mutesB').onclick = () => { const on = $('mutes').hidden; if (on) mutes(); $('mutes').hidden = !on; $('mutesB').setAttribute('aria-expanded', on); $('mutesB').textContent = on ? 'Hide run sounds' : 'Choose run sounds'; };
+let danger = false, topped = null;
 function events() {
-  const s = app.sim, ev = s.ev; if (!ev.length) return; R.events(ev); let dead = false;
+  const s = app.sim, ev = s.ev, left = s.S.hp / s.maxHp; if (left < .25 && !danger && !s.S.over) { danger = true; hear('low'); } else if (left > .5) danger = false; if (topped !== s && map().best >= 10 && s.S.wave > map().best) { topped = s; hear('best'); }
+  if (!ev.length) return; for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]); R.events(ev); let dead = false;
   for (const e of ev) {
     if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.shortcut?.wave - 5 && s.S.towers.some(t => s.map.grid[t.r][t.c] === 's')) say(`The shortcut opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
     else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say('The shortcut is open! Half the ants go that way now.' + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
@@ -1752,7 +1802,7 @@ function loop(now) {
   if (live && held && app.sim.S.got.auto && app.sim.S.t - held.at >= D.autoTap) { held.at = app.sim.S.t; app.sim.tap(...held.p); }
   const t1 = performance.now(); if (app.demo) { R.events(app.sim.ev); app.sim.ev.length = 0; } else if (app.playing) { events(); } if (app.playing) hud(dt); else if (sayT > 0 && (sayT -= dt) <= 0) hush();
   if (live && (saveT += dt) > 5) { saveT = 0; app.persist(); }
-  G.sound.scene(live ? 'run' : 'menu'); R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
+  G.sound.scene((live || app.waiting || (app.playing && app.sim.S.over)) && !app.peeking ? 'run' : 'menu'); R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
   if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
 stage.addEventListener('pointerdown', e => {
@@ -1775,8 +1825,8 @@ app.tipAt = e => { const p = toStage(e); if (!onCut(...R.toMap(...p))) return; t
 app.pause = on => { if (!app.playing || app.sim.S.over) return; autoPanel(false); app.paused = on; held = null; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.` + (app.sim.S.fed.length ? ` The Queen ate: ${app.sim.S.fed.map(k => G.queen.name(k).replace(/^(All|Your) /, '').toLowerCase()).join(', ')}.` : ''); $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
 $('pauseB').onclick = () => app.pause(true); $('resume').onclick = () => app.pause(false); $('endRun').onclick = e => { if (!/again/.test(e.target.textContent)) { e.target.textContent = 'Tap again to end this run'; return; } app.finish(); $('pause').hidden = true; app.paused = false; base(); };
 let undo = null, ready = null; const note = t => { $('saveNote').textContent = t; };
-const settings = on => { $('settings').hidden = !on; if (on) { hush(); $('settings').scrollTop = 0; $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = `Version ${G.build.v} (${G.build.id})`; } };
-$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch[data-set]')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; for (const box of document.querySelectorAll('[data-vol]')) ['Off', 'Low', 'Mid', 'High'].forEach((t, v) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = v; b.setAttribute('role', 'radio'); b.onclick = () => { app.save.set[box.dataset.vol] = v; show2(); G.sound.wake(); G.sound.play('tick'); app.persist(); }; box.append(b); }); $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
+const settings = on => { $('settings').hidden = !on; if (on) { $('mutes').hidden = true; $('mutesB').textContent = 'Choose run sounds'; $('mutesB').setAttribute('aria-expanded', false); hush(); $('settings').scrollTop = 0; $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = `Version ${G.build.v} (${G.build.id})`; } };
+$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch[data-set]')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; for (const box of document.querySelectorAll('[data-vol]')) ['Off', 'Low', 'Mid', 'High'].forEach((t, v) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = v; b.setAttribute('role', 'radio'); b.onclick = () => { app.save.set[box.dataset.vol] = v; show2(); G.sound.wake(); if (box.dataset.vol === 'run') G.sound.run('place', true); else G.sound.play('tick'); app.persist(); }; box.append(b); }); $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
 $('copySave').onclick = () => { app.persist(); const t = V.toText(app.save), done = () => note('Copied. Paste it somewhere safe, like a note or a message to yourself.' + (app.playing ? ' The run you are in now is not part of it.' : '')); $('saveText').value = t; ready = null; $('loadSave').hidden = true; (navigator.clipboard?.writeText(t) || Promise.reject()).then(done).catch(() => { $('saveText').select(); note('Your save is in the box. Select all of it and copy it.'); }); };
 $('saveText').oninput = () => { const t = $('saveText').value.trim(); ready = null; $('loadSave').hidden = true; if (!t) return note(''); try { ready = V.fromText(t); $('loadSave').hidden = false; note(`This save has best wave ${Math.max(...Object.values(ready.maps).map(m => m.best || 0))} and ${G.num(ready.coins)} coins. Loading it replaces your game here.`); } catch (e) { note(e.message === 'newer' ? 'This save is from a newer version. Reopen the game to update it, then try again.' : "That isn't a complete save. Check that you copied all of it."); } };
 $('loadSave').onclick = () => { if (!ready) return; app.persist(); undo = JSON.stringify(app.save); V.put(app.key + '.beforePaste', undo); ready.seen = Date.now(); app.use(ready); app.persist(); say('Save loaded.', 3); }; $('undoSave').onclick = () => { if (!undo) return; app.use(V.checkRun(V.upgrade(JSON.parse(undo)))); undo = null; app.persist(); say('Your earlier game is back.', 3); };
@@ -1788,7 +1838,7 @@ app.light('');
 
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
-addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],#paceBuy,[data-vol] *')) G.sound.play('tick'); }, true);
+addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],#paceBuy,[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
 addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('backs').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && !$('bomb').hidden && !app.paused) $('bomb').click(); });
