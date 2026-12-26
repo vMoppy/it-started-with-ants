@@ -143,7 +143,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #info{pointer-events:none;z-index:9;width:max-content;max-width:330px;padding:11px 14px;font-size:15px;font-weight:500;line-height:1.35;color:#d5defc;border-color:#79dcff;background:#0d101f}#info b{display:block;font-size:17px;color:#fff;margin-bottom:3px}#info p+p{margin-top:4px}
 .nm span[data-lv]:not([data-lv='']):after{content:attr(data-lv);margin-left:7px;padding:1px 6px;border-radius:6px;background:#35427a;color:#e4eaff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 #tabs button{height:44px;padding:0 9px;border-radius:10px;font-size:14px;font-weight:700;color:#aab6e2;position:relative}#tabs button.on{background:#79dcff;color:#08202e}#tabs button.can:not(.on):after{content:'';position:absolute;right:3px;top:5px;width:8px;height:8px;border-radius:50%;background:#ffd35c}
-@container (max-width:959.9px) or (max-height:559.9px){#deck.tabbed[data-tab=towers] #ups,#deck.tabbed:not([data-tab=towers]) #tows{display:none}#deck.tabbed #tabs{gap:2px}}
+#deck.solo[data-tab=towers] #ups,#deck.solo:not([data-tab=towers]) #tows{display:none}
+@container (max-width:959.9px) or (max-height:559.9px){#deck.tabbed #tabs{gap:2px}}
 #tower{left:0;right:0;bottom:0;min-height:var(--dock);border-width:2px 0 0;border-radius:0;padding:4px 112px 4px 14px}#tower p{max-width:none;flex:0 1 420px}#stage:has(#hud.arr) #tower{bottom:76px}
 #bomb{right:12px;bottom:8px;z-index:3}
 #say,#stage:has(#deck.many) #say{left:50%;bottom:calc(var(--dock) + 8px);max-width:min(560px,70%)}#ulDeck{bottom:calc(var(--dock) + 8px)}#stage:has(#ulDeck button:not([hidden])) #say{bottom:calc(var(--dock) + 64px)}
@@ -184,6 +185,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pickform button{height:auto;min-width:0;padding:10px 12px;border-radius:10px;background:#222b52;color:#d5defc;text-align:left;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-content:start;box-shadow:inset 0 0 0 2px transparent}
 .pickform button>*{grid-column:1/3;font-style:normal;font-size:14px;font-weight:500;line-height:1.3}.pickform button b{grid-column:1;font-size:17px;font-weight:800;color:#fff}.pickform button em{grid-column:2;grid-row:1;align-self:center;font-size:13px;font-weight:700;color:#aebcf0;white-space:nowrap}.pickform button span+span{color:#ffd35c}.pickform button strong{font-size:15px;font-weight:700;color:#fff;margin-top:4px}.pickform button small{color:#aebcf0}
 .pickform button.on{background:#1d4a63;color:#d5f2ff;box-shadow:inset 0 0 0 2px #79dcff}.pickform button.on em{color:#0a1420;background:#79dcff;border-radius:6px;padding:1px 8px}
+/* buying several levels at once, and up to five upgrades side by side */
+#lotS{position:static;align-self:center;height:36px;min-width:86px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:700;color:#cfe0ff;flex:none}
+.stat .buy[data-n]:not([data-n='']):after{content:attr(data-n);display:block;font-size:12px;font-weight:700;opacity:.75;line-height:1.1}
+#deck #lotR{border:1.5px solid #46548f;background:#1d2445;color:#cfe0ff;white-space:nowrap}
+#deck.slim #ups{flex:1 1 0;gap:5px}#deck.slim #ups button{flex:1 1 0;min-width:0!important;max-width:130px;padding:0 4px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;font-size:13px!important;line-height:1.16;overflow:hidden}#deck.slim #ups button[hidden]{display:none!important}
+#deck.slim #ups i{font-size:12px!important;align-self:auto!important}#deck.slim #ups em{display:none!important}#deck.slim #ups button span{all:unset;color:#ffd35c!important;font-size:12.5px!important;font-weight:700}#deck.slim #ups button.no span{color:#a8935a!important}#deck.slim #ups button span:before{display:none!important}
+@container (max-width:959.9px) or (max-height:559.9px){#deck.slim #tabs button{padding:0 5px;font-size:13px}#deck.slim{gap:7px}#deck.slim>div+div:not(:empty){padding-left:7px}}
+@container (min-width:960px) and (min-height:560px){#deck.slim #ups button{font-size:15px!important;line-height:1.25}#deck.slim #ups i{font-size:14px!important}#deck.slim #ups button span{font-size:15px!important}#deck.tabbed.solo #tabs{grid-area:1/1/2/3;border-left:0;padding-left:0}#deck.tabbed.solo #tows,#deck.tabbed.solo #ups{grid-area:2/1/3/3;border-left:0;padding-left:0}}
+#deck.slim #ups b{align-self:center!important;padding:0!important}
+@container (max-width:760px){#deck.slim #ups button{font-size:11.5px!important;padding:0 2px!important}#deck.slim #ups i,#deck.slim #ups button span{font-size:11.5px!important}}
+/* the line of help under the coins keeps the same height, so nothing moves under a finger */
+@container (max-width:959.9px) or (max-height:559.9px){#purse{flex-wrap:wrap;gap:2px 14px;align-items:center;padding-right:0}#purse #lotS{margin-left:auto;margin-right:56px}#purse p{flex:0 0 100%;height:36px;font-size:14.5px;line-height:18px;overflow:hidden}}
+@container (max-width:760px){#purse b{font-size:20px}#purse #rare{margin-left:0}#purse #lotS{min-width:0;padding:0 8px;font-size:14px}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -200,7 +214,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="title" class="cover"><h1>It Started With Ants</h1><p id="line">Something about the orb draws them in. First it was just ants.</p><button class="go" id="play">Play</button><button class="quiet" id="setT">Settings</button></section>
 <section id="base" class="cover" hidden>
 <div id="left"><h2 id="overWave"></h2><p id="overText"></p><p class="best" id="overBest"></p><div id="maps" hidden></div><button id="goal" aria-label="See all milestones"><p></p><span><i></i></span></button><button class="go" id="again">Go again</button><div id="links"><button class="quiet" id="milesB">Milestones</button><button class="quiet" id="goalsB" hidden>Goals</button><button class="quiet" id="looksB" hidden>Looks</button><button class="quiet" id="setB">Settings</button></div></div>
-<div id="right"><div id="purse"><b></b><b id="rare" hidden></b><p id="hint"></p></div><div id="shop"></div></div>
+<div id="right"><div id="purse"><b></b><b id="rare" hidden></b><button id="lotS" class="panel" aria-label="How many levels to buy at once" hidden></button><p id="hint"></p></div><div id="shop"></div></div>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
 <section id="settings" class="cover" hidden><h2>Settings</h2><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
@@ -215,7 +229,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0932","v":"0.6.2","notes":"New: the Milestones screen shows what every wave unlocks. Tower forms now explain themselves."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0943","v":"0.6.3","notes":"Coin bonus is now a small extra, and deeper waves pay much more. Each stat has one level: coins raise it for good, and cash carries on from there in a run."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -227,7 +241,9 @@ G.data = {
   orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 7, size: 0.85, maxAttackers: 40, hitEvery: 2 },
   spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 },   // dmg is a share of the orb's damage; wait is the shortest time between taps that count
   bomb: { hits: 30, radius: 2.5, dmg: 12, wait: 45, fuse: 0.3, push: 5 },   // dmg is times the orb's damage
-  // Permanent upgrades, bought with coins between runs. `after`: upgrades bought (of any kind) before it shows. `got`: shows once that is unlocked.
+  // Upgrades. Coins raise a level for good, between runs. A stat with `run` can also be bought with cash: a run starts at the permanent level
+  // and cash adds to it, up to the same max. run: first cash price and how much each level bought in the run adds. always: sold for cash from the start;
+  // the others join once their first permanent level is owned. ease: how soon the price starts to climb. `after`: levels bought (of any kind) before it shows. `got`: shows once that is unlocked.
   groups: {
     attack: { name: 'Attack', intro: 'Attack upgrades last forever. Spend your coins here.' },
     defence: { name: 'Defence', intro: 'New: Defence. Keep the orb standing for longer.' },
@@ -237,14 +253,14 @@ G.data = {
     hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
   },
   stats: {
-    dmg: { group: 'attack', name: 'Damage', blurb: 'Everything you own hits harder: the orb, your towers, taps and Bombs.', cost: 5, up: 1.18 },
-    speed: { group: 'attack', name: 'Attack speed', blurb: 'The orb and your towers shoot more often.', cost: 12, up: 1.9, max: 30 },
-    hp: { group: 'defence', name: 'Orb health', blurb: 'The orb can take more hits.', cost: 5, up: 1.18, after: 8 },
-    regen: { group: 'defence', name: 'Health regrowth', blurb: 'The orb slowly heals itself.', cost: 10, up: 1.2, after: 8 },
-    armour: { group: 'defence', name: 'Armour', blurb: 'Every hit on the orb hurts less.', cost: 25, up: 1.9, max: 30, after: 8 },
-    backlash: { group: 'defence', name: 'Backlash', blurb: "Every enemy that hits your orb takes damage, measured against the orb's full health.", cost: 5e5, up: 3, max: 10, got: 'backlash' },
-    coin: { group: 'economy', name: 'Coin bonus', blurb: 'Every beaten enemy pays more coins.', cost: 15, up: 1.21, after: 18 },
-    cash: { group: 'economy', name: 'Cash bonus', blurb: 'Every beaten enemy pays more cash.', cost: 12, up: 1.4, max: 60, after: 18 },
+    dmg: { group: 'attack', name: 'Damage', short: 'Damage', blurb: 'Everything you own hits harder: the orb, your towers, taps and Bombs.', cost: 5, ease: 18, up: 1.005, max: 6000, run: [10, 1.005], always: true },
+    speed: { group: 'attack', name: 'Attack speed', short: 'Speed', blurb: 'The orb and your towers shoot more often.', cost: 3, up: 1.21, max: 100, run: [20, 1.1] },
+    hp: { group: 'defence', name: 'Orb health', short: 'Health', blurb: 'The orb can take more hits.', cost: 5, ease: 18, up: 1.005, max: 6000, run: [10, 1.005], always: true, after: 10 },
+    regen: { group: 'defence', name: 'Health regrowth', short: 'Regrowth', blurb: 'The orb slowly heals itself.', cost: 10, ease: 15, up: 1.0053, max: 6000, run: [10, 1.015], after: 10 },
+    armour: { group: 'defence', name: 'Armour', short: 'Armour', blurb: 'Every hit on the orb hurts less.', cost: 6, up: 1.21, max: 100, run: [15, 1.1], after: 10 },
+    backlash: { group: 'defence', name: 'Backlash', short: 'Backlash', blurb: "Every enemy that hits your orb takes damage, measured against the orb's full health.", cost: 6e4, up: 1.246, max: 50, run: [100, 1.15], got: 'backlash' },
+    coin: { group: 'economy', name: 'Coin bonus', short: 'Coins', blurb: 'Every beaten enemy pays more coins.', cost: 8, up: 1.21, max: 100, run: [20, 1.1], after: 25 },
+    cash: { group: 'economy', name: 'Cash bonus', short: 'Cash', blurb: 'Every beaten enemy pays more cash.', cost: 6, up: 1.224, max: 100, run: [15, 1.1], after: 25 },
     slots: { group: 'towers', name: 'Total towers', blurb: 'How many towers you can have at once, of any kind.', prices: [15, 40, 100, 1e3, 8e3, 6e4, 5e5, 4e6, 25e6, 125e6, 5e8, 2e9, 6e9, 18e9, 5e10, 14e10, 4e11, 1e12, 2.5e12], up: 2.5, max: 29, got: 'arrow' },
     'kind.arrow': { group: 'towers', name: 'Arrow Towers', blurb: 'How many of your towers can be Arrow Towers.', prices: [15, 4 * 15], up: 8, max: 9, got: 'arrow' },
     'kind.cannon': { group: 'towers', name: 'Cannons', blurb: 'How many of your towers can be Cannons.', prices: [1e3, 4 * 1e3], up: 8, max: 9, got: 'cannon' },
@@ -257,9 +273,9 @@ G.data = {
     'form.cannon': { group: 'forms', name: 'Cannon forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'cannon' },
     'form.frost': { group: 'forms', name: 'Frost forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'frost' },
     'form.storm': { group: 'forms', name: 'Storm forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'storm' },
-    tap: { group: 'hands', name: 'Tap power', blurb: 'Your taps hit harder and wider.', cost: 60, up: 6, max: 10, after: 35 },
-    bombPower: { group: 'hands', name: 'Bomb power', blurb: 'Bombs hit harder and catch more enemies.', cost: 60, up: 6, max: 10, got: 'bomb' },
-    bombWait: { group: 'hands', name: 'Bomb recharge', blurb: 'Your next Bomb is ready sooner.', cost: 60, up: 5, max: 10, got: 'bomb' },
+    tap: { group: 'hands', name: 'Tap power', short: 'Tap', blurb: 'Your taps hit harder and wider.', cost: 15, up: 1.4, max: 50, run: [20, 1.15], after: 50 },
+    bombPower: { group: 'hands', name: 'Bomb power', short: 'Bomb', blurb: 'Bombs hit harder and catch more enemies.', cost: 15, up: 1.4, max: 50, run: [30, 1.15], got: 'bomb' },
+    bombWait: { group: 'hands', name: 'Bomb recharge', short: 'Reload', blurb: 'Your next Bomb is ready sooner.', cost: 15, up: 1.35, max: 50, run: [30, 1.15], got: 'bomb' },
   },
   lumps: { minutes: 10, waves: w => w % 100 === 0 && (w <= 1000 || w % 250 === 0) },   // a gift of coins at these best waves
   // hp, speed, dmg and pay multiply a basic enemy's. from: first wave. r: size in tiles. mass: how hard it is to shove.
@@ -316,7 +332,7 @@ G.data = {
     { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
     { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
     { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
-    { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of your most run upgrades.' },
+    { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of the most levels you bought in a run.' },
     { id: 'frost', wave: 100, goal: 'the Frost Tower', news: 'New: the Frost Tower! It slows everything near it.' },
     { id: 'auto', wave: 125, goal: 'auto-tap', news: 'New: auto-tap! Hold on the map and it taps for you.' },
     { id: 'map2', wave: 150, goal: 'the second map', news: 'New map: the squirrel forest! Pick it between runs.' },
@@ -359,10 +375,6 @@ G.data = {
   // Skins only change looks, but each one owned gives skinGain more coins
   skinGain: 0.01, skins: [{ id: 'map', wave: 1000 }, { id: 'orb', wave: 2500 }, { id: 'horde', wave: 4500 }],
   away: { share: 0.25, most: 8 * 3600, least: 300, long: 7 * 86400 },   // seconds. share: of your best recent coins a second
-  runUpgrades: {
-    dmg: { group: 'attack', name: 'Damage', blurb: 'The orb, your towers and your taps all hit 12% harder, until the orb falls.', cost: 8, costUp: 1.5, gain: 1.12 },
-    hp: { group: 'defence', name: 'Orb health', blurb: 'The orb can take 12% more, until it falls.', cost: 8, costUp: 1.5, gain: 1.12 },
-  },
   maps: {
     map1: {
       // feat: the ground Prime Real Estate asks for, the triangle between the two ways
@@ -394,7 +406,7 @@ G.data = {
     map2: {
       name: 'The squirrel forest', short: 'Squirrels', feat: (c, r) => (c >= 7 && c <= 13 && r >= 4 && r <= 10) || (c >= 21 && c <= 25 && r >= 6 && r <= 10),
       skin: { map: 'Autumn forest', orb: 'Acorn orb', horde: 'Squirrels everywhere', look: 'squirrel', colors: { ground: '#4a3324', dot: '#6e4d34', path: '#120c0a', edge: '#e88f4a', rim: '160,90,50', speck: '230,170,120', hint: '#ff6fa3', leaf: ['200,95,40', '225,130,50', '245,180,80'] }, light: ['214,255,170', '130,230,90', '60,170,60'], body: [190, 245, 140] },
-      one: 'squirrel', many: 'squirrels', look: 'squirrel', enemyHp: 6, enemyDmg: 3, pay: 2.5, walk: 1.32,
+      one: 'squirrel', many: 'squirrels', look: 'squirrel', enemyHp: 6, enemyDmg: 3, pay: 9, walk: 1.32,
       hello: 'It started with ants. Now there are squirrels.',
       // '+' is ground partly cut by the curved path: no towers there
       grid: [
@@ -432,10 +444,11 @@ G.rules = {
   enemyDmg: (w, m) => 4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg,
   special: w => w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power)),
   cash: w => 1 + w / 50,
-  upCost: (k, l) => Math.round(D.runUpgrades[k].cost * Math.pow(D.runUpgrades[k].costUp, l)),
-  upGain: (k, l) => Math.pow(D.runUpgrades[k].gain, l),
-  coins: (w, m) => Math.pow(1 + w / 70, 1.1) * (m.pay || 1),
-  statCost: (k, l) => { const s = D.stats[k], P = s.prices, n = P ? Math.min(l, P.length - 1) : 0, c = (P ? P[n] : s.cost) * Math.pow(s.up, l - n); return c < 1e6 ? Math.round(c) : c; },
+  runCost: (k, r) => Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r)),   // r: levels of it this run already has
+  coins: (w, m) => Math.pow(1 + w / 42, 3.25) * (m.pay || 1),
+  statCost: (k, l) => { const s = D.stats[k], P = s.prices, n = P ? Math.min(l, P.length - 1) : 0, c = (P ? P[n] : s.cost) * (s.ease ? (1 + l / s.ease) ** 2 : 1) * Math.pow(s.up, l - n); return c < 1e6 ? Math.round(c) : c; },
+  // several levels at once. want: how many, or 'max' for all that `purse` can pay (at least one, so there is a price to show)
+  lot(price, from, room, want, purse) { let n = 0, cost = 0; const top = want === 'max' ? room : Math.min(want, room); while (n < top) { const p = price(from + n); if (want === 'max' && n && cost + p > purse) break; cost += p; n++; } return { n, cost }; },
   count: l => 1 + l,
   // what a form does at level l
   form: {
@@ -447,10 +460,10 @@ G.rules = {
   headStart: got => { let h = 0; for (const u of D.unlocks) if (u.head && got[u.id]) h = Math.max(h, u.head); return h; },
   // what each permanent upgrade does at level l
   stat: {
-    dmg: l => (1 + 0.1 * l) * Math.pow(1.05, l), speed: l => 1 + 0.04 * l, hp: l => (1 + 0.12 * l) * Math.pow(1.05, l), regen: l => 0.1 * l * Math.pow(1.035, l), armour: l => 1 - 0.02 * l,
-    coin: l => (1 + 0.06 * l) * Math.pow(1.055, l), cash: l => 1 + 0.05 * l, tap: l => 1 + 0.04 * l, tapHits: l => D.spark.hits + (l >= 4) + (l >= 8), tapRadius: l => D.spark.radius + 0.05 * l,
-    backlash: l => 0.02 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
-    bombPower: l => 1 + 0.04 * l, bombHits: l => Math.floor(D.bomb.hits + 1.5 * l), bombWait: l => D.bomb.wait * (1 - 0.027 * l),
+    dmg: l => Math.pow(1 + l / 8, 1.2) * Math.pow(1.00147, l), speed: l => 1 + 0.012 * l, hp: l => Math.pow(1 + l / 7, 1.2) * Math.pow(1.00147, l), regen: l => 0.4 * l * Math.pow(1.0015, l), armour: l => 1 - 0.006 * l,
+    coin: l => 1 + 0.02 * l, cash: l => 1 + 0.03 * l, tap: l => 1 + 0.01 * l, tapHits: l => D.spark.hits + (l >= 16) + (l >= 32), tapRadius: l => D.spark.radius + 0.0125 * l,
+    backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
+    bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.0054 * l),
   },
 };
 })();
@@ -533,7 +546,7 @@ const D = G.data, U = G.rules, DT = 1 / 30;
 G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
-    this.S = o.state || { v: 1, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { dmg: 0, hp: 0, ...(o.up || {}) }, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
+    this.S = o.state || { v: 2, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { ...(o.up || {}) }, auto: o.auto || null, autoCd: 0, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
       perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, forms: { ...(o.forms || {}) }, craters: [], ults: JSON.parse(JSON.stringify(o.ults || {})), ultSlots: o.ultSlots || 1, balls: [], gold: [], giants: [], bombCd: 0, bombs: [], bombUses: 0, bombKills: 0, boost: { all: 0, coin: 0, ...(o.boost || {}) } };
     this.S.boost ??= { all: 0, coin: 0 }; if (!o.state) this.S.hp = this.maxHp;
     const Z = this.S; Z.boost ??= { all: 0, coin: 0 }; Z.log ??= Z.wave ? { most: 99, kinds: [], out: 1 } : { most: 0, kinds: [], out: 0 }; Z.got ??= Z.bombOn ? { bomb: 1 } : {}; for (const t of Z.towers) { t.paid ??= 0; t.free ??= true; } // runs paused in an older version
@@ -544,12 +557,18 @@ G.Sim = class {
   }
   rnd() { let a = this.S.seed = (this.S.seed + 0x6D2B79F5) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; }
   lv(k) { return this.S.perm[k] || 0; }
-  stat(k) { return U.stat[k](this.lv(k)); }
+  // a stat's level in this run: the permanent one plus what cash and Head start added, never above the top
+  lvl(k) { const t = D.stats[k]; return t?.run ? Math.min(t.max, this.lv(k) + (this.S.up[k] || 0)) : this.lv(k); }
+  stat(k) { return U.stat[k](this.lvl(k === 'tapHits' || k === 'tapRadius' ? 'tap' : k === 'bombHits' ? 'bombPower' : k)); }
+  opened(k) { const t = D.stats[k]; return !!t.run && (t.always || this.lv(k) > 0); }
   get bombWait() { return this.stat('bombWait'); }
-  get maxHp() { return D.orb.hp * this.stat('hp') * U.upGain('hp', this.S.up.hp) * (1 + this.S.boost.all); }
-  get dmg() { return (1 + this.S.boost.all) * this.stat('dmg') * U.upGain('dmg', this.S.up.dmg) * this.mods.dmg; }
-  cost(k) { return U.upCost(k, this.S.up[k]); }
-  buy(k) { const S = this.S, c = this.cost(k); if (S.over || S.cash < c) return false; const before = this.maxHp; S.cash -= c; S.up[k]++; if (k === 'hp') S.hp += this.maxHp - before; this.ev.push({ k: 'buy', what: k }); return true; }
+  get maxHp() { return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all); }
+  get dmg() { return (1 + this.S.boost.all) * this.stat('dmg') * this.mods.dmg; }
+  cost(k) { return U.runCost(k, this.S.up[k] || 0); }
+  lot(k, want = 1) { return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash); }
+  buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
+  // automatic runs: keeps buying the cheapest upgrade that isn't in S.auto.skip
+  spend() { const S = this.S, can = Object.keys(D.stats).filter(k => this.opened(k) && !S.auto.skip.includes(k)); for (let i = 0; i < 2000; i++) { let b = null, m = S.cash; for (const k of can) if (this.lvl(k) < D.stats[k].max) { const c = this.cost(k); if (c <= m && (!b || c < m)) { m = c; b = k; } } if (!b) return; this.buy(b, 1, true); } }
   limit(type) { return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)); }
   get slots() { return U.count(this.lv('slots')); }
   countOf(type) { let n = 0; for (const t of this.S.towers) if (t.type === type) n++; return n; }
@@ -567,7 +586,7 @@ G.Sim = class {
   move(t, c, r, free) { if (!this.canPlace(c, r)) return false; if (!free) { const fee = this.moveFee(t); if (this.S.cash < fee) return false; this.S.cash -= fee; } t.c = c; t.r = r; t.cd = Math.max(t.cd, D.moveWait); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return true; }
   tap(x, y) {
     const S = this.S, P = D.spark; if (!S.over && Math.hypot(x - this.F.ox, y - this.F.oy) < D.orb.size) S.pokes = (S.pokes || 0) + 1; if (S.over || S.sparkCd > 0) return false; S.sparkCd = P.wait; S.taps++;
-    const hits = U.stat.tapHits(this.lv('tap')), rad = U.stat.tapRadius(this.lv('tap')), near = []; for (const e of S.enemies) { const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (e.hp > 0 && d < rad ** 2) near.push([d, e]); }
+    const hits = this.stat('tapHits'), rad = this.stat('tapRadius'), near = []; for (const e of S.enemies) { const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (e.hp > 0 && d < rad ** 2) near.push([d, e]); }
     near.sort((a, b) => a[0] - b[0]); const hit = near.slice(0, hits).map(n => n[1]);
     this.ev.push({ k: 'spark', x, y, r: rad, to: hit.map(e => [e.x, e.y]) }); for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.dmg * this.stat('tap'), 'tap'); this.sweep(); return true;
   }
@@ -575,7 +594,7 @@ G.Sim = class {
   blast(b) {
     const S = this.S, B = D.bomb, near = []; for (const e of S.enemies) { const d = Math.hypot(e.x - b.x, e.y - b.y); if (d < B.radius) near.push([d, e]); }
     near.sort((p, q) => p[0] - q[0]); const before = S.kills, d = D.orb.dmg * B.dmg * this.dmg * this.stat('bombPower'); let n = 0;
-    for (const [far, e] of near) { if (n++ < U.stat.bombHits(this.lv('bombPower'))) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius) / D.enemies[e.type].mass; e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
+    for (const [far, e] of near) { if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius) / D.enemies[e.type].mass; e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
     const kills = S.kills - before; S.bombKills += kills; S.topBoom = Math.max(S.topBoom || 0, kills); if (!near.length) S.missed = 1; this.ev.push({ k: 'boom', x: b.x, y: b.y, kills, hit: Math.min(n, near.length) });
   }
   hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S, T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin); if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
@@ -738,8 +757,8 @@ G.Sim = class {
     Q.length = n;
   }
   step() {
-    const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT;
-    const grow = this.stat('regen') * U.upGain('hp', S.up.hp); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+    const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT; if (S.auto && (S.autoCd -= DT) <= 0) { S.autoCd = 0.5; this.spend(); }
+    const grow = this.stat('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
     if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
     if (S.craters.length) { for (const c of S.craters) c.t -= DT; S.craters = S.craters.filter(c => c.t > 0); }
     if ((S.next -= DT) <= 0) { S.next += U.waveGap(S.wave + 1); this.waveStart(); }
@@ -754,10 +773,26 @@ G.Sim = class {
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
 const G = globalThis.G ??= {};
-const VERSION = 1, RUN = 1;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true }, ach: {}, pins: [], wear: {}, pace: 1, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const VERSION = 2, RUN = 2;
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [] }, lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-const steps = {};
+const steps = { 1: oneTrack };
+// 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
+// at least as strong. Coin bonus became a small stat, so it gets the levels that the coins spent on it would buy now. Formulas are copied here on purpose: the live ones may change.
+function oneTrack(d) {
+  const P = Math.pow, was = { dmg: l => (1 + .1 * l) * P(1.05, l), hp: l => (1 + .12 * l) * P(1.05, l), regen: l => .1 * l * P(1.035, l), speed: l => 1 + .04 * l, armour: l => .02 * l, cash: l => 1 + .05 * l, tap: l => .04 * l, bombPower: l => .04 * l, bombWait: l => .027 * l, backlash: l => .02 * l };
+  const now = { dmg: l => P(1 + l / 8, 1.2) * P(1.00147, l), hp: l => P(1 + l / 7, 1.2) * P(1.00147, l), regen: l => .4 * l * P(1.0015, l), speed: l => 1 + .012 * l, armour: l => .006 * l, cash: l => 1 + .03 * l, tap: l => .01 * l, bombPower: l => .01 * l, bombWait: l => .0054 * l, backlash: l => .004 * l }, top = { dmg: 6000, hp: 6000, regen: 6000, speed: 100, armour: 100, cash: 100, coin: 100, tap: 50, bombPower: 50, bombWait: 50, backlash: 50 };
+  const first = (k, goal, from = 0) => { let l = from; while (l < top[k] && now[k](l) < goal * (1 - 1e-9)) l++; return l; };
+  const coin = l => { let have = 0, n = 0; for (let i = 0; i < l; i++) have += Math.round(15 * P(1.21, i)); while (n < top.coin && (have -= Math.round(8 * P(1.21, n))) >= 0) n++; return n; };
+  const stats = s => { const o = { ...s }; for (const k in top) if (s[k] > 0) o[k] = k === 'coin' ? coin(s[k]) : first(k, was[k](s[k])); return o; };
+  const extra = (s, up) => { const o = {}; for (const k of ['dmg', 'hp']) { const l = s[k] || 0; if (up?.[k] > 0) o[k] = first(k, now[k](l) * P(1.12, up[k]), l) - l; } return o; };
+  const old = isObj(d.stats) ? d.stats : {}, M = isObj(d.maps) ? d.maps : {}; d.stats = stats(old);
+  // the recent earning rate, for time away and gifts: the same run now pays by the new coins per kill
+  const w = .8 * (M[d.map || 'map1']?.best || 0), c = old.coin || 0; if (d.rate > 0) d.rate *= P(1 + w / 42, 3.25) * (d.map === 'map2' ? 9 : 1) * (1 + .02 * (d.stats.coin || 0)) / (P(1 + w / 70, 1.1) * (d.map === 'map2' ? 2.5 : 1) * (1 + .06 * c) * P(1.055, c));
+  for (const m in M) if (isObj(M[m])) M[m].topUp = extra(d.stats, M[m].topUp);
+  const r = d.run; if (isObj(r) && r.v === 1) { const p = isObj(r.perm) ? r.perm : {}, hp = was.hp(p.hp || 0) * P(1.12, r.up?.hp || 0); r.perm = stats(p); r.up = extra(r.perm, r.up); r.hp *= now.hp((r.perm.hp || 0) + (r.up.hp || 0)) / hp; r.v = 2; }
+  return d;
+}
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const fill = (d, base) => { for (const k in base) { if (d[k] === undefined || (d[k] === null && base[k] !== null) || (typeof base[k] === 'number' && !Number.isFinite(d[k]))) d[k] = base[k]; else if (isObj(base[k])) { if (!isObj(d[k])) d[k] = base[k]; else fill(d[k], base[k]); } } return d; };
 // Everything best waves and finished runs have earned. Nothing is ever taken away here.
@@ -984,7 +1019,7 @@ G.Renderer = class {
     const sh = this.calm ? 0 : this.shake * T * .06, sx = Math.sin(time * 71) * sh, sy = Math.cos(time * 83) * sh;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (this.drawn !== F) { if (this.on !== this.sim.map) this.resize(this.w, this.h, this.sim); else this.paintGround(); } g.drawImage(this.bg, 0, 0);
     const k = T * dpr, bx = (this.X + sx) * dpr, by = (this.Y + sy) * dpr, base = () => g.setTransform(k, 0, 0, k, bx, by);
-    const hp = Math.min(1, S.hp / sim.maxHp), power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg') * G.rules.upGain('dmg', S.up.dmg))) / 3);
+    const hp = Math.min(1, S.hp / sim.maxHp), power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg'))) / 3);
     // where a turret may go
     if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, this.placing.type === 'midas' ? sim.ult('midas', 0) : D.towers[this.placing.type].range, 0, TAU); g.stroke(); } }
     if (S.wave >= D.enemies.shielder.from) { g.fillStyle = 'rgba(102,228,238,.09)'; g.strokeStyle = 'rgba(102,228,238,.45)'; g.lineWidth = .04; for (const e of S.enemies) if (e.type === 'shielder') { base(); g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies.shielder.aura, 0, TAU); g.fill(); g.stroke(); } }
@@ -1022,7 +1057,7 @@ G.Renderer = class {
       const B = this.orbSkin?.body, tone = (k, add) => `rgb(${B.map(v => Math.min(255, v * (k + (1 - k) * hp) + add * hp) | 0).join(',')})`; g.fillStyle = B ? tone(.5, 0) : `rgb(${70 + 45 * hp | 0},${120 + 105 * hp | 0},${165 + 90 * hp | 0})`; g.beginPath(); g.arc(F.ox, F.oy, R * .88 * beat, 0, TAU); g.fill();
       g.fillStyle = B ? tone(.7, 45) : `rgb(${130 + 110 * hp | 0},${180 + 72 * hp | 0},${205 + 50 * hp | 0})`; g.beginPath(); g.arc(F.ox, F.oy, R * .64 * beat, 0, TAU); g.fill();
       if (hp < .85) { const n = Math.ceil((1 - hp) * 9); g.strokeStyle = 'rgba(10,40,80,.75)'; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < n; i++) { const a = i * 2.4 + .5; let r = R * .85, x = F.ox + Math.cos(a) * r, y = F.oy + Math.sin(a) * r; g.moveTo(x, y); for (let j = 1; j < 4; j++) { r -= R * .2; const b = a + (((i * 7 + j * 5) % 5) - 2) * .16; g.lineTo(F.ox + Math.cos(b) * r, F.oy + Math.sin(b) * r); } } g.stroke(); }
-      for (let i = 0; i < Math.min(6, S.up.dmg); i++) { const a = time * 1.3 + i / Math.min(6, S.up.dmg) * TAU; g.fillStyle = '#d9f8ff'; g.beginPath(); g.arc(F.ox + Math.cos(a) * 1.12, F.oy + Math.sin(a) * 1.12, .07, 0, TAU); g.fill(); }
+      for (let i = 0, n = Math.min(6, Math.ceil(Math.log2(1 + (S.up.dmg || 0) / 4))); i < n; i++) { const a = time * 1.3 + i / n * TAU; g.fillStyle = '#d9f8ff'; g.beginPath(); g.arc(F.ox + Math.cos(a) * 1.12, F.oy + Math.sin(a) * 1.12, .07, 0, TAU); g.fill(); }
       g.globalCompositeOperation = 'lighter';
     }
     // shots
@@ -1089,7 +1124,7 @@ app.start = () => { $('title').hidden = true; if (app.save.run) resumeRun(app.sa
 app.toTitle = () => { tip(null); app.arranging = false; $('hud').classList.remove('arr'); for (const i of ['base', 'pause', 'settings', 'hud']) $(i).hidden = true; R.placing = null; choose(null); hush(); demo(); titleScreen(); app.mark(); G.update?.safe?.(); };
 const enter = () => { tip(null); app.demo = app.arranging = false; $('hud').classList.remove('arr'); show2(); app.playing = true; app.paused = false; acc = 0; R.sim = app.sim; R.reset(); R.placing = null; choose(null); for (const i of ['title', 'base', 'pause']) $(i).hidden = true; $('hud').hidden = false; hudT = 0; ups(); paceB(); };
 function resumeRun(state) { app.save.map = state.map; app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length && !app.sim.S.wave) pick(null, starter(), true); for (const f of app.hooks) f('run'); }
-const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.runUpgrades) o[k] = Math.floor((map().topUp[k] || 0) * h + 1e-9); return o; };
+const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9)); return o; };
 app.newRun = () => {
   if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ map: app.save.map, seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart(), boost: G.goals.boost(app.save) }); enter();
   for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
@@ -1106,8 +1141,8 @@ const per = v => (v < 10 ? Math.round(v * 100) / 100 : G.num(v)) + '';
 function explain(k, inRun) { // k: a permanent stat, a run upgrade or a tower
   const s = app.sim, T = D.towers[k], st = app.save.stats, S = s.S, dmg = inRun ? s.dmg : U.stat.dmg(st.dmg || 0), fast = inRun ? s.stat('speed') : U.stat.speed(st.speed || 0);
   if (T) { const d = T.dmg * dmg, r = T.rate * fast; return [T.name, T.blurb, ...(T.burn ? [`Burns for ${per(d)} a second, for ${T.burn} seconds. Lights ${T.hits} enemies every ${per(1 / r)} seconds.`] : T.crew ? [`${T.crew} ants, each biting for ${per(d * fast)} a second.`] : T.dmg ? [`Hits for ${per(d)}, ${per(r)} times a second${T.hits > 1 ? `, up to ${T.hits} enemies each time` : ''}.`] : []), `Reaches ${T.range} tiles. You have ${s.countOf(k)} of ${s.limit(k)}.`]; }
-  const t = D.stats[k] || D.runUpgrades[k], l = inRun ? upLevel(k) : st[k] || 0, max = !inRun && l >= (t.max || 1e9), out = [`${t.name}, level ${l}`, t.blurb, inRun ? `Now ${upText(k).replace(' › ', '. Next level: ')}.` : max ? `Now ${effect(k, l, true)}. This is the top level.` : `Now ${effect(k, l, true)}. Next level: ${effect(k, l + 1, true)}.`];
-  if (inRun && UNIFIED) out.splice(1, 0, `${G.num(l - S.up[k])} permanent, ${G.num(S.up[k])} from this run`);
+  const t = D.stats[k], l = inRun ? s.lvl(k) : st[k] || 0, max = l >= (t.max || 1e9), eff = inRun ? upText : effect, out = [`${t.name}, level ${l}`, t.blurb, max ? `Now ${eff(k, l, true)}. This is the top level.` : `Now ${eff(k, l, true)}. Next level: ${eff(k, l + 1, true)}.`];
+  if (inRun) out.splice(1, 0, `${G.num(s.lv(k))} permanent, ${G.num(l - s.lv(k))} from this run`);
   if (k === 'dmg') out.push(`The orb hits for ${per(D.orb.dmg * dmg)}.` + (app.save.got.arrow ? ` An Arrow Tower hits for ${per(D.towers.arrow.dmg * dmg)}.` : ''));
   if (k === 'speed') out.push(`The orb shoots ${per(D.orb.rate * fast)} times a second.`);
   if (k === 'cash' || k === 'coin') { const w = inRun ? S.wave : map().best || 1, m = D.maps[app.save.map]; out.push(`At wave ${w}, a basic ${m.one || 'ant'} pays ${k === 'cash' ? per(U.cash(w) * (inRun ? s.stat('cash') : U.stat.cash(l))) + ' cash' : per(U.coins(w, m) * (inRun ? s.stat('coin') : U.stat.coin(l))) + ' coins'}.`); }
@@ -1184,8 +1219,8 @@ $('welcome').querySelector('.go').onclick = () => { $('welcome').hidden = true; 
 document.addEventListener('visibilitychange', () => { if (document.hidden || !app.save || app.locked) return; const g = G.goals.away(app.save); if (g) { if (app.playing) app.pause(true); welcome(g); } app.persist(); });
 
 // ---- permanent upgrades
-const UNIFIED = false; const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
-const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => 2 * l + '%', ' less damage'], backlash: [l => 2 * l + '%', ' of orb health'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
+const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
+const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
 const pct = v => Math.round(v * 1000) / 10 + '%', formText = { hunter: l => x(U.form.hunter(l)) + ' damage to special enemies', volley: l => U.form.volley(l) + ' enemies at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower in the crater', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies', freeze: l => pct(U.form.freeze(l)) + ' chance each hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' enemies', clap: l => pct(U.form.clap(l)) + ' of its damage' };
 const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
 // ---- ultimates, bought with Orb Shards (◆)
@@ -1203,7 +1238,8 @@ function ultShop(box) {
   for (const k of s.offer) { const b = document.createElement('button'); b.dataset.offer = k; b.innerHTML = '<span></span><small></small>'; b.children[0].textContent = D.ults[k].name; b.children[1].textContent = D.ults[k].blurb; b.onclick = () => { if (picking !== k) { picking = k; for (const q of o.children) { q.classList.toggle('on', q === b); q.children[0].textContent = q === b ? 'Tap again to choose' : D.ults[q.dataset.offer].name; } return; } picking = null; if (s.rare < cost) return; s.rare -= cost; s.ults[k] = [0, 0, 0, 0]; s.offer = []; shop(); hint(`${D.ults[k].name} is yours. Place it in your next run for ${D.ult.cash} cash.`); app.persist(); }; o.append(b); }
 }
 function ultBuy(id, k, d) { const s = app.save, l = s.ults[id][k], c = U.ultStatCost(l); if (l >= D.ult.levels) return false; if (s.rare < c) { hint(`You need ${c - s.rare} more ${RNAME}. New best waves earn them.`); return false; } s.rare -= c; s.ults[id][k]++; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); price(); app.persist(); return true; }
-const effect = (k, l, max) => { const fk = D.stats[k].form; if (fk) { return max ? 'Both forms are at full strength' : l ? 'Next level makes both stronger' : 'Level 1 opens both forms'; } const [f, end = ''] = show[k], n = max ? l : l + 1; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
+// what a stat does at level l, and after `by` more levels
+const effect = (k, l, max, by = 1) => { const fk = D.stats[k].form; if (fk) { return max ? 'Both forms are at full strength' : l ? 'Next level makes both stronger' : 'Level 1 opens both forms'; } const [f, end = ''] = show[k], n = max ? l : l + by; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
 const bought = () => Object.keys(D.stats).reduce((a, k) => a + (app.save.stats[k] || 0), 0); // groups open one by one, as you buy upgrades
 const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || ((!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) && (bought() >= (t.after || 0) || app.save.told['group.' + t.group]) && (!t.got || app.save.got[t.got])); };
 const hint = t => { $('hint').textContent = t; };
@@ -1214,8 +1250,13 @@ function shop() {
   const next = Object.keys(D.stats).filter(k => !open(k) && D.stats[k].after && !D.stats[k].got).sort((a, b) => D.stats[a].after - D.stats[b].after)[0]; if (next) { const p = document.createElement('p'); p.id = 'soon'; p.dataset.at = D.stats[next].after; p.dataset.name = D.stats[next].group === 'hands' ? D.stats[next].name : D.groups[D.stats[next].group].name; box.append(p); }
   price(); app.persist();
 }
-function price() { const s = app.save; if ($('soon')) { const n = $('soon').dataset.at - bought(); $('soon').textContent = `Buy ${n} more ${n === 1 ? 'upgrade' : 'upgrades'} to open ${$('soon').dataset.name}.`; } $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); $('rare').hidden = !D.ultsReady || !s.rareEver; $('rare').textContent = `${RARE} ${s.rare}`; $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`); for (const c of $('shop').querySelectorAll('[data-ult]')) { const id = c.dataset.ult, k = +c.dataset.i, l = s.ults[id][k], t = D.ults[id].stats[k], max = l >= D.ult.levels, b = c.querySelector('.buy'); c.querySelector('small').textContent = ultVal(id, k, l) + (max ? '' : ' › ' + ultVal(id, k, l + 1)) + t.unit; b.textContent = max ? 'Max' : `${RARE} ${U.ultStatCost(l)}`; b.classList.toggle('no', max || s.rare < U.ultStatCost(l)); } for (const c of $('shop').querySelectorAll('.stat[data-k]')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), cost = U.statCost(k, l), b = c.querySelector('.buy'); c.querySelector('.nm span').dataset.lv = l ? 'Lv ' + G.num(l) : ''; c.querySelector('small').textContent = effect(k, l, max); for (const q of c.querySelectorAll('[data-form]')) { const on = l > 0 && formOf(D.stats[k].form).id === q.dataset.form, say = formText[q.dataset.form], top = D.stats[k].max; let n = l + 1; while (l && n < top && say(n) === say(l)) n++; q.classList.toggle('on', on); q.setAttribute('aria-pressed', on); q.querySelector('em').textContent = on ? 'In use' : l ? 'Use this' : 'Locked'; q.querySelector('strong').textContent = say(l || 1); q.querySelector('small').textContent = l ? n <= top && say(n) !== say(l) ? `Level ${n}: ${say(n)}` : 'Full strength' : `Level ${top}: ${say(top)}`; } b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
-function buy(k, c) { const s = app.save, l = s.stats[k] || 0, cost = U.statCost(k, l); if (l >= (D.stats[k].max || 1e9)) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + 1; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
+function price() { const s = app.save; if ($('soon')) { const n = $('soon').dataset.at - bought(); $('soon').textContent = `Buy ${n} more ${n === 1 ? 'level' : 'levels'} to open ${$('soon').dataset.name}.`; } $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); $('lotS').hidden = !lotsOpen(); $('lotS').textContent = lotText(s.lots.shop); $('rare').hidden = !D.ultsReady || !s.rareEver; $('rare').textContent = `${RARE} ${s.rare}`; $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`); for (const c of $('shop').querySelectorAll('[data-ult]')) { const id = c.dataset.ult, k = +c.dataset.i, l = s.ults[id][k], t = D.ults[id].stats[k], max = l >= D.ult.levels, b = c.querySelector('.buy'); c.querySelector('small').textContent = ultVal(id, k, l) + (max ? '' : ' › ' + ultVal(id, k, l + 1)) + t.unit; b.textContent = max ? 'Max' : `${RARE} ${U.ultStatCost(l)}`; b.classList.toggle('no', max || s.rare < U.ultStatCost(l)); } for (const c of $('shop').querySelectorAll('.stat[data-k]')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), { n, cost } = shopLot(k), b = c.querySelector('.buy'); c.querySelector('.nm span').dataset.lv = l ? 'Lv ' + G.num(l) : ''; c.querySelector('small').textContent = effect(k, l, max, n); b.dataset.n = n > 1 ? '+' + G.num(n) : ''; for (const q of c.querySelectorAll('[data-form]')) { const on = l > 0 && formOf(D.stats[k].form).id === q.dataset.form, say = formText[q.dataset.form], top = D.stats[k].max; let n = l + 1; while (l && n < top && say(n) === say(l)) n++; q.classList.toggle('on', on); q.setAttribute('aria-pressed', on); q.querySelector('em').textContent = on ? 'In use' : l ? 'Use this' : 'Locked'; q.querySelector('strong').textContent = say(l || 1); q.querySelector('small').textContent = l ? n <= top && say(n) !== say(l) ? `Level ${n}: ${say(n)}` : 'Full strength' : `Level ${top}: ${say(top)}`; } b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
+// 1, 10, 100 or as many as you can pay for. Tower spots and forms are always bought one at a time
+const LOTS = [1, 10, 100, 'max'], lotText = w => 'Buy ' + (w === 'max' ? 'max' : 'x' + w), lotsOpen = () => bought() >= 10;
+const nextLot = where => { const L = app.save.lots; L[where] = LOTS[(LOTS.indexOf(L[where]) + 1) % LOTS.length]; app.persist(); };
+const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins); };
+$('lotS').onclick = () => { nextLot('shop'); price(); };
+function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
 function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
   b.addEventListener('pointerdown', e => { stop(); n = 0; held = false; xx = e.clientX; y = e.clientY; t = setTimeout(again, 420); }); b.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - xx, e.clientY - y) > 12) stop(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, stop); b.addEventListener('click', () => { if (!held) f(); held = false; }); }
@@ -1245,21 +1286,27 @@ $('tMove').onclick = () => { if (!chosen) return; const fee = app.sim.moveFee(ch
 for (const k in D.towers) if (D.towers[k].cost && !D.towers[k].ult) { const b = document.createElement('button'), c = document.createElement('canvas'), g = c.getContext('2d'); b.className = 'panel'; b.dataset.tower = k; b.hidden = true; b.innerHTML = '<div><b></b><span></span> <i></i></div>'; b.querySelector('b').textContent = D.towers[k].short; c.width = c.height = 60; g.translate(30, 30); g.scale(66, 66); g.rotate(-.6); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0); b.prepend(c); $('tows').append(b);
   b.onclick = () => { const s = app.sim, P = R.placing; if (P?.free) return; if (P?.type === k && !P.moving) return cancel(); const w = s.why(k), T = D.towers[k]; choose(null); if (w === 'cash') return say(`${T.name}: ${T.blurb} You need ${G.num(Math.ceil(T.cost - s.S.cash))} more cash.`, 4); if (w === 'slots') return say(`You can have ${s.slots} ${s.slots === 1 ? 'tower' : 'towers'} for now. Raise Total towers between runs.`, 5); if (w === 'kind') return say(`You can have ${s.limit(k)} ${T.short} for now. Raise that between runs.`, 5); pick(null, k); }; }
 for (const k in D.ults) { const b = document.createElement('button'), t = document.createElement('span'); b.className = 'panel'; b.dataset.tower = k; b.hidden = true; b.append(icon(k), D.ults[k].short + ' ', t); t.textContent = D.ult.cash; $('ulDeck').append(b); b.onclick = () => { const s = app.sim, P = R.placing; if (P?.free) return; if (P?.type === k && !P.moving) return cancel(); if (s.why(k) === 'cash') return say(`${D.ults[k].name}: ${D.ults[k].blurb} You need ${G.num(Math.ceil(D.ult.cash - s.S.cash))} more cash.`, 5); pick(null, k); }; }
-function tows() { const s = app.sim; for (const b of $('ulDeck').children) { const w = s.why(b.dataset.tower); b.hidden = w === 'locked' || w === 'slots' || !!R.placing?.free; b.classList.toggle('no', w === 'cash'); b.classList.toggle('on', R.placing?.type === b.dataset.tower && !R.placing.moving); } const kinds = D.unlocks.filter(u => D.towers[u.id] && s.S.got[u.id]).length, lots = kinds > 4; $('deck').classList.toggle('many', kinds > 2); for (const b of $('tows').children) { const k = b.dataset.tower, w = s.why(k), free = R.placing?.free; b.hidden = w === 'locked' || free || (lots && (w === 'slots' || w === 'kind')); if (b.hidden) continue; b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : D.towers[k].cost; b.querySelector('i').textContent = s.countOf(k) + '/' + s.limit(k); b.classList.toggle('no', !!w); b.classList.toggle('on', R.placing?.type === k && !R.placing.moving); } }
+function tows() { const s = app.sim; for (const b of $('ulDeck').children) { const w = s.why(b.dataset.tower); b.hidden = w === 'locked' || w === 'slots' || !!R.placing?.free; b.classList.toggle('no', w === 'cash'); b.classList.toggle('on', R.placing?.type === b.dataset.tower && !R.placing.moving); } const kinds = D.unlocks.filter(u => D.towers[u.id] && s.S.got[u.id]).length, lots = kinds > 4; $('deck').classList.toggle('many', kinds > 2); for (const b of $('tows').children) { const k = b.dataset.tower, w = s.why(k), free = R.placing?.free; b.hidden = w === 'locked' || free || (lots && (w === 'slots' || w === 'kind')); b.dataset.show = b.hidden ? '' : 1; if (b.hidden) continue; b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : D.towers[k].cost; b.querySelector('i').textContent = s.countOf(k) + '/' + s.limit(k); b.classList.toggle('no', !!w); b.classList.toggle('on', R.placing?.type === k && !R.placing.moving); } }
 
 // ---- run screen
-// ONE LEVEL TRACK: a run starts at the permanent level and cash carries on from there. Until the rules work that way, upLevel is the run's own level and upText reads the run's real numbers.
-const upLevel = k => app.sim.S.up[k], upText = k => { const s = app.sim, g = D.runUpgrades[k].gain; return k === 'dmg' ? x(s.dmg) + ' › ' + x(s.dmg * g) : G.num(s.maxHp) + ' › ' + G.num(s.maxHp * g); };
-// With more than four run upgrades they are sorted into tabs. A small screen gives the towers a tab too, and also uses tabs when many towers leave no room beside them.
-const TABS = { towers: 'Towers', attack: 'Attack', defence: 'Defence', economy: 'Economy' }; let tab = 'towers';
-$('ups').innerHTML = Object.keys(D.runUpgrades).map(k => `<button class="panel" data-g="${D.runUpgrades[k].group}" data-up="${k}" hidden><b></b><i></i><em></em><span></span></button>`).join('');
-$('tabs').innerHTML = Object.keys(TABS).map(k => `<button data-tab="${k}">${TABS[k]}</button>`).join(''); for (const b of $('tabs').children) b.onclick = () => { tab = b.dataset.tab; ups(); tows(); };
-for (const b of $('ups').children) { const k = b.dataset.up; b.querySelector('b').textContent = D.runUpgrades[k].name; hold(b, () => { const ok = app.playing && app.sim.buy(k); if (!ok) say(D.runUpgrades[k].blurb + ' Now ' + upText(k).replace(' › ', ', next ') + '.', 4); ups(); return ok; }); }
-function ups() { const s = app.sim, all = [...$('ups').children], few = all.length <= 4, tabbed = app.save.told.ups && (!few || !app.roomy && $('deck').classList.contains('many')), now = tab === 'towers' && app.roomy ? 'attack' : tab; $('deck').classList.toggle('tabbed', !!tabbed); $('deck').dataset.tab = now; $('tabs').hidden = !tabbed;
-  for (const b of $('tabs').children) { const g = b.dataset.tab, mine = few ? (g === 'attack' ? all : []) : all.filter(u => u.dataset.g === g); if (g === 'attack') b.textContent = few ? 'Upgrades' : TABS[g]; b.hidden = few && g === now || (g === 'towers' ? app.roomy : !mine.length); b.classList.toggle('on', g === now); b.classList.toggle('can', g === 'towers' ? Object.keys(D.towers).some(k => !D.towers[k].ult && D.towers[k].cost && !s.why(k)) : mine.some(u => s.S.cash >= s.cost(u.dataset.up))); }
-  for (const b of all) { const k = b.dataset.up, c = s.cost(k); if (s.S.cash >= c) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5)); b.hidden = !app.save.told.ups || !!(tabbed && (few ? now === 'towers' : b.dataset.g !== now)); b.children[3].textContent = G.num(c); b.children[2].textContent = upText(k); b.children[1].textContent = 'Lv ' + upLevel(k); b.classList.toggle('no', s.S.cash < c); } }
+// One level per stat: a run starts at the permanent level and cash carries on from there
+const upText = (k, l, max, by) => k === 'hp' ? (f => max ? f(l) : f(l) + ' › ' + f(l + (by || 1)))(q => G.num(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all))) : effect(k, l, max, by);
+// With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
+const TABS = { towers: 'Towers', attack: 'Attack', defence: 'Defence', economy: 'Economy' }, RUN = Object.keys(D.stats).filter(k => D.stats[k].run), tabOf = k => D.stats[k].group === 'hands' ? 'attack' : D.stats[k].group; let tab = 'towers';
+RUN.sort((a, b) => Object.keys(TABS).indexOf(tabOf(a)) - Object.keys(TABS).indexOf(tabOf(b)));
+$('ups').innerHTML = RUN.map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span></button>`).join('');
+$('tabs').innerHTML = Object.keys(TABS).map(k => `<button data-tab="${k}">${TABS[k]}</button>`).join('') + '<button id="lotR" hidden></button>'; const tabBs = [...$('tabs').children].slice(0, -1); for (const b of tabBs) b.onclick = () => { tab = b.dataset.tab; ups(); tows(); }; $('lotR').onclick = () => { nextLot('run'); ups(); };
+for (const b of $('ups').children) { const k = b.dataset.up; hold(b, () => { const ok = app.playing && app.sim.buy(k, lotsOpen() ? app.save.lots.run : 1); if (!ok) { const l = app.sim.lvl(k); say(D.stats[k].blurb + (l >= D.stats[k].max ? ' It is at the top level.' : ' Now ' + upText(k, l).replace(' › ', ', next ') + '.'), 4); } ups(); return ok; }); }
+function ups() {
+  const s = app.sim, told = app.save.told.ups, all = [...$('ups').children], have = all.filter(b => s.opened(b.dataset.up)), few = have.length <= 4, many = $('deck').classList.contains('many'), room = app.w - 180 - [...$('tows').children].filter(b => b.dataset.show).length * 102;
+  const solo = told && (app.roomy ? !few && room < 480 : many || have.length > 2), tabbed = told && (!few || solo), now = tab === 'towers' && !solo ? 'attack' : tab, lots = told && lotsOpen(), at = have.filter(b => few || b.dataset.g === now), slim = tabbed && !few && (!app.roomy || (solo ? app.w - 180 : room) / Math.max(1, at.length) < 215);
+  const c = $('deck').classList; c.toggle('tabbed', !!(tabbed || (lots && app.roomy))); c.toggle('solo', !!solo); c.toggle('slim', !!slim); $('deck').dataset.tab = now; const towersNow = solo && now === 'towers', narrow = app.w < 760; $('tabs').hidden = !tabbed && !lots; $('lotR').hidden = !lots || !!towersNow; $('lotR').textContent = lotText(app.save.lots.run);
+  for (const b of tabBs) { const g = b.dataset.tab, mine = few ? (g === 'attack' ? have : []) : have.filter(u => u.dataset.g === g); const one = few || (narrow && towersNow); if (g === 'attack') b.textContent = one ? 'Upgrades' : TABS[g]; b.hidden = !tabbed || (g === now && (few || narrow)) || (one && g !== 'attack' && g !== 'towers') || (g === 'towers' ? !solo : !mine.length); b.classList.toggle('on', g === now); b.classList.toggle('can', g === 'towers' ? Object.keys(D.towers).some(k => !D.towers[k].ult && D.towers[k].cost && !s.why(k)) : mine.some(u => s.lvl(u.dataset.up) < D.stats[u.dataset.up].max && s.S.cash >= s.cost(u.dataset.up))); }
+  if (!told && s.S.cash >= s.cost('dmg')) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5));
+  for (const b of all) { const k = b.dataset.up; b.hidden = !told || !at.includes(b) || (solo && now === 'towers'); if (b.hidden) continue; const l = s.lvl(k), full = l >= D.stats[k].max, { n, cost } = s.lot(k, lots ? app.save.lots.run : 1); b.children[0].textContent = slim ? D.stats[k].short : D.stats[k].name; b.children[1].textContent = 'Lv ' + G.num(l) + (n > 1 ? ' +' + G.num(n) : ''); b.children[2].textContent = upText(k, l, full, n); b.children[3].textContent = full ? 'Max' : G.num(cost); b.classList.toggle('no', full || s.S.cash < cost); b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`); }
+}
 function hud(dt) {
-  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); ups(); tows(); if ((goalT = (goalT + 1) % 5) === 0) check();
+  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if ((goalT = (goalT + 1) % 5) === 0) check();
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb; b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
 function events() {
