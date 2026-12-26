@@ -279,6 +279,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #mutesB{background:#1b2140;color:#e4eaff;font-size:15px;flex:none}#mutes{max-width:820px}#mutes[hidden]{display:none}
 
 #musicB{background:#1b2140;color:#e4eaff;font-size:15px}#music{z-index:8}#music .list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}.song{display:flex;align-items:center;gap:12px;background:#1b2140;border-radius:14px;padding:8px 12px;border:2px solid transparent;flex:none}.song.on{border-color:#79dcff}.song.no{opacity:.6}.song>div{flex:1;min-width:0}.song b{display:block;font-size:17px;color:#fff}.song small{display:block;font-size:13.5px;font-weight:500;color:#aebcf0}.song .mid{width:92px;padding:0;font-size:15px}.song .mid:disabled{background:#2a3157;color:#8b99cf}.song .switch{background:none;padding:0 4px}.how{display:flex;align-items:center;gap:6px;flex:none;padding:8px 0 10px 24px}.how>b{flex:1;font-size:17px;margin-left:12px;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.how .orb{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle,#f4fdff 30%,#79dcff 62%,#2f8fd0);box-shadow:0 0 12px 2px rgba(90,200,255,.5)}.pick{display:flex;gap:2px;margin-left:8px}.how button{position:static;height:40px;min-width:58px;padding:0 9px;border-radius:9px;background:#1b2140;color:#aebcf0;font-size:14.5px;font-weight:700}.how button.on{background:#79dcff;color:#0a1420}
+
+#labs .list{margin-top:10px;overflow-y:auto}#labs .list p{font-size:14px;font-weight:500;line-height:1.3;color:#aebcf0}.lab{background:#1b2140;border-radius:14px;padding:10px 12px;border:2px solid transparent;display:flex;flex-direction:column;gap:7px}.lab.on{border-color:#6fd96a}.lab>b,.lab .pair>b{font-size:16px;color:#fff;flex:1}.lab .pair>span{font-size:14.5px;font-weight:700;color:#a6ff7a;font-variant-numeric:tabular-nums;white-space:nowrap}.lab .bar{height:8px;border-radius:4px;background:#0e1226;overflow:hidden}.lab .bar i{display:block;height:100%;background:#6fd96a}.lab .sp{position:static;flex:1;min-width:0;height:44px;border-radius:10px;background:#2a3157;color:#c9d6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700}.lab .sp small{font-size:11.5px;font-weight:600;white-space:nowrap}.lab .sp.on{background:#2c5a37;box-shadow:inset 0 0 0 2px #6fd96a;color:#fff}.lab .stop{background:#2c3a78;color:#e4eaff;padding:0 10px;font-size:14px;margin-left:auto}#labs .shut{align-self:center;padding:8px}#labs .boffer em{font-style:normal;font-size:13px;font-weight:700;color:#9fb0e6;margin-left:8px}#labs .boffer .mid:disabled{background:#2a3157;color:#8b99cf}
+#maps #labsB{font-weight:700;flex:1 0 100%;min-height:36px;border-color:#3b4780;position:relative}#labsB.wait{border-color:#6fd96a;color:#a6ff7a}
+#feedback{z-index:9}#feedback .list{display:flex;flex-direction:column;gap:10px;margin-top:10px;overflow-y:auto}.kinds{display:flex;gap:8px;flex-wrap:wrap;flex:none}.kinds button{position:static;min-height:44px;padding:0 18px;border-radius:12px;background:#1b2140;color:#c9d6ff;font-size:16px;font-weight:700}.kinds button.on{background:#79dcff;color:#08202e}#fbText,#fbName{border-radius:12px;border:2px solid #4d5d99;background:#141a33;color:#eef2ff;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;user-select:text;-webkit-user-select:text}#fbText{flex:1 0 110px;resize:none;width:100%;touch-action:pan-y}#feedback .pair{display:flex;gap:10px;flex:none;align-items:center}#fbName{flex:1;height:52px;min-width:0}#fbSend{margin:0;height:52px;min-width:130px;font-size:20px;padding:0 20px}#fbSend:disabled{opacity:.6}#fbNote{min-height:20px;flex:none;font-size:15px;font-weight:600;color:#ffd35c}#feedback .fine{flex:none;font-size:13.5px;font-weight:500;color:#aebcf0;line-height:1.35}#fbSee{flex:none;align-self:flex-start;padding:0}#fbAll{flex:none;height:min(260px,60cqh);overflow:auto;touch-action:pan-x pan-y;margin:0;padding:10px;border-radius:12px;background:#141a33;color:#c9d6ff;font:13px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -305,6 +309,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="backs" class="cover sheet" hidden><header><h2>Background maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="labs" class="cover sheet" hidden><header><h2>Research labs</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="queen" class="cover sheet" hidden><header><h2>Feed the Queen</h2><p></p><button class="mid">Done</button></header><div class="list"></div></section>
 <section id="music" class="cover sheet" hidden><header><h2>Music</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -317,7 +322,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1941","v":"0.6.16","notes":"Speeds for coins in steps of 0.5, Restful nights, presets to unlock, Orb Shards on the milestone path"}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1951","v":"0.6.17","notes":"Research labs, ready for map 3"}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -427,6 +432,17 @@ G.data = {
   // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
   speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
   presets: ['preset2', 'preset3', 'preset4'],   // the first preset is free, and each of these unlocks opens one more
+  // Research labs. Everything opens with the number of maps a player has: open, one lab each; cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
+  labs: {
+    cell: 'Cell', cells: 'Cells', open: [3, 5, 7, 9, 12], auto: 6, drops: [[12, 3], [8, 2], [4, 1]], every: 40, speeds: [{ x: 1, cells: 0, maps: 0 }, { x: 2, cells: 2, maps: 4 }, { x: 3, cells: 6, maps: 7 }, { x: 4, cells: 18, maps: 10 }],
+    // per: what each level adds. Research with 50 levels takes twice as long and has its own prices
+    minutes: 10, grow: 1.5, long: { 100: { cost: 2e7, up: 1.13, time: 1 }, 50: { cost: 4e7, up: 1.28, time: 2 } },
+    list: {
+      dmg: { name: 'Damage', per: 0.01, max: 100, text: '# damage' }, hp: { name: 'Orb health', per: 0.01, max: 100, text: '# orb health' }, regen: { name: 'Health regrowth', per: 0.01, max: 100, text: '# regrowth' },
+      coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' }, cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' }, bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' }, ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power' },
+      haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
+    },
+  },
   // Orb Shards to tap on the milestone path, on top of the ones every 10 waves. Times the map's number
   shards: { first: { 100: 5, 250: 5, 500: 10, 1000: 20 }, from: 1500, every: 500, start: 25, more: 5, to: 5000 },
   // Feed the Queen: give things up for one run. Each one makes the horde stronger (multiplied) and adds to the coins (added up). at: the wave to reach without it, on map 1 and on every later map.
@@ -697,7 +713,7 @@ G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
     this.S = o.state || { v: 2, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { ...(o.up || {}) }, auto: o.auto || null, byAuto: 1, autoCd: 0, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
-      perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, forms: { ...(o.forms || {}) }, craters: [], ults: JSON.parse(JSON.stringify(o.ults || {})), ultSlots: o.ultSlots || 1, balls: [], gold: [], giants: [], bombCd: 0, bombs: [], bombUses: 0, bombKills: 0, boost: { all: 0, coin: 0, ...(o.boost || {}) }, fed: [...(o.fed || [])], menu: o.menu || 0 };
+      perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, forms: { ...(o.forms || {}) }, craters: [], ults: JSON.parse(JSON.stringify(o.ults || {})), ultSlots: o.ultSlots || 1, balls: [], gold: [], giants: [], bombCd: 0, bombs: [], bombUses: 0, bombKills: 0, boost: { all: 0, coin: 0, ...(o.boost || {}) }, cells: o.cells || 0, fed: [...(o.fed || [])], menu: o.menu || 0 };
     // what the Queen ate: gone for this run, and the horde grows with every bite
     const fed = this.S.fed ??= [], Q = D.queen; this.fed = new Set(fed); this.noStat = new Set(fed.flatMap(k => Q.foods[k]?.stats || [])); this.tough = Q.hp ** fed.length; this.bite = Q.dmg ** fed.length;
     this.S.boost ??= { all: 0, coin: 0 }; this.pay = (1 + Q.coin * fed.length) * (1 + (this.S.boost.map || 0)); if (!o.state) this.S.hp = this.maxHp;
@@ -716,8 +732,9 @@ G.Sim = class {
   // a tower's numbers with its own upgrades in them. hz: how much faster it is
   tw(type) { return this.tws[type] ??= (T => { if (!D.turret.kinds[type]) return T; const f = u => this.stat(`up.${type}.${u}`), hz = f('speed'); return { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') }; })(D.towers[type]); }
   get bombWait() { return this.stat('bombWait'); }
-  get maxHp() { return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all); }
-  get dmg() { return (1 + this.S.boost.all) * this.stat('dmg') * this.mods.dmg; }
+  lab(k) { return 1 + (this.S.boost.lab?.[k] || 0); } // what research adds
+  get maxHp() { return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.lab('hp'); }
+  get dmg() { return (1 + this.S.boost.all) * this.lab('dmg') * this.stat('dmg') * this.mods.dmg; }
   cost(k) { return U.runCost(k, this.S.up[k] || 0); }
   lot(k, want = 1) { return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash); }
   buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; this.tws = {}; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
@@ -760,11 +777,11 @@ G.Sim = class {
   bomb(x, y) { const S = this.S; if (S.over || !S.got.bomb || this.fed.has('hands') || S.bombCd > 0) return false; S.bombCd = this.bombWait; S.bombUses++; S.bombs.push({ x, y, t: D.bomb.fuse }); this.ev.push({ k: 'drop', x, y }); return true; }
   blast(b) {
     const S = this.S, B = D.bomb, near = []; for (const e of S.enemies) { const d = Math.hypot(e.x - b.x, e.y - b.y); if (d < B.radius) near.push([d, e]); }
-    near.sort((p, q) => p[0] - q[0]); const before = S.kills, d = D.orb.dmg * B.dmg * this.dmg * this.stat('bombPower'); let n = 0;
+    near.sort((p, q) => p[0] - q[0]); const before = S.kills, d = D.orb.dmg * B.dmg * this.dmg * this.stat('bombPower') * this.lab('bomb'); let n = 0;
     for (const [far, e] of near) { if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius) / D.enemies[e.type].mass; e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
     const kills = S.kills - before; S.bombKills += kills; S.topBoom = Math.max(S.topBoom || 0, kills); if (!near.length) S.missed = 1; this.ev.push({ k: 'boom', x: b.x, y: b.y, kills, hit: Math.min(n, near.length) });
   }
-  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S; if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]); const T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay; if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
+  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S; if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]); const T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash') * this.lab('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay; if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: e.cell }); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
   sweep() { const E = this.S.enemies; let n = 0; for (const e of E) if (e.hp > 0) E[n++] = e; E.length = n; }
   spawn(w, x, y, type = 'basic') {
     const S = this.S, T = D.enemies[type], hp = U.enemyHp(w, this.map) * T.hp * this.tough;
@@ -779,6 +796,7 @@ G.Sim = class {
   }
   waveStart() {
     const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(t.c, t.r)) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && this.map.shortcut && S.wave >= this.map.shortcut.wave) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
+    if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
     S.queue.push({ w: S.wave, n });
     let extra = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
     this.ev.push({ k: 'wave', w: S.wave });
@@ -790,7 +808,7 @@ G.Sim = class {
     const L = this.F.inlet;
     while (S.rel >= 1 && q0() && S.enemies.length < D.waves.cap) {
       S.rel--; let done = false;
-      for (let k = 0; k < 4 && !done; k++) { const x = -0.6 - this.rnd() * 1.2, y = L[0] + 0.3 + this.rnd() * (L.length - 0.6); let ok = true; for (const e of S.enemies) if (e.x < 0.2 && (e.x - x) ** 2 + (e.y - y) ** 2 < 0.05) { ok = false; break; } if (ok) { this.spawn(q0().w, x, y, this.kind(q0().w)); q0().n--; done = true; } }
+      for (let k = 0; k < 4 && !done; k++) { const x = -0.6 - this.rnd() * 1.2, y = L[0] + 0.3 + this.rnd() * (L.length - 0.6); let ok = true; for (const e of S.enemies) if (e.x < 0.2 && (e.x - x) ** 2 + (e.y - y) ** 2 < 0.05) { ok = false; break; } if (ok) { this.spawn(q0().w, x, y, this.kind(q0().w)); if (S.lamp) { S.lamp = 0; S.enemies[S.enemies.length - 1].cell = S.cells; } q0().n--; done = true; } }
       if (!done) break;
     }
   }
@@ -893,7 +911,7 @@ G.Sim = class {
         for (let i = 0; i < L.length; i += 2) { if ((L[i][0] - x) ** 2 + (L[i][1] - y) ** 2 > R * R) continue; let j = i, c = 0; while (j < L.length && j - i < n && (L[j][0] - x) ** 2 + (L[j][1] - y) ** 2 <= R * R) c += w[j++]; if (c > m) { m = c; best = L.slice(i, j).filter((p, k) => k % 2 === 0); } } }
       if (!best) return; t.cd = this.ult('midas', 3); S.gold.push({ pts: best, t: D.ult.goldTime }); this.ev.push({ k: 'gold', x, y });
     } else if (t.type === 'turncoat' && (t.k || 0) >= this.ult('turncoat', 0) && S.giants.length < this.ult('turncoat', 3)) {
-      const [L, i] = this.onLine(x, y), time = this.ult('turncoat', 2); S.giants.push({ id: S.uid++, L, i, x: this.lines()[L][i][0], y: this.lines()[L][i][1], a: Math.PI, t: time, life: time, rate: t.sum * this.ult('turncoat', 1) / time, bank: 0, cd: 0 }); t.k = 0; t.sum = 0; this.ev.push({ k: 'giant', x, y });
+      const [L, i] = this.onLine(x, y), time = this.ult('turncoat', 2); S.giants.push({ id: S.uid++, L, i, x: this.lines()[L][i][0], y: this.lines()[L][i][1], a: Math.PI, t: time, life: time, rate: t.sum * this.ult('turncoat', 1) * this.lab('ult') / time, bank: 0, cd: 0 }); t.k = 0; t.sum = 0; this.ev.push({ k: 'giant', x, y });
     }
   }
   lines() { return this.F.lines; }
@@ -908,8 +926,8 @@ G.Sim = class {
   covered(x, y) { for (const t of this.S.towers) { const T = this.tw(t.type); if (!T.ult && (x - t.c - .5) ** 2 + (y - t.r - .5) ** 2 < T.range * T.range) return true; } return false; } // the ball stops where your towers can't reach
   wonders() { // everything ultimates leave on the map
     const S = this.S, N = D.ult;
-    if (S.balls.length) { const d = this.ult('ballista', 3) * this.dmg; for (const b of S.balls) { if (b.wait > 0) { if ((b.wait -= DT) <= 0) { this.back(b, 0); this.ev.push({ k: 'land', x: b.x, y: b.y, r: this.ult('ballista', 1) }); } continue; } const was = [b.i, b.x, b.y]; this.back(b, N.ballSpeed * DT); if (!this.covered(b.x, b.y)) [b.i, b.x, b.y] = was; b.left -= N.ballSpeed * DT; if (b.i <= 4) b.left = 0; b.hits ??= 0; for (const e of S.enemies) { if (b.hits >= N.ballHits) break; if (e.hp > 0 && e.bid !== b.id && (e.x - b.x) ** 2 + (e.y - b.y) ** 2 < N.touch * N.touch) { e.bid = b.id; b.hits++; this.hurt(e, d, 'ballista'); } } } S.balls = S.balls.filter(b => b.left > 0); }
-    if (S.gold.length) { const au = 1 + this.ult('midas', 1) / 100, w = N.goldWide ** 2; for (const g of S.gold) { g.t -= DT; for (const e of S.enemies) if (!e.au) for (const p of g.pts) if ((e.x - p[0]) ** 2 + (e.y - p[1]) ** 2 < w) { e.au = au; e.hp *= N.goldTough; e.mhp *= N.goldTough; break; } } S.gold = S.gold.filter(g => g.t > 0); }
+    if (S.balls.length) { const d = this.ult('ballista', 3) * this.dmg * this.lab('ult'); for (const b of S.balls) { if (b.wait > 0) { if ((b.wait -= DT) <= 0) { this.back(b, 0); this.ev.push({ k: 'land', x: b.x, y: b.y, r: this.ult('ballista', 1) }); } continue; } const was = [b.i, b.x, b.y]; this.back(b, N.ballSpeed * DT); if (!this.covered(b.x, b.y)) [b.i, b.x, b.y] = was; b.left -= N.ballSpeed * DT; if (b.i <= 4) b.left = 0; b.hits ??= 0; for (const e of S.enemies) { if (b.hits >= N.ballHits) break; if (e.hp > 0 && e.bid !== b.id && (e.x - b.x) ** 2 + (e.y - b.y) ** 2 < N.touch * N.touch) { e.bid = b.id; b.hits++; this.hurt(e, d, 'ballista'); } } } S.balls = S.balls.filter(b => b.left > 0); }
+    if (S.gold.length) { const au = 1 + this.ult('midas', 1) / 100 * this.lab('ult'), w = N.goldWide ** 2; for (const g of S.gold) { g.t -= DT; for (const e of S.enemies) if (!e.au) for (const p of g.pts) if ((e.x - p[0]) ** 2 + (e.y - p[1]) ** 2 < w) { e.au = au; e.hp *= N.goldTough; e.mhp *= N.goldTough; break; } } S.gold = S.gold.filter(g => g.t > 0); }
     if (S.giants.length) { for (const g of S.giants) { g.t -= DT; g.bank += g.rate * DT; const near = []; for (const e of S.enemies) { const dx = e.x - g.x, dy = e.y - g.y, d = Math.hypot(dx, dy); if (e.hp > 0 && d < N.giantReach) near.push([d, e]); const r = N.giantSize + D.enemies[e.type].r; if (d < r && d > 0) { e.x += dx / d * (r - d) * 0.5; e.y += dy / d * (r - d) * 0.5; } }
         g.busy = near.length > 0; const x = g.x, y = g.y; this.back(g, N.giantSpeed * (near.length > 3 ? 0.3 : 1) * DT); if (g.x !== x || g.y !== y) g.a = Math.atan2(g.y - y, g.x - x);
         if ((g.cd -= DT) <= 0 && near.length) { g.cd = N.giantEvery; near.sort((a, b) => a[0] - b[0]); for (const [, e] of near.slice(0, N.giantHits)) { const d = Math.min(g.bank, e.hp / (e.sh > S.t ? 1 - D.enemies.shielder.shield : 1)); if (d <= 0) break; g.bank -= d; this.hurt(e, d, 'turncoat'); } this.ev.push({ k: 'smash', x: g.x, y: g.y }); } } S.giants = S.giants.filter(g => g.t > 0); }
@@ -928,7 +946,7 @@ G.Sim = class {
   }
   step() {
     const S = this.S; if (S.over) return; S.t += DT; if (!S.auto) S.byAuto = 0; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT; if (S.auto && (S.autoCd -= DT) <= 0) { S.autoCd = 0.5; this.spend(); }
-    const grow = this.stat('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+    const grow = this.stat('regen') * this.lab('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
     if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
     if (S.craters.length) { for (const c of S.craters) c.t -= DT; S.craters = S.craters.filter(c => c.t > 0); }
     if ((S.next -= DT) <= 0) { S.next += U.waveGap(S.wave + 1); this.waveStart(); }
@@ -944,7 +962,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1062,6 +1080,33 @@ const Q = D.queen, queen = G.queen = {
   // first wins this run has reached. Gives the reward and says which
   win(d, S) { const out = [], m = d.maps[S?.map]; if (!m) return out; for (const id of S.fed || []) if (Q.foods[id] && !m.queen?.[id] && S.wave >= queen.target(S.map, id)) { (m.queen ??= {})[id] = 1; const n = Q.shards * (Object.keys(D.maps).indexOf(S.map) + 1); d.rare += n; d.rareEver += n; out.push(id); } return out; },
 };
+// ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
+// cells, at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
+const N = D.labs, labs = G.labs = {
+  maps: d => Math.max(back.maps(d).length, d.labs.as || 0), rooms: d => N.open.filter(n => n <= labs.maps(d)).length, open: d => labs.rooms(d) > 0,
+  drops: d => N.drops.find(q => q[0] <= labs.maps(d))?.[1] || 0, speeds: d => N.speeds.filter(q => q.maps <= labs.maps(d)), autoOpen: d => labs.maps(d) >= N.auto,
+  lv: (d, k) => d.labs.lv[k] || 0, of: (d, k) => N.list[k].per * labs.lv(d, k),
+  secs: (k, l) => N.minutes * 60 * N.long[N.list[k].max].time * l ** N.grow, cost: (d, k, l) => { const q = N.long[N.list[k].max]; return Math.round(q.cost * q.up ** (l - 1) * (1 - labs.of(d, 'cheaper'))); },
+  boost: d => Object.fromEntries(['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult'].map(k => [k, labs.of(d, k)])), haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
+  // how fast a lab works right now: its own speed while there are Cells to pay for it, and Faster research
+  rate: (d, j) => (d.labs.cells > 0 ? j.x : 1) * (1 + labs.of(d, 'faster')), burn: j => (N.speeds.find(q => q.x === j.x)?.cells || 0) / 3600, left: (d, j) => Math.max(0, labs.secs(j.k, labs.lv(d, j.k) + 1) - j.done),
+  why(d, k) { return labs.lv(d, k) >= N.list[k].max ? 'max' : d.labs.jobs.some(j => j?.k === k) ? 'on' : ''; },
+  free(d) { for (let i = 0; i < labs.rooms(d); i++) if (!d.labs.jobs[i]) return i; return -1; },
+  begin(d, i, k, x = 1) { const l = labs.lv(d, k) + 1, c = labs.cost(d, k, l); if (i < 0 || i >= labs.rooms(d) || d.labs.jobs[i] || labs.why(d, k) || d.coins < c) return false; d.coins -= c; d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x }; delete d.labs.part[k]; return true; },
+  // all the coins come back, and the time worked on this level is kept for later
+  cancel(d, i) { const j = d.labs.jobs[i]; if (!j) return false; d.coins += j.paid; if (j.done > 0) d.labs.part[j.k] = j.done; d.labs.jobs[i] = null; return true; },
+  speed(d, i, x) { const j = d.labs.jobs[i]; if (!j || !labs.speeds(d).some(q => q.x === x)) return false; j.x = x; return true; },
+  // works until now, one event at a time: a level is done, or the Cells run out. Gives the levels that were finished
+  advance(d, now = Date.now()) {
+    const L = d.labs, out = []; let t = L.at ? Math.max(0, (now - L.at) / 1000) : 0; L.at = now;
+    for (let n = 0; n < 5000; n++) {
+      const on = L.jobs.filter(Boolean); if (!on.length) break; const burn = L.cells > 0 ? on.reduce((a, j) => a + labs.burn(j), 0) : 0; let step = burn ? Math.min(t, L.cells / burn) : t; for (const j of on) step = Math.min(step, labs.left(d, j) / labs.rate(d, j));
+      const rates = on.map(j => labs.rate(d, j)); on.forEach((j, i) => { j.done += step * rates[i]; }); if (burn) { L.cells -= step * burn; if (L.cells < 1e-9) L.cells = 0; } t -= step; let any = false;
+      L.jobs.forEach((j, i) => { if (!j || labs.left(d, j) > 1e-6) return; any = true; L.lv[j.k] = labs.lv(d, j.k) + 1; d.spent += j.paid; out.push({ k: j.k, l: L.lv[j.k] }); L.jobs[i] = null; if (L.auto && labs.autoOpen(d)) labs.begin(d, i, j.k, j.x); });
+      if (t <= 1e-9 && !any) break;
+    } return out;
+  },
+};
 const goals = G.goals = {
   shown: (id, d) => !L[id].got || !!d.got[L[id].got],
   value: (id, d, S) => how[id](d, S), done: (id, d) => d.ach[id] || 0, target: (id, d) => L[id].steps[d.ach[id] || 0],
@@ -1075,7 +1120,7 @@ const goals = G.goals = {
   skins(d) { const o = []; for (const m in D.maps) for (const k of D.skins) if ((d.maps[m]?.best || 0) >= k.wave) o.push({ map: m, kind: k.id }); return o; },
   songs: d => D.songs.filter(s => !s.map || (d.maps[s.map]?.best || 0) >= s.wave),
   owns: (d, m, kind) => (d.maps[m]?.best || 0) >= D.skins.find(k => k.id === kind).wave,
-  boost: d => ({ all: D.goalGain * goals.count(d), coin: D.skinGain * goals.skins(d).length + D.songGain * goals.songs(d).filter(s => s.map).length, map: D.queen.first * Object.keys(d.maps[d.map]?.queen || {}).length }),
+  boost: d => ({ all: D.goalGain * goals.count(d), coin: D.skinGain * goals.skins(d).length + D.songGain * goals.songs(d).filter(s => s.map).length + labs.of(d, 'coin'), lab: labs.boost(d), map: D.queen.first * Object.keys(d.maps[d.map]?.queen || {}).length }),
   // ---- time away: a share of your best recent pace, up to a limit. awayNew: this save has been open since the limits became upgrades
   // the share of the pace at level l of Away speed, with what Restful nights add
   rest: d => D.away.rest * D.unlocks.filter(u => u.rest && d.got[u.id]).length, awayShare: (d, l = d.stats.awaySpeed || 0) => U.stat.awaySpeed(l) + goals.rest(d),
@@ -1166,7 +1211,7 @@ G.Renderer = class {
     this.T = Math.min(w / F.C, (h - top - low) / (r1 - r0)); this.X = (w - F.C * this.T) / 2; this.Y = top + (h - top - low - (r1 - r0) * this.T) / 2 - r0 * this.T;
     this.sheets = {};
     const R = Math.ceil(this.T * dpr); this.orbs = {};
-    this.gShot = glow(Math.ceil(R * .4), [[0, 'rgba(255,255,255,1)'], [.3, 'rgba(140,235,255,.9)'], [1, 'rgba(80,190,255,0)']]); this.gRed = glow(Math.ceil(R * .6), [[0, 'rgba(255,40,60,.9)'], [.45, 'rgba(255,30,55,.6)'], [1, 'rgba(255,20,50,0)']]); this.gHot = glow(Math.ceil(R * .6), [[0, 'rgba(255,230,190,.9)'], [.4, 'rgba(255,140,70,.45)'], [1, 'rgba(255,100,40,0)']]);
+    this.gShot = glow(Math.ceil(R * .4), [[0, 'rgba(255,255,255,1)'], [.3, 'rgba(140,235,255,.9)'], [1, 'rgba(80,190,255,0)']]); this.gCell = glow(Math.ceil(R * .8), [[0, 'rgba(190,255,120,1)'], [.4, 'rgba(120,255,110,.75)'], [1, 'rgba(80,255,110,0)']]); this.gRed = glow(Math.ceil(R * .6), [[0, 'rgba(255,40,60,.9)'], [.45, 'rgba(255,30,55,.6)'], [1, 'rgba(255,20,50,0)']]); this.gHot = glow(Math.ceil(R * .6), [[0, 'rgba(255,230,190,.9)'], [.4, 'rgba(255,140,70,.45)'], [1, 'rgba(255,100,40,0)']]);
     const fw = Math.max(16, Math.ceil(this.T * dpr * .7)), fire = (outer, inner) => { const fc = mk(fw * 4, fw), q = fc.getContext('2d'); for (let f = 0; f < 4; f++) { const z = [.1, .8, .45, 1][f], up = [.5, .1, .9, .4][f]; q.save(); q.translate(fw * (f + .5), fw * .8); q.scale(fw / 3, fw / 3); q.fillStyle = outer; q.beginPath(); q.moveTo(-.8, .3); q.quadraticCurveTo(-.5, -1, (z - .5) * .6, -(1.7 + up * .5)); q.quadraticCurveTo(.6, -1, .8, .3); q.fill(); q.fillStyle = inner; q.beginPath(); q.arc(0, -.3, .35 + z * .15, 0, TAU); q.fill(); q.restore(); } return fc; }; this.flames = fire('rgba(255,110,30,.5)', 'rgba(255,220,110,.55)'); this.blueFlames = fire('rgba(40,130,255,.65)', 'rgba(190,235,255,.7)');
     this.paintGround();
   }
@@ -1212,6 +1257,7 @@ G.Renderer = class {
     let thrown = 0; const boom = ev.find(e => e.k === 'boom');
     for (const e of ev) {
       if (e.k === 'die') { if (this.show.cash) this.pop('cash', e.x, e.y, e.pay); if (this.show.coins) this.pop('coins', e.x, e.y, e.coins); }
+      if (e.k === 'cell') this.pop('cell', e.x, e.y, e.n);
       if (e.k === 'orbhit' && e.far) { this.zaps.push({ x: e.x, y: e.y, tx: this.sim.F.ox, ty: this.sim.F.oy, t: 0, ray: 1 }); }
       if (e.k === 'arc') { for (let i = 1; i < e.pts.length; i++) this.zaps.push({ x: e.pts[i - 1][0], y: e.pts[i - 1][1], tx: e.pts[i][0], ty: e.pts[i][1], t: 0, bolt: 1 }); this.burst(...e.pts[1], '#ecd2ff', 5, 2.5, .06); }
       if (e.k === 'land') { this.ring(e.x, e.y, e.r, '185,166,255', .4, .2); this.shake = Math.max(this.shake, .6); }
@@ -1260,6 +1306,8 @@ G.Renderer = class {
     if (S.gold.length || S.ults.midas) { g.fillStyle = 'rgba(255,214,80,.5)'; for (const e of S.enemies) if (e.au) { g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies[e.type].r * 1.35, 0, TAU); g.fill(); } }
     // the Queen's horde glows red, deeper with every bite
     if (S.fed?.length) { base(); g.globalAlpha = Math.min(1, .4 + .1 * S.fed.length); for (const e of S.enemies) { const r = D.enemies[e.type].r * 2.3; g.drawImage(this.gRed, e.px + (e.x - e.px) * al - r, e.py + (e.y - e.py) * al - r, r * 2, r * 2); } g.globalAlpha = 1; }
+    // enemies that carry Cells glow green
+    for (const e of S.enemies) if (e.cell) { base(); const r = D.enemies[e.type].r * 3.2 * (this.calm ? 1 : 1 + .12 * Math.sin(time * 6)); g.drawImage(this.gCell, e.px + (e.x - e.px) * al - r, e.py + (e.y - e.py) * al - r, r * 2, r * 2); }
     // the horde
     for (const e of S.enemies) {
       const A = this.ants[e.type][e.tint], x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, c = Math.cos(e.a), s = Math.sin(e.a), f = ((time * (3 + (e.mv || 0) * 9) + e.ph * 3) | 0) % FR;
@@ -1303,7 +1351,7 @@ G.Renderer = class {
     let n = 0; for (const z of this.zaps) { if ((z.t += dt) > .14) continue; this.zaps[n++] = z; g.globalAlpha = 1 - z.t / .14; g.strokeStyle = z.ray ? '#c08bff' : z.bolt ? '#e2b8ff' : '#cfe9ff'; g.lineWidth = z.ray ? .05 : z.bolt ? .07 + power * .06 : .06; g.beginPath(); g.moveTo(z.x, z.y); if (z.ray) { g.lineTo(z.tx, z.ty); g.stroke(); continue; } const mx = (z.x + z.tx) / 2 + .1, my = (z.y + z.ty) / 2 - .08; g.lineTo(mx, my); g.lineTo(mx - .14, my + .08); g.lineTo(z.tx, z.ty); g.stroke(); } this.zaps.length = n;
     n = 0; for (const r of this.rings) { if ((r.t += dt) > r.life) continue; this.rings[n++] = r; if (r.fill) { const q = r.t / r.life; g.globalAlpha = .75 * (1 - q); g.fillStyle = q < .3 ? '#fff3d6' : '#ff9a4d'; g.beginPath(); g.arc(r.x, r.y, r.r * (.35 + .65 * Math.sqrt(q)), 0, TAU); g.fill(); continue; } const q = r.t / r.life, e = 1 - (1 - q) * (1 - q); g.globalAlpha = 1 - q; g.strokeStyle = `rgb(${r.col})`; g.lineWidth = r.w * (1 - q * .7); g.beginPath(); g.arc(r.x, r.y, r.r * e, 0, TAU); g.stroke(); } this.rings.length = n;
     n = 0; g.globalCompositeOperation = 'source-over'; for (const p of this.bits) { if ((p.t += dt) > p.life) continue; this.bits[n++] = p; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .94; p.vy *= .94; g.globalAlpha = 1 - p.t / p.life; g.fillStyle = p.col; const z = p.size; g.fillRect(p.x - z / 2, p.y - z / 2, z, z); } this.bits.length = n; g.globalAlpha = 1;
-    if (this.pops.length) { n = 0; g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of this.pops) { if ((p.t += dt) > 1) continue; this.pops[n++] = p; const q = p.t, up = 1 - (1 - q) * (1 - q), big = Math.min(1, Math.log10(1 + p.n) / 5); base(); g.translate(p.x, p.y - .35 - up * .8 - (p.kind === 'cash' && this.show.coins ? .42 : 0)); g.scale(.05, .05); g.globalAlpha = q < .6 ? 1 : (1 - q) / .4; g.font = `700 ${8 + big * 6}px system-ui, sans-serif`; g.lineWidth = 2.2; g.strokeStyle = 'rgba(8,10,24,.85)'; g.fillStyle = p.kind === 'cash' ? '#ffe27a' : '#ffa94d'; const t = '+' + G.num(Math.max(1, p.n)) + (p.kind === 'coins' ? ' c' : ''); g.strokeText(t, 0, 0); g.fillText(t, 0, 0); } this.pops.length = n; g.globalAlpha = 1; }
+    if (this.pops.length) { n = 0; g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of this.pops) { if ((p.t += dt) > 1) continue; this.pops[n++] = p; const q = p.t, up = 1 - (1 - q) * (1 - q), big = Math.min(1, Math.log10(1 + p.n) / 5); base(); g.translate(p.x, p.y - .35 - up * .8 - (p.kind === 'cash' && this.show.coins ? .42 : 0)); g.scale(.05, .05); g.globalAlpha = q < .6 ? 1 : (1 - q) / .4; g.font = `700 ${8 + big * 6}px system-ui, sans-serif`; g.lineWidth = 2.2; g.strokeStyle = 'rgba(8,10,24,.85)'; g.fillStyle = p.kind === 'cell' ? '#a6ff7a' : p.kind === 'cash' ? '#ffe27a' : '#ffa94d'; const t = '+' + G.num(Math.max(1, p.n)) + (p.kind === 'coins' ? ' c' : ''); g.strokeText(t, 0, 0); g.fillText(t, 0, 0); } this.pops.length = n; g.globalAlpha = 1; }
     if (this.flash > 0) { this.flash -= dt * 5; if (this.flash > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = this.flash * .16; g.fillStyle = '#ffe9c4'; g.fillRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; } }
     if (hp < .3 && !this.boom && S.t > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = (.3 - hp) * (.6 + .3 * Math.sin(time * 6)); g.strokeStyle = '#ff4a5e'; g.lineWidth = 14 * dpr; g.strokeRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; }
   }
@@ -1427,6 +1475,7 @@ const RUN = {
   best: { name: 'New best wave', gap: 5, play: o => [76, 79, 83, 88].forEach((m, i) => o.tone('triangle', m, i * .09, i === 3 ? .4 : .1, .22, .3)) },
   news: { name: 'Unlocks and goals', gap: 2, play: o => [79, 84, 91].forEach((m, i) => { o.tone('triangle', m, i * .1, i === 2 ? .35 : .1, .2, .35); o.tone('sine', m + 12, i * .1, .08, .05, .2); }) },
   place: { name: 'Placing and selling towers', gap: .1, play: o => { o.tone('sine', [62, 48, .07], 0, .06, .5, .08); o.hiss([2600, 1200], 0, .04, .12, 'bandpass'); } },
+  cell: { name: 'Cells', gap: .2, play: o => { [84, 91, 96].forEach((m, i) => o.tone('sine', m, i * .05, .08, .16, .3)); } },
   open: { name: 'Shortcut opens', gap: 1, play: o => { o.hiss([300, 90], 0, 1, .55); o.tone('sine', [38, 30, .8], 0, .7, .5, .4); for (const t of [.05, .19, .31, .5]) o.hiss([900, 300], t, .1, .3, 'bandpass'); } },
   clap: { name: 'Thunderclap', gap: .35, form: 'clap', play: o => { o.hiss([5000, 700], 0, .16, .32, 'bandpass'); o.hiss([500, 120], .03, .35, .3); o.tone('sine', [50, 34, .2], .01, .15, .35, .2); } },
   ice: { name: 'Deep Freeze', gap: .45, form: 'freeze', play: o => { [95, 100, 103].forEach((m, i) => o.tone('sine', m, i * .03, .05, .09, .25)); o.hiss([7000, 9000], 0, .06, .05, 'highpass'); } },
@@ -1498,7 +1547,7 @@ app.open = (key, fallback) => { const old = V.get(key); let d = V.read(key); if 
 app.screen = () => app.playing ? 'run' : app.waiting ? 'auto' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
 app.mark = () => { if (!app.locked) V.put(G.saveKey + '.screen', JSON.stringify({ key: app.key, screen: app.screen(), at: Date.now(), build: G.build.id })); };
 app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && nextRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
-app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'backs', 'queen', 'music', 'welcome']) $(i).hidden = true; dressUp(); check(true); paceB(); titleScreen(); };
+app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'backs', 'queen', 'music', 'labs', 'welcome']) $(i).hidden = true; dressUp(); check(true); paceB(); titleScreen(); };
 
 // ---- screens
 function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
@@ -1509,7 +1558,7 @@ const enter = () => { tip(null); app.demo = app.arranging = false; $('hud').clas
 function resumeRun(state) { app.save.map = state.map; app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length && !app.sim.S.wave && !autoOn()) pick(null, starter(), true); for (const f of app.hooks) f('run'); }
 const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9)); return o; };
 app.newRun = () => {
-  if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ map: app.save.map, seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart(), boost: G.goals.boost(app.save), fed: mealNow(), menu: G.queen.menu(app.save).length }); app.sim.S.preset = app.save.presets.findIndex(p => p && sameAs(p)); app.save.swaps = 0; enter();
+  if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ map: app.save.map, seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart(), boost: G.goals.boost(app.save), cells: G.labs.drops(app.save), fed: mealNow(), menu: G.queen.menu(app.save).length }); app.sim.S.preset = app.save.presets.findIndex(p => p && sameAs(p)); app.save.swaps = 0; enter();
   for (const t of lay()) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (needsOne() && !autoOn()) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) }; check(); app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
@@ -1556,8 +1605,9 @@ $('musicB').onclick = () => { music(); mix(); }; $('music').querySelector('heade
 
 // ---- choosing a map, once there is more than one
 const mapsOpen = () => Object.keys(D.maps).filter(k => k === 'map1' || app.save.got[k]);
-function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2; box.textContent = ''; if (!only) for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); }
-  if (list.length > 1) { const b = document.createElement('button'), n = G.back.rate(app.save) * app.pace * 60; b.id = 'backB'; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = 'Background maps'; b.lastChild.textContent = n ? `+${G.num(n)}/min` : ''; b.setAttribute('aria-label', 'Background maps'); b.onclick = () => backs(); box.append(b); } }
+function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2 && !G.labs.open(app.save); box.textContent = ''; if (!only) for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); }
+  if (list.length > 1) { const b = document.createElement('button'), n = G.back.rate(app.save) * app.pace * 60; b.id = 'backB'; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = 'Background maps'; b.lastChild.textContent = n ? `+${G.num(n)}/min` : ''; b.setAttribute('aria-label', 'Background maps'); b.onclick = () => backs(); box.append(b); }
+  if (G.labs.open(app.save)) { const b = document.createElement('button'); b.id = 'labsB'; b.textContent = 'Research labs'; b.classList.toggle('wait', G.labs.free(app.save) >= 0); b.onclick = () => app.labs(); box.append(b); } }
 
 // ---- goals: pinned ones on the upgrade screen, the whole list on its own screen
 const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
@@ -1642,7 +1692,7 @@ $('pace').onclick = () => speedPanel($('speedP').hidden);
 function speedPanel(on) {
   autoPanel(false); const P = $('speedP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, l = paces(), n = D.speeds.list[l.length - 1], box = P.querySelector('.ticks'); box.textContent = '';
   for (const v of l) { const b = document.createElement('button'); b.dataset.pace = v; b.className = v === s.pace ? 'on' : ''; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === s.pace); b.textContent = v + 'x'; b.onclick = () => { s.pace = v; paceB(); app.persist(); speedPanel(true); }; box.append(b); }
-  P.querySelector('p').textContent = n ? `Next: ${n}x for ${G.num(U.statCost('pace', l.length - 1))} coins, in your upgrades between runs.` : 'You own every speed.';
+  P.querySelector('p').textContent = n ? `Next: ${n}x for ${G.num(G.labs.haggle(s, U.statCost('pace', l.length - 1)))} coins, in your upgrades between runs.` : 'You own every speed.';
 }
 
 // ---- automatic runs: the next run starts by itself and cash is spent for you. Earned on each map
@@ -1744,7 +1794,7 @@ function price() { const s = app.save; if ($('soon')) { const n = $('soon').data
 // 1, 10, 100 or as many as you can pay for. Tower spots and forms are always bought one at a time
 const LOTS = [1, 10, 100, 'max'], lotText = w => 'Buy ' + (w === 'max' ? 'max' : 'x' + w), lotsOpen = () => bought() >= 10;
 const nextLot = where => { const L = app.save.lots; L[where] = LOTS[(LOTS.indexOf(L[where]) + 1) % LOTS.length]; app.persist(); };
-const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins); };
+const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; return U.lot(q => G.labs.haggle(s, U.statCost(k, q)), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins); };
 $('lotS').onclick = () => { nextLot('shop'); price(); };
 function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; if (k === 'pace') { s.pace = U.stat.pace(l + n); paceB(); } c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
@@ -1846,9 +1896,9 @@ function hud(dt) {
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb || s.fed.has('hands'); b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
 // which sound goes with what happens in a run
-const HEAR = { boom: 'bomb', over: 'fall', place: 'place', sold: 'place', unlock: 'news', open: 'open', clap: 'clap', ice: 'ice', acorn: 'acorn', bolt: 'bolt', gold: 'gold', giant: 'giant' }, hear = k => { if (!document.hidden) G.sound.run(k); };
+const HEAR = { boom: 'bomb', over: 'fall', place: 'place', sold: 'place', unlock: 'news', open: 'open', clap: 'clap', ice: 'ice', acorn: 'acorn', bolt: 'bolt', gold: 'gold', giant: 'giant', cell: 'cell' }, hear = k => { if (!document.hidden) G.sound.run(k); };
 // the switches in Settings: one for each sound this player can already hear
-const mutes = () => { const s = app.save, box = $('mutes'), L = G.sound.RUN; box.textContent = ''; for (const k in L) { const q = L[k]; if (q.ult ? !s.ults[q.ult] : q.form ? !Object.keys(D.forms).some(t => s.stats['form.' + t] && D.forms[t].some(f => f.id === q.form)) : k === 'bomb' && !s.got.bomb) continue; const b = document.createElement('button'), on = !s.set.mute[k]; b.className = 'switch' + (on ? ' on' : ''); b.dataset.mute = k; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on); b.append(document.createElement('i'), q.name); b.onclick = () => { if (on) s.set.mute[k] = 1; else { delete s.set.mute[k]; G.sound.run(k, true); } show2(); mutes(); app.persist(); }; box.append(b); } };
+const mutes = () => { const s = app.save, box = $('mutes'), L = G.sound.RUN; box.textContent = ''; for (const k in L) { const q = L[k]; if (q.ult ? !s.ults[q.ult] : q.form ? !Object.keys(D.forms).some(t => s.stats['form.' + t] && D.forms[t].some(f => f.id === q.form)) : k === 'bomb' && !s.got.bomb || k === 'cell' && !G.labs.drops(s)) continue; const b = document.createElement('button'), on = !s.set.mute[k]; b.className = 'switch' + (on ? ' on' : ''); b.dataset.mute = k; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on); b.append(document.createElement('i'), q.name); b.onclick = () => { if (on) s.set.mute[k] = 1; else { delete s.set.mute[k]; G.sound.run(k, true); } show2(); mutes(); app.persist(); }; box.append(b); } };
 $('mutesB').onclick = () => { const on = $('mutes').hidden; if (on) mutes(); $('mutes').hidden = !on; $('mutesB').setAttribute('aria-expanded', on); $('mutesB').textContent = on ? 'Hide run sounds' : 'Choose run sounds'; };
 let danger = false, topped = null;
 function events() {
@@ -1857,6 +1907,7 @@ function events() {
   for (const e of ev) {
     if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.shortcut?.wave - 5 && s.S.towers.some(t => s.map.grid[t.r][t.c] === 's')) say(`The shortcut opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
     else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say('The shortcut is open! Half the ants go that way now.' + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
+    else if (e.k === 'cell') { app.save.labs.cells += e.n; once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8)); }
     else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); autoB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
   }
   ev.length = 0; if (dead) {
@@ -1911,20 +1962,63 @@ app.light('');
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
 addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
-addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
+addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden || !$('labs').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && !$('bomb').hidden && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
 $('play').onclick = () => app.start(); $('again').onclick = () => { if (app.peeking) return unpeek(); if (performance.now() - overAt > 1100) app.arrange(true); };
 if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => say('Full screen is not available here.', 3)); }; } else $('pauseB').classList.add('end');
 document.addEventListener('visibilitychange', () => { if (document.hidden) app.persist(); }); addEventListener('pagehide', app.persist); addEventListener('resize', fit);
-app.idle = () => !app.playing && !app.arranging && !app.waiting; app.base = base; app.result = () => result;
+app.prices = () => { if (!$('base').hidden) { price(); mapPick(app.peeking); } }; app.hint = hint; app.idle = () => !app.playing && !app.arranging && !app.waiting; app.base = base; app.result = () => result;
 demo(); fit(); app.open(app.key);
 { let m = null; try { m = JSON.parse(V.get(G.saveKey + '.screen')); } catch { } // straight after an update, or a reload moments ago, go back to where the player was
   if (m && !app.locked && (m.build !== G.build.id ? Date.now() - m.at < 6e5 : Date.now() - m.at < 15000)) { if (m.key !== app.key && m.key === G.saveKey.replace('save', 'test')) app.open(m.key); app.comeBack(m); } }
  setTimeout(() => G.field('map1', true), 700); if (app.save.got.map2) setTimeout(() => G.field('map2'), 1100); // worked out ahead, so opening the shortcut never stutters
  navigator.storage?.persist?.().catch(() => {});
 requestAnimationFrame(t => { last = t; loop(t + 1); });
+})();
+</script>
+<script>
+// The Research labs screen. The rules are G.labs in goals.js. This also keeps the labs working while the game is open
+(() => {
+const G = globalThis.G, app = G.app, D = G.data, N = D.labs, L = G.labs, $ = id => document.getElementById(id), sheet = $('labs'), box = sheet.querySelector('.list');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const pct = v => Math.round(v * 1000) / 10 + '%', time = s => { s = Math.ceil(s); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : m ? `${m} min` + (s % 60 ? ` ${s % 60} s` : '') : `${s} s`; };
+const does = (k, l) => { const q = N.list[k], v = pct(q.per * l); return q.text.replace('#', q.down || k === 'faster' ? v : '+' + v); };
+let rows = [];
+function tell() {
+  const d = app.save, burn = d.labs.jobs.reduce((a, j) => a + (j ? L.burn(j) * 3600 : 0), 0); let t = `You have ${G.num(d.coins)} coins`;
+  if (L.drops(d)) t += ` and ${G.num(Math.floor(d.labs.cells))} ${N.cells}` + (burn ? d.labs.cells > 0 ? `, enough for ${time(d.labs.cells / burn * 3600)}` : '. Without any, labs work at 1x' : ''); sheet.querySelector('header p').textContent = t + '.' + (burn ? '' : ' Research goes on while the game is closed.');
+  for (const r of rows) r();
+}
+function paint() {
+  const d = app.save, top = sheet.hidden ? 0 : box.scrollTop, n = L.rooms(d); sheet.hidden = false; box.textContent = ''; rows = []; const act = f => () => { f(); app.persist(); paint(); };
+  const cards = el('div', 'bmaps');
+  for (let i = 0; i < n; i++) {
+    const j = d.labs.jobs[i], c = el('div', 'lab' + (j ? ' on' : '')); c.dataset.lab = i; cards.append(c); if (!j) { c.append(el('b', '', `Lab ${i + 1}`), el('p', '', 'Empty. Start something from the list below.')); continue; }
+    const l = L.lv(d, j.k) + 1, all = L.secs(j.k, l), head = el('div', 'pair'), left = el('span'), bar = el('div', 'bar'), fill = el('i'); head.append(el('b', '', `${N.list[j.k].name}, level ${l}`), left); bar.append(fill); c.append(head, bar);
+    rows.push(() => { left.textContent = time(L.left(d, j) / L.rate(d, j)) + ' left'; fill.style.width = Math.min(100, j.done / all * 100) + '%'; });
+    const row = el('div', 'pair'), S = L.speeds(d); if (S.length > 1) for (const q of S) { const b = el('button', 'sp' + (q.x === j.x ? ' on' : '')); b.dataset.x = q.x; b.append(el('b', '', q.x + 'x'), el('small', '', q.cells ? `${q.cells} an hour` : 'free')); b.setAttribute('aria-pressed', q.x === j.x); b.setAttribute('aria-label', `${q.x} times as fast${q.cells ? `, ${q.cells} ${N.cells} an hour` : ''}`); b.onclick = act(() => L.speed(d, i, q.x)); row.append(b); }
+    const stop = el('button', 'mid stop', 'Cancel'); let sure = false; stop.onclick = () => { if (!sure) { sure = true; stop.textContent = 'Get coins back?'; return; } act(() => L.cancel(d, i))(); }; row.append(stop); c.append(row);
+  }
+  if (n < N.open.length) cards.append(el('p', 'shut', `Lab ${n + 1} opens with map ${N.open[n]}.`)); box.append(cards);
+  if (L.autoOpen(d)) { const b = el('button', 'tick' + (d.labs.auto ? ' on' : ''), 'Start the next level by itself'); b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', d.labs.auto); b.onclick = act(() => { d.labs.auto = !d.labs.auto; }); box.append(b); }
+  box.append(el('h3', '', 'What to research')); const list = el('div', 'bmaps'); box.append(list);
+  for (const k in N.list) {
+    const q = N.list[k], l = L.lv(d, k), why = L.why(d, k), cost = why === 'max' ? 0 : L.cost(d, k, l + 1), c = el('div', 'boffer'), t = el('div'), b = el('button', 'mid'); c.dataset.res = k; t.append(el('b', '', q.name), el('em', '', `Lv ${l}/${q.max}`), el('p', '', why === 'max' ? does(k, l) : l ? `${does(k, l)} › ${pct(q.per * (l + 1))}` : does(k, 1)));
+    if (why !== 'max') t.append(el('p', '', `Takes ${time((L.secs(k, l + 1) - (d.labs.part[k] || 0)) / (1 + L.of(d, 'faster')))}` + (d.labs.part[k] ? ', partly done' : ''))); c.append(t, b); list.append(c);
+    b.textContent = why === 'max' ? 'Done' : why ? 'Running' : G.num(cost); b.disabled = !!why; if (!why) { rows.push(() => b.classList.toggle('no', L.free(d) < 0 || d.coins < cost)); b.setAttribute('aria-label', `Start ${q.name} for ${G.num(cost)} coins`); }
+    b.onclick = () => { const i = L.free(d); if (i < 0 || d.coins < cost) { G.sound.play('no'); sheet.querySelector('header p').textContent = i < 0 ? 'Every lab is busy. Cancel one, or wait until it is done.' : `You need ${G.num(cost - d.coins)} more coins.`; return; } L.begin(d, i, k); G.sound.play('big'); app.persist(); paint(); };
+  }
+  tell(); box.scrollTop = top;
+}
+app.labs = paint;
+sheet.querySelector('header .mid').onclick = () => { sheet.hidden = true; app.prices(); };
+app.labTick = () => {
+  const d = app.save; if (!d || app.locked || document.hidden) return; const done = L.advance(d); if (done.length) { app.persist(); G.sound.play('gift'); const last = {}; for (const q of done) last[q.k] = q.l; const t = 'Research done: ' + Object.keys(last).map(k => `${N.list[k].name} level ${last[k]}`).join(', ') + '.'; if (app.playing) app.say(t, 6); else app.hint(t); if (sheet.hidden) app.prices(); }
+  if (!sheet.hidden) done.length ? paint() : tell();
+};
+setInterval(app.labTick, 1000);
 })();
 </script>
 <script>
@@ -1937,6 +2031,77 @@ async function look() { try { const r = await fetch('version.json?t=' + Date.now
 G.update = { look, now() { G.app.mark(); G.app.locked = true; location.reload(); }, safe() { if (!ready || !(G.app.screen() === 'title' || G.app.screen() === 'auto' || (G.app.screen() !== 'run' && document.hidden)) || !document.getElementById('settings').hidden) return; G.app.persist(); G.app.mark(); let tried; try { tried = JSON.parse(sessionStorage.getItem('iswa.tried') || 'null'); } catch { } if (tried && tried.id === ready && Date.now() - tried.at < 6e5) return; try { sessionStorage.setItem('iswa.tried', JSON.stringify({ id: ready, at: Date.now() })); } catch { return; } setTimeout(() => location.reload(), 1200); } };
 look(); setInterval(look, 60000); addEventListener('offline', () => { if (!ready) G.app.light(''); }); addEventListener('online', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); else G.update.safe(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+<script>
+// Friends version: a Send feedback button, and a short log of what happened in the game that goes along with it.
+// The log only watches from outside (buttons, runs, waves, errors), so the rest of the game doesn't need to know about it. Nothing leaves the device until the player presses Send.
+(() => {
+const G = globalThis.G, app = G.app, V = G.saves, D = G.data, $ = i => document.getElementById(i);
+// Where feedback goes: a private Google Form with one long-answer question. Until both are filled in, there is no button and nothing is sent.
+const TO = G.feedbackTo || { url: '', field: '' };
+const MAX = 45000, LOG = 'iswa.log', OUT = 'iswa.outbox', KEEP = 200; // a cell in the form's sheet holds 50,000 characters
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const load = (k, d) => { try { return JSON.parse(V.get(k)) ?? d; } catch { return d; } };
+
+// ---- the log: [seconds since the page opened, what happened]
+const born = Date.now(); let log = load(LOG, []), dirty = false; if (!Array.isArray(log)) log = [];
+const add = G.log = what => { const t = Math.round((Date.now() - born) / 1000), l = log[log.length - 1]; if (l && l[1] === what) { l[2] = (l[2] || 1) + 1; l[0] = t; } else log.push([t, String(what).slice(0, 200)]); if (log.length > KEEP) log.splice(0, log.length - KEEP); dirty = true; };
+add(`opened v${G.build.v} (${G.build.id}) at ${new Date().toISOString().slice(0, 16)}Z`);
+let errors = 0; const oops = (m, at) => { if (errors++ < 20) add(`ERROR ${m}${at ? ' at ' + at : ''}`); };
+addEventListener('error', e => { if (e.message) oops(e.message, `${e.lineno}:${e.colno} ${String(e.error?.stack || '').split('\n').slice(1, 3).map(s => s.trim().replace(/https?:\S*\//, '')).join(' < ')}`); }); addEventListener('unhandledrejection', e => oops(e.reason?.message || e.reason));
+addEventListener('click', e => { const b = e.target.closest?.('button'); if (!b || b.closest('#feedback')) return; add('tap ' + (b.id || b.dataset.up || b.dataset.tower || b.dataset.food || b.dataset.tab || '') + ' "' + (b.getAttribute('aria-label') || b.textContent).trim().replace(/\s+/g, ' ').slice(0, 50) + '"'); }, true);
+document.addEventListener('visibilitychange', () => { add(document.hidden ? 'left the game' : 'came back'); flush(); }); addEventListener('pagehide', () => flush());
+const flush = () => { if (dirty) { dirty = false; V.put(LOG, JSON.stringify(log)); } };
+// once a second: runs starting and ending, every tenth wave, the orb getting low
+let run = null, wave = 0, low = false, over = false;
+const watch = () => {
+  const s = app.sim, S = s?.S; if (!S) return; if (run && run !== S && !over) { over = true; add(ended(run)); } if (!app.playing || app.demo) { if (run === S && S.over && !over) { over = true; add(ended(S)); } return; }
+  if (run !== S) { run = S; wave = S.wave; low = over = false; add(`run on ${S.map} from wave ${S.wave}, ${S.towers.length} towers, speed ${app.pace}x${S.auto ? ', Auto' : ''}${S.fed?.length ? ', fed ' + S.fed.join('+') : ''}`); }
+  if (Math.floor(S.wave / 10) > Math.floor(wave / 10)) add(`wave ${S.wave}, health ${Math.round(S.hp / s.maxHp * 100)}%, cash ${G.num(S.cash)}, ${S.towers.length} towers, ${S.enemies.length} enemies, ${fps()} fps`); wave = S.wave;
+  const h = S.hp / s.maxHp; if (h < .25 && !low) { low = true; add(`health low at wave ${S.wave}`); } else if (h > .5) low = false;
+};
+const ended = S => `run over at wave ${S.wave}, ${G.num(S.coins)} coins, ${S.kills} kills, ${Math.round(S.t)} s`;
+let frames = 0, since = performance.now(), rate = 0; const fps = () => Math.round(rate), frame = () => { frames++; requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+setInterval(() => { const n = performance.now(); if (n - since > 900 && !document.hidden) { const now = frames * 1000 / (n - since); rate = rate ? rate * .8 + now * .2 : now; } frames = 0; since = n; try { watch(); } catch { } }, 1000); setInterval(flush, 10000);
+
+// ---- what gets sent
+const sum = () => { const s = app.save; return { best: Object.fromEntries(Object.entries(s.maps).map(([k, m]) => [k, m.best || 0])), runs: s.runs, coins: Math.floor(s.coins), ever: Math.floor(s.ever), hours: +(s.totals.time / 3600).toFixed(1), days: +((Date.now() - s.born) / 864e5).toFixed(1), screen: app.screen(), wave: app.playing ? app.sim.S.wave : 0, fps: fps() }; };
+const device = () => ({ ua: navigator.userAgent.slice(0, 220), screen: `${innerWidth}x${innerHeight} at ${devicePixelRatio}`, touch: matchMedia('(pointer:coarse)').matches, installed: matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches });
+async function squeeze(o) { // gzip where the browser has it. ANTSFB1 is gzip, ANTSFB0 is plain; both are base64
+  let b = new TextEncoder().encode(JSON.stringify(o)), z = 0; if (globalThis.CompressionStream) try { b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); z = 1; } catch { }
+  let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); return `ANTSFB${z}-${btoa(t)}`;
+}
+async function pack(kind, name, text) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), top = `${kind} from ${name || 'someone'}, v${G.build.v}\n${text}\n\n`, save = JSON.parse(JSON.stringify(app.save));
+  const o = { id, at: Date.now(), kind, name, text, v: G.build.v, build: G.build.id, about: sum(), device: device(), log: log.slice(), save }; let out = top + await squeeze(o);
+  // too long: first the run in progress goes, then the older half of the log, then the save. What the player wrote always stays
+  for (const cut of [() => { save.run = null; o.cut = 'run'; }, () => { o.log = o.log.slice(-60); o.cut = 'run, log'; }, () => { delete o.save; o.cut = 'run, log, save'; }]) { if (out.length <= MAX) break; cut(); out = top + await squeeze(o); } return { id, out };
+}
+// The form never lets the page read its answer, so this only knows that it was delivered to the form, not that the form kept it.
+const post = async out => { await fetch(TO.url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [TO.field]: out }) }); };
+let busy = false; async function outbox() { if (busy || !TO.url || navigator.onLine === false) return; busy = true; try { let q = load(OUT, []); while (q.length) { await post(q[0].out); q = load(OUT, []).slice(1); V.put(OUT, JSON.stringify(q)); add('waiting feedback sent'); } } catch { } busy = false; }
+addEventListener('online', outbox);
+
+// ---- the screen
+if (!TO.url || !TO.field) return; setTimeout(outbox, 4000);
+const box = el('section', 'cover sheet'); box.id = 'feedback'; box.hidden = true;
+box.innerHTML = `<header><h2>Send feedback</h2><p></p><button class="mid" type="button">Close</button></header><div class="list"><div class="kinds" role="radiogroup" aria-label="What is it about?"></div><textarea id="fbText" maxlength="3000" aria-label="Your feedback"></textarea><div class="pair"><input id="fbName" maxlength="24" placeholder="Your name (optional)" aria-label="Your name, optional" autocomplete="off"><button class="go" id="fbSend" type="button">Send</button></div><p id="fbNote" role="status"></p><p class="fine">Your save, a log of what you did in the game, and your device and browser type go along with it, so we can see what happened. Only the people who make this game read it.</p><button class="quiet" id="fbSee" type="button" aria-expanded="false">See what gets sent</button><pre id="fbAll" hidden></pre></div>`;
+$('stage').append(box); const KINDS = { Bug: 'What went wrong, and what were you doing?', Idea: 'What would you add or change?', Balance: 'What feels too strong, too weak, too fast or too slow?', Other: 'What do you want to tell us?' }; let kind = 'Bug', last = 0;
+const say = t => { $('fbNote').textContent = t; }, pick = k => { kind = k; $('fbText').placeholder = KINDS[k]; for (const b of box.querySelectorAll('.kinds button')) { b.classList.toggle('on', b.textContent === k); b.setAttribute('aria-checked', b.textContent === k); } };
+for (const k in KINDS) { const b = el('button', '', k); b.type = 'button'; b.setAttribute('role', 'radio'); b.onclick = () => pick(k); box.querySelector('.kinds').append(b); } pick('Bug');
+const see = on => { $('fbAll').hidden = !on; $('fbSee').textContent = on ? 'Hide what gets sent' : 'See what gets sent'; $('fbSee').setAttribute('aria-expanded', on); if (on) $('fbAll').textContent = `DEVICE\n${JSON.stringify(device(), null, 1)}\n\nWHERE YOU ARE IN THE GAME\n${JSON.stringify(sum(), null, 1)}\n\nLOG (seconds since the game was opened)\n${log.map(l => l[0] + '  ' + l[1] + (l[2] ? ' x' + l[2] : '')).join('\n')}\n\nSAVE\n${JSON.stringify(app.save)}`; };
+$('fbSee').onclick = () => { see($('fbAll').hidden); if (!$('fbAll').hidden) $('fbAll').scrollIntoView({ block: 'nearest' }); };
+const open = () => { box.hidden = false; see(false); say(''); $('fbName').value = V.get('iswa.fbname') || ''; }, close = () => { box.hidden = true; }; box.querySelector('header .mid').onclick = close;
+addEventListener('keydown', e => { if (box.hidden) return; e.stopImmediatePropagation(); if (e.key === 'Escape') close(); }, true); // typing here never presses game keys
+$('fbSend').onclick = async () => {
+  const text = $('fbText').value.trim(), name = $('fbName').value.trim(); if (text.length < 3) return say('Write a few words first.'); if (Date.now() - last < 15000) return say('One moment, then you can send another.');
+  $('fbSend').disabled = true; say('Sending...'); V.put('iswa.fbname', name); let p; try { p = await pack(kind, name, text); await post(p.out); last = Date.now(); $('fbText').value = ''; add('sent feedback'); say('Sent. Thank you! We read every one.'); }
+  catch { if (p && V.put(OUT, JSON.stringify([...load(OUT, []), p].slice(-3)))) { last = Date.now(); $('fbText').value = ''; say("You're offline right now. It's kept here and sends itself the next time you play online."); } else say("That didn't work. Check your connection and press Send again."); }
+  $('fbSend').disabled = false;
+};
+// a button on the main menu, in Settings and on the pause screen
+const button = c => { const b = el('button', c, 'Send feedback'); b.type = 'button'; b.dataset.feedback = ''; b.onclick = open; return b; }; for (const i of ['setT', 'setP']) { const b = $(i), r = el('div', 'row fbrow'); b.replaceWith(r); r.append(b, button('quiet')); } $('copySave').parentNode.append(button('mid'));
 })();
 </script>
 </body></html>
