@@ -101,6 +101,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* a long group takes two columns and moves below the short ones, so no card is left mostly empty */
 @container (min-width:960px) and (min-height:560px){.group:not(.ults):has(section>.stat:nth-child(6)){flex:2 1 692px;order:1}.group:not(.ults):has(section>.stat:nth-child(6)) section{grid-template-columns:1fr 1fr!important}.group:has(.pickform){order:2}.group:has(.stat:nth-child(2) .pickform){flex-basis:100%}.group:has(.pickform) section{grid-template-columns:1fr 1fr!important}#shop #soon{order:3}}
 @container (min-width:960px) and (min-height:560px){.group.ults:not(:has(.buy,[data-offer])){order:3}}
+
+/* Moving between upgrades, setup and the run: the map stays put, screens fade off it and the controls slide in and out. Browsers without these features switch at once, as before. */
+#base,#title{transition:opacity .3s ease-out,display .3s allow-discrete}#base[hidden],#title[hidden]{opacity:0;pointer-events:none}
+#prep{left:12px;top:8px;height:40px;padding:0 16px;display:none;align-items:center;gap:12px;white-space:nowrap}#prep span{color:#c9d6ff;font-weight:500;font-size:15px}#hud.arr #prep{display:flex}
+#bar,#prep,#pauseB,#deck,#ulDeck,#setup,#bomb{transition:translate .35s cubic-bezier(.2,.8,.3,1),opacity .25s,display .35s allow-discrete}
+#hud:not(.arr) #prep,#hud.arr #bar,#hud.arr #pauseB{translate:0 -60px;opacity:0;pointer-events:none}
+#hud:not(.arr) #setup,#hud.arr #deck,#hud.arr #ulDeck,#hud.arr #bomb{translate:0 90px;opacity:0;pointer-events:none}
+@starting-style{#bar,#pauseB,#hud.arr #prep{translate:0 -60px;opacity:0}#deck,#ulDeck,#bomb,#hud.arr #setup{translate:0 90px;opacity:0}}
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(40px,11vmin,92px);font-weight:800;letter-spacing:-.02em;text-shadow:0 0 30px #0b0d18,0 0 10px #0b0d18;pointer-events:none;z-index:3;animation:wave 1.5s both}
+@keyframes wave{0%{opacity:0;transform:scale(.8)}18%,65%{opacity:1;transform:none}to{opacity:0;transform:scale(1.06)}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -108,7 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go.">Wave 0</button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><span>Orb</span><span id="hpbar"><span id="hpfill"></span></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls.">Cash 0</button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden>Coins +0</button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tows"></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
-<div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Begin</button></div>
+<div id="prep" class="panel"><b>Get ready</b><span></span></div><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Begin</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
@@ -121,10 +131,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
 <section id="settings" class="cover" hidden><h2>Settings</h2><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
+<div id="banner" hidden></div>
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0905","v":"0.5.1","notes":"A tidier upgrade screen on computers and tablets."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0907","v":"0.5.2","notes":"Smoother changes between the upgrade screen, setup and the run."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -977,11 +988,12 @@ const keep = () => { const s = app.sim, ult = t => D.towers[t.type].ult, ok = t 
 const setupSay = () => say(map().towers.length ? 'Tap a tower to move it, or press Begin.' : 'Tap a glowing square to place your tower.', 999);
 app.arrange = on => {
   app.arranging = on; tip(null); $('hud').classList.toggle('arr', on); $('hud').hidden = !on; if (!on) { cancel(); choose(null); return base(); }
-  app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere() }); R.reset(); for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = $('title').hidden = true; again(); app.mark();
+  app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere() }); R.reset(); for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = $('title').hidden = true; $('prep').lastChild.textContent = app.sim.map.name + (map().best ? `, best wave ${map().best}` : ''); again(); app.mark();
 };
 // after each change: with no tower at all, the free one is offered again
 const again = () => { if (!map().towers.length) pick(null, starter(), true); $('begin').hidden = !map().towers.length; $('upsB').hidden = !app.save.runs; if (map().towers.length) setupSay(); };
-$('begin').onclick = () => { cancel(); app.newRun(); }; $('upsB').onclick = () => app.arrange(false); $('menuB').onclick = () => app.toTitle();
+const banner = t => { const b = $('banner'); b.hidden = true; void b.offsetWidth; b.textContent = t; b.hidden = false; }; $('banner').onanimationend = () => { $('banner').hidden = true; };
+$('begin').onclick = () => { cancel(); app.newRun(); banner(`Wave ${app.sim.S.wave + 1}`); }; $('upsB').onclick = () => app.arrange(false); $('menuB').onclick = () => app.toTitle();
 
 // ---- tower buttons and the panel for a tapped tower
 let chosen = null; const cancel = () => { R.placing = null; hush(); hudT = 0; };
@@ -1053,6 +1065,7 @@ $('badge').onclick = () => { if (light === 'old') { app.persist(); return G.upda
 app.light('');
 
 // ---- everything else
+addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA)$/.test(e.target.nodeName) || !$('settings').hidden) return; const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (e.target.nodeName !== 'TEXTAREA') e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (e.key === 'Escape' || e.key === 'p') { if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
