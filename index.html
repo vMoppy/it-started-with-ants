@@ -99,7 +99,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="badge"><i></i><span></span></button>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0839","v":"0.3.4","notes":"Fixes from the first playtest: gentler first runs, more time between waves, tower setup before each run, a settings panel, and updates that bring you back to where you were."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0845","v":"0.3.5","notes":"Towers now stay between runs from wave 15."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -186,7 +186,7 @@ G.data = {
   unlocks: [
     { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
     { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
-    { id: 'stay', wave: 30, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
+    { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
     { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
     { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of your most run upgrades.' },
     { id: 'frost', wave: 100, goal: 'the Frost Tower', news: 'New: the Frost Tower! It slows everything near it.' },
@@ -546,6 +546,7 @@ const fill = (d, base) => { for (const k in base) { if (d[k] === undefined || (d
 function grants(d) {
   const b = d.maps.map1.best; for (const u of G.data.unlocks) if (!d.got[u.id] && (b >= u.wave || (u.orRuns && d.runs >= u.orRuns))) d.got[u.id] = 1;
   let t = 0; if (G.data.ultsReady) for (const id in d.maps) { t++; const m = d.maps[id]; for (let i = (m.rareTo || 0) + 1; i <= Math.floor((m.best || 0) / 10); i++) { const n = G.rules.rare(i, t); d.rare += n; d.rareEver += n; m.rareTo = i; } } // paid once per 10 new best waves, also for waves reached before this existed
+  if (d.got.stay && d.run) (d.run.got ??= d.run.bombOn ? { bomb: 1 } : {}).stay = 1; // a run already going keeps its towers too
   if (d.got.arrow) { for (const m in d.maps) for (const t of d.maps[m].towers) if (t.type === 'pebble') t.type = 'arrow'; if (d.run?.towers) { for (const t of d.run.towers) if (t.type === 'pebble') t.type = 'arrow'; (d.run.got ??= {}).arrow = 1; } } return d;
 }
 function upgrade(d) { if (!isObj(d) || !Number.isInteger(d.v) || d.v < 1) throw Error('not a save'); if (d.v > VERSION) throw Error('newer'); while (d.v < VERSION) { d = steps[d.v](d); d.v++; } return grants(fill(d, fresh())); } // things this version doesn't know stay in the save untouched
@@ -790,12 +791,12 @@ app.newRun = () => {
   if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart() }); enter();
   for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length) pick(null, starter(), true); for (const f of app.hooks) f('run'); app.persist();
 };
-app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { wave: S.wave, kills: S.kills, ...G.bank(app.save, S) }; app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
+app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...G.bank(app.save, S) }; app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
 function base() {
   const s = app.save; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
   $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
   $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${result.kills === 1 ? 'ant' : 'ants'} and earned ${G.num(result.coins)} coins.${result.gift ? ` Milestone gift: ${G.num(result.gift)} coins!` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
-  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : `Your best is wave ${map().best}.`; goal(); hint(''); shop(); for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } app.persist(); G.update?.safe?.();
+  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : `Your best is wave ${map().best}.`; goal(); hint(''); shop(); for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
 }
 function goal() { const b = map().best, u = D.unlocks.find(u => !app.save.got[u.id]), next = u ? [u.wave, `Next: ${u.goal} at wave `] : [Math.ceil((b + 1) / 10) * 10, 'Next goal: wave ']; const [w, t] = next; $('goal').firstElementChild.textContent = t + w; $('goal').querySelector('i').style.width = Math.min(100, b / w * 100) + '%'; }
 
