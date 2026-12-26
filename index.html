@@ -68,6 +68,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #badge{position:absolute;left:8px;bottom:2px;z-index:5;display:flex;align-items:center;gap:6px;padding:7px 8px;border:0;background:none;color:#8794c4;font-size:12px;font-weight:500;line-height:1}#badge i{width:8px;height:8px;border-radius:50%;background:#6d7590}
 #badge.ok i{background:#4fd98a}#badge.old{color:#ffc4cb}#badge.old i{background:#ff4f62;box-shadow:0 0 8px #ff4f62}
 #stage:has(#hud:not([hidden])) #badge{left:auto;bottom:auto;right:8px;top:52px}
+.stat:has(.pickform){flex-wrap:wrap}.pickform{display:flex;width:100%;gap:1px;border-top:1px solid #0b0d18}.pickform button{flex:1;height:44px;font-size:14px;font-weight:600;color:#aebcf0;background:#171d38}.pickform button.on{background:#79dcff;color:#0a1420}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -90,7 +91,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="badge"><i></i><span></span></button>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0818","v":"0.3.2","notes":"The shortcut at wave 100, the Frost Tower, the Storm Spire, auto-tap, Head start, moving towers between runs, and a gentler Bomb."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0822","v":"0.3.3","notes":"Tower forms: two ways to specialise your Arrow, Cannon, Frost and Storm towers."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -106,6 +107,7 @@ G.data = {
     attack: { name: 'Attack', intro: 'Attack upgrades last forever. Spend your coins here.' },
     defence: { name: 'Defence', intro: 'New: Defence. Keep the orb standing for longer.' },
     towers: { name: 'Towers', intro: 'New: Towers. Raise how many you can have at once.' },
+    forms: { name: 'Tower forms', intro: 'New: Tower forms. Pick one of two ways for each kind of tower to fight.' },
     economy: { name: 'Economy', intro: 'New: Economy. Earn more, so everything comes sooner.' },
     hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
   },
@@ -122,6 +124,10 @@ G.data = {
     'kind.cannon': { group: 'towers', name: 'Cannons', blurb: 'How many of your towers can be Cannons.', cost: 15, up: 2.5, max: 9, got: 'cannon' },
     'kind.frost': { group: 'towers', name: 'Frost Towers', blurb: 'How many of your towers can be Frost Towers.', cost: 15, up: 2.5, max: 9, got: 'frost' },
     'kind.storm': { group: 'towers', name: 'Storm Spires', blurb: 'How many of your towers can be Storm Spires.', cost: 15, up: 2.5, max: 9, got: 'storm' },
+    'form.arrow': { group: 'forms', name: 'Arrow form', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'arrow' },
+    'form.cannon': { group: 'forms', name: 'Cannon form', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'cannon' },
+    'form.frost': { group: 'forms', name: 'Frost form', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'frost' },
+    'form.storm': { group: 'forms', name: 'Storm form', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'storm' },
     tap: { group: 'hands', name: 'Tap power', blurb: 'Your taps hit harder and wider.', cost: 60, up: 6, max: 10, after: 6 },
     bombPower: { group: 'hands', name: 'Bomb power', blurb: 'Bombs hit harder and catch more enemies.', cost: 60, up: 6, max: 10, got: 'bomb' },
     bombWait: { group: 'hands', name: 'Bomb recharge', blurb: 'Your next Bomb is ready sooner.', cost: 60, up: 5, max: 10, got: 'bomb' },
@@ -143,7 +149,15 @@ G.data = {
     frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 10%. More Frosts slow them more.', cost: 60, dmg: 1.5, rate: 0.8, range: 3, hits: 4, splash: 0.9, slow: 0.1, color: '#a9c8ff', speed: 10 },
     storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 5, rate: 0.8, range: 4, hits: 7, jump: 1.6, color: '#d59bff' },
   },
-  slowMost: 0.45,
+  // Two forms per tower, sharing one level. Players pick one between runs and can swap freely.
+  forms: {
+    arrow: [{ id: 'hunter', name: 'Hunter', blurb: 'Aims at special ants first and hits them harder.' }, { id: 'volley', name: 'Volley', blurb: 'Shoots several ants at once, each for 70% damage.' }],
+    cannon: [{ id: 'packed', name: 'Packed Shot', blurb: 'Hits harder when it catches 5 ants at once.' }, { id: 'crater', name: 'Crater', blurb: 'Breaks the path for 3 seconds. Ants crossing it are slowed.' }],
+    frost: [{ id: 'brittle', name: 'Brittle', blurb: 'Slowed ants take more damage from everything.' }, { id: 'freeze', name: 'Deep Freeze', blurb: 'A chance to freeze an ant solid for a second.' }],
+    storm: [{ id: 'chain', name: 'Long Chain', blurb: 'Lightning jumps further, and later to more ants.' }, { id: 'clap', name: 'Thunderclap', blurb: 'Every 10th strike hits everything within 2 tiles.' }],
+  },
+  form: { needs: 3, volleyDmg: 0.7, packedAt: 5, craterTime: 3, freezeTime: 1, freezeWait: 5, clapEvery: 10, clapRadius: 2 },
+  slowMost: 0.45, slowAll: 0.6,
   autoTap: 1 / 3,
   sellBack: 0.75, openBack: 0.5, moveWait: 4,   // a moved tower needs a few seconds before it shoots again
   // Reached by best wave on map 1. orRuns: or after this many runs.
@@ -203,6 +217,10 @@ G.rules = {
   coins: (w, m) => Math.pow(1 + w / 70, 1.1) * (m.pay || 1),
   statCost: (k, l) => { const s = D.stats[k], c = s.cost * Math.pow(s.up, l); return c < 1e6 ? Math.round(c) : c; },
   count: l => 1 + l,
+  // what a form does at level l
+  form: {
+    hunter: l => 1 + 0.25 * l, volley: l => 2 + Math.floor((l - 1) / 3), packed: l => 1 + 0.03 * l, crater: l => 0.03 * l, brittle: l => 1 + 0.015 * l, freeze: l => 0.01 * l, chain: l => 1 + 0.04 * l, chainHits: l => Math.floor(l / 5), clap: l => 0.1 * l,
+  },
   headStart: got => { let h = 0; for (const u of D.unlocks) if (u.head && got[u.id]) h = Math.max(h, u.head); return h; },
   // what each permanent upgrade does at level l
   stat: {
@@ -289,10 +307,11 @@ G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
     this.S = o.state || { v: 1, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { dmg: 0, hp: 0, ...(o.up || {}) }, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
-      perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, bombCd: 0, bombs: [], bombUses: 0, bombKills: 0 };
+      perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, forms: { ...(o.forms || {}) }, craters: [], bombCd: 0, bombs: [], bombUses: 0, bombKills: 0 };
     if (!o.state) this.S.hp = this.maxHp;
     const Z = this.S; Z.got ??= Z.bombOn ? { bomb: 1 } : {}; for (const t of Z.towers) { t.paid ??= 0; t.free ??= true; } // runs paused in an older version
     this.map = D.maps[this.S.map]; this.F = G.field(this.S.map, this.S.open);
+    Z.craters ??= []; Z.forms ??= {}; this.fm = {}; for (const k in D.forms) { const l = this.lv('form.' + k); if (l) this.fm[Z.forms[k] || D.forms[k][0].id] = l; } // form in use -> its level
     this.mods = { dmg: 1, taken: 1 }; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
     this.HW = (this.F.C + G.PAD) * 2 + 2; this.HH = this.F.R * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
   }
@@ -329,7 +348,7 @@ G.Sim = class {
     for (const [far, e] of near) { if (n++ < U.stat.bombHits(this.lv('bombPower'))) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius) / D.enemies[e.type].mass; e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
     const kills = S.kills - before; S.bombKills += kills; this.ev.push({ k: 'boom', x: b.x, y: b.y, kills, hit: Math.min(n, near.length) });
   }
-  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; e.flash = 0.1; if (e.hp <= 0) { const S = this.S, T = D.enemies[e.type], pay = U.cash(e.w) * T.pay * this.stat('cash'), coins = U.coins(e.w, this.map) * T.pay * this.stat('coin'); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by }); } }
+  hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; e.flash = 0.1; if (e.hp <= 0) { const S = this.S, T = D.enemies[e.type], pay = U.cash(e.w) * T.pay * this.stat('cash'), coins = U.coins(e.w, this.map) * T.pay * this.stat('coin'); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by }); } }
   sweep() { const E = this.S.enemies; let n = 0; for (const e of E) if (e.hp > 0) E[n++] = e; E.length = n; }
   spawn(w, x, y, type = 'basic') {
     const S = this.S, T = D.enemies[type], hp = U.enemyHp(w, this.map) * T.hp;
@@ -374,7 +393,7 @@ G.Sim = class {
         attackers++; if (e.cd < 0) e.cd = 0.7;
         if ((e.cd -= DT) <= 0) { e.cd += D.orb.hitEvery; S.hp -= U.enemyDmg(e.w, this.map) * T.dmg * this.mods.taken * this.stat('armour'); this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops }); }
       }
-      const slow = e.slT > S.t ? 1 - e.sl : 1, eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * slow * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
+      const slow = e.frz > S.t ? 0.001 : e.slT > S.t ? 1 - e.sl : 1, eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * slow * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
       const sp = (at ? (T.stops ? 0 : 0.35) : 1) * e.spd * slow * eager, m = DT * 7;
       e.vx += (gx * sp - e.vx) * m; e.vy += (gy * sp - e.vy) * m;
       e.x += e.vx * DT; e.y += e.vy * DT;
@@ -384,13 +403,13 @@ G.Sim = class {
       head.fill(-1); const lk = this.link;
       for (let i = 0; i < n; i++) { const e = E[i]; let c = ((e.x + G.PAD) * 2) | 0, r = (e.y * 2) | 0; c = c < 0 ? 0 : c > W - 2 ? W - 2 : c; r = r < 0 ? 0 : r > this.HH - 2 ? this.HH - 2 : r; e.c = c; e.r = r; const k = r * W + c; lk[i] = head[k]; head[k] = i; }
       for (let i = 0; i < n; i++) {
-        const a = E[i], ra = D.enemies[a.type].r, ma = D.enemies[a.type].mass;
+        const a = E[i], ra = D.enemies[a.type].r, ma = D.enemies[a.type].mass * (a.frz > S.t ? 8 : 1);
         for (let q = 0; q < 5; q++) { // this cell and half its neighbours, so each pair is met once
           const c = a.c + (q === 0 ? 0 : q === 1 ? 1 : q - 3), r = a.r + (q < 2 ? 0 : 1); if (c < 0) continue;
           for (let j = q === 0 ? lk[i] : head[r * W + c]; j >= 0; j = lk[j]) {
             const b = E[j], R = ra + D.enemies[b.type].r; let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy; if (d2 >= R * R) continue;
             if (d2 < 1e-8) { dx = 0.01; dy = (a.id & 1) ? 0.01 : -0.01; d2 = 2e-4; }
-            const d = Math.sqrt(d2), mb = D.enemies[b.type].mass, p = (R - d) / d * 0.76 / (ma + mb); dx *= p; dy *= p; a.x -= dx * mb; a.y -= dy * mb; b.x += dx * ma; b.y += dy * ma;
+            const d = Math.sqrt(d2), mb = D.enemies[b.type].mass * (b.frz > S.t ? 8 : 1), p = (R - d) / d * 0.76 / (ma + mb); dx *= p; dy *= p; a.x -= dx * mb; a.y -= dy * mb; b.x += dx * ma; b.y += dy * ma;
           }
         }
       }
@@ -409,17 +428,28 @@ G.Sim = class {
   }
   shields() { const S = this.S, T = D.enemies.shielder, m = T.aura * T.aura; for (const s of S.enemies) if (s.type === 'shielder') for (const e of S.enemies) if (e !== s && (e.x - s.x) ** 2 + (e.y - s.y) ** 2 < m) e.sh = S.t + 0.22; }
   // Frost Towers slow everything in reach, and several add up
-  chill() { const S = this.S, T = D.towers.frost, F = S.towers.filter(t => t.type === 'frost' && t.cd <= 1 / T.rate + 0.1); if (!F.length) return; for (const e of S.enemies) { let n = 0; for (const t of F) if ((e.x - t.c - .5) ** 2 + (e.y - t.r - .5) ** 2 < T.range * T.range) n++; if (n) { e.sl = Math.min(D.slowMost, n * T.slow); e.slT = S.t + 0.22; } } }
+  chill() { const S = this.S, T = D.towers.frost, F = S.towers.filter(t => t.type === 'frost' && t.cd <= 1 / T.rate + 0.1); const C = S.craters, cs = this.fm.crater ? U.form.crater(this.fm.crater) : 0, R = D.towers.cannon.splash ** 2; if (!F.length && !C.length) return; for (const e of S.enemies) { let n = 0; for (const t of F) if ((e.x - t.c - .5) ** 2 + (e.y - t.r - .5) ** 2 < T.range * T.range) n++; const pit = cs && C.some(c => (e.x - c.x) ** 2 + (e.y - c.y) ** 2 < R) ? cs : 0; if (n || pit) { e.sl = Math.min(D.slowAll, Math.min(D.slowMost, n * T.slow) + pit); e.slT = S.t + 0.22; } } }
   // lightning: from the tower to the nearest ant, then on to whoever is closest
-  arc(t, x, y, e, T) { const pts = [[x, y]], hit = new Set(), d = T.dmg * this.dmg; while (e && hit.size < T.hits) { hit.add(e); pts.push([e.x, e.y]); let b = null, m = T.jump * T.jump; for (const o of this.S.enemies) { if (o.hp <= 0 || hit.has(o)) continue; const q = (o.x - e.x) ** 2 + (o.y - e.y) ** 2; if (q < m) { m = q; b = o; } } e = b; } for (const o of hit) this.hurt(o, d, t.type); this.ev.push({ k: 'arc', pts }); }
+  arc(t, x, y, e, T) { const L = this.fm.chain, hits = T.hits + (L ? U.form.chainHits(L) : 0), jump = T.jump * (L ? U.form.chain(L) : 1), first = e; const pts = [[x, y]], hit = new Set(), d = T.dmg * this.dmg; while (e && hit.size < hits) { hit.add(e); pts.push([e.x, e.y]); let b = null, m = jump * jump; for (const o of this.S.enemies) { if (o.hp <= 0 || hit.has(o)) continue; const q = (o.x - e.x) ** 2 + (o.y - e.y) ** 2; if (q < m) { m = q; b = o; } } e = b; } for (const o of hit) this.hurt(o, d, t.type); this.ev.push({ k: 'arc', pts });
+    if (this.fm.clap && (t.n = (t.n || 0) + 1) % D.form.clapEvery === 0) { const R = D.form.clapRadius; for (const o of this.S.enemies) if (o.hp > 0 && (o.x - first.x) ** 2 + (o.y - first.y) ** 2 < R * R) this.hurt(o, d * U.form.clap(this.fm.clap), t.type); this.ev.push({ k: 'clap', x: first.x, y: first.y }); } }
+  // arrows: a Hunter looks for special ants first, a Volley picks several
+  arrows(t, x, y, T) {
+    const L = this.fm, d = T.dmg * this.dmg, near = []; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0) continue; const q = (e.x - x) ** 2 + (e.y - y) ** 2; if (q < T.range * T.range) near.push([q - (L.hunter && e.type !== 'basic' ? 1e6 : 0), e]); } if (!near.length) return null;
+    near.sort((a, b) => a[0] - b[0]); const E = near.slice(0, L.volley ? U.form.volley(L.volley) : 1).map(n => n[1]); t.a = Math.atan2(E[0].y - y, E[0].x - x);
+    for (const e of E) this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, d * (L.volley ? D.form.volleyDmg : L.hunter && e.type !== 'basic' ? U.form.hunter(L.hunter) : 1), T.speed); return E[0];
+  }
   nearest(x, y, range) { let b = null, m = range * range; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
   shoot(kind, x, y, e, d, v) { e.inc += d; this.S.shots.push({ kind, x, y, px: x, py: y, to: e.id, tx: e.x, ty: e.y, d, v }); this.ev.push({ k: 'fire', kind, x, y }); }
   guns() {
     const S = this.S, F = this.F, O = D.orb, fast = this.stat('speed');
     S.orbCd -= DT; if (S.orbCd <= 0) { const e = this.nearest(F.ox, F.oy, O.range); if (e) { S.orbCd = Math.max(0, S.orbCd + 1 / O.rate / fast); const a = Math.atan2(e.y - F.oy, e.x - F.ox); this.shoot('orb', F.ox + Math.cos(a) * O.size * .8, F.oy + Math.sin(a) * O.size * .8, e, O.dmg * this.dmg, 13); } else S.orbCd = 0; }
-    for (const t of S.towers) { const T = D.towers[t.type]; t.cd -= DT; if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, e = this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); }
+    for (const t of S.towers) { const T = D.towers[t.type]; t.cd -= DT; if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); }
   }
-  splash(s, T) { const near = []; for (const e of this.S.enemies) { const d = (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2; if (e.hp > 0 && d < T.splash ** 2) near.push([d, e]); } near.sort((a, b) => a[0] - b[0]); for (const [, e] of near.slice(0, T.hits)) this.hurt(e, s.d, s.kind); }
+  splash(s, T) { const near = []; for (const e of this.S.enemies) { const d = (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2; if (e.hp > 0 && d < T.splash ** 2) near.push([d, e]); } near.sort((a, b) => a[0] - b[0]); const S = this.S, m = this.fm, N = D.form; let d = s.d;
+    if (s.kind === 'cannon' && m.packed && near.length >= N.packedAt) d *= U.form.packed(m.packed);
+    if (s.kind === 'cannon' && m.crater) { const old = S.craters.find(c => (c.x - s.tx) ** 2 + (c.y - s.ty) ** 2 < 0.1); if (old) old.t = N.craterTime; else S.craters.push({ x: s.tx, y: s.ty, t: N.craterTime }); }
+    for (const [, e] of near.slice(0, T.hits)) { this.hurt(e, d, s.kind); if (s.kind === 'frost' && m.freeze && e.hp > 0 && !(e.frW > S.t) && this.rnd() < U.form.freeze(m.freeze)) { e.frz = S.t + N.freezeTime * (e.type === 'tank' ? 0.5 : 1); e.frW = S.t + N.freezeWait; } }
+  }
   fly() {
     const Q = this.S.shots; let n = 0;
     for (const s of Q) { const e = this.byId.get(s.to); if (e) { s.tx = e.x; s.ty = e.y; } s.px = s.x; s.py = s.y; const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy), v = s.v * DT;
@@ -430,6 +460,7 @@ G.Sim = class {
     const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT;
     const grow = this.stat('regen') * U.upGain('hp', S.up.hp); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
     if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
+    if (S.craters.length) { for (const c of S.craters) c.t -= DT; S.craters = S.craters.filter(c => c.t > 0); }
     if ((S.next -= DT) <= 0) { S.next += D.waves.every; this.waveStart(); }
     this.spawns(); this.walk(); if (Math.round(S.t * 30) % 6 === 0) { if (S.wave >= D.enemies.shielder.from) this.shields(); this.chill(); } this.guns(); this.fly(); this.sweep();
     if (S.hp <= 0) { S.hp = 0; S.over = true; this.ev.push({ k: 'over' }); }
@@ -442,7 +473,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 1, RUN = 1;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = {};
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -556,6 +587,7 @@ G.Renderer = class {
     for (const e of ev) {
       if (e.k === 'orbhit' && e.far) { this.zaps.push({ x: e.x, y: e.y, tx: this.sim.F.ox, ty: this.sim.F.oy, t: 0, ray: 1 }); }
       if (e.k === 'arc') { for (let i = 1; i < e.pts.length; i++) this.zaps.push({ x: e.pts[i - 1][0], y: e.pts[i - 1][1], tx: e.pts[i][0], ty: e.pts[i][1], t: 0, bolt: 1 }); this.burst(...e.pts[1], '#ecd2ff', 5, 2.5, .06); }
+      if (e.k === 'clap') { this.ring(e.x, e.y, D.form.clapRadius, '226,184,255', .4, .3); this.burst(e.x, e.y, '#f0dcff', 14, 6, .1); }
       if (e.k === 'open') { const o = this.sim.map.shortcut.outline; this.shake = 2; for (let i = 0; i < 26; i++) { const u = i / 26, x = o[0][0] + .3 + u * 5.4, y = o[0][1] + 1 + u * 5.2 + (i % 3 - 1) * .8; this.burst(x, y, ['#8a96c8', '#5a6596', '#ff9fc3'][i % 3], 7, 3.5, .16); } this.ring(13, 5.5, 5, '255,150,190', .7, .25); }
       if (e.k === 'sold') this.burst(e.x, e.y, '#b9c4e6', 14, 3, .08);
       if (e.k === 'die' && e.by === 'bomb' && boom && thrown++ < 45) { const a = Math.atan2(e.y - boom.y, e.x - boom.x) + (Math.random() - .5) * .5, v = 4 + Math.random() * 6; this.flyers.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: e.a, spin: (Math.random() - .5) * 22, t: 0, life: .5 + Math.random() * .35, type: e.type, tint: thrown % 3 }); }
@@ -584,6 +616,7 @@ G.Renderer = class {
     // where a turret may go
     if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, D.towers[this.placing.type].range, 0, TAU); g.stroke(); } }
     if (S.wave >= D.enemies.shielder.from) { g.fillStyle = 'rgba(102,228,238,.09)'; g.strokeStyle = 'rgba(102,228,238,.45)'; g.lineWidth = .04; for (const e of S.enemies) if (e.type === 'shielder') { base(); g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies.shielder.aura, 0, TAU); g.fill(); g.stroke(); } }
+    base(); for (const c of S.craters) { g.globalAlpha = Math.min(1, c.t); g.fillStyle = '#1b2036'; g.beginPath(); g.ellipse(c.x, c.y, .85, .7, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,208,90,.5)'; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < 7; i++) { const a = i * .9 + c.x; g.moveTo(c.x + Math.cos(a) * .3, c.y + Math.sin(a) * .25); g.lineTo(c.x + Math.cos(a + .2) * .8, c.y + Math.sin(a + .2) * .68); } g.stroke(); } g.globalAlpha = 1;
     // cold ground, and frost under slowed ants
     base(); for (const t of S.towers) if (t.type === 'frost') { g.fillStyle = 'rgba(150,195,255,.07)'; g.strokeStyle = `rgba(170,205,255,${.16 + .08 * Math.sin(time * 2 + t.c)})`; g.lineWidth = .05; g.beginPath(); g.arc(t.c + .5, t.r + .5, D.towers.frost.range, 0, TAU); g.fill(); g.stroke(); }
     g.fillStyle = 'rgba(175,212,255,.34)'; for (const e of S.enemies) if (e.slT > S.t) g.fillRect(e.px + (e.x - e.px) * al - .14, e.py + (e.y - e.py) * al - .14, .28, .28);
@@ -593,7 +626,8 @@ G.Renderer = class {
       g.setTransform(c, s, -s, c, bx + x * k, by + y * k); g.drawImage(A.c, f * A.s, e.flash > 0 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s);
     }
     let fn = 0; for (const f of this.flyers) { if ((f.t += dt) > f.life) continue; this.flyers[fn++] = f; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.a += f.spin * dt; const A = this.ants[f.type][f.tint % this.ants[f.type].length], q = f.t / f.life, z = 1 + Math.sin(q * Math.PI) * .7, c = Math.cos(f.a) * z, s = Math.sin(f.a) * z; g.globalAlpha = 1 - q * q; g.setTransform(c, s, -s, c, bx + f.x * k, by + f.y * k); g.drawImage(A.c, 0, q < .2 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s); } this.flyers.length = fn; g.globalAlpha = 1;
-    base(); for (const e of S.enemies) if (e.type === 'tank' && e.hp < e.mhp) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x - .3, y - .45, .6, .09); g.fillStyle = '#ff8d8b'; g.fillRect(x - .3, y - .45, .6 * Math.max(0, e.hp / e.mhp), .09); }
+    base(); if (sim.fm.freeze) for (const e of S.enemies) if (e.frz > S.t) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, r = D.enemies[e.type].r * 1.7; g.fillStyle = 'rgba(190,225,255,.6)'; g.strokeStyle = '#f0f8ff'; g.lineWidth = .04; g.beginPath(); g.roundRect(x - r, y - r, r * 2, r * 2, .08); g.fill(); g.stroke(); }
+    for (const e of S.enemies) if (e.type === 'tank' && e.hp < e.mhp) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x - .3, y - .45, .6, .09); g.fillStyle = '#ff8d8b'; g.fillRect(x - .3, y - .45, .6 * Math.max(0, e.hp / e.mhp), .09); }
     for (const d of this.drops) { d.t += dt; const q = Math.min(1, d.t / D.bomb.fuse); g.strokeStyle = 'rgba(255,190,110,.8)'; g.lineWidth = .06; g.beginPath(); g.arc(d.x, d.y, D.bomb.radius * (1 - q * .85), 0, TAU); g.stroke(); g.fillStyle = '#ffe2ae'; g.beginPath(); g.arc(d.x, d.y - (1 - q) * 2.2, .24, 0, TAU); g.fill(); }
     if (this.aim) { const [x, y] = this.aim; g.fillStyle = 'rgba(255,170,90,.16)'; g.strokeStyle = 'rgba(255,195,120,.9)'; g.lineWidth = .07; g.beginPath(); g.arc(x, y, D.bomb.radius, 0, TAU); g.fill(); g.stroke(); }
     for (const t of S.towers) this.tower(g, t);
@@ -626,7 +660,7 @@ G.Renderer = class {
     const x = t.c + .5, y = t.r + .5; const sel = this.placing?.moving === t || this.picked === t, C = D.towers[t.type].color, T = D.towers[t.type], power = this.power || 0;
     g.fillStyle = '#141829'; g.strokeStyle = sel ? '#fff' : D.towers[t.type].color; g.lineWidth = .06; g.beginPath(); g.roundRect(t.c + .1, t.r + .1, .8, .8, .16); g.fill(); g.stroke();
     if (t.cd > 1 / T.rate + .1) g.globalAlpha = .5; if (power > .15) { g.strokeStyle = C; g.globalAlpha *= .35 + power * .4; g.lineWidth = .05 + power * .07; g.beginPath(); g.roundRect(t.c + .01, t.r + .01, .98, .98, .22); g.stroke(); g.globalAlpha = 1; }
-    const back = Math.min(.12, Math.max(0, t.cd - 1 / T.rate + .15) * .8); g.save(); g.translate(x, y); g.rotate(t.a); g.fillStyle = D.towers[t.type].color; G.towerArt[t.type](g, back); g.restore();
+    const back = Math.min(.12, Math.max(0, t.cd - 1 / T.rate + .15) * .8); g.save(); g.translate(x, y); g.rotate(t.a); g.fillStyle = D.towers[t.type].color; G.towerArt[t.type](g, back); g.restore(); const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]); if (fi >= 0) { g.fillStyle = '#fff'; for (let i = 0; i <= fi; i++) { g.beginPath(); g.arc(t.c + .23 + i * .16, t.r + .23, .055, 0, TAU); g.fill(); } } // one dot or two: which form it has
     if (sel) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.beginPath(); g.arc(x, y, D.towers[t.type].range, 0, TAU); g.stroke(); }
   }
 };
@@ -663,7 +697,7 @@ const enter = () => { app.demo = false; app.playing = true; app.paused = false; 
 function resumeRun(state) { app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length && !app.sim.S.wave) pick(null, starter(), true); for (const f of app.hooks) f('run'); }
 const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.runUpgrades) o[k] = Math.floor((map().topUp[k] || 0) * h + 1e-9); return o; };
 app.newRun = () => {
-  if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, up: headStart() }); enter();
+  if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, up: headStart() }); enter();
   for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length) pick(null, starter(), true); for (const f of app.hooks) f('run'); app.persist();
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { wave: S.wave, kills: S.kills, ...G.bank(app.save, S) }; app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
@@ -678,16 +712,18 @@ function goal() { const b = map().best, u = D.unlocks.find(u => !app.save.got[u.
 // ---- permanent upgrades
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
 const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => 2 * l + '%', ' less damage'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
-const effect = (k, l, max) => { const [f, end = ''] = show[k], n = max ? l : l + 1; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
-const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || (app.save.runs >= (t.after || 0) && (!t.got || app.save.got[t.got])); };
+const pct = v => Math.round(v * 1000) / 10 + '%', formText = { hunter: l => x(U.form.hunter(l)) + ' to special ants', volley: l => U.form.volley(l) + ' ants at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage', freeze: l => pct(U.form.freeze(l)) + ' a hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' ants', clap: l => pct(U.form.clap(l)) + ' of its damage' };
+const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
+const effect = (k, l, max) => { const fk = D.stats[k].form; if (fk) { const f = formOf(fk).id; return l ? `Level ${l}: ${formText[f](l)}` : 'Opens both forms'; } const [f, end = ''] = show[k], n = max ? l : l + 1; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
+const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || ((!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) && app.save.runs >= (t.after || 0) && (!t.got || app.save.got[t.got])); };
 const hint = t => { $('hint').textContent = t; };
 function shop() {
   const s = app.save, box = $('shop'); box.textContent = '';
   for (const g in D.groups) { const list = Object.keys(D.stats).filter(k => D.stats[k].group === g && open(k)); if (!list.length) continue; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = D.groups[g].name; box.append(h, sec); once('group.' + g, () => { hint(D.groups[g].intro); h.style.color = '#ffd35c'; setTimeout(() => h.scrollIntoView({ block: 'nearest' }), 50); });
-    for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; c.querySelector('span').textContent = D.stats[k].name; c.querySelector('.nm').onclick = () => hint(D.stats[k].blurb); hold(c.querySelector('.buy'), () => buy(k, c)); sec.append(c); } }
+    for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; c.querySelector('span').textContent = D.stats[k].name; c.querySelector('.nm').onclick = () => hint(D.stats[k].blurb); hold(c.querySelector('.buy'), () => buy(k, c)); sec.append(c); const fk = D.stats[k].form; if (fk) { const p = document.createElement('div'); p.className = 'pickform'; for (const f of D.forms[fk]) { const b = document.createElement('button'); b.textContent = f.name; b.dataset.form = f.id; b.onclick = () => { if (!s.stats[k]) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`); s.forms[fk] = f.id; hint(`${f.name}: ${f.blurb}`); price(); app.persist(); }; p.append(b); } c.append(p); } } }
   price(); app.persist();
 }
-function price() { const s = app.save; $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); for (const c of $('shop').querySelectorAll('.stat')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), cost = U.statCost(k, l), b = c.querySelector('.buy'); c.querySelector('small').textContent = effect(k, l, max); b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
+function price() { const s = app.save; $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); for (const c of $('shop').querySelectorAll('.stat')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), cost = U.statCost(k, l), b = c.querySelector('.buy'); c.querySelector('small').textContent = effect(k, l, max); for (const q of c.querySelectorAll('[data-form]')) q.classList.toggle('on', l > 0 && formOf(D.stats[k].form).id === q.dataset.form); b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
 function buy(k, c) { const s = app.save, l = s.stats[k] || 0, cost = U.statCost(k, l); if (l >= (D.stats[k].max || 1e9)) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + 1; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
 function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
@@ -701,12 +737,12 @@ function pick(moving, type, free) { const spots = [], F = app.sim.F; for (let r 
 const keep = () => { const s = app.sim, ok = t => t.free || s.S.got.stay, all = s.S.towers.filter(ok); for (const t of (s.S.gone || []).filter(ok)) if (all.length < s.slots && all.filter(a => a.type === t.type).length < s.limit(t.type)) all.push(t); map().towers = all.map(t => ({ type: t.type, c: t.c, r: t.r })); };
 
 // ---- moving towers between runs
-app.arrange = on => { app.arranging = on; $('hud').classList.toggle('arr', on); $('hud').hidden = !on; if (!on) { cancel(); choose(null); return base(); } app.demo = false; app.sim = R.sim = new G.Sim({ perm: app.save.stats, got: app.save.got }); R.reset(); for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = true; say('Tap a tower to move or remove it.', 999); };
+app.arrange = on => { app.arranging = on; $('hud').classList.toggle('arr', on); $('hud').hidden = !on; if (!on) { cancel(); choose(null); return base(); } app.demo = false; app.sim = R.sim = new G.Sim({ perm: app.save.stats, got: app.save.got, forms: app.save.forms }); R.reset(); for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = true; say('Tap a tower to move or remove it.', 999); };
 $('arrange').onclick = () => { if (performance.now() - overAt > 1100) app.arrange(true); }; $('arrDone').onclick = () => app.arrange(false);
 
 // ---- tower buttons and the panel for a tapped tower
 let chosen = null; const cancel = () => { R.placing = null; hush(); hudT = 0; };
-const choose = t => { chosen = R.picked = t; $('tower').hidden = !t; if (!t) return; hush(); const T = D.towers[t.type], v = app.sim.sellFor(t); $('tower').querySelector('b').textContent = T.name; $('tower').querySelector('span').textContent = T.blurb; $('tSell').hidden = t.type === 'pebble'; $('tSell').textContent = v ? 'Sell +' + G.num(v) : 'Remove'; };
+const choose = t => { chosen = R.picked = t; $('tower').hidden = !t; if (!t) return; hush(); const T = D.towers[t.type], v = app.sim.sellFor(t); $('tower').querySelector('b').textContent = T.name; const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]); $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb; $('tSell').hidden = t.type === 'pebble'; $('tSell').textContent = v ? 'Sell +' + G.num(v) : 'Remove'; };
 $('tMove').onclick = () => { if (chosen) pick(chosen, chosen.type); }; $('tSell').onclick = () => { if (chosen) app.sim.sell(chosen); choose(null); keep(); if (app.arranging) say('Removed. Tap a tower to move or remove it.', 999); app.persist(); hudT = 0; };
 for (const k in D.towers) if (D.towers[k].cost) { const b = document.createElement('button'), c = document.createElement('canvas'), g = c.getContext('2d'); b.className = 'panel'; b.dataset.tower = k; b.hidden = true; b.innerHTML = '<div><b></b><span></span> <i></i></div>'; b.querySelector('b').textContent = D.towers[k].short; c.width = c.height = 60; g.translate(30, 30); g.scale(66, 66); g.rotate(-.6); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0); b.prepend(c); $('tows').append(b);
   b.onclick = () => { const s = app.sim, P = R.placing; if (P?.free) return; if (P?.type === k && !P.moving) return cancel(); const w = s.why(k), T = D.towers[k]; choose(null); if (w === 'cash') return say(`${T.name}: ${T.blurb} You need ${G.num(Math.ceil(T.cost - s.S.cash))} more cash.`, 4); if (w === 'slots') return say(`You can have ${s.slots} ${s.slots === 1 ? 'tower' : 'towers'} for now. Raise Total towers between runs.`, 5); if (w === 'kind') return say(`You can have ${s.limit(k)} ${T.short} for now. Raise that between runs.`, 5); pick(null, k); }; }
