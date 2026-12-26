@@ -265,6 +265,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .preset input{height:36px;border-radius:8px;border:1.5px solid #46548f;background:#0f1530;color:#fff;font:700 16px/1 inherit;font-family:inherit;padding:0 10px;user-select:text;-webkit-user-select:text;width:100%}.preset input:disabled{border-color:transparent;background:none;padding:0;opacity:1}
 .part{display:flex;flex-wrap:wrap;gap:4px 12px}.part span{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}.part canvas{position:static;width:26px;height:26px}
 @container (min-width:960px) and (min-height:560px){#presetB{--top:64px;font-size:18px;right:80px}}
+
+#maps{flex-wrap:wrap}#maps #backB{flex:1 0 100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-color:#3b4780}#backB small{color:#ffd35c;white-space:nowrap}#overText[hidden]{display:none}.bmap .stop{background:#2c3a78;color:#e4eaff}
+#backs .list{margin-top:10px;overflow-y:auto}.bmaps,.bbuy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:10px}.bmap{display:flex;gap:12px;background:#1b2140;border-radius:14px;padding:10px;border:2px solid transparent;align-items:flex-start}.bmap.on{border-color:var(--c)}.bmap canvas{position:static;width:42%;max-width:230px;height:auto;border-radius:8px;flex:none}.bmap>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.bmap b,.boffer b{font-size:16px;color:#fff}.bmap strong{font-size:19px;color:#ffd35c}#backs .list p{font-size:14px;font-weight:500;line-height:1.3;color:#aebcf0}#backs .list p.warn{color:#ffd35c}.bmap .mid{margin-top:4px;padding:0 10px;font-size:15px;align-self:stretch}.bmap .mid:disabled{opacity:.45}.boffer{display:flex;align-items:center;gap:12px;background:#1b2140;border-radius:14px;padding:10px 12px}.boffer>div{flex:1}.boffer .mid{background:#ffa94d;color:#2b1500;min-width:92px}.boffer .mid.no{background:#2a3157;color:#8b99cf}.bbuy>p,.bbuy>.tick{align-self:center}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -290,9 +293,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="backs" class="cover sheet" hidden><header><h2>Background maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="welcome" class="cover" hidden><h2>Welcome back</h2><p></p><b></b><div class="pins"></div><p class="next"></p><button class="go">Collect</button></section>
-<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="tick" id="autoK" role="checkbox">Save my cash</button><button class="mid" id="autoU">Open upgrades</button></div><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
+<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="tick" id="autoK" role="checkbox">Save my cash</button><button class="mid" id="autoU">Open upgrades</button></div><button class="tick" id="autoV" role="checkbox" hidden>Visit background maps once a day</button><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
 <div id="speedP" class="panel" hidden><header><b>Game speed</b></header><div class="ticks" role="radiogroup" aria-label="Game speed"></div><p></p><button id="paceBuy" class="mid"><b></b><span></span></button><button class="tick" id="paceSave" role="checkbox">Save my cash: Auto buys nothing</button></div>
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="banner" hidden></div>
@@ -300,7 +304,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1251","v":"0.6.10","notes":"New forms for the Fire, Ant and Squirrel Towers. Hunter, Packed Shot and Crater are stronger."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1258","v":"0.6.11","notes":"Background maps: older maps earn coins while you play another one. Away coins now count your game speed. New Midas numbers."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -383,7 +387,7 @@ G.data = {
     ballista: { name: 'Gravity Ballista', short: 'Ballista', blurb: 'Its bolt pulls enemies into a clump, then rolls back up the path and drags them along.', color: '#8f7bff', range: 7,
       stats: [{ id: 'wait', name: 'Cooldown', from: 6, to: 3, unit: ' seconds' }, { id: 'pull', name: 'Pull size', from: 2.5, to: 5, unit: ' tiles' }, { id: 'roll', name: 'Roll distance', from: 4, to: 12, unit: ' tiles' }, { id: 'dmg', name: 'Damage', from: 22, to: 150, unit: '' }] },
     midas: { name: 'Midas', short: 'Midas', blurb: 'Turns a stretch of path to gold. Enemies that walk on it pay more, but are 25% tougher.', color: '#ffcf3f',
-      stats: [{ id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' }, { id: 'bonus', name: 'Bonus', from: 100, to: 140, unit: '%' }, { id: 'len', name: 'Path length', from: 5, to: 9, unit: ' tiles' }, { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' }] },
+      stats: [{ id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' }, { id: 'bonus', name: 'Bonus', from: 75, to: 105, unit: '%' }, { id: 'len', name: 'Path length', from: 6, to: 9, unit: ' tiles' }, { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' }] },
     turncoat: { name: 'Turncoat', short: 'Turncoat', blurb: 'Enemies you beat raise a giant traitor, who walks back up the path and fights for you.', color: '#5ff0b0',
       stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
   },
@@ -407,6 +411,8 @@ G.data = {
   openBack: 0.5, moveWait: 4, moveFee: 0.25, movePebble: 3, moveGrow: 2, /* each move of the same tower in a run costs this many times its last one */   // a moved tower needs a few seconds before it shoots again
   // Game speeds: bought with cash in a run, in this order, and kept for good. Saves remember how many are owned, so only add at the end. show: the unlock that brings the button out
   speeds: { show: 'again.map1', list: [{ x: 1.5, cost: 1e5 }, { x: 2, cost: 1e6 }, { x: 3, cost: 1e7 }, { x: 4, cost: 5e7 }, { x: 5, cost: 25e7 }] },
+  // Background maps: older maps earn a share of their own recent pay while you play another one. Place n needs n + 1 open maps. grown: damage this many times as strong as in the run that set the pay
+  back: { show: 'map2', places: [1e8, 5e11, 2e13], share: { cost: 1e8, up: 2.4, max: 15 }, every: 86400, grown: 2 },
   // Tiers that are decided but not in the game yet, for the Milestones screen. Take one out when its map arrives.
   again: { wait: 3 },   // automatic runs: seconds between the orb falling and the next run
   soon: [{ name: 'The tiny gnomes', on: 'map2', wave: 250 }, { name: 'The goblins', after: 'Opens after the tiny gnomes' }],
@@ -555,7 +561,7 @@ G.rules = {
   stat: {
     dmg: l => Math.pow(1 + l / 8, 1.2) * Math.pow(1.00147, l), speed: l => 1 + 0.012 * l, hp: l => Math.pow(1 + l / 7, 1.2) * Math.pow(1.00147, l), regen: l => 0.4 * l * Math.pow(1.0015, l), armour: l => 1 - 0.006 * l,
     coin: l => 1 + 0.02 * l, cash: l => 1 + 0.03 * l, tap: l => 1 + 0.01 * l, tapHits: l => D.spark.hits + (l >= 16) + (l >= 32), tapRadius: l => D.spark.radius + 0.0125 * l,
-    awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l,
+    awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l, backShare: l => 0.1 + 0.01 * l,
     backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
     bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.01 * l),
   },
@@ -887,7 +893,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -930,7 +936,7 @@ G.claim = (d, id, w) => { let n = 0; for (const k in d.maps) if (G.data.maps[k] 
 // Adds a finished run to the save
 G.bank = (d, r) => {
   const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0;
-  d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) d.rate = Math.max(d.rate * .9, coins / r.t);
+  d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) { const now = coins / r.t; d.rate = Math.max(d.rate * .9, now); m.rate = Math.max((m.rate || 0) * .9, now); m.at = Date.now(); m.pow = G.rules.stat.dmg(d.stats.dmg || 0); } // coins per second of game time, lately: for all maps together, and for this one
   for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); } m.lump = Math.max(m.lump, m.best);
   for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.tanks = (T.tanks || 0) + (r.tanks || 0); d.most = Math.max(d.most || 0, (r.towers || []).length); T.time += r.t || 0;
   Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {})); d.run = null; grants(d); return { coins, gift, old, best: m.best };
@@ -961,6 +967,28 @@ const how = {
   prime: (d, S) => way(S, 'map1', l => l.most && !l.out), tree: (d, S) => way(S, 'map2', l => l.most && !l.out), miss: (d, S) => S?.missed ? 1 : 0, poke: (d, S) => S?.pokes || 0, away: d => d.longAway ? 1 : 0, wrong: (d, S) => S && S.map === 'map2' && d.wear.horde === 'ant' && S.wave > 0 ? 1 : 0,
 };
 const L = D.goals;
+// ---- background maps. The save keeps: places and share (levels bought), on (map: when it began), visit, home (where a daily visit goes back to), last (map: when a visit began)
+const B = D.back, U = G.rules, fastest = d => d.speeds ? D.speeds.list[Math.min(d.speeds, D.speeds.list.length) - 1].x : 1;
+const back = G.back = {
+  maps: d => Object.keys(D.maps).filter(m => m === 'map1' || d.got[m]),
+  room: d => Math.min(d.back.places, back.maps(d).length - 1),
+  share: d => U.stat.backShare(d.back.share), shareCost: d => Math.round(B.share.cost * B.share.up ** d.back.share),
+  // what stops a map from running in the background: '' if nothing does
+  why: (d, m) => !d.got['again.' + m] ? 'auto' : !(d.maps[m]?.rate > 0) ? 'run' : '',
+  // coins per second of game time from one map
+  pays: (d, m) => (d.maps[m]?.rate || 0) * back.share(d),
+  working: d => back.maps(d).filter(m => d.back.on[m] && m !== d.map && !back.why(d, m)).slice(0, back.room(d)),
+  rate: d => back.working(d).reduce((n, m) => n + back.pays(d, m), 0),
+  set(d, m, on, now = Date.now()) { const n = Object.keys(d.back.on).length; if (!on) delete d.back.on[m]; else if (!d.back.on[m] && n < back.room(d) && !back.why(d, m)) d.back.on[m] = now; else return false; return true; },
+  buyPlace(d) { const n = d.back.places, c = B.places[n]; if (!c || back.maps(d).length < n + 2 || d.coins < c) return false; d.coins -= c; d.spent += c; d.back.places++; return true; },
+  buyShare(d) { const c = back.shareCost(d); if (!d.back.places || d.back.share >= B.share.max || d.coins < c) return false; d.coins -= c; d.spent += c; d.back.share++; return true; },
+  grown: (d, m) => U.stat.dmg(d.stats.dmg || 0) >= B.grown * (d.maps[m]?.pow || Infinity),
+  // where the next automatic run goes: once a day to each background map, then home again. True if that changed the map
+  next(d, now = Date.now()) {
+    const K = d.back, from = d.map, home = K.home || d.map, due = K.visit && back.maps(d).slice().find(m => m !== home && m !== from && K.on[m] && !back.why(d, m) && now - Math.max(d.maps[m].at || 0, K.last[m] || 0) > B.every * 1000);
+    if (due) { K.home = home; K.last[due] = now; d.map = due; } else if (K.home) { if (D.maps[K.home]) d.map = K.home; K.home = ''; } return d.map !== from;
+  },
+};
 const goals = G.goals = {
   value: (id, d, S) => how[id](d, S), done: (id, d) => d.ach[id] || 0, target: (id, d) => L[id].steps[d.ach[id] || 0],
   text(id, d) { const g = L[id], n = goals.target(id, d) ?? g.steps[g.steps.length - 1]; return g.text.replace('#', n < 1e4 ? n.toLocaleString('en-US') : G.num(n)); },
@@ -975,8 +1003,8 @@ const goals = G.goals = {
   boost: d => ({ all: D.goalGain * goals.count(d), coin: D.skinGain * goals.skins(d).length }),
   // ---- time away: a share of your best recent pace, up to a limit. awayNew: this save has been open since the limits became upgrades
   away(d, now = Date.now()) {
-    const secs = Math.max(0, (now - d.seen) / 1000), A = D.away, st = k => G.rules.stat[k](d.stats[k] || 0), { share, most } = d.awayNew ? { share: st('awaySpeed'), most: st('awayTime') } : A.before; if (secs >= A.long) d.longAway = 1;
-    const n = Math.floor(Math.min(secs, most) * d.rate * share); d.seen = now; d.awayNew = 1; if (secs < A.least || n < 1) return null; d.coins += n; d.ever += n; return { secs, coins: n, share, most, full: secs >= most };
+    const secs = Math.max(0, (now - d.seen) / 1000), A = D.away, st = k => G.rules.stat[k](d.stats[k] || 0), { share, most } = d.awayNew ? { share: st('awaySpeed'), most: st('awayTime') } : A.before, fast = d.awayNew ? fastest(d) : 1, time = Math.min(secs, most) * share * fast; if (secs >= A.long) d.longAway = 1;
+    const older = d.awayNew ? Math.floor(time * back.rate(d)) : 0, n = Math.floor(time * d.rate) + older; d.seen = now; d.awayNew = 1; if (secs < A.least || n < 1) return null; d.coins += n; d.ever += n; return { secs, coins: n, older, fast, share, most, full: secs >= most };
   },
 };
 })();
@@ -1319,8 +1347,8 @@ app.open = (key, fallback) => { const old = V.get(key); let d = V.read(key); if 
 // remembers the open screen, so an update can bring you back to it
 app.screen = () => app.playing ? 'run' : app.waiting ? 'auto' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
 app.mark = () => { if (!app.locked) V.put(G.saveKey + '.screen', JSON.stringify({ key: app.key, screen: app.screen(), at: Date.now(), build: G.build.id })); };
-app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && app.newRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
-app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'welcome']) $(i).hidden = true; dressUp(); check(true); titleScreen(); };
+app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && nextRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
+app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'backs', 'welcome']) $(i).hidden = true; dressUp(); check(true); paceB(); titleScreen(); };
 
 // ---- screens
 function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
@@ -1336,10 +1364,11 @@ app.newRun = () => {
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) }; check(); app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
 function base() {
-  hush();   const s = app.save; app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
-  $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
-  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` A milestone gift of ${G.num(result.gift)} coins is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
-  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = mapsOpen().length > 1 && !(result && result.old && result.best > result.old) && !!map().best; goal(); mapPick(); milesDot(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
+  hush(); const s = app.save; if (s.back.home) { if (D.maps[s.back.home]) s.map = s.back.home; s.back.home = ''; } app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
+  const tight = !app.roomy && mapsOpen().length > 1, record = !!(result && result.old && result.best > result.old); // a phone has little room next to the map buttons
+  $('overWave').textContent = tight && record ? `New best: wave ${result.wave}!` : result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
+  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift && !tight ? ` A milestone gift of ${G.num(result.gift)} coins is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; $('overText').hidden = !result && !s.paidOut && tight; delete s.paidOut;
+  $('overBest').textContent = record ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = tight || (mapsOpen().length > 1 && !record && !!map().best); goal(); mapPick(); milesDot(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
 }
 // ---- explanations with real numbers: rest the mouse on an upgrade or a tower button
 const per = v => (v < 10 ? Math.round(v * 100) / 100 : G.num(v)) + '';
@@ -1359,7 +1388,8 @@ function goal() { const b = map().best, u = D.unlocks.filter(u => (u.map || 'map
 
 // ---- choosing a map, once there is more than one
 const mapsOpen = () => Object.keys(D.maps).filter(k => k === 'map1' || app.save.got[k]);
-function mapPick() { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2; box.textContent = ''; for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); } }
+function mapPick(only) { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2; box.textContent = ''; if (!only) for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); }
+  if (list.length > 1) { const b = document.createElement('button'), n = G.back.rate(app.save) * app.pace * 60; b.id = 'backB'; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = 'Background maps'; b.lastChild.textContent = n ? `+${G.num(n)}/min` : ''; b.setAttribute('aria-label', 'Background maps'); b.onclick = () => backs(); box.append(b); } }
 
 // ---- goals: pinned ones on the upgrade screen, the whole list on its own screen
 const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
@@ -1460,6 +1490,7 @@ function autoPanel(on) {
   P.querySelector('p').textContent = !A.on ? 'Turn this on and the next run starts by itself, with your cash spent for you.' : A.save ? 'The next run starts by itself. Your cash is being saved, so nothing is bought until you turn that off.' : 'The next run starts by itself, and ' + how;
   $('autoS').classList.toggle('on', A.on); $('autoS').setAttribute('aria-checked', A.on); $('autoS').lastChild.textContent = A.on ? 'On' : 'Off'; $('autoS').onclick = () => { A.on = !A.on; set(); };
   $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); };
+  $('autoV').hidden = !s.back.places; $('autoV').className = 'tick' + (s.back.visit ? ' on' : ''); $('autoV').setAttribute('aria-checked', s.back.visit); $('autoV').onclick = () => { s.back.visit = !s.back.visit; set(); };
   for (const b of $('autoM').children) { b.classList.toggle('on', b.dataset.mode === A.mode); b.setAttribute('aria-checked', b.dataset.mode === A.mode); b.onclick = () => { A.mode = b.dataset.mode; set(); }; }
   const box = P.querySelector('.ticks'), keys = [...RUN, 'turrets'].filter(k => k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]), w = k => A.share[k] ?? 1, W = keys.reduce((a, k) => a + w(k), 0); box.classList.toggle('rest', A.save); box.textContent = '';
   for (const k of keys) {
@@ -1470,12 +1501,44 @@ function autoPanel(on) {
 }
 $('autoB').onclick = () => autoPanel($('autoP').hidden); $('autoU').onclick = () => { autoPanel(false); peek(); };
 // the upgrade screen on top of a run that goes on
-function peek() { cancel(); choose(null); arm(false); app.peeking = true; $('hud').hidden = true; $('base').hidden = false; $('overWave').textContent = 'Your run goes on'; $('overText').textContent = 'What you buy with coins now counts from the next run.'; $('overBest').hidden = $('maps').hidden = true; $('again').textContent = 'Back to run'; $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(app.save).length; goal(); hint(''); shop(); }
+function peek() { cancel(); choose(null); arm(false); app.peeking = true; $('hud').hidden = true; $('base').hidden = false; $('overWave').textContent = 'Your run goes on'; $('overText').textContent = 'What you buy with coins now counts from the next run.'; $('overText').hidden = false; $('overBest').hidden = true; mapPick(true); $('again').textContent = 'Back to run'; $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(app.save).length; goal(); hint(''); shop(); }
 function unpeek() { app.peeking = false; $('again').textContent = 'Go again'; if (!app.playing && !app.waiting) return base(); $('base').hidden = true; $('hud').hidden = false; hudT = 0; }
+
+// an automatic run on the map whose turn it is
+function nextRun() { const moved = G.back.next(app.save); app.newRun(); if (moved) say(app.save.back.home ? `One run on ${G.data.maps[app.save.map].name.replace(/^The /, 'the ')}, to update what it earns in the background.` : `Back to ${G.data.maps[app.save.map].name.replace(/^The /, 'the ')}.`, 6); }
+
+// ---- background maps: one screen with what each map earns. Coins come in every second the game is open; goals.js adds them for time away
+let backOwed = 0, backAt = performance.now(), backArt = [];
+setInterval(() => { const now = performance.now(), secs = Math.min(2, (now - backAt) / 1000); backAt = now; const s = app.save; if (!s || app.locked || document.hidden || !s.back.places) return; const r = G.back.rate(s) * app.pace; if (!r) return; backOwed += r * secs; const n = Math.floor(backOwed); if (n < 1) return; backOwed -= n; s.coins += n; s.ever += n; if (!$('backs').hidden) backTell(); else if (!$('base').hidden) $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); }, 1000);
+const ago = t => { const m = Math.max(0, (Date.now() - t) / 6e4), n = m < 60 ? [m, 'minute'] : m < 2880 ? [m / 60, 'hour'] : [m / 1440, 'day'], v = Math.floor(n[0]); return m < 1 ? 'less than a minute' : `${v} ${n[1]}${v === 1 ? '' : 's'}`; };
+const backTell = () => { const s = app.save, r = G.back.rate(s) * app.pace * 60; $('backs').querySelector('header p').textContent = r ? `Earning ${G.num(r)} coins a minute at ${app.pace}x speed. You have ${G.num(s.coins)} coins.` : `Older maps can earn coins while you play another one. You have ${G.num(s.coins)} coins.`; for (const b of $('backs').querySelectorAll('[data-cost]')) b.classList.toggle('no', s.coins < +b.dataset.cost); };
+// a small picture of the map. The horde on it walks while the map is earning
+function backMap(m) {
+  const M = D.maps[m], F = G.field(m, false), k = 9, c = document.createElement('canvas'), still = document.createElement('canvas'), q = still.getContext('2d'); c.width = still.width = F.C * k; c.height = still.height = F.R * k; q.fillStyle = M.colors.ground; q.fillRect(0, 0, c.width, c.height);
+  for (const [w, col] of [[.62, M.colors.edge], [.3, M.colors.path]]) { q.fillStyle = col; for (const p of F.cells) q.fillRect((p[0] - w / 2) * k, (p[1] - w / 2) * k, w * k, w * k); } q.fillStyle = '#bfefff'; q.beginPath(); q.arc(F.ox * k, F.oy * k, k * .8, 0, 7); q.fill();
+  const g = c.getContext('2d'), L = F.lines || [F.line]; return { c, draw(t, on) { g.drawImage(still, 0, 0); g.globalAlpha = on ? 1 : .35; g.fillStyle = M.look === 'squirrel' ? '#e0a065' : '#ff9a5c'; for (let i = 0; i < 44; i++) { const l = L[i % L.length], a = (i * .618 % 1 + t * .02) % 1 * (l.length - 2), p = l[Math.floor(a)], z = i * 2.4; g.beginPath(); g.arc((p[0] + Math.cos(z) * .5) * k, (p[1] + Math.sin(z) * .5) * k, 2.4, 0, 7); g.fill(); } g.globalAlpha = 1; } };
+}
+function backs() {
+  const s = app.save, K = G.back, N = D.back, box = $('backs').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, top = box.scrollTop; hush(); box.textContent = ''; const first = $('backs').hidden; $('backs').hidden = false; backArt = [];
+  const works = K.working(s), left = K.room(s) - Object.keys(s.back.on).length, cards = el('div', 'bmaps');
+  for (const m of K.maps(s)) {
+    const M = s.maps[m], why = K.why(s, m), on = !!s.back.on[m], live = works.includes(m), here = m === s.map, c = el('div', 'bmap' + (live ? ' on' : '')), art = backMap(m), t = el('div'), r = K.pays(s, m) * app.pace * 60; c.dataset.bmap = m; c.style.setProperty('--c', D.maps[m].colors.edge); art.on = live; backArt.push(art); art.draw(0, live);
+    t.append(el('b', '', D.maps[m].name)); if (why) t.append(el('p', '', why === 'auto' ? `First, reach wave ${D.unlocks.find(u => u.id === 'again.' + m)?.wave} here to open automatic runs.` : 'First, finish one run here, so the game knows what it earns.'));
+    else { t.append(el('strong', '', `${live ? '+' : ''}${G.num(r)} a minute`)); t.append(el('p', '', here ? on ? 'Waiting while you play this map.' : "You're playing this map now." : live ? `Earning for ${ago(s.back.on[m])}.` : 'Not running.')); t.append(el('p', '', `Based on your runs here. The last one was ${ago(M.at)} ago.`)); if (K.grown(s, m)) t.append(el('p', 'warn', "You're much stronger now. A new run here would pay more.")); }
+    const b = el('button', 'mid' + (on ? ' stop' : ''), on ? 'Stop' : 'Run in background'); b.disabled = !on && (!!why || here || left < 1); if (!why && (on || !here) && s.back.places) t.append(b); b.onclick = () => { if (K.set(s, m, !on)) { app.persist(); backs(); } }; c.append(art.c, t); cards.append(c);
+  }
+  const shop = el('div', 'bbuy'), offer = (name, text, cost, buy, label) => { const c = el('div', 'boffer'), t = el('div'); t.append(el('b', '', name), el('p', '', text)); c.append(t); if (cost) { const b = el('button', 'mid', G.num(cost)); b.dataset.cost = cost; b.setAttribute('aria-label', `${label} for ${G.num(cost)} coins`); b.onclick = () => { if (!buy(s)) return; G.sound.play('big'); app.persist(); backs(); }; c.append(b); } shop.append(c); };
+  const n = s.back.places, cost = N.places[n], open = K.maps(s).length; if (cost) offer(n ? `Place ${n + 1} of ${N.places.length}` : 'Your first background map', open < n + 2 ? `Opens when you have ${n + 2} maps.` : 'Room for one map to earn while you play another.', open < n + 2 ? 0 : cost, K.buyPlace, 'Buy a place');
+  const sh = s.back.share; offer('Bigger share', !n ? 'Raises what background maps earn. Needs your first one.' : `They earn ${pct(K.share(s))} of the map's own pay.` + (sh < N.share.max ? ` Next: ${pct(U.stat.backShare(sh + 1))}.` : " That's the most."), n && sh < N.share.max ? K.shareCost(s) : 0, K.buyShare, 'Buy a bigger share');
+  if (n) { const v = el('button', 'tick' + (s.back.visit ? ' on' : ''), 'Auto visits them once a day'); v.setAttribute('role', 'checkbox'); v.setAttribute('aria-checked', s.back.visit); v.onclick = () => { s.back.visit = !s.back.visit; app.persist(); backs(); }; shop.append(v); }
+  shop.append(el('p', '', 'They earn coins only, also while the game is closed. Best waves, gifts and Orb Shards still need a real run.')); box.append(cards, shop); backTell(); box.scrollTop = top; if (first && !R.calm) requestAnimationFrame(march);
+}
+let marchAt = 0; const march = t => { if ($('backs').hidden) return; if (t - marchAt > 40) { marchAt = t; for (const a of backArt) if (a.on) a.draw(t / 1000, true); } requestAnimationFrame(march); };
+$('backs').querySelector('header .mid').onclick = () => { $('backs').hidden = true; if (!$('base').hidden) { price(); mapPick(app.peeking); } };
 
 // ---- back after time away
 const long = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, dd = Math.floor(h / 24); return dd > 1 ? dd + ' days' : h ? h + (h === 1 ? ' hour' : ' hours') + (m && h < 8 ? ` ${m} min` : '') : m + ' minutes'; };
-function welcome(g) { const W = $('welcome'), d = app.save; W.children[1].textContent = `You were away for ${long(g.secs)}. The orb earns ${pct(g.share)} of your best recent pace while the game is closed, for up to ${long(g.most)}.` + (g.full ? ' It reached that limit. Economy upgrades raise both.' : ''); W.children[2].textContent = G.num(g.coins) + ' coins'; W.querySelector('.pins').textContent = ''; if (goalsOpen()) { pinBox(W.querySelector('.pins')); for (const b of W.querySelectorAll('.pin')) b.onclick = null; } goal(); W.querySelector('.next').textContent = $('goal').firstElementChild.textContent + `. Your best is ${map().best}.`; W.hidden = false; }
+function welcome(g) { const W = $('welcome'), d = app.save; W.children[1].textContent = `You were away for ${long(g.secs)}. The orb earns ${pct(g.share)} of your best recent pace while the game is closed${g.fast > 1 ? `, at ${g.fast}x speed` : ''}, for up to ${long(g.most)}.` + (g.older ? ` ${G.num(g.older)} of these coins came from your background maps.` : '') + (g.full ? ' It reached that limit. Economy upgrades raise both.' : ''); W.children[2].textContent = G.num(g.coins) + ' coins'; W.querySelector('.pins').textContent = ''; if (goalsOpen()) { pinBox(W.querySelector('.pins')); for (const b of W.querySelectorAll('.pin')) b.onclick = null; } goal(); W.querySelector('.next').textContent = $('goal').firstElementChild.textContent + `. Your best is ${map().best}.`; W.hidden = false; }
 $('welcome').querySelector('.go').onclick = () => { $('welcome').hidden = true; if (!$('base').hidden) price(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden || !app.save || app.locked) return; const g = G.goals.away(app.save); if (g) { if (app.playing && !autoOn()) app.pause(true); welcome(g); } app.persist(); awake(); });
 
@@ -1609,7 +1672,7 @@ function events() {
   ev.length = 0; if (dead) {
     app.finish(); const mine = result; if (!autoOn()) return void setTimeout(() => { if (result === mine && !app.playing) base(); }, 1000);
     app.waiting = true; app.mark(); say(`Wave ${mine.wave}: ${G.num(mine.coins)} coins.${mine.gift ? ' A milestone gift is waiting.' : ''} The next run starts in a moment.`, 5); if (app.peeking) price(); G.update?.safe?.();
-    setTimeout(() => { if (result !== mine || !app.waiting) return; app.waiting = false; if (autoOn()) app.newRun(); else if (!app.peeking) base(); else unpeek(); }, D.again.wait * 1000);
+    setTimeout(() => { if (result !== mine || !app.waiting) return; app.waiting = false; if (autoOn()) nextRun(); else if (!app.peeking) base(); else unpeek(); }, D.again.wait * 1000);
   }
 }
 const arm = on => { if (on) { choose(null); if (R.placing && !R.placing.free) cancel(); } $('bomb').classList.toggle('armed', on); R.aim = on ? R.aim || [app.sim.F.C * .5, 5] : null; hudT = 0; };
