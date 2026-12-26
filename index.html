@@ -256,6 +256,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @container (max-height:559.9px){#setX{position:absolute;right:16px;top:12px}#settings h2{font-size:26px;margin:0}#settings:has(#setX){justify-content:flex-start}}
 #stage:has(#title:not([hidden])) #say{bottom:10px}
 .vols{gap:8px 18px!important}.vols>div{display:flex;align-items:center;gap:4px}.vols span{margin-right:6px;font-size:15px;font-weight:600}.vols button{height:44px;min-width:50px;padding:0 8px;border-radius:9px;background:#1b2140;color:#aebcf0;font-size:14px;font-weight:700}.vols button.on{background:#79dcff;color:#0a1420}
+/* what Auto buys first */
+#autoM{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 6px;border-radius:10px;overflow:hidden;border:1.5px solid #46548f}#autoM button{height:38px;font-size:14.5px;font-weight:700;color:#aebcf0;background:#141a35}#autoM button+button{border-left:1.5px solid #46548f}#autoM button.on{background:#79dcff;color:#0a1420}
+.ticks button[data-no]:before{content:attr(data-no)!important;width:auto!important;min-width:24px;height:22px;padding:0 4px;border-radius:6px;background:#0f1530;border-color:#5a6aa8}.ticks button[data-no].on:before{background:#ffd35c!important;border-color:#ffd35c!important;color:#2b1500}
+/* presets */
+#presetB{display:none;top:0;right:66px;height:calc(var(--top) - 2px);padding:0 10px;border-color:transparent;background:none;color:#79dcff;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;--top:40px}#hud.arr #presetB:not([hidden]){display:block}#stage:has(#full[hidden]) #presetB{right:10px}#stage:has(#presetB:not([hidden])) #prep{padding-right:150px}
+#presets .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;align-content:start;margin-top:10px;overflow-y:auto}.preset{background:#1b2140;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;border:2px solid transparent}.preset.on{border-color:#79dcff}.preset p{font-size:14px;font-weight:500;color:#aebcf0}.preset .pair{margin-top:auto}.preset .pair .mid{flex:1;padding:0 8px;font-size:15px}.preset .put{background:#2c3a78;color:#e4eaff}.preset .use:disabled{background:none;color:#79dcff}
+.preset input{height:36px;border-radius:8px;border:1.5px solid #46548f;background:#0f1530;color:#fff;font:700 16px/1 inherit;font-family:inherit;padding:0 10px;user-select:text;-webkit-user-select:text;width:100%}.preset input:disabled{border-color:transparent;background:none;padding:0;opacity:1}
+.part{display:flex;flex-wrap:wrap;gap:4px 12px}.part span{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}.part canvas{position:static;width:26px;height:26px}
+@container (min-width:960px) and (min-height:560px){#presetB{--top:64px;font-size:18px;right:80px}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -263,7 +272,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
-<div id="prep" class="panel"><b>Place your towers</b><span></span></div><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
+<div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
@@ -281,8 +290,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="welcome" class="cover" hidden><h2>Welcome back</h2><p></p><b></b><div class="pins"></div><p class="next"></p><button class="go">Collect</button></section>
-<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="tick" id="autoK" role="checkbox">Save my cash</button><button class="mid" id="autoU">Open upgrades</button></div><h3>Spend cash on</h3><div class="ticks"></div></div>
+<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="tick" id="autoK" role="checkbox">Save my cash</button><button class="mid" id="autoU">Open upgrades</button></div><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
 <div id="speedP" class="panel" hidden><header><b>Game speed</b></header><div class="ticks" role="radiogroup" aria-label="Game speed"></div><p></p><button id="paceBuy" class="mid"><b></b><span></span></button><button class="tick" id="paceSave" role="checkbox">Save my cash: Auto buys nothing</button></div>
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="banner" hidden></div>
@@ -290,7 +300,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1225","v":"0.6.8","notes":"Music and menu sounds, with their own volumes in Settings. Messages no longer cover buttons, and full hordes run smoother at high speeds."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1242","v":"0.6.9","notes":"Presets save and swap your towers, tower forms and Auto settings. Auto can now buy in your own order, or by share. All three ultimates are rebalanced."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -368,15 +378,15 @@ G.data = {
   // stats go from the first value (level 0) to the last (level 15).
   ults: {
     ballista: { name: 'Gravity Ballista', short: 'Ballista', blurb: 'Its bolt pulls enemies into a clump, then rolls back up the path and drags them along.', color: '#8f7bff', range: 7,
-      stats: [{ id: 'wait', name: 'Cooldown', from: 6, to: 3, unit: ' seconds' }, { id: 'pull', name: 'Pull size', from: 2.5, to: 5, unit: ' tiles' }, { id: 'roll', name: 'Roll distance', from: 4, to: 12, unit: ' tiles' }, { id: 'dmg', name: 'Damage', from: 12, to: 120, unit: '' }] },
+      stats: [{ id: 'wait', name: 'Cooldown', from: 6, to: 3, unit: ' seconds' }, { id: 'pull', name: 'Pull size', from: 2.5, to: 5, unit: ' tiles' }, { id: 'roll', name: 'Roll distance', from: 4, to: 12, unit: ' tiles' }, { id: 'dmg', name: 'Damage', from: 22, to: 150, unit: '' }] },
     midas: { name: 'Midas', short: 'Midas', blurb: 'Turns a stretch of path to gold. Enemies that walk on it pay more, but are 25% tougher.', color: '#ffcf3f',
-      stats: [{ id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' }, { id: 'bonus', name: 'Bonus', from: 100, to: 160, unit: '%' }, { id: 'len', name: 'Path length', from: 3, to: 9, unit: ' tiles' }, { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' }] },
+      stats: [{ id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' }, { id: 'bonus', name: 'Bonus', from: 100, to: 140, unit: '%' }, { id: 'len', name: 'Path length', from: 5, to: 9, unit: ' tiles' }, { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' }] },
     turncoat: { name: 'Turncoat', short: 'Turncoat', blurb: 'Enemies you beat raise a giant traitor, who walks back up the path and fights for you.', color: '#5ff0b0',
-      stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.5, to: 2, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
+      stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
   },
   ultsReady: true,
   ult: { cash: 250, firstCost: 25, offer: 3, levels: 15, secondSlot: 400,
-    ballSpeed: 1.8, pullSpeed: 2.9, pullMost: 1.4, pullAgain: 5, pullWeak: 0.5, tankPull: 0.5, flight: 0.4, touch: 0.9, ballHits: 5,
+    ballSpeed: 1.8, pullSpeed: 2.9, pullMost: 1.4, pullAgain: 5, pullWeak: 0.5, tankPull: 0.5, flight: 0.4, touch: 0.9, ballHits: 15,
     goldTime: 10, goldTough: 1.25, goldWide: 1.5, giantSpeed: 1.1, giantReach: 1.1, giantHits: 6, giantEvery: 0.4, giantSize: 0.55 },
   // Two forms per tower, sharing one level. Players pick one between runs and can swap freely.
   forms: {
@@ -621,6 +631,7 @@ G.buildField = (map, cut) => {
 (() => {
 const G = globalThis.G ??= {};
 const D = G.data, U = G.rules, DT = 1 / 30;
+const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret), AUTO = [...Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), 'turrets'];
 G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
@@ -647,8 +658,19 @@ G.Sim = class {
   cost(k) { return U.runCost(k, this.S.up[k] || 0); }
   lot(k, want = 1) { return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash); }
   buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; this.tws = {}; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
-  // automatic runs: keeps buying the cheapest upgrade that isn't in S.auto.skip. Tower upgrades share one entry there, and only count for towers that stand
-  spend() { const S = this.S; if (S.auto.save) return; const can = Object.keys(D.stats).filter(k => this.opened(k) && (D.stats[k].turret ? !S.auto.skip.includes('turrets') && this.countOf(D.stats[k].turret) : !S.auto.skip.includes(k))); for (let i = 0; i < 2000; i++) { let b = null, m = S.cash; for (const k of can) if (this.lvl(k) < D.stats[k].max) { const c = this.cost(k); if (c <= m && (!b || c < m)) { m = c; b = k; } } if (!b) return; this.buy(b, 1, true); } }
+  // automatic runs. 'turrets' stands for all upgrades of the towers that stand. Three ways to choose (S.auto.mode):
+  // cheap: the cheapest that isn't in skip. order: the first in the list that can be paid, then the next. share: all cash is split into pots by weight, and each buys from its own
+  autoNext(k) { let b = null, m = Infinity; for (const q of k === 'turrets' ? TUPS : [k]) if (this.opened(q) && this.lvl(q) < D.stats[q].max && (q === k || this.countOf(D.stats[q].turret))) { const c = this.cost(q); if (c < m) { m = c; b = q; } } return b && { k: b, c: m }; }
+  spend() {
+    const S = this.S, A = S.auto; if (A.save) return; const all = AUTO.filter(k => this.autoNext(k)), order = A.mode === 'order' ? A.order.filter(k => all.includes(k)) : [];
+    if (order.length) { for (const k of order) for (let i = 0; i < 2000; i++) { const n = this.autoNext(k); if (!n || n.c > S.cash) break; this.buy(n.k, 1, true); } return; }
+    const w = k => A.share[k] ?? 1, can = A.mode === 'share' ? all.filter(w) : [];
+    if (can.length) {
+      const P = S.pots ??= {}; let sum = 0, W = 0; for (const k in P) if (!can.includes(k)) delete P[k]; for (const k of can) { sum += P[k] ??= 0; W += w(k); }
+      const more = S.cash - sum; for (const k of can) { if (more > 0) P[k] += more * w(k) / W; else if (sum > 0) P[k] *= S.cash / sum; for (let i = 0; i < 2000; i++) { const n = this.autoNext(k); if (!n || n.c > P[k] + 1e-6 || n.c > S.cash) break; P[k] -= n.c; this.buy(n.k, 1, true); } } return;
+    }
+    if (A.mode === 'share' || A.mode === 'order' && A.order.length) return; const go = all.filter(k => !A.skip.includes(k)); for (let i = 0; i < 2000; i++) { let b = null; for (const k of go) { const n = this.autoNext(k); if (n && n.c <= S.cash && (!b || n.c < b.c)) b = n; } if (!b) return; this.buy(b.k, 1, true); }
+  }
   limit(type) { return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)); }
   get slots() { return U.count(this.lv('slots')); }
   countOf(type) { let n = 0; for (const t of this.S.towers) if (t.type === type) n++; return n; }
@@ -855,7 +877,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false }, lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1286,7 +1308,7 @@ app.open = (key, fallback) => { const old = V.get(key); let d = V.read(key); if 
 app.screen = () => app.playing ? 'run' : app.waiting ? 'auto' : app.arranging ? 'setup' : !$('base').hidden ? 'base' : 'title';
 app.mark = () => { if (!app.locked) V.put(G.saveKey + '.screen', JSON.stringify({ key: app.key, screen: app.screen(), at: Date.now(), build: G.build.id })); };
 app.comeBack = m => { if (!m || !m.screen || m.screen === 'title') return; if (m.screen === 'run') { if (!app.save.run) return m.screen = 'title'; app.start(); return autoOn() || app.pause(true); } if (m.screen === 'auto') return app.start(), autoOn() && app.newRun(); $('title').hidden = true; if (m.screen === 'setup') app.arrange(true); else base(); };
-app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'welcome']) $(i).hidden = true; dressUp(); check(true); titleScreen(); };
+app.use = d => { app.save = d; d.awayNew = 1; app.playing = app.paused = app.arranging = app.waiting = app.peeking = false; autoPanel(false); $('hud').classList.remove('arr'); show2(); result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud', 'goals', 'looks', 'miles', 'presets', 'welcome']) $(i).hidden = true; dressUp(); check(true); titleScreen(); };
 
 // ---- screens
 function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
@@ -1422,9 +1444,17 @@ const autoB = () => { $('autoB').hidden = !autoOpen(); $('autoB').classList.togg
 let lock = null; const awake = async () => { try { if (autoOn() && !document.hidden && navigator.wakeLock) { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } else if (lock) { lock.release(); lock = null; } } catch { } };
 function autoPanel(on) {
   $('speedP').hidden = true; const P = $('autoP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, A = s.auto, set = () => { app.sim.S.auto = autoOn() ? A : null; app.persist(); autoB(); awake(); autoPanel(true); };
-  P.querySelector('p').textContent = A.on && A.save ? 'The next run starts by itself. Your cash is being saved, so nothing is bought until you turn that off.' : A.on ? 'The next run starts by itself, and your cash is spent on the cheapest upgrade you ticked. You can still place towers, tap and drop Bombs.' : 'Turn this on and the next run starts by itself, with your cash spent for you.';
+  const how = { cheap: 'your cash is spent on the cheapest upgrade you ticked.', order: A.order.length ? 'number 1 gets your cash first, then number 2, and so on.' : 'tap upgrades in the order you want them. Until then it buys the cheapest.', share: 'each upgrade gets its share of your cash. Tap one to give it more, or none.' }[A.mode];
+  P.querySelector('p').textContent = !A.on ? 'Turn this on and the next run starts by itself, with your cash spent for you.' : A.save ? 'The next run starts by itself. Your cash is being saved, so nothing is bought until you turn that off.' : 'The next run starts by itself, and ' + how;
   $('autoS').classList.toggle('on', A.on); $('autoS').setAttribute('aria-checked', A.on); $('autoS').lastChild.textContent = A.on ? 'On' : 'Off'; $('autoS').onclick = () => { A.on = !A.on; set(); };
-  $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); }; const box = P.querySelector('.ticks'); box.classList.toggle('rest', A.save); box.textContent = ''; for (const k of [...RUN, 'turrets']) if (k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]) { const b = document.createElement('button'), yes = !A.skip.includes(k); b.dataset.tick = k; b.className = yes ? 'on' : ''; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); b.textContent = (D.stats[k] || D.groups[k]).name; b.onclick = () => { A.skip = yes ? [...A.skip, k] : A.skip.filter(q => q !== k); set(); }; box.append(b); }
+  $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); };
+  for (const b of $('autoM').children) { b.classList.toggle('on', b.dataset.mode === A.mode); b.setAttribute('aria-checked', b.dataset.mode === A.mode); b.onclick = () => { A.mode = b.dataset.mode; set(); }; }
+  const box = P.querySelector('.ticks'), keys = [...RUN, 'turrets'].filter(k => k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]), w = k => A.share[k] ?? 1, W = keys.reduce((a, k) => a + w(k), 0); box.classList.toggle('rest', A.save); box.textContent = '';
+  for (const k of keys) {
+    const b = document.createElement('button'), at = A.order.indexOf(k), yes = A.mode === 'cheap' ? !A.skip.includes(k) : A.mode === 'order' ? at >= 0 : w(k) > 0, name = (D.stats[k] || D.groups[k]).name; b.dataset.tick = k; b.className = yes ? 'on' : ''; b.textContent = name;
+    if (A.mode === 'cheap') { b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); } else { b.dataset.no = A.mode === 'order' ? yes ? at + 1 : '' : yes ? Math.round(w(k) / W * 100) + '%' : '0'; b.setAttribute('aria-label', `${name}: ${A.mode === 'order' ? yes ? 'number ' + (at + 1) : 'not bought' : b.dataset.no + ' of your cash'}`); }
+    b.onclick = () => { if (A.mode === 'cheap') A.skip = yes ? [...A.skip, k] : A.skip.filter(q => q !== k); else if (A.mode === 'order') A.order = yes ? A.order.filter(q => q !== k) : [...A.order, k]; else A.share = { ...A.share, [k]: (w(k) + 1) % 5 }; set(); }; box.append(b);
+  }
 }
 $('autoB').onclick = () => autoPanel($('autoP').hidden); $('autoU').onclick = () => { autoPanel(false); peek(); };
 // the upgrade screen on top of a run that goes on
@@ -1446,7 +1476,7 @@ const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[
 // ---- ultimates, bought with Orb Shards (◆)
 const RARE = '◆', RNAME = 'Orb Shards', icon = (k, px = 60) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = px; g.translate(px / 2, px / 2); g.scale(px * 1.05, px * 1.05); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0, 0); return c; };
 const owned = () => Object.keys(app.save.ults).filter(k => D.ults[k]), slotsHere = () => map().best >= D.ult.secondSlot ? 2 : 1;
-const ultVal = (id, k, l) => { const s = D.ults[id].stats[k], v = U.ultStat(id, k, l); return s.whole ? String(v) : v >= 20 ? v.toFixed(0) : v.toFixed(v % 1 ? 1 : 0); };
+const ultVal = (id, k, l) => { const s = D.ults[id].stats[k], v = U.ultStat(id, k, l); return s.whole ? String(v) : s.to < 3 ? v.toFixed(2) : v >= 20 ? v.toFixed(0) : v.toFixed(v % 1 ? 1 : 0); };
 let picking = null;
 function ultShop(box) {
   const s = app.save; if (!D.ultsReady || !s.rareEver) return; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = 'Ultimates'; const wrap = document.createElement('div'); wrap.className = 'group ults'; wrap.append(h, sec); box.append(wrap); const own = owned(), left = Object.keys(D.ults).filter(k => !s.ults[k]), cost = U.ultCost(own.length);
@@ -1496,7 +1526,26 @@ app.arrange = on => {
   app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), boost: G.goals.boost(app.save) }); R.reset(); for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = $('title').hidden = true; again(); app.mark();
 };
 // after each change: with no tower at all, the free one is offered again
-const again = () => { const n = app.sim.S.towers.length - app.sim.ultCount; $('prep').lastChild.textContent = `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}${n && app.save.runs ? `. ${n} of ${app.sim.slots} tower ${app.sim.slots === 1 ? 'spot' : 'spots'} used` : ''}`; if (!map().towers.length) pick(null, starter(), true); $('begin').hidden = !map().towers.length; $('upsB').hidden = !app.save.runs; if (map().towers.length) setupSay(); };
+const again = () => { const n = app.sim.S.towers.length - app.sim.ultCount; $('prep').lastChild.textContent = `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}${n && app.save.runs ? `. ${n} of ${app.sim.slots} tower ${app.sim.slots === 1 ? 'spot' : 'spots'} used` : ''}`; if (!map().towers.length) pick(null, starter(), true); $('begin').hidden = !map().towers.length; $('upsB').hidden = !app.save.runs; $('presetB').hidden = !app.save.got.stay; if (map().towers.length) setupSay(); };
+// ---- presets: a tower layout for each map, the tower forms and the Auto settings, saved together. A part that a preset doesn't have is left as it is, so more can be added later
+const PRESETS = ['Farming', 'Pushing', 'Preset 3', 'Preset 4'], copy = x => JSON.parse(JSON.stringify(x)); let before = null;
+const snap = name => { const s = app.save, { on, save, ...auto } = s.auto; return copy({ name, towers: { [s.map]: map().towers }, forms: s.forms, auto }); };
+// only what the player still has room for, and what stands on free ground
+const allowed = list => { const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere() }); for (const t of list) { const T = D.towers[t.type]; if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)) m.place(t.type, t.c, t.r); } return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r })); };
+function usePreset(p) { const s = app.save, t = p.towers?.[s.map]; if (t?.length) { const a = allowed(t); if (a.length) map().towers = a; } if (p.forms) s.forms = { ...s.forms, ...copy(p.forms) }; if (p.auto) Object.assign(s.auto, copy(p.auto)); app.persist(); app.arrange(true); }
+const sameAs = p => { const now = snap(''), key = l => (l || []).map(t => [t.type, t.c, t.r].join()).sort().join(';'); return key(p.towers?.[app.save.map]) === key(now.towers[app.save.map]) && Object.keys(D.forms).every(k => (p.forms?.[k] || D.forms[k][0].id) === (now.forms[k] || D.forms[k][0].id)) && JSON.stringify(p.auto) === JSON.stringify(now.auto); };
+function presets() {
+  const s = app.save, box = $('presets').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }; hush(); box.textContent = ''; $('presets').hidden = false; $('presets').querySelector('p').textContent = `Each one keeps your towers on this map, your tower forms and what Auto buys.`;
+  PRESETS.forEach((d, i) => {
+    const p = s.presets[i], c = el('div', 'preset' + (p && sameAs(p) ? ' on' : '')), name = el('input'), row = el('div', 'pair'), T = p?.towers?.[s.map]; name.value = p?.name || d; name.maxLength = 16; name.setAttribute('aria-label', 'Name'); name.disabled = !p; name.onchange = () => { p.name = name.value.trim() || d; name.value = p.name; app.persist(); };
+    const kinds = {}; for (const t of T || []) kinds[t.type] = (kinds[t.type] || 0) + 1; const art = el('div', 'part'); for (const k in kinds) if (D.towers[k]) { const q = el('span'); q.append(icon(k), kinds[k] + ''); art.append(q); }
+    const buys = { cheap: 'the cheapest', order: 'in your order', share: 'by share' }[p?.auto?.mode]; c.append(name, p ? T?.length ? art : el('p', '', 'No towers saved on this map yet.') : el('p', '', 'Empty.')); if (p) c.append(el('p', '', `Auto buys ${buys}.`));
+    const put = el('button', 'mid put', p ? 'Save over it' : 'Save what I have now'); let sure = !p; put.onclick = () => { if (!sure) { sure = true; put.textContent = 'Tap again to save'; return; } const n = snap(p?.name || d); s.presets[i] = p ? { ...p, ...n, towers: { ...p.towers, ...n.towers } } : n; app.persist(); presets(); };
+    if (p) { const on = sameAs(p), use = el('button', 'mid use', on ? 'In use' : 'Use'); use.disabled = on; use.onclick = () => { before = { ...snap(''), map: s.map }; usePreset(p); presets(); }; row.append(use); } row.append(put); c.append(row); box.append(c);
+  });
+  for (let i = 0; i < PRESETS.length; i++) s.presets[i] ??= null; if (before?.map === s.map) { const b = el('button', 'quiet', 'Put back what I had before'); b.onclick = () => { const p = before; before = null; usePreset(p); presets(); }; box.append(b); }
+}
+$('presetB').onclick = presets; $('presets').querySelector('.mid').onclick = () => { $('presets').hidden = true; before = null; };
 const banner = t => { const b = $('banner'); b.hidden = true; void b.offsetWidth; b.textContent = t; b.hidden = false; }; $('banner').onanimationend = () => { $('banner').hidden = true; };
 $('begin').onclick = () => { cancel(); app.newRun(); banner(`Wave ${app.sim.S.wave + 1}`); }; $('upsB').onclick = () => app.arrange(false); $('menuB').onclick = () => app.toTitle();
 
@@ -1597,9 +1646,9 @@ app.light('');
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
 addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],#paceBuy,[data-vol] *')) G.sound.play('tick'); }, true);
-addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
-addEventListener('contextmenu', e => { if (e.target.nodeName !== 'TEXTAREA') e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
-addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
+addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
+addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
+addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
 $('play').onclick = () => app.start(); $('again').onclick = () => { if (app.peeking) return unpeek(); if (performance.now() - overAt > 1100) app.arrange(true); };
 if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => say('Full screen is not available here.', 3)); }; } else $('pauseB').classList.add('end');
