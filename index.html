@@ -82,6 +82,25 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #deck{max-width:calc(100% - 128px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}#deck::-webkit-scrollbar{display:none}#deck>div{flex:none}
 #left{justify-content:safe center}#ups{position:sticky;right:0;background:rgba(11,13,24,.75);border-radius:12px}
 @media(max-height:380px){#left{gap:4px}#left h2{font-size:20px}#left p{font-size:14.5px;line-height:1.25}#left .go{min-height:48px;padding-top:8px;padding-bottom:8px}}
+
+/* The upgrade screen on a computer or tablet: one centred block. The run's result and Go again on top, the upgrades lined up below. Phones keep the two halves. */
+#stage{container-type:size}
+@container (min-width:960px) and (min-height:560px){
+#base{flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:56px 24px 36px;overflow:hidden}
+#left,#right{width:100%;max-width:1160px}
+#left{flex:none;display:grid;grid-template-columns:1fr 280px;column-gap:40px;row-gap:4px;padding:20px 24px;border-radius:18px;background:#151a33;overflow:visible}
+#left>*{grid-column:1}#left h2{font-size:40px}#goal{margin-top:8px}
+#left .go{grid-column:2;grid-row:1/4;align-self:center;height:72px;margin:0;font-size:24px}#left .quiet{grid-column:2;grid-row:4;justify-self:center;align-self:end;padding:0 14px}
+#right{flex:0 1 auto}#purse{padding:0 4px;min-height:40px}#purse b{font-size:26px}
+#shop{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;padding:0}
+.group{flex:1 1 340px;padding:12px 14px 14px;border-radius:16px;background:#151a33}.group.ults{flex-basis:100%}
+#shop h3{margin:0 0 8px;font-size:16px}.group .stat{background:#222a52}.group.ults .ult .stat{background:#1b2140}
+#shop section{grid-template-columns:1fr}#shop .group:only-of-type section{grid-template-columns:1fr 1fr}.group.ults{background:#241c46}.group.ults section{grid-template-columns:1fr}.group.ults .ult{padding:0}.ult .row4{grid-template-columns:repeat(4,1fr)}.group .ult>p{margin-bottom:6px}#shop #soon{flex-basis:100%;margin:2px 4px 0}
+}
+@container (min-width:960px) and (min-height:560px){#left #maps{max-width:440px;margin-top:6px}}
+/* a long group takes two columns and moves below the short ones, so no card is left mostly empty */
+@container (min-width:960px) and (min-height:560px){.group:not(.ults):has(section>.stat:nth-child(6)){flex:2 1 692px;order:1}.group:not(.ults):has(section>.stat:nth-child(6)) section{grid-template-columns:1fr 1fr!important}.group:has(.pickform){order:2}.group:has(.stat:nth-child(2) .pickform){flex-basis:100%}.group:has(.pickform) section{grid-template-columns:1fr 1fr!important}#shop #soon{order:3}}
+@container (min-width:960px) and (min-height:560px){.group.ults:not(:has(.buy,[data-offer])){order:3}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -105,7 +124,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0901","v":"0.5.0","notes":"The second map: the squirrel forest. Also the Fire, Ant and Squirrel Towers, and Orb Shards."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0905","v":"0.5.1","notes":"A tidier upgrade screen on computers and tablets."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -921,7 +940,7 @@ const owned = () => Object.keys(app.save.ults).filter(k => D.ults[k]), slotsHere
 const ultVal = (id, k, l) => { const s = D.ults[id].stats[k], v = U.ultStat(id, k, l); return s.whole ? String(v) : v >= 20 ? v.toFixed(0) : v.toFixed(v % 1 ? 1 : 0); };
 let picking = null;
 function ultShop(box) {
-  const s = app.save; if (!D.ultsReady || !s.rareEver) return; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = 'Ultimates'; box.append(h, sec); const own = owned(), left = Object.keys(D.ults).filter(k => !s.ults[k]), cost = U.ultCost(own.length);
+  const s = app.save; if (!D.ultsReady || !s.rareEver) return; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = 'Ultimates'; const wrap = document.createElement('div'); wrap.className = 'group ults'; wrap.append(h, sec); box.append(wrap); const own = owned(), left = Object.keys(D.ults).filter(k => !s.ults[k]), cost = U.ultCost(own.length);
   const card = (title, text, k) => { const c = document.createElement('div'); c.className = 'ult'; c.innerHTML = '<b></b><p></p>'; if (k) c.firstChild.append(icon(k)); c.firstChild.append(title); c.children[1].textContent = text; sec.append(c); return c; };
   for (const id of own) { const c = card(D.ults[id].name, D.ults[id].blurb, id), row = document.createElement('div'); row.className = 'row4'; c.append(row); D.ults[id].stats.forEach((t, k) => { const d = document.createElement('div'); d.className = 'stat'; d.dataset.ult = id; d.dataset.i = k; d.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; d.querySelector('span').textContent = t.name; hold(d.querySelector('.buy'), () => ultBuy(id, k, d)); row.append(d); }); }
   if (own.length < 1 && s.rare >= cost) once('ult', () => setTimeout(() => hint('You can choose your first ultimate!'), 0)); if (!left.length) return; if (s.rare < cost) { card(own.length ? 'Your next ultimate' : 'Your first ultimate', `${RARE} ${s.rare} of ${cost} ${RNAME}. Every 10 new best waves earn some, on any map.`); return; }
@@ -936,7 +955,7 @@ const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || ((!t.f
 const hint = t => { $('hint').textContent = t; };
 function shop() {
   const s = app.save, box = $('shop'); box.textContent = ''; picking = null; ultShop(box);
-  for (const g in D.groups) { const list = Object.keys(D.stats).filter(k => D.stats[k].group === g && open(k)); if (!list.length) continue; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = D.groups[g].name; box.append(h, sec); once('group.' + g, () => { hint(D.groups[g].intro); h.style.color = '#ffd35c'; setTimeout(() => { if (!box.querySelector('[data-offer]')) h.scrollIntoView({ block: 'nearest' }); }, 50); });
+  for (const g in D.groups) { const list = Object.keys(D.stats).filter(k => D.stats[k].group === g && open(k)); if (!list.length) continue; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = D.groups[g].name; const card = document.createElement('div'); card.className = 'group'; card.append(h, sec); box.append(card); once('group.' + g, () => { hint(D.groups[g].intro); h.style.color = '#ffd35c'; setTimeout(() => { if (!box.querySelector('[data-offer]')) h.scrollIntoView({ block: 'nearest' }); }, 50); });
     for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; c.querySelector('span').textContent = D.stats[k].name; c.querySelector('.nm').onclick = () => hint(D.stats[k].blurb); hold(c.querySelector('.buy'), () => buy(k, c)); sec.append(c); const fk = D.stats[k].form; if (fk) { const p = document.createElement('div'); p.className = 'pickform'; for (const f of D.forms[fk]) { const b = document.createElement('button'); b.textContent = f.name; b.dataset.form = f.id; b.onclick = () => { if (!s.stats[k]) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`); s.forms[fk] = f.id; hint(`${f.name}: ${f.blurb}`); price(); app.persist(); }; p.append(b); } c.append(p); } } }
   const next = Object.keys(D.stats).filter(k => !open(k) && D.stats[k].after && !D.stats[k].got).sort((a, b) => D.stats[a].after - D.stats[b].after)[0]; if (next) { const p = document.createElement('p'); p.id = 'soon'; p.dataset.at = D.stats[next].after; p.dataset.name = D.stats[next].group === 'hands' ? D.stats[next].name : D.groups[D.stats[next].group].name; box.append(p); }
   price(); app.persist();
