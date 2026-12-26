@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>It Started With Ants</title>
-<meta name="description" content="An idle tower defense game played sideways on a phone or computer. A horde of orange ants pours along a dark path toward a glowing blue orb. You place a small turret, tap ants to zap them and buy upgrades until the orb falls, then go again.">
+<meta name="description" content="An idle tower defense game played sideways on a phone or computer. A horde of orange ants pours along a dark path toward a glowing blue orb. You place a small turret, tap ants to zap them and buy upgrades until the orb falls, then spend your coins on permanent upgrades and go again. There is a Bomb to drop on the crowd, and the game saves by itself.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0b0d18">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>*{box-sizing:border-box;margin:0}
@@ -31,25 +31,54 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #title p{font-size:clamp(16px,2.9vmin,21px);font-weight:500;color:#c9d6ff;max-width:34em}
 .go{margin-top:8px;min-width:200px;height:58px;padding:0 30px;border-radius:16px;background:#79dcff;color:#08202e;font-size:21px;font-weight:800;box-shadow:0 0 34px rgba(90,210,255,.45)}
 .go:active{transform:scale(.97)}
-#over{background:rgba(11,13,24,.6);animation:in .3s}
 @keyframes in{from{opacity:0}}
-#over h2{font-size:clamp(28px,7vmin,54px);font-weight:800;line-height:1.05}
-#over p{font-size:18px;color:#d5defc}#over .best{color:#ffd35c}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#coins{color:#ffa94d}
+#pauseB{right:66px;top:8px;width:44px;height:40px;display:grid;place-items:center}
+#pauseB.end{right:12px}
+#say{z-index:8}
+#bomb{position:absolute;right:16px;bottom:14px;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:17px;line-height:1.15;border:3px solid #ff9a63;background:conic-gradient(rgba(255,140,70,.55) var(--p,100%),rgba(11,13,24,.88) 0);transition:transform .12s}
+#bomb span{color:#ffd35c;font-size:15px;font-variant-numeric:tabular-nums}#bomb.ready{box-shadow:0 0 26px rgba(255,140,70,.6);background:#7a3414}#bomb.armed{background:#ffb35c;color:#2b1000}#bomb.armed span{color:#2b1000}#bomb:active{transform:scale(.94)}
+.quiet{min-height:44px;padding:0 14px;color:#b9c9ff;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+#base{flex-direction:row;align-items:stretch;padding:12px 14px;gap:16px;text-align:left;background:rgba(11,13,24,.9);animation:in .3s}
+#left{flex:0 0 33%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;overflow-y:auto}
+#left h2{font-size:clamp(24px,6.4vmin,46px);font-weight:800;line-height:1.05;text-wrap:balance}#left p{font-size:16px;color:#d5defc}#left .best{color:#ffd35c}#left .go{box-shadow:none;width:100%;min-width:0;flex:none}
+#left .quiet{padding-left:0}
+#goal{width:100%;margin-top:4px}#goal p{font-size:15px}#goal span{display:block;height:10px;border-radius:5px;background:#2a3152;overflow:hidden;margin-top:4px}#goal i{display:block;height:100%;background:#ff9a63;border-radius:5px}
+#right{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0}
+#purse{display:flex;align-items:baseline;gap:14px;padding-right:56px;min-height:42px}#purse b{font-size:24px;font-weight:800;color:#ffa94d;white-space:nowrap;font-variant-numeric:tabular-nums}#purse p{font-size:15px;font-weight:500;color:#c9d6ff;line-height:1.25}
+#shop{flex:1;overflow-y:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;padding-bottom:8px}
+#shop h3{font-size:15px;color:#9fb0e6;margin:8px 0 5px}#shop section{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.stat{display:flex;align-items:stretch;background:#1b2140;border-radius:12px;overflow:hidden;min-height:56px}
+.stat .nm{flex:1;min-width:0;text-align:left;padding:6px 4px 6px 12px;line-height:1.25;font-size:16px}.stat .nm small{display:block;font-size:14px;font-weight:500;color:#aebcf0;font-variant-numeric:tabular-nums}
+.stat .buy{flex:0 0 82px;background:#ffa94d;color:#2b1500;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;touch-action:pan-x pan-y}.stat .buy.no{background:#2b3357;color:#8b99cf}.stat .buy:active:not(.no){background:#ffd08f}.stat.pop{animation:pop .22s}
+@keyframes pop{40%{background:#4d5fa8}}
+#pause,#settings{background:rgba(11,13,24,.92);z-index:4}#settings{background:#0b0d18;z-index:7;gap:7px}
+#full{z-index:5}
+#pause h2,#settings h2{font-size:clamp(24px,6vmin,42px);font-weight:800}#pause p,#settings p{font-size:16px;font-weight:500;color:#d5defc;max-width:38em}
+#settings textarea{width:min(560px,90%);height:64px;border-radius:10px;border:2px solid #4d5d99;background:#0b0d18;color:#eef2ff;font:16px/1.3 ui-monospace,monospace;padding:8px;resize:none;user-select:text;-webkit-user-select:text}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.mid{min-height:46px;padding:0 18px;border-radius:12px;background:#79dcff;color:#08202e;font-weight:800}#ver{font-size:14px!important;color:#9fb0e6!important}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
 <div id="hud" hidden>
-<div id="bar" class="panel"><button id="wave" data-tip="A new wave marches in every 8 seconds, ready or not.">Wave 0</button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><span>Orb</span><span id="hpbar"><span id="hpfill"></span></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls.">Cash 0</button></div>
+<div id="bar" class="panel"><button id="wave" data-tip="A new wave marches in every 8 seconds, ready or not.">Wave 0</button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><span>Orb</span><span id="hpbar"><span id="hpfill"></span></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls.">Cash 0</button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden>Coins +0</button></div>
 <div id="ups"></div>
+<button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
+<button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
 <button id="full" class="panel" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
+<section id="title" class="cover"><h1>It Started With Ants</h1><p id="line">Something about the orb draws them in. First it was just ants.</p><button class="go" id="play">Play</button></section>
+<section id="base" class="cover" hidden>
+<div id="left"><h2 id="overWave"></h2><p id="overText"></p><p class="best" id="overBest"></p><div id="goal"><p></p><span><i></i></span></div><button class="go" id="again">Go again</button><button class="quiet" id="setB">Settings and save</button></div>
+<div id="right"><div id="purse"><b></b><p id="hint"></p></div><div id="shop"></div></div>
+</section>
+<section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings and save</button></section>
+<section id="settings" class="cover" hidden><h2>Settings and save</h2><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <div id="say" class="panel off" role="status"></div>
-<section id="title" class="cover"><h1>It Started With Ants</h1><p>Something about the orb draws them in. First it was just ants.</p><button class="go" id="play">Play</button></section>
-<section id="over" class="cover" hidden><h2 id="overWave"></h2><p id="overText"></p><p class="best" id="overBest"></p><button class="go" id="again">Go again</button></section>
 </main>
-<script>globalThis.G={build:{"id":"20261226.0744","notes":"First playable version: the horde and the orb."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0802","notes":"Coins, upgrades that last, the Bomb, and saving."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -59,6 +88,28 @@ G.data = {
   waves: { every: 8, cross: 25, cap: 420, flatAt: 600, sparse: 0.5, spawnOver: 6 },
   orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 7, size: 0.85, maxAttackers: 40, hitEvery: 2 },
   spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 },   // dmg is a share of the orb's damage; wait is the shortest time between taps that count
+  // from: planned for wave 20. It comes at 12 until the Arrow Tower exists, because without towers wave 20 takes an hour. Anyone who has it keeps it.
+  bomb: { hits: 40, radius: 2.5, dmg: 12, wait: 30, fuse: 0.3, push: 5, from: 12, orRuns: 8 },   // dmg is times the orb's damage
+  // Permanent upgrades, bought with coins between runs. `after`: finished runs before it shows. `bomb`: shows once the Bomb is unlocked.
+  groups: {
+    attack: { name: 'Attack', intro: 'Attack upgrades last forever. Spend your coins here.' },
+    defence: { name: 'Defence', intro: 'New: Defence. Keep the orb standing for longer.' },
+    economy: { name: 'Economy', intro: 'New: Economy. Earn more, so everything comes sooner.' },
+    hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
+  },
+  stats: {
+    dmg: { group: 'attack', name: 'Damage', blurb: 'Everything you own hits harder: the orb, your turret, taps and Bombs.', cost: 5, up: 1.18, after: 1 },
+    speed: { group: 'attack', name: 'Attack speed', blurb: 'The orb and your turret shoot more often.', cost: 12, up: 1.26, max: 30, after: 1 },
+    hp: { group: 'defence', name: 'Orb health', blurb: 'The orb can take more hits.', cost: 5, up: 1.18, after: 2 },
+    regen: { group: 'defence', name: 'Health regrowth', blurb: 'The orb slowly heals itself.', cost: 10, up: 1.2, after: 2 },
+    armour: { group: 'defence', name: 'Armour', blurb: 'Every hit on the orb hurts less.', cost: 25, up: 1.28, max: 30, after: 2 },
+    coin: { group: 'economy', name: 'Coin bonus', blurb: 'Every beaten enemy pays more coins.', cost: 15, up: 1.21, after: 3 },
+    cash: { group: 'economy', name: 'Cash bonus', blurb: 'Every beaten enemy pays more cash.', cost: 12, up: 1.22, max: 60, after: 3 },
+    tap: { group: 'hands', name: 'Tap power', blurb: 'Your taps hit harder and wider.', cost: 60, up: 2.7, max: 10, after: 6 },
+    bombPower: { group: 'hands', name: 'Bomb power', blurb: 'Bombs hit harder and catch more enemies.', cost: 60, up: 2.7, max: 10, bomb: true },
+    bombWait: { group: 'hands', name: 'Bomb recharge', blurb: 'Your next Bomb is ready sooner.', cost: 60, up: 2.2, max: 10, bomb: true },
+  },
+  lumps: { minutes: 10, waves: w => w % 100 === 0 && (w <= 1000 || w % 250 === 0) },   // a gift of coins at these best waves
   enemies: {
     basic: { hp: 1, speed: 1, dmg: 1, pay: 1, from: 1, r: 0.15, look: 'ant', colors: ['#ff8a47', '#ff7a35', '#ff9d5c'] },
   },
@@ -103,6 +154,14 @@ G.rules = {
   cash: w => 1 + w / 50,
   upCost: (k, l) => Math.round(D.runUpgrades[k].cost * Math.pow(D.runUpgrades[k].costUp, l)),
   upGain: (k, l) => Math.pow(D.runUpgrades[k].gain, l),
+  coins: (w, m) => Math.pow(1 + w / 70, 1.1) * (m.pay || 1),
+  statCost: (k, l) => { const s = D.stats[k], c = s.cost * Math.pow(s.up, l); return c < 1e6 ? Math.round(c) : c; },
+  // what each permanent upgrade does at level l
+  stat: {
+    dmg: l => (1 + 0.1 * l) * Math.pow(1.05, l), speed: l => 1 + 0.04 * l, hp: l => (1 + 0.12 * l) * Math.pow(1.05, l), regen: l => 0.2 * l * Math.pow(1.03, l), armour: l => 1 - 0.02 * l,
+    coin: l => (1 + 0.06 * l) * Math.pow(1.055, l), cash: l => 1 + 0.05 * l, tap: l => 1 + 0.04 * l, tapHits: l => D.spark.hits + (l >= 4) + (l >= 8), tapRadius: l => D.spark.radius + 0.05 * l,
+    bombPower: l => 1 + 0.04 * l, bombHits: l => Math.floor(D.bomb.hits + 1.5 * l), bombWait: l => D.bomb.wait * (1 - 0.027 * l),
+  },
 };
 })();
 </script>
@@ -172,14 +231,19 @@ const D = G.data, U = G.rules, DT = 1 / 30;
 G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
-    this.S = o.state || { v: 1, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { dmg: 0, hp: 0 }, cash: 0, earned: 0, kills: 0, taps: 0, hp: D.orb.hp, orbCd: 0, sparkCd: 0, over: false };
+    this.S = o.state || { v: 1, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { dmg: 0, hp: 0 }, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
+      perm: { ...(o.perm || {}) }, coins: 0, bombOn: !!o.bomb, bombCd: 0, bombs: [], bombUses: 0, bombKills: 0 };
+    if (!o.state) this.S.hp = this.maxHp;
     this.map = D.maps[this.S.map]; this.F = G.fields?.[this.S.map] || (G.fields ??= {}, G.fields[this.S.map] = G.buildField(this.map));
     this.mods = { dmg: 1, taken: 1 }; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
     this.HW = (this.F.C + G.PAD) * 2 + 2; this.HH = this.F.R * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
   }
   rnd() { let a = this.S.seed = (this.S.seed + 0x6D2B79F5) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; }
-  get maxHp() { return D.orb.hp * U.upGain('hp', this.S.up.hp); }
-  get dmg() { return U.upGain('dmg', this.S.up.dmg) * this.mods.dmg; }
+  lv(k) { return this.S.perm[k] || 0; }
+  stat(k) { return U.stat[k](this.lv(k)); }
+  get bombWait() { return this.stat('bombWait'); }
+  get maxHp() { return D.orb.hp * this.stat('hp') * U.upGain('hp', this.S.up.hp); }
+  get dmg() { return this.stat('dmg') * U.upGain('dmg', this.S.up.dmg) * this.mods.dmg; }
   cost(k) { return U.upCost(k, this.S.up[k]); }
   buy(k) { const S = this.S, c = this.cost(k); if (S.over || S.cash < c) return false; const before = this.maxHp; S.cash -= c; S.up[k]++; if (k === 'hp') S.hp += this.maxHp - before; this.ev.push({ k: 'buy', what: k }); return true; }
   canPlace(c, r) { return this.F.ground(c, r) && !this.S.towers.some(t => t.c === c && t.r === r); }
@@ -187,11 +251,18 @@ G.Sim = class {
   move(t, c, r) { if (!this.canPlace(c, r)) return false; t.c = c; t.r = r; this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return true; }
   tap(x, y) {
     const S = this.S, P = D.spark; if (S.over || S.sparkCd > 0) return false; S.sparkCd = P.wait; S.taps++;
-    const near = []; for (const e of S.enemies) { const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (e.hp > 0 && d < P.radius ** 2) near.push([d, e]); }
-    near.sort((a, b) => a[0] - b[0]); const hit = near.slice(0, P.hits).map(n => n[1]);
-    this.ev.push({ k: 'spark', x, y, to: hit.map(e => [e.x, e.y]) }); for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.dmg, 'tap'); this.sweep(); return true;
+    const hits = U.stat.tapHits(this.lv('tap')), rad = U.stat.tapRadius(this.lv('tap')), near = []; for (const e of S.enemies) { const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (e.hp > 0 && d < rad ** 2) near.push([d, e]); }
+    near.sort((a, b) => a[0] - b[0]); const hit = near.slice(0, hits).map(n => n[1]);
+    this.ev.push({ k: 'spark', x, y, r: rad, to: hit.map(e => [e.x, e.y]) }); for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.dmg * this.stat('tap'), 'tap'); this.sweep(); return true;
   }
-  hurt(e, d, by) { if (e.hp <= 0) return; e.hp -= d; e.flash = 0.1; if (e.hp <= 0) { const S = this.S, pay = U.cash(e.w) * D.enemies[e.type].pay; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by }); } }
+  bomb(x, y) { const S = this.S; if (S.over || !S.bombOn || S.bombCd > 0) return false; S.bombCd = this.bombWait; S.bombUses++; S.bombs.push({ x, y, t: D.bomb.fuse }); this.ev.push({ k: 'drop', x, y }); return true; }
+  blast(b) {
+    const S = this.S, B = D.bomb, near = []; for (const e of S.enemies) { const d = Math.hypot(e.x - b.x, e.y - b.y); if (d < B.radius) near.push([d, e]); }
+    near.sort((p, q) => p[0] - q[0]); const before = S.kills, d = D.orb.dmg * B.dmg * this.dmg * this.stat('bombPower'); let n = 0;
+    for (const [far, e] of near) { if (n++ < U.stat.bombHits(this.lv('bombPower'))) this.hurt(e, d, 'bomb'); const p = B.push * (1 - far / B.radius); e.vx += (e.x - b.x) / (far || 1) * p; e.vy += (e.y - b.y) / (far || 1) * p; }
+    const kills = S.kills - before; S.bombKills += kills; this.ev.push({ k: 'boom', x: b.x, y: b.y, kills, hit: Math.min(n, near.length) });
+  }
+  hurt(e, d, by) { if (e.hp <= 0) return; this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; e.flash = 0.1; if (e.hp <= 0) { const S = this.S, T = D.enemies[e.type], pay = U.cash(e.w) * T.pay * this.stat('cash'), coins = U.coins(e.w, this.map) * T.pay * this.stat('coin'); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by }); } }
   sweep() { const E = this.S.enemies; let n = 0; for (const e of E) if (e.hp > 0) E[n++] = e; E.length = n; }
   spawn(w, x, y, type = 'basic') {
     const S = this.S, T = D.enemies[type], hp = U.enemyHp(w, this.map) * T.hp;
@@ -199,7 +270,7 @@ G.Sim = class {
     S.enemies.push(e); this.byId.set(e.id, e); return e;
   }
   waveStart() {
-    const S = this.S; S.wave++; const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
+    const S = this.S; S.wave++; if (S.wave >= D.bomb.from && !S.bombOn) { S.bombOn = true; this.ev.push({ k: 'unlock', what: 'bomb' }); } const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
     S.queue.push({ w: S.wave, n });
     let extra = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
     this.ev.push({ k: 'wave', w: S.wave });
@@ -227,7 +298,7 @@ G.Sim = class {
       const at = od < reach + T.r + 0.5;
       if (at && attackers < D.orb.maxAttackers) {
         attackers++; if (e.cd < 0) e.cd = 0.7;
-        if ((e.cd -= DT) <= 0) { e.cd += D.orb.hitEvery; S.hp -= U.enemyDmg(e.w, this.map) * T.dmg * this.mods.taken; this.ev.push({ k: 'orbhit', x: e.x, y: e.y }); }
+        if ((e.cd -= DT) <= 0) { e.cd += D.orb.hitEvery; S.hp -= U.enemyDmg(e.w, this.map) * T.dmg * this.mods.taken * this.stat('armour'); this.ev.push({ k: 'orbhit', x: e.x, y: e.y }); }
       }
       const eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
       const sp = (at ? 0.35 : 1) * e.spd * eager, m = DT * 7;
@@ -265,9 +336,9 @@ G.Sim = class {
   nearest(x, y, range) { let b = null, m = range * range; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
   shoot(kind, x, y, e, d, v) { e.inc += d; this.S.shots.push({ kind, x, y, px: x, py: y, to: e.id, tx: e.x, ty: e.y, d, v }); this.ev.push({ k: 'fire', kind, x, y }); }
   guns() {
-    const S = this.S, F = this.F, O = D.orb;
-    S.orbCd -= DT; if (S.orbCd <= 0) { const e = this.nearest(F.ox, F.oy, O.range); if (e) { S.orbCd = Math.max(0, S.orbCd + 1 / O.rate); const a = Math.atan2(e.y - F.oy, e.x - F.ox); this.shoot('orb', F.ox + Math.cos(a) * O.size * .8, F.oy + Math.sin(a) * O.size * .8, e, O.dmg * this.dmg, 13); } else S.orbCd = 0; }
-    for (const t of S.towers) { const T = D.towers[t.type]; t.cd -= DT; if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, e = this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate; if (t.cd < 0) t.cd = 1 / T.rate; t.a = Math.atan2(e.y - y, e.x - x); this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, 8); }
+    const S = this.S, F = this.F, O = D.orb, fast = this.stat('speed');
+    S.orbCd -= DT; if (S.orbCd <= 0) { const e = this.nearest(F.ox, F.oy, O.range); if (e) { S.orbCd = Math.max(0, S.orbCd + 1 / O.rate / fast); const a = Math.atan2(e.y - F.oy, e.x - F.ox); this.shoot('orb', F.ox + Math.cos(a) * O.size * .8, F.oy + Math.sin(a) * O.size * .8, e, O.dmg * this.dmg, 13); } else S.orbCd = 0; }
+    for (const t of S.towers) { const T = D.towers[t.type]; t.cd -= DT; if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, e = this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; t.a = Math.atan2(e.y - y, e.x - x); this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, 8); }
   }
   fly() {
     const Q = this.S.shots; let n = 0;
@@ -276,11 +347,51 @@ G.Sim = class {
     Q.length = n;
   }
   step() {
-    const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT;
+    const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT;
+    const grow = this.stat('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+    if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
     if ((S.next -= DT) <= 0) { S.next += D.waves.every; this.waveStart(); }
     this.spawns(); this.walk(); this.guns(); this.fly(); this.sweep();
     if (S.hp <= 0) { S.hp = 0; S.over = true; this.ev.push({ k: 'over' }); }
   }
+};
+})();
+</script>
+<script>
+// Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
+(() => {
+const G = globalThis.G ??= {};
+const VERSION = 1, RUN = 1;
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, time: 0 }, run: null });
+// steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
+const steps = {};
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const fill = (d, base) => { for (const k in base) { if (d[k] === undefined || (d[k] === null && base[k] !== null) || (typeof base[k] === 'number' && !Number.isFinite(d[k]))) d[k] = base[k]; else if (isObj(base[k])) { if (!isObj(d[k])) d[k] = base[k]; else fill(d[k], base[k]); } } return d; };
+function upgrade(d) { if (!isObj(d) || !Number.isInteger(d.v) || d.v < 1) throw Error('not a save'); if (d.v > VERSION) throw Error('newer'); while (d.v < VERSION) { d = steps[d.v](d); d.v++; } return fill(d, fresh()); } // things this version doesn't know stay in the save untouched
+// A paused run that this version can't continue is ended, and its coins are paid
+function checkRun(d) {
+  const r = d.run; if (!r) return d; let ok = r.v === RUN && !r.over && G.data.maps[r.map];
+  if (ok) try { ok = r.enemies.every(e => G.data.enemies[e.type] && Number.isFinite(e.x + e.y + e.hp)) && r.towers.every(t => G.data.towers[t.type]) && Number.isFinite(r.hp + r.coins + r.cash + r.wave); const s = new G.Sim({ state: JSON.parse(JSON.stringify(r)) }); s.step(); ok = ok && Number.isFinite(s.S.hp); } catch { ok = false; }
+  if (!ok) { G.bank(d, r); d.paidOut = true; } return d;
+}
+// Adds a finished run to the save
+G.bank = (d, r) => {
+  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best; let gift = 0;
+  d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) d.rate = Math.max(d.rate * .9, coins / r.t);
+  for (let w = m.lump + 1; w <= m.best; w++) { if (G.data.lumps.waves(w)) gift += d.rate * 60 * G.data.lumps.minutes; } m.lump = Math.max(m.lump, m.best); d.coins += gift; d.ever += gift;
+  for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.time += r.t || 0;
+  if (r.bombOn || d.runs >= G.data.bomb.orRuns) d.got.bomb = 1; d.run = null; return { coins, gift, old, best: m.best };
+};
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+const sum = s => { let h = 7; for (let i = 0; i < s.length; i++) h = Math.imul(h, 31) + s.charCodeAt(i) | 0; return (h >>> 0).toString(36); };
+G.saves = {
+  VERSION, fresh, upgrade, checkRun, get, put,
+  read(key) { // the newest good copy: the save itself, then the last one that loaded well
+    for (const k of [key, key + '.good']) { const t = get(k); if (!t) continue; try { const raw = JSON.parse(t); if (raw.v < VERSION) put(key + '.v' + raw.v, t); const d = checkRun(upgrade(raw)); put(key + '.good', JSON.stringify({ ...d, run: null })); return d; } catch (e) { if (e.message === 'newer') return { newer: true }; put(key + '.broken', t); } } return null;
+  },
+  write(key, d) { return put(key, JSON.stringify(d)); },
+  toText(d) { const s = JSON.stringify({ ...d, run: null }), b = btoa(Array.from(new TextEncoder().encode(s), c => String.fromCharCode(c)).join('')); return 'ANTS-' + sum(b) + '-' + b; },
+  fromText(t) { const m = /ANTS-([a-z0-9]+)-([A-Za-z0-9+/=]+)/.exec(String(t).replace(/\s+/g, '')); if (!m || sum(m[2]) !== m[1]) throw Error('damaged'); return checkRun(upgrade(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)))))); },
 };
 })();
 </script>
@@ -309,7 +420,7 @@ function antSheet(px, color) {
 function glow(r, stops) { const c = mk(r * 2, r * 2), g = c.getContext('2d'), a = g.createRadialGradient(r, r, 0, r, r, r); for (const [o, k] of stops) a.addColorStop(o, k); g.fillStyle = a; g.fillRect(0, 0, r * 2, r * 2); return c; }
 
 G.Renderer = class {
-  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.bits = []; this.rings = []; this.zaps = []; this.quality = 2; this.shake = 0; this.orbKick = 0; this.boom = 0; this.time = 0; this.placing = null; this.slow = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.bits = []; this.rings = []; this.zaps = []; this.flyers = []; this.drops = []; this.aim = null; this.flash = 0; this.quality = 2; this.shake = 0; this.orbKick = 0; this.boom = 0; this.time = 0; this.placing = null; this.slow = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; }
   resize(w, h, sim) {
     this.w = w; this.h = h; this.sim = sim; const dpr = Math.min(window.devicePixelRatio || 1, this.quality); this.dpr = dpr;
     this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
@@ -339,25 +450,29 @@ G.Renderer = class {
   burst(x, y, col, n, v, size = .07) { if (this.bits.length > 260) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); this.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: .25 + Math.random() * .3, col, size: size * (.6 + Math.random() * .8) }); } }
   ring(x, y, r, col, life = .3, w = .08) { if (this.rings.length < 40) this.rings.push({ x, y, r, col, t: 0, life, w }); }
   events(ev) {
+    let thrown = 0; const boom = ev.find(e => e.k === 'boom');
     for (const e of ev) {
-      if (e.k === 'die') { this.burst(e.x, e.y, D.enemies[e.type].colors[0], 7, 2.6); this.ring(e.x, e.y, .4, '255,190,120', .22, .06); }
+      if (e.k === 'die' && e.by === 'bomb' && boom && thrown++ < 45) { const a = Math.atan2(e.y - boom.y, e.x - boom.x) + (Math.random() - .5) * .5, v = 4 + Math.random() * 6; this.flyers.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: e.a, spin: (Math.random() - .5) * 22, t: 0, life: .5 + Math.random() * .35, type: e.type, tint: thrown % 3 }); }
+      else if (e.k === 'drop') this.drops.push({ x: e.x, y: e.y, t: 0 });
+      else if (e.k === 'boom') { const big = D.bomb.radius; this.flash = this.calm ? 0 : 1; this.shake = 2.2; this.drops.length = 0; this.ring(e.x, e.y, big, '255,235,190', .45, .5); this.ring(e.x, e.y, big * .75, '255,150,70', .6, .35); this.ring(e.x, e.y, big * 1.35, '140,215,255', .5, .1); this.rings.push({ x: e.x, y: e.y, r: big, fill: 1, t: 0, life: .38 }); for (let i = 0; i < 3; i++) this.burst(e.x, e.y, ['#fff1c9', '#ffb35c', '#ff7a35'][i], 16, 8 - i * 1.5, .15); }
+      else if (e.k === 'die') { this.burst(e.x, e.y, D.enemies[e.type].colors[0], 7, 2.6); this.ring(e.x, e.y, .4, '255,190,120', .22, .06); }
       else if (e.k === 'fire') { if (e.kind === 'orb') this.orbKick = 1; }
       else if (e.k === 'hit') this.burst(e.x, e.y, e.kind === 'orb' ? '#a8f0ff' : '#d5dcf5', e.kind === 'orb' ? 4 : 2, 1.6, .05);
       else if (e.k === 'orbhit') { this.shake = Math.min(1, this.shake + .25); this.burst(e.x, e.y, '#8fe6ff', 2, 1.5, .05); }
-      else if (e.k === 'spark') { this.ring(e.x, e.y, D.spark.radius, '190,225,255', .22, .05); for (const t of e.to) { this.zaps.push({ x: e.x, y: e.y - .25, tx: t[0], ty: t[1], t: 0 }); this.burst(t[0], t[1], '#e8f4ff', 3, 1.5, .045); } }
+      else if (e.k === 'spark') { this.ring(e.x, e.y, e.r || D.spark.radius, '190,225,255', .22, .05); for (const t of e.to) { this.zaps.push({ x: e.x, y: e.y - .25, tx: t[0], ty: t[1], t: 0 }); this.burst(t[0], t[1], '#e8f4ff', 3, 1.5, .045); } }
       else if (e.k === 'place') this.ring(e.x, e.y, 1, '185,196,230', .4, .1);
       else if (e.k === 'buy') this.ring(this.sim.F.ox, this.sim.F.oy, 2.2, e.what === 'dmg' ? '255,170,110' : '130,235,180', .5, .14);
       else if (e.k === 'over') { this.boom = .001; const F = this.sim.F; this.burst(F.ox, F.oy, '#bff3ff', 60, 7, .13); this.ring(F.ox, F.oy, 6, '160,235,255', .8, .4); this.ring(F.ox, F.oy, 3.5, '255,255,255', .5, .3); }
     }
   }
-  reset() { this.bits.length = this.rings.length = this.zaps.length = 0; this.boom = 0; this.shake = 0; }
+  reset() { this.bits.length = this.rings.length = this.zaps.length = this.flyers.length = this.drops.length = 0; this.aim = null; this.flash = 0; this.boom = 0; this.shake = 0; }
   draw(al, dt) {
     const { g, dpr, T, sim } = this, S = sim.S, F = sim.F; this.time += dt; const time = this.time;
-    this.shake = Math.max(0, this.shake - dt * 4); this.orbKick = Math.max(0, this.orbKick - dt * 7); if (this.boom) this.boom += dt;
+    this.shake = Math.max(0, this.shake - dt * 5); this.orbKick = Math.max(0, this.orbKick - dt * 7); if (this.boom) this.boom += dt;
     const sh = this.calm ? 0 : this.shake * T * .06, sx = Math.sin(time * 71) * sh, sy = Math.cos(time * 83) * sh;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(this.bg, 0, 0);
     const k = T * dpr, bx = (this.X + sx) * dpr, by = (this.Y + sy) * dpr, base = () => g.setTransform(k, 0, 0, k, bx, by);
-    const hp = S.hp / sim.maxHp, power = Math.min(1, S.up.dmg / 14);
+    const hp = S.hp / sim.maxHp, power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg') * G.rules.upGain('dmg', S.up.dmg))) / 3);
     // where a turret may go
     if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, D.towers.pebble.range, 0, TAU); g.stroke(); } }
     // the horde
@@ -365,11 +480,15 @@ G.Renderer = class {
       const A = this.ants[e.type][e.tint], x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, c = Math.cos(e.a), s = Math.sin(e.a), f = ((time * (3 + (e.mv || 0) * 9) + e.ph * 3) | 0) % FR;
       g.setTransform(c, s, -s, c, bx + x * k, by + y * k); g.drawImage(A.c, f * A.s, e.flash > 0 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s);
     }
+    let fn = 0; for (const f of this.flyers) { if ((f.t += dt) > f.life) continue; this.flyers[fn++] = f; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.a += f.spin * dt; const A = this.ants[f.type][f.tint % this.ants[f.type].length], q = f.t / f.life, z = 1 + Math.sin(q * Math.PI) * .7, c = Math.cos(f.a) * z, s = Math.sin(f.a) * z; g.globalAlpha = 1 - q * q; g.setTransform(c, s, -s, c, bx + f.x * k, by + f.y * k); g.drawImage(A.c, 0, q < .2 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s); } this.flyers.length = fn; g.globalAlpha = 1;
     base();
+    for (const d of this.drops) { d.t += dt; const q = Math.min(1, d.t / D.bomb.fuse); g.strokeStyle = 'rgba(255,190,110,.8)'; g.lineWidth = .06; g.beginPath(); g.arc(d.x, d.y, D.bomb.radius * (1 - q * .85), 0, TAU); g.stroke(); g.fillStyle = '#ffe2ae'; g.beginPath(); g.arc(d.x, d.y - (1 - q) * 2.2, .24, 0, TAU); g.fill(); }
+    if (this.aim) { const [x, y] = this.aim; g.fillStyle = 'rgba(255,170,90,.16)'; g.strokeStyle = 'rgba(255,195,120,.9)'; g.lineWidth = .07; g.beginPath(); g.arc(x, y, D.bomb.radius, 0, TAU); g.fill(); g.stroke(); }
     for (const t of S.towers) this.tower(g, t);
     g.globalCompositeOperation = 'lighter';
     // the orb
     if (!this.boom) {
+      const rays = Math.floor(power * 10); if (rays) { g.globalAlpha = .22; g.strokeStyle = '#8fe6ff'; g.lineWidth = .09; g.beginPath(); for (let i = 0; i < rays; i++) { const a = i / rays * TAU - time * .25, r2 = 1.7 + power * 1.1 + .15 * Math.sin(time * 3 + i); g.moveTo(F.ox + Math.cos(a) * 1.05, F.oy + Math.sin(a) * 1.05); g.lineTo(F.ox + Math.cos(a) * r2, F.oy + Math.sin(a) * r2); } g.stroke(); }
       const beat = 1 + .035 * Math.sin(time * 2.4) + this.orbKick * .07, R = D.orb.size, dim = .35 + .65 * hp, hr = 2.5 * beat * (1 + power * .3); g.globalAlpha = dim; g.drawImage(this.gOrb, F.ox - hr, F.oy - hr, hr * 2, hr * 2);
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       g.fillStyle = `rgb(${70 + 45 * hp | 0},${120 + 105 * hp | 0},${165 + 90 * hp | 0})`; g.beginPath(); g.arc(F.ox, F.oy, R * .88 * beat, 0, TAU); g.fill();
@@ -381,10 +500,11 @@ G.Renderer = class {
     // shots
     for (const s of S.shots) { const x = s.px + (s.x - s.px) * al, y = s.py + (s.y - s.py) * al;
       if (s.kind === 'orb') { const r = .3 + power * .16; g.globalAlpha = .45; g.drawImage(this.gShot, x - (s.x - s.px) * .7 - r * .8, y - (s.y - s.py) * .7 - r * .8, r * 1.6, r * 1.6); g.globalAlpha = 1; g.drawImage(this.gShot, x - r, y - r, r * 2, r * 2); }
-      else { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#dde4fb'; g.beginPath(); g.arc(x, y, .09, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; } }
+      else { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#dde4fb'; g.beginPath(); g.arc(x, y, .09 + power * .09, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; } }
     let n = 0; for (const z of this.zaps) { if ((z.t += dt) > .14) continue; this.zaps[n++] = z; g.globalAlpha = 1 - z.t / .14; g.strokeStyle = '#cfe9ff'; g.lineWidth = .06; g.beginPath(); g.moveTo(z.x, z.y); const mx = (z.x + z.tx) / 2 + .1, my = (z.y + z.ty) / 2 - .08; g.lineTo(mx, my); g.lineTo(mx - .14, my + .08); g.lineTo(z.tx, z.ty); g.stroke(); } this.zaps.length = n;
-    n = 0; for (const r of this.rings) { if ((r.t += dt) > r.life) continue; this.rings[n++] = r; const q = r.t / r.life, e = 1 - (1 - q) * (1 - q); g.globalAlpha = 1 - q; g.strokeStyle = `rgb(${r.col})`; g.lineWidth = r.w * (1 - q * .7); g.beginPath(); g.arc(r.x, r.y, r.r * e, 0, TAU); g.stroke(); } this.rings.length = n;
+    n = 0; for (const r of this.rings) { if ((r.t += dt) > r.life) continue; this.rings[n++] = r; if (r.fill) { const q = r.t / r.life; g.globalAlpha = .75 * (1 - q); g.fillStyle = q < .3 ? '#fff3d6' : '#ff9a4d'; g.beginPath(); g.arc(r.x, r.y, r.r * (.35 + .65 * Math.sqrt(q)), 0, TAU); g.fill(); continue; } const q = r.t / r.life, e = 1 - (1 - q) * (1 - q); g.globalAlpha = 1 - q; g.strokeStyle = `rgb(${r.col})`; g.lineWidth = r.w * (1 - q * .7); g.beginPath(); g.arc(r.x, r.y, r.r * e, 0, TAU); g.stroke(); } this.rings.length = n;
     n = 0; g.globalCompositeOperation = 'source-over'; for (const p of this.bits) { if ((p.t += dt) > p.life) continue; this.bits[n++] = p; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .94; p.vy *= .94; g.globalAlpha = 1 - p.t / p.life; g.fillStyle = p.col; const z = p.size; g.fillRect(p.x - z / 2, p.y - z / 2, z, z); } this.bits.length = n; g.globalAlpha = 1;
+    if (this.flash > 0) { this.flash -= dt * 5; if (this.flash > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = this.flash * .16; g.fillStyle = '#ffe9c4'; g.fillRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; } }
     if (hp < .3 && !this.boom && S.t > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = (.3 - hp) * (.6 + .3 * Math.sin(time * 6)); g.strokeStyle = '#ff4a5e'; g.lineWidth = 14 * dpr; g.strokeRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; }
   }
   tower(g, t) {
@@ -397,56 +517,123 @@ G.Renderer = class {
 })();
 </script>
 <script>
-// Ties the rules, the drawing and the buttons together.
+// Ties the rules, the save, the drawing and the buttons together.
 (() => {
-const G = globalThis.G, D = G.data, $ = i => document.getElementById(i);
-const app = G.app = { sim: null, speed: 1, playing: false, best: 0, runs: 0, spot: null, told: {}, frame: [], hooks: [], turned: false };
+const G = globalThis.G, D = G.data, U = G.rules, V = G.saves, $ = i => document.getElementById(i);
+const app = G.app = { sim: null, save: null, key: G.saveKey, speed: 1, playing: false, paused: false, demo: false, hooks: [], turned: false, testing: false };
 const R = app.view = new G.Renderer($('cv')), stage = $('stage');
-let acc = 0, last = 0, overAt = 0, sayT = 0;
-const say = app.say = (text, secs = 5) => { $('say').textContent = text; $('say').classList.remove('off'); sayT = secs; };
-const once = (k, text, secs) => { if (!app.told[k]) { app.told[k] = 1; say(text, secs); return true; } };
+let acc = 0, last = 0, sayT = 0, overAt = 0, saveT = 0, hudT = 0, result = null;
+G.num = n => { if (n < 1e4) return Math.floor(n + 1e-9).toLocaleString('en-US'); const u = ['', 'K', 'M', 'B', 'T', 'aa', 'ab', 'ac', 'ad', 'ae', 'af']; let i = 0; while (n >= 999.5 && i < u.length - 1) { n /= 1000; i++; } return (n < 9.995 ? n.toFixed(2) : n < 99.95 ? n.toFixed(1) : n.toFixed(0)) + u[i]; };
+const say = app.say = (text, secs = 5) => { $('say').textContent = text; $('say').classList.remove('off'); sayT = secs; }, hush = () => { $('say').classList.add('off'); sayT = 0; };
+const once = (k, f) => { if (!app.save.told[k]) { app.save.told[k] = 1; f(); return true; } };
+const map = () => app.save.maps.map1;
 function fit() {
   const W = innerWidth, H = innerHeight; app.turned = H > W && matchMedia('(pointer:coarse)').matches; // a phone held upright plays the game turned on its side
   const w = app.turned ? H : W, h = app.turned ? W : H; stage.style.width = w + 'px'; stage.style.height = h + 'px'; stage.style.transform = app.turned ? `translateX(${W}px) rotate(90deg)` : 'none'; app.w = w; app.h = h; R.resize(w, h, app.sim);
 }
-app.fit = fit;
-const toStage = e => app.turned ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
-app.newRun = () => { app.sim = new G.Sim({ seed: (Date.now() ^ Math.random() * 4294967296) >>> 0 }); acc = 0; if (app.spot) app.sim.place('pebble', ...app.spot); else pick(null); R.sim = app.sim; R.reset(); app.runs++; $('over').hidden = true; ups(); for (const f of app.hooks) f('run'); };
-// choosing where a turret goes. The very first time, the run waits for you.
-function pick(moving) { const spots = [], F = app.sim.F; for (let r = 0; r < F.R; r++) for (let c = 0; c < F.C; c++) if (F.ground(c, r) && !app.sim.S.towers.some(t => t.c === c && t.r === r)) { let near = false; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (F.open(c + a, r + b)) near = true; if (near) spots.push([c, r]); } R.placing = { spots, moving, hover: null }; say(moving ? 'Tap a new spot for your turret.' : 'You have one small turret. Tap a glowing square to place it.', 999); }
-function buttons() { $('ups').innerHTML = Object.keys(D.runUpgrades).map(k => `<button class="panel ${k}" data-up="${k}" hidden><b></b><span></span><i></i></button>`).join(''); for (const b of $('ups').children) { const k = b.dataset.up; b.querySelector('b').textContent = D.runUpgrades[k].name; b.onclick = () => { if (!app.sim.buy(k)) say(D.runUpgrades[k].blurb, 3); ups(); }; } }
-function ups() { const s = app.sim; for (const b of $('ups').children) { const k = b.dataset.up, c = s.cost(k); if (!app.told.ups && s.S.cash >= c) { app.told.ups = 1; say('Cash! Upgrades last until the orb falls.', 5); } b.hidden = !app.told.ups; b.children[1].textContent = 'Cash ' + G.num(c); b.children[2].textContent = s.S.up[k] || ''; b.classList.toggle('no', s.S.cash < c); } }
-G.num = n => { if (n < 1e4) return Math.floor(n).toLocaleString('en-US'); const u = ['', 'K', 'M', 'B', 'T', 'aa', 'ab', 'ac', 'ad']; let i = 0; while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; } return (n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : n.toFixed(0)) + u[i]; };
-let hudT = 0;
-function hud(dt) { if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim; $('wave').textContent = 'Wave ' + s.S.wave; const h = Math.max(0, s.S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').textContent = 'Cash ' + G.num(s.S.cash); ups(); if (sayT > 0 && (sayT -= .1) <= 0) $('say').classList.add('off'); }
-function events() { const s = app.sim, ev = s.ev; if (!ev.length) return; R.events(ev); for (const e of ev) { if (e.k === 'over') over(); else if (e.k === 'wave' && e.w === 1 && app.runs === 1) say('Here they come. The orb shoots by itself.', 5); else if (e.k === 'wave' && e.w === 2) once('tap', 'Tap the ants to zap them.', 6); else if (e.k === 'wave' && e.w === 4 && app.runs > 1) once('move', 'Tap your turret to move it.', 5); } ev.length = 0; }
-function over() { overAt = performance.now(); const s = app.sim.S, first = !app.best, rec = s.wave > app.best; $('overWave').textContent = 'The orb fell on wave ' + s.wave; $('overText').textContent = `You beat ${G.num(s.kills)} ${s.kills === 1 ? 'ant' : 'ants'}.`; $('overBest').textContent = first ? '' : rec ? `New best! It was wave ${app.best}.` : `Your best is wave ${app.best}.`; if (!app.cheated) app.best = Math.max(app.best, s.wave); $('say').classList.add('off'); sayT = 0; R.placing = null; setTimeout(() => { if (app.sim.S === s && s.over) { $('over').hidden = false; G.update?.safe(); } }, 900); }
+app.fit = fit; const toStage = e => app.turned ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
+
+// ---- saving
+app.persist = () => { if (!app.save || app.locked) return; app.save.seen = Date.now(); if (app.playing) app.save.run = app.sim.S.over ? null : app.sim.S; // on the title screen a waiting run stays as it is
+  if (!V.write(app.key, app.save)) app.noStore = true; app.onSave?.(); };
+app.open = (key, fallback) => { let d = V.read(key); if (d?.newer) { app.locked = true; d = V.fresh(); say('This save is from a newer version of the game. Reopen the game with a connection to continue it.', 999); } app.key = key; app.use(d || fallback || V.fresh()); };
+app.use = d => { app.save = d; app.playing = app.paused = false; result = null; R.placing = R.aim = null; hush(); for (const i of ['title', 'base', 'pause', 'settings', 'hud']) $(i).hidden = true; titleScreen(); };
+
+// ---- screens
+function demo() { app.demo = true; const s = app.sim = R.sim = new G.Sim({ seed: 4 }); s.S.wave = 24; s.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) s.step(); s.ev.length = 0; R.reset(); }
+function titleScreen() { if (!app.demo) demo(); $('title').hidden = false; const r = app.save.run; $('play').textContent = r ? `Continue wave ${r.wave}` : 'Play'; }
+app.start = () => { $('title').hidden = true; if (app.save.run) resumeRun(app.save.run); else if (app.save.runs) base(); else app.newRun(); };
+const enter = () => { app.demo = false; app.playing = true; app.paused = false; acc = 0; R.sim = app.sim; R.reset(); R.placing = null; for (const i of ['title', 'base', 'pause']) $(i).hidden = true; $('hud').hidden = false; hudT = 0; ups(); };
+function resumeRun(state) { app.sim = new G.Sim({ state }); enter(); if (!app.sim.S.towers.length) pick(null); for (const f of app.hooks) f('run'); }
+app.newRun = () => {
+  if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, bomb: app.save.got.bomb }); enter();
+  for (const t of map().towers) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (!map().towers.length) pick(null); for (const f of app.hooks) f('run'); app.persist();
+};
+app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { wave: S.wave, kills: S.kills, ...G.bank(app.save, S) }; app.persist(); overAt = performance.now(); hush(); R.placing = R.aim = null; $('bomb').classList.remove('armed'); };
+function base() {
+  const s = app.save; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
+  $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
+  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${result.kills === 1 ? 'ant' : 'ants'} and earned ${G.num(result.coins)} coins.${result.gift ? ` Milestone gift: ${G.num(result.gift)} coins!` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
+  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : `Your best is wave ${map().best}.`; goal(); hint(''); if (s.got.bomb && !s.told.bomb) { s.told.bomb = 1; s.told['group.hands'] = 1; hint('New: the Bomb! It waits for you in your next run.'); } shop(); G.update?.safe();
+}
+function goal() { const b = map().best, next = !app.save.got.bomb ? [D.bomb.from, 'Next: the Bomb at wave '] : [Math.ceil((b + 1) / 10) * 10, 'Next goal: wave ']; const [w, t] = next; $('goal').firstElementChild.textContent = t + w; $('goal').querySelector('i').style.width = Math.min(100, b / w * 100) + '%'; }
+
+// ---- permanent upgrades
+const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
+const show = { dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(1), ' a second'], armour: [l => 2 * l + '%', ' less damage'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
+const effect = (k, l, max) => { const [f, end = ''] = show[k], n = max ? l : l + 1; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
+const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || (app.save.runs >= (t.after || 0) && (!t.bomb || app.save.got.bomb)); };
+const hint = t => { $('hint').textContent = t; };
+function shop() {
+  const s = app.save, box = $('shop'); box.textContent = '';
+  for (const g in D.groups) { const list = Object.keys(D.stats).filter(k => D.stats[k].group === g && open(k)); if (!list.length) continue; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = D.groups[g].name; box.append(h, sec); once('group.' + g, () => { hint(D.groups[g].intro); h.style.color = '#ffd35c'; setTimeout(() => h.scrollIntoView({ block: 'nearest' }), 50); });
+    for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; c.querySelector('span').textContent = D.stats[k].name; c.querySelector('.nm').onclick = () => hint(D.stats[k].blurb); hold(c.querySelector('.buy'), () => buy(k, c)); sec.append(c); } }
+  price(); app.persist();
+}
+function price() { const s = app.save; $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); for (const c of $('shop').querySelectorAll('.stat')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), cost = U.statCost(k, l), b = c.querySelector('.buy'); c.querySelector('small').textContent = effect(k, l, max); b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
+function buy(k, c) { const s = app.save, l = s.stats[k] || 0, cost = U.statCost(k, l); if (l >= (D.stats[k].max || 1e9)) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + 1; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); price(); app.persist(); return true; }
+// press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
+function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
+  b.addEventListener('pointerdown', e => { stop(); n = 0; held = false; xx = e.clientX; y = e.clientY; t = setTimeout(again, 420); }); b.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - xx, e.clientY - y) > 12) stop(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, stop); b.addEventListener('click', () => { if (!held) f(); held = false; }); }
+
+// ---- turret placing. The very first time, the run waits for you.
+function pick(moving) { const spots = [], F = app.sim.F; for (let r = 0; r < F.R; r++) for (let c = 0; c < F.C; c++) if (app.sim.canPlace(c, r)) { let near = false; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (F.open(c + a, r + b)) near = true; if (near) spots.push([c, r]); } R.placing = { spots, moving, hover: null }; say(moving ? 'Tap a new spot for your turret.' : 'You have one small turret. Tap a glowing square to place it.', 999); }
+const keep = () => { map().towers = app.sim.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r })); };
+
+// ---- run screen
+$('ups').innerHTML = Object.keys(D.runUpgrades).map(k => `<button class="panel ${k}" data-up="${k}" hidden><b></b><span></span><i></i></button>`).join('');
+for (const b of $('ups').children) { const k = b.dataset.up; b.querySelector('b').textContent = D.runUpgrades[k].name; hold(b, () => { const ok = app.playing && app.sim.buy(k); if (!ok) say(D.runUpgrades[k].blurb, 3); ups(); return ok; }); }
+function ups() { const s = app.sim; for (const b of $('ups').children) { const k = b.dataset.up, c = s.cost(k); if (s.S.cash >= c) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5)); b.hidden = !app.save.told.ups; b.children[1].textContent = 'Cash ' + G.num(c); b.children[2].textContent = s.S.up[k] || ''; b.classList.toggle('no', s.S.cash < c); } }
+function hud(dt) {
+  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').textContent = 'Wave ' + S.wave; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').textContent = 'Cash ' + G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').textContent = 'Coins +' + G.num(S.coins); ups();
+  const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.bombOn; b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
+}
+function events() {
+  const s = app.sim, ev = s.ev; if (!ev.length) return; R.events(ev); let dead = false;
+  for (const e of ev) {
+    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say('Tap the ants to zap them.', 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it.', 5));
+    else if (e.k === 'unlock') { app.save.got.bomb = 1; app.persist(); app.save.told.bomb = 1; say('New: the Bomb! Press the button, then tap the crowd.', 9); } else if (e.k === 'boom' && e.kills > 9) say(`${e.kills} ants in one Bomb!`, 2);
+  }
+  ev.length = 0; if (dead) { app.finish(); const mine = result; setTimeout(() => { if (result === mine && !app.playing) base(); }, 1000); }
+}
+const arm = on => { $('bomb').classList.toggle('armed', on); R.aim = on ? R.aim || [app.sim.F.C * .5, 5] : null; hudT = 0; };
+$('bomb').onclick = () => { const S = app.sim.S; if ($('bomb').classList.contains('armed')) return arm(false); if (S.bombCd > 0) return say(`The Bomb is ready in ${Math.ceil(S.bombCd)} seconds.`, 2); arm(true); };
 function loop(now) {
   requestAnimationFrame(loop); const raw = now - last; last = now; const dt = Math.min(.1, raw / 1000); if (dt <= 0) return;
-  const t0 = performance.now(); let steps = 0;
-  if ((app.playing || app.demo) && !(R.placing && !R.placing.moving)) { // a slow phone slows the game down a little instead of skipping ahead
-    acc += dt * app.speed; const max = Math.ceil(app.speed * 3) + 1; while (acc >= G.DT && steps < max) { app.sim.step(); steps++; acc -= G.DT; } if (acc > G.DT) acc = G.DT * .99; }
-  const t1 = performance.now(); if (app.demo) { R.events(app.sim.ev); app.sim.ev.length = 0; } else { events(); hud(dt); } R.draw(app.playing || app.demo ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now();
-  if (app.onFrame) app.onFrame(raw, t1 - t0, t2 - t1);
-  if (raw < 200 && app.playing) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
+  const t0 = performance.now(), live = app.playing && !app.paused && !(R.placing && !R.placing.moving), moving = live || app.demo; let steps = 0;
+  if (moving) { acc += dt * (app.demo ? 1 : app.speed); const max = Math.ceil(app.speed * 3) + 1; while (acc >= G.DT && steps < max && !app.sim.S.over) { app.sim.step(); steps++; acc -= G.DT; } if (acc > G.DT) acc = G.DT * .99; } // a slow phone slows the game down a little instead of skipping ahead
+  const t1 = performance.now(); if (app.demo) { R.events(app.sim.ev); app.sim.ev.length = 0; } else if (app.playing) { events(); } if (app.playing) hud(dt); else if (sayT > 0 && (sayT -= dt) <= 0) hush();
+  if (live && (saveT += dt) > 5) { saveT = 0; app.persist(); }
+  if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
+  if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target !== $('cv') || !app.playing || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), c = Math.floor(x), r = Math.floor(y), s = app.sim, P = R.placing;
-  if (P) { if (P.moving) { if (s.move(P.moving, c, r)) app.spot = [c, r]; R.placing = null; $('say').classList.add('off'); return; } if (s.place('pebble', c, r)) { app.spot = [c, r]; R.placing = null; say('It will be here every run.', 3); } else say('That is the path. Pick solid ground beside it.', 999); return; }
+  if (e.target !== $('cv') || !app.playing || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), c = Math.floor(x), r = Math.floor(y), s = app.sim, P = R.placing;
+  if (P) { if (P.moving) { if (s.move(P.moving, c, r)) keep(); R.placing = null; hush(); return app.persist(); } if (s.place('pebble', c, r)) { keep(); R.placing = null; say('It will be here every run.', 3); app.persist(); } else say('That is the path. Pick solid ground beside it.', 999); return; }
+  if ($('bomb').classList.contains('armed')) { s.bomb(x, y); return arm(false); }
   const t = s.S.towers.find(t => t.c === c && t.r === r); if (t) return pick(t); s.tap(x, y); // holding does nothing yet: one tap, one zap
 });
-stage.addEventListener('pointermove', e => { if (R.placing) { const [x, y] = R.toMap(...toStage(e)); R.placing.hover = [Math.floor(x), Math.floor(y)]; } });
-addEventListener('contextmenu', e => e.preventDefault()); addEventListener('selectstart', e => { if (!/INPUT|TEXTAREA|PRE/.test(e.target.nodeName)) e.preventDefault(); });
-document.addEventListener('gesturestart', e => e.preventDefault());
+stage.addEventListener('pointermove', e => { const p = R.toMap(...toStage(e)); if (R.placing) R.placing.hover = p.map(Math.floor); if (R.aim) R.aim = p; });
+
+// ---- pause, settings, copying the save
+app.pause = on => { if (!app.playing || app.sim.S.over) return; app.paused = on; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.`; $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
+$('pauseB').onclick = () => app.pause(true); $('resume').onclick = () => app.pause(false); $('endRun').onclick = e => { if (!/again/.test(e.target.textContent)) { e.target.textContent = 'Tap again to end this run'; return; } app.finish(); $('pause').hidden = true; app.paused = false; base(); };
+let undo = null, ready = null; const note = t => { $('saveNote').textContent = t; };
+const settings = on => { $('settings').hidden = !on; if (on) { $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = 'Version ' + G.build.id; } };
+$('setB').onclick = $('setP').onclick = () => settings(true); $('setX').onclick = () => settings(false);
+$('copySave').onclick = () => { app.persist(); const t = V.toText(app.save), done = () => note('Copied. Paste it somewhere safe, like a note or a message to yourself.' + (app.playing ? ' The run you are in now is not part of it.' : '')); $('saveText').value = t; ready = null; $('loadSave').hidden = true; (navigator.clipboard?.writeText(t) || Promise.reject()).then(done).catch(() => { $('saveText').select(); note('Your save is in the box. Select all of it and copy it.'); }); };
+$('saveText').oninput = () => { const t = $('saveText').value.trim(); ready = null; $('loadSave').hidden = true; if (!t) return note(''); try { ready = V.fromText(t); $('loadSave').hidden = false; note(`This save has best wave ${ready.maps.map1.best} and ${G.num(ready.coins)} coins. Loading it replaces your game here.`); } catch (e) { note(e.message === 'newer' ? 'This save is from a newer version. Reopen the game to update it, then try again.' : "That isn't a complete save. Check that you copied all of it."); } };
+$('loadSave').onclick = () => { if (!ready) return; app.persist(); undo = JSON.stringify(app.save); V.put(app.key + '.beforePaste', undo); app.use(ready); app.persist(); say('Save loaded.', 3); }; $('undoSave').onclick = () => { if (!undo) return; app.use(V.checkRun(V.upgrade(JSON.parse(undo)))); undo = null; app.persist(); say('Your earlier game is back.', 3); };
+
+// ---- everything else
+addEventListener('contextmenu', e => { if (e.target.nodeName !== 'TEXTAREA') e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
+addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (e.key === 'Escape' || e.key === 'p') { if ($('bomb').classList.contains('armed')) arm(false); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.bombOn && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(b.dataset.tip, 4);
-app.start = () => { if (app.demo) { app.demo = false; app.newRun(); app.runs = 1; } $('title').hidden = true; $('hud').hidden = false; app.playing = true; if (!app.sim.S.towers.length && !app.sim.S.wave) pick(null); };
-$('play').onclick = app.start; $('again').onclick = () => { if (performance.now() - overAt > 1100) app.newRun(); };
-if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => say('Full screen is not available here.', 3)); }; }
-// keep a run going across an automatic update
-app.freeze = () => ({ v: 1, run: app.playing ? app.sim.S : null, best: app.best, runs: app.runs, spot: app.spot, told: app.told });
-app.thaw = d => { if (!d || d.v !== 1) return; app.best = d.best; app.runs = d.runs; app.spot = d.spot; app.told = d.told || {}; app.demo = app.demo && !(d.run && !d.run.over); if (d.run && !d.run.over) { app.sim = new G.Sim({ state: d.run }); app.demo = false; R.sim = app.sim; R.placing = null; app.start(); } };
-buttons(); // behind the title, a small horde that can't hurt anything
-app.demo = true; app.sim = R.sim = new G.Sim({ seed: 4 }); app.sim.S.wave = 24; app.sim.mods = { dmg: 25, taken: 0 }; for (let i = 0; i < 1000; i++) app.sim.step(); app.sim.ev.length = 0; fit(); addEventListener('resize', fit);
+$('play').onclick = () => app.start(); $('again').onclick = () => { if (performance.now() - overAt > 1100) app.newRun(); };
+if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => say('Full screen is not available here.', 3)); }; } else $('pauseB').classList.add('end');
+document.addEventListener('visibilitychange', () => { if (document.hidden) app.persist(); }); addEventListener('pagehide', app.persist); addEventListener('resize', fit);
+app.idle = () => !app.playing; app.base = base; app.result = () => result;
+demo(); fit(); app.open(app.key); navigator.storage?.persist?.().catch(() => {});
 requestAnimationFrame(t => { last = t; loop(t + 1); });
 })();
 </script>
@@ -456,8 +643,8 @@ requestAnimationFrame(t => { last = t; loop(t + 1); });
 const G = globalThis.G, B = G.build; let ready = null;
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 const seen = store('iswa.build'); if (seen && seen !== B.id) setTimeout(() => G.app.say('Updated. ' + B.notes, 7), 400); store('iswa.build', B.id);
-async function look() { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const v = await r.json(); if (v.id && v.id !== B.id) { ready = v.id; if (!G.app.playing) G.update.safe(); } } catch { } }
-G.update = { look, safe() { if (!ready) return; let tried; try { tried = JSON.parse(sessionStorage.getItem('iswa.tried') || 'null'); } catch { } if (tried && tried.id === ready && Date.now() - tried.at < 6e5) return; try { sessionStorage.setItem('iswa.tried', JSON.stringify({ id: ready, at: Date.now() })); } catch { return; } setTimeout(() => location.reload(), 1200); } };
+async function look() { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const v = await r.json(); if (v.id && v.id !== B.id) { ready = v.id; if (G.app.idle()) G.update.safe(); } } catch { } }
+G.update = { look, safe() { if (!ready || !document.getElementById('settings').hidden) return; G.app.persist(); let tried; try { tried = JSON.parse(sessionStorage.getItem('iswa.tried') || 'null'); } catch { } if (tried && tried.id === ready && Date.now() - tried.at < 6e5) return; try { sessionStorage.setItem('iswa.tried', JSON.stringify({ id: ready, at: Date.now() })); } catch { return; } setTimeout(() => location.reload(), 1200); } };
 look(); setInterval(look, 180000); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
