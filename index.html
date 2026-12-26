@@ -287,6 +287,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* maps in one row that slides sideways; the two buttons below them share a row */
 #maps>div{display:flex;gap:6px;flex:1 0 100%;width:100%;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;position:relative}#maps>div::-webkit-scrollbar{display:none}#maps>div button{flex:1 0 82px}#maps #backB,#maps #labsB{flex:1 1 40%;min-width:0;line-height:1.15}#maps #labsB{font-size:14px}#backB{flex-wrap:wrap;gap:0 8px!important}
 @container (min-width:960px) and (min-height:560px){#maps>div{flex-wrap:wrap}#maps>div button{flex:1 0 120px}}
+
+/* the few milestones with Orb Shards stand out */
+.mrew .gem{grid-column:1/3;font-size:24px!important;color:#d3b5ff!important;display:flex;align-items:baseline;gap:7px;text-shadow:0 0 14px rgba(170,110,255,.7)}.mrew .gem small{font-size:14px;color:#c9a6ff}.mile.rare{min-height:104px}.mile.rare .mw{border-color:#a98bff}.mile.rare:not(.won) .mw{background:#2c2154;color:#e4d6ff;box-shadow:0 0 16px rgba(150,100,255,.45)}.mile.rare>*{opacity:1}
+@container (max-width:959.9px) or (max-height:559.9px){.mrew .gem{font-size:20px!important}.mrew .gem small{font-size:13px}.mile.rare{min-height:86px}}
+.mrew .coin{justify-self:end}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -326,7 +331,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2033","v":"0.6.18","notes":"Map 3: the gnome burrow, with three lanes. Friends can send feedback"}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2047","v":"0.6.19","notes":"Milestone rewards: fewer and bigger. Orb Shards are rare, ultimate prices to match"}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -384,7 +389,8 @@ G.data = {
     bombWait: { group: 'hands', name: 'Bomb recharge', short: 'Reload', blurb: 'Your next Bomb is ready sooner.', cost: 15, up: 1.35, max: 50, run: [30, 1.15], got: 'bomb' },
   },
   // a gift of coins at these best waves: a share of what a run to that wave pays without Coin bonus. The same for everyone, so the Milestones screen can show it
-  lumps: { share: 0.4, big: 1.2, from: 0.25, waves: w => w > 0 && w % (w <= 100 ? 10 : w <= 500 ? 25 : w <= 1000 ? 50 : 100) === 0, isBig: w => w % (w <= 1000 ? 100 : 500) === 0 },
+  // pays: up to that wave, a gift is worth this many runs that ended there
+  lumps: { from: 0.25, pays: [[100, 0.8], [400, 1.5], [Infinity, 2]], at: [10, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 3500, 4000, 4500, 5000], waves: w => D.lumps.at.includes(w) },
   // hp, speed, dmg and pay multiply a basic enemy's. from: first wave. r: size in tiles. mass: how hard it is to shove.
   enemies: {
     basic: { name: 'ant', hp: 1, speed: 1, dmg: 1, pay: 1, from: 1, r: 0.15, mass: 1, look: 'ant', colors: ['#ff8a47', '#ff7a35', '#ff9d5c'] },
@@ -417,7 +423,7 @@ G.data = {
       stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
   },
   ultsReady: true,
-  ult: { cash: 250, firstCost: 25, offer: 3, levels: 15, secondSlot: 400,
+  ult: { cash: 250, costs: [5, 50, 150, 300, 800, 1250, 1750, 2500], offer: 3, levels: 15, secondSlot: 400,
     ballSpeed: 1.8, pullSpeed: 2.9, pullMost: 1.4, pullAgain: 5, pullWeak: 0.5, tankPull: 0.5, flight: 0.4, touch: 0.9, ballHits: 15,
     goldTime: 10, goldTough: 1.25, goldWide: 1.5, giantSpeed: 1.1, giantReach: 1.1, giantHits: 6, giantEvery: 0.4, giantSize: 0.55 },
   // Two forms per tower, sharing one level. Players pick one between runs and can swap freely.
@@ -448,11 +454,12 @@ G.data = {
       haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
     },
   },
-  // Orb Shards to tap on the milestone path, on top of the ones every 10 waves. Times the map's number
-  shards: { first: { 100: 5, 250: 5, 500: 10, 1000: 20 }, from: 1500, every: 500, start: 25, more: 5, to: 5000 },
+  // Orb Shards come only from these milestones (and the Queen's first wins), like The Tower's stones: rare, and worth chasing.
+  // more: how much more each later map pays, rounded to 5s. extra: one more for that map number
+  shards: { at: { 250: 10, 500: 20, 1000: 30, 1500: 40, 2000: 50, 3000: 75, 4000: 100, 5000: 150 }, more: 0.25, extra: { 2: { 50: 5 } } },
   // Feed the Queen: give things up for one run. Each one makes the horde stronger (multiplied) and adds to the coins (added up). at: the wave to reach without it, on map 1 and on every later map.
-  // needs: how many of a tower kind must be allowed. first: more coins on that map for good, for each first win. shards: times the map's number. Saves use the ids: only add
-  queen: { name: 'Feed the Queen', hp: 1.4, dmg: 1.2, coin: 0.6, needs: 3, first: 0.02, shards: 3, foods: {
+  // needs: how many of a tower kind must be allowed. first: more coins on that map for good, for each first win. shards: for each first win, on every map. Saves use the ids: only add
+  queen: { name: 'Feed the Queen', hp: 1.4, dmg: 1.2, coin: 0.6, needs: 3, first: 0.02, shards: 5, foods: {
     hands: { name: 'Your hands', text: 'No taps, no auto-tap and no Bomb.', at: [250, 125], stats: ['tap', 'bombPower', 'bombWait'] },
     frost: { at: [300, 150] }, armour: { name: 'Your armour', text: 'No Armour, Health regrowth or Backlash.', at: [350, 175], stats: ['armour', 'regen', 'backlash'] },
     arrow: { at: [400, 200] }, cannon: { at: [450, 225] }, storm: { at: [500, 250] }, ults: { name: 'Your ultimates', text: 'No ultimate towers.', at: [600, 300] }, fire: { at: [700, 350] }, ants: { at: [800, 400] }, squirrel: { at: [1000, 500] },
@@ -654,7 +661,7 @@ G.rules = {
   runPay: (w, m) => { let n = 0; for (let i = 1; i <= w; i++) n += G.rules.waveSize(i) * G.rules.coins(i, m); return n; },
   // on later maps, part of what the run that opened the map paid, so the first gifts there are worth having
   giftFrom: m => { const id = Object.keys(D.maps).find(k => D.maps[k] === m), u = D.unlocks.find(q => q.id === id); return u ? D.lumps.from * G.rules.runPay(u.wave, D.maps[u.map || 'map1']) : 0; },
-  gift: (w, m) => { const L = D.lumps; if (!L.waves(w)) return 0; const n = (G.rules.runPay(w, m) + G.rules.giftFrom(m)) * (L.isBig(w) ? L.big : L.share), z = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); return Math.round(n / z) * z; },   // two round digits
+  gift: (w, m) => { const L = D.lumps; if (!L.waves(w)) return 0; const n = (G.rules.runPay(w, m) + G.rules.giftFrom(m)) * L.pays.find(p => w <= p[0])[1], z = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); return Math.round(n / z) * z; },   // two round digits
   statCost: (k, l) => { const s = D.stats[k], P = s.prices, n = P ? Math.min(l, P.length - 1) : 0, c = (P ? P[n] : s.cost) * (s.ease ? (1 + l / s.ease) ** 2 : 1) * Math.pow(s.up, l - n); return c < 1e6 ? Math.round(c) : c; },
   // several levels at once. want: how many, or 'max' for all that `purse` can pay (at least one, so there is a price to show)
   lot(price, from, room, want, purse) { let n = 0, cost = 0; const top = want === 'max' ? room : Math.min(want, room); while (n < top) { const p = price(from + n); if (want === 'max' && n && cost + p > purse) break; cost += p; n++; } return { n, cost }; },
@@ -664,9 +671,9 @@ G.rules = {
     hunter: l => 1 + 0.25 * l, hunterAll: l => 1 + 0.15 * l, volley: l => 2 + Math.floor((l - 1) / 3), packed: l => 1 + 0.08 * l, crater: l => 0.06 * l, brittle: l => 1 + 0.025 * l, freeze: l => 0.02 * l, chain: l => 1 + 0.04 * l, chainHits: l => Math.floor(l / 5), clap: l => 0.1 * l,
     wild: l => 0.3 * l, blue: l => 1.5 + 0.5 * l, swarm: l => 5 + Math.ceil(0.4 * l), soldier: l => 1 + 0.04 * l, soldierHold: l => 0.15 * l, hard: l => 1 + 0.02 * l, acorn: l => 0.1 * l,   // wild: seconds of burning, all at once
   },
-  // rare currency for the i-th block of 10 waves on map number t, what the n-th ultimate costs, and what an upgrade costs
-  shards: (w, t) => { const L = D.shards; return t * (L.first[w] || (w >= L.from && w <= L.to && (w - L.from) % L.every === 0 ? L.start + L.more * (w - L.from) / L.every : 0)); },
-  rare: (i, t) => t * (1 + Math.floor((10 * i - 1) / 500)), ultCost: owned => D.ult.firstCost * Math.pow(2, owned), ultStatCost: l => 5 + 3 * l,
+  // Orb Shards at wave w on map number t, what the next ultimate costs, and what its next stat level costs
+  shards: (w, t) => D.shards.extra[t]?.[w] || Math.round((D.shards.at[w] || 0) * (1 + D.shards.more * (t - 1)) / 5) * 5,
+  ultCost: owned => D.ult.costs[Math.min(owned, D.ult.costs.length - 1)], ultStatCost: l => Math.round(5 + 1.3 * l * l),
   ultStat: (id, k, l) => { const s = D.ults[id].stats[k], v = s.from + (s.to - s.from) * Math.min(l, D.ult.levels) / D.ult.levels; return s.whole ? Math.round(v) : v; },
   headStart: got => { let h = 0; for (const u of D.unlocks) if (u.head && got[u.id]) h = Math.max(h, u.head); return h; },
   // what each permanent upgrade does at level l
@@ -1030,7 +1037,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, path: 2, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1054,34 +1061,46 @@ const fill = (d, base) => { for (const k in base) { if (d[k] === undefined || (d
 // Everything best waves and finished runs have earned. Nothing is ever taken away here.
 function grants(d) {
   for (const u of G.data.unlocks) if (!d.got[u.id] && ((d.maps[u.map || 'map1']?.best || 0) >= u.wave || (u.orRuns && d.runs >= u.orRuns))) d.got[u.id] = 1;
-  let t = 0; if (G.data.ultsReady) for (const id in G.data.maps) { t++; const m = d.maps[id]; if (!m) continue; for (let i = (m.rareTo || 0) + 1; i <= Math.floor((m.best || 0) / 10); i++) { const n = G.rules.rare(i, t); d.rare += n; d.rareEver += n; m.rareTo = i; } } // paid once per 10 new best waves, also for waves reached before this existed
   if (d.got.stay && d.run) (d.run.got ??= d.run.bombOn ? { bomb: 1 } : {}).stay = 1; // a run already going keeps its towers too
   if (d.got.arrow) { for (const m in d.maps) for (const t of d.maps[m].towers) if (t.type === 'pebble') t.type = 'arrow'; if (d.run?.towers) { for (const t of d.run.towers) if (t.type === 'pebble') t.type = 'arrow'; (d.run.got ??= {}).arrow = 1; } } return d;
 }
 function upgrade(d) { if (!isObj(d) || !Number.isInteger(d.v) || d.v < 1) throw Error('not a save'); if (d.v > VERSION) throw Error('newer'); while (d.v < VERSION) { d = steps[d.v](d); d.v++; }
   if (d.speeds === undefined) d.speeds = [200, 500, 1000, 2000].filter((w, i) => d.got?.['speed' + (i + 1)] || d.maps?.map1?.best >= w).length; // speeds were earned at waves until v0.6.6, and stay
   if (isObj(d.stats) && d.stats.pace === undefined && d.speeds > 0) d.stats.pace = G.data.speeds.was[Math.min(5, d.speeds)]; // until v0.6.15 there were 5 speeds, for cash. Now 8, in steps of 0.5, as a stat
-  fill(d, fresh()); if (!G.data.maps[d.map]) d.map = 'map1'; return grants(d); } // things this version doesn't know stay in the save untouched
+  const old = d.path !== 2; fill(d, fresh()); if (old) oldGifts(d); if (!G.data.maps[d.map]) d.map = 'map1'; return grants(d); } // things this version doesn't know stay in the save untouched
 // A paused run that this version can't continue is ended, and its coins are paid
 function checkRun(d) {
   const r = d.run; if (!r) return d; let ok = r.v === RUN && !r.over && G.data.maps[r.map];
   if (ok) try { ok = r.enemies.every(e => G.data.enemies[e.type] && Number.isFinite(e.x + e.y + e.hp)) && r.towers.every(t => G.data.towers[t.type]) && Number.isFinite(r.hp + r.coins + r.cash + r.wave); const s = new G.Sim({ state: JSON.parse(JSON.stringify(r)) }); s.step(); ok = ok && Number.isFinite(s.S.hp); } catch { ok = false; }
   if (!ok) { G.bank(d, r); d.paidOut = true; } else d.map = r.map; return d;
 }
-// Gifts from milestones wait on the Milestones screen until they are tapped. A save from before this gets the ones that didn't exist then
-G.gifts = m => m.gifts ??= Array.from({ length: m.best || 0 }, (_, i) => i + 1).filter(w => G.data.lumps.waves(w) && !(w % 100 === 0 && (w <= 1000 || w % 250 === 0)));
+// Until v0.6.18 there were three times as many coin gifts, and Orb Shards for every 10 new best waves. What those rules still owed is paid once, and the new
+// path starts above each map's best wave, because the old one already paid more. Never change this step
+function oldGifts(d) {
+  const R = G.rules, big = w => w % (w <= 1000 ? 100 : 500) === 0, was = w => w % (w <= 100 ? 10 : w <= 500 ? 25 : w <= 1000 ? 50 : 100) === 0; let t = 0, coins = 0, shards = 0;
+  for (const id in G.data.maps) {
+    t++; const m = d.maps[id], M = G.data.maps[id], best = m?.best || 0; if (!m) continue;
+    if (G.data.ultsReady) { for (let i = (m.rareTo || 0) + 1; i <= Math.floor(best / 10); i++) shards += t * (1 + Math.floor((10 * i - 1) / 500)); for (const [w, n] of [[100, 5], [250, 5], [500, 10], [1000, 20], [1500, 25], [2000, 30], [2500, 35], [3000, 40], [3500, 45], [4000, 50], [4500, 55], [5000, 60]]) if (w <= best && !m.gems?.[w]) shards += n * t; }
+    for (const w of m.gifts || Array.from({ length: best }, (_, i) => i + 1).filter(w => was(w) && !(w % 100 === 0 && (w <= 1000 || w % 250 === 0)))) { const n = (R.runPay(w, M) + R.giftFrom(M)) * (big(w) ? 1.2 : 0.4), z = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); coins += Math.round(n / z) * z; }
+    m.gifts = []; m.lump = Math.max(m.lump || 0, best); m.gems = {}; for (const w of G.shardWaves(t)) if (w <= best) m.gems[w] = 1; delete m.rareTo;
+  }
+  d.coins += coins; d.ever += coins; d.rare += shards; d.rareEver += shards; if (d.runs) d.paid = { coins, shards };
+}
+// Gifts from milestones wait on the Milestones screen until they are tapped
+G.gifts = m => m.gifts ??= [];
 G.claim = (d, id, w) => { let coins = 0, shards = 0; for (const k in d.maps) if (G.data.maps[k] && (!id || k === id)) { const m = d.maps[k]; for (const q of G.gems(d, k)) if (!w || q === w) { (m.gems ??= {})[q] = 1; shards += G.rules.shards(q, tierOf(k)); } m.gifts = G.gifts(m).filter(q => { if (w && q !== w) return true; coins += G.rules.gift(q, G.data.maps[k]); return false; }); } d.coins += coins; d.ever += coins; d.rare += shards; d.rareEver += shards; return { coins, shards }; };
 // Orb Shards wait there too. A map keeps `gems`, the waves whose shards were taken, so every wave ever reached can still pay
 const tierOf = id => Object.keys(G.data.maps).indexOf(id) + 1;
-G.gems = (d, id) => { const m = d.maps[id], L = G.data.shards, o = []; for (const w of [...Object.keys(L.first).map(Number), ...Array.from({ length: (L.to - L.from) / L.every + 1 }, (_, i) => L.from + i * L.every)]) if (m && w <= m.best && !m.gems?.[w]) o.push(w); return o; };
+G.shardWaves = t => [...new Set([...Object.keys(G.data.shards.at), ...Object.keys(G.data.shards.extra[t] || {})])].map(Number).sort((a, b) => a - b);
+G.gems = (d, id) => { const m = d.maps[id]; return m ? G.shardWaves(tierOf(id)).filter(w => w <= m.best && !m.gems?.[w]) : []; };
 G.waits = (d, id) => d.maps[id] ? [...new Set([...G.gifts(d.maps[id]), ...G.gems(d, id)])] : [];
 // Adds a finished run to the save
 G.bank = (d, r) => {
-  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0; G.queen.win(d, r); if (r.fed?.length >= 5 && r.wave < 10 && r.hp <= 0) d.spoilt = 1; if (r.preset >= 0 && r.wave >= 100) (m.worn ??= {})[r.preset] = 1; // Costume Change: which presets got to wave 100 here
+  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0, shards = 0; G.queen.win(d, r); if (r.fed?.length >= 5 && r.wave < 10 && r.hp <= 0) d.spoilt = 1; if (r.preset >= 0 && r.wave >= 100) (m.worn ??= {})[r.preset] = 1; // Costume Change: which presets got to wave 100 here
   d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) { const now = coins / r.t; d.rate = Math.max(d.rate * .9, now); if (r.byAuto && d.rate > 0) d.autoPart = Math.max((d.autoPart || 0) * .9, now / d.rate); m.rate = Math.max((m.rate || 0) * .9, now); m.at = Date.now(); m.pow = G.rules.stat.dmg(d.stats.dmg || 0); } // coins per second of game time, lately: for all maps together, and for this one. autoPart: what whole runs played by Auto earn, as a share of that
-  for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); } m.lump = Math.max(m.lump, m.best);
+  for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); shards += G.rules.shards(w, tierOf(r.map)); } m.lump = Math.max(m.lump, m.best);
   for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.tanks = (T.tanks || 0) + (r.tanks || 0); d.most = Math.max(d.most || 0, (r.towers || []).length); T.time += r.t || 0;
-  Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {})); d.run = null; grants(d); return { coins, gift, old, best: m.best };
+  Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {})); d.run = null; grants(d); return { coins, gift, shards, old, best: m.best };
 };
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
 const sum = s => { let h = 7; for (let i = 0; i < s.length; i++) h = Math.imul(h, 31) + s.charCodeAt(i) | 0; return (h >>> 0).toString(36); };
@@ -1146,7 +1165,7 @@ const Q = D.queen, queen = G.queen = {
   menu: d => Object.keys(Q.foods).filter(id => !queen.why(d, id)),
   meal: (d, m) => queen.open(d, m) ? (d.maps[m].meal || []).filter(id => Q.foods[id] && !queen.why(d, id)) : [],
   // first wins this run has reached. Gives the reward and says which
-  win(d, S) { const out = [], m = d.maps[S?.map]; if (!m) return out; for (const id of S.fed || []) if (Q.foods[id] && !m.queen?.[id] && S.wave >= queen.target(S.map, id)) { (m.queen ??= {})[id] = 1; const n = Q.shards * (Object.keys(D.maps).indexOf(S.map) + 1); d.rare += n; d.rareEver += n; out.push(id); } return out; },
+  win(d, S) { const out = [], m = d.maps[S?.map]; if (!m) return out; for (const id of S.fed || []) if (Q.foods[id] && !m.queen?.[id] && S.wave >= queen.target(S.map, id)) { (m.queen ??= {})[id] = 1; const n = Q.shards; d.rare += n; d.rareEver += n; out.push(id); } return out; },
 };
 // ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
 // cells, at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
@@ -1656,8 +1675,8 @@ function base() {
   hush(); const s = app.save; if (s.back.home) { if (D.maps[s.back.home]) s.map = s.back.home; s.back.home = ''; } app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
   const tight = !app.roomy && mapsOpen().length > 1, record = !!(result && result.old && result.best > result.old); // a phone has little room next to the map buttons
   $('overWave').textContent = tight && record ? `New best: wave ${result.wave}!` : result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
-  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift && !tight ? ` A milestone gift of ${G.num(result.gift)} coins is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; $('overText').hidden = !result && !s.paidOut && tight; delete s.paidOut;
-  $('overBest').textContent = record ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = tight || (mapsOpen().length > 1 && !record && !!map().best); goal(); mapPick(); milesDot(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } for (const m of mapsOpen()) if (m !== 'map1' && !s.told[m]) { s.told[m] = 1; if (!s.maps[m].runs) hint(D.unlocks.find(u => u.id === m).news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
+  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift && !tight ? ` A milestone gift of ${gave({ coins: result.gift, shards: result.shards })} is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; $('overText').hidden = !result && !s.paidOut && tight; delete s.paidOut;
+  $('overBest').textContent = record ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = tight || (mapsOpen().length > 1 && !record && !!map().best); goal(); mapPick(); milesDot(); hint(''); if (s.paid) { const p = s.paid, got = gave(p); delete s.paid; app.persist(); setTimeout(() => hint(`Milestone gifts are now fewer and bigger.${got ? ` The old ones waiting for you were paid: ${got}.` : ''}`), 0); } shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } for (const m of mapsOpen()) if (m !== 'map1' && !s.told[m]) { s.told[m] = 1; if (!s.maps[m].runs) hint(D.unlocks.find(u => u.id === m).news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
 }
 // ---- explanations with real numbers: rest the mouse on an upgrade or a tower button
 const per = v => (v < 10 ? Math.round(v * 100) / 100 : G.num(v)) + '';
@@ -1705,7 +1724,7 @@ const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
 const bar = (id, d, S) => { const s = D.goals[id].steps, i = G.goals.done(id, d); return i >= s.length ? 1 : Math.min(1, G.goals.value(id, d, S) / s[i]); };
 let toasts = [], toastT = 0; const toast = () => { if (toastT || !toasts.length) return; const g = D.goals[toasts.shift()]; if (app.playing) hear('news'); $('toast').innerHTML = '<b></b><span></span>'; $('toast').firstChild.textContent = g.name; $('toast').lastChild.textContent = '+0.5% coins, damage and orb health'; $('toast').hidden = false; toastT = setTimeout(() => { $('toast').hidden = true; toastT = setTimeout(() => { toastT = 0; toast(); }, 300); }, 3500); };
 // looks for goals just reached. quiet: when a save is opened, for goals added since
-const check = quiet => { if (!app.save || app.locked) return; if (app.playing) { const w = G.queen.win(app.save, app.sim.S); if (w.length) { G.sound.play('gift'); app.persist(); say(`First win without ${w.map(k => G.queen.name(k).replace('Your', 'your').replace('All ', '')).join(' and ')}! +${w.length * D.queen.first * 100}% coins on this map for good, and ${RARE} ${w.length * D.queen.shards * (Object.keys(D.maps).indexOf(app.sim.S.map) + 1)}.`, 9); } } const n = G.goals.look(app.save, app.playing ? app.sim.S : null); if (!n.length) return; if (!quiet || n.length < 3) toasts.push(...n); else setTimeout(() => $('base').hidden ? say(`Your progress already earned ${n.length} goals. See them between runs.`, 6) : hint(`Your progress already earned ${n.length} goals.`), 600); toast(); };
+const check = quiet => { if (!app.save || app.locked) return; if (app.playing) { const w = G.queen.win(app.save, app.sim.S); if (w.length) { G.sound.play('gift'); app.persist(); say(`First win without ${w.map(k => G.queen.name(k).replace('Your', 'your').replace('All ', '')).join(' and ')}! +${w.length * D.queen.first * 100}% coins on this map for good, and ${RARE} ${w.length * D.queen.shards}.`, 9); } } const n = G.goals.look(app.save, app.playing ? app.sim.S : null); if (!n.length) return; if (!quiet || n.length < 3) toasts.push(...n); else setTimeout(() => $('base').hidden ? say(`Your progress already earned ${n.length} goals. See them between runs.`, 6) : hint(`Your progress already earned ${n.length} goals.`), 600); toast(); };
 app.check = check;
 function pinBox(box) { box.textContent = ''; for (const id of G.goals.pins(app.save)) { const b = document.createElement('button'); b.className = 'pin'; b.dataset.goal = id; b.innerHTML = '<b></b><small></small><span><i></i></span>'; b.children[0].textContent = D.goals[id].name; b.children[1].textContent = G.goals.text(id, app.save); b.querySelector('i').style.width = bar(id, app.save) * 100 + '%'; b.onclick = goalList; box.append(b); } }
 function goalList() {
@@ -1727,7 +1746,7 @@ function steps(m) { // wave -> what it gives, on one map
   for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.');
   for (const q of D.songs) if (q.map === m) add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`);
   for (const s of D.soon) if (s.on === m) add(s.wave, 'New map: ' + s.name.replace(/^The /, 'the '), 'Still being built.');
-  const top = Math.max(D.shards.to, ...Object.keys(at)); for (let w = 1; w <= top; w++) if (D.lumps.waves(w)) (at[w] ??= []).push({ gift: true });
+  for (const w of new Set([...D.lumps.at, ...G.shardWaves(Object.keys(D.maps).indexOf(m) + 1)])) (at[w] ??= []).push({ gift: true });
   return Object.entries(at).map(([w, l]) => [+w, l]).sort((a, b) => a[0] - b[0]);
 }
 // how one milestone path is drawn: highest wave at the top, your place in the middle, gifts you tap to collect
@@ -1751,11 +1770,11 @@ function miles(at) {
   const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect it.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); G.sound.play('big'); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${gave(got)}.`; }; top.append(b); } }; tell();
   if (c.soon) path.append(el('p', 'tnote', 'This map is still being built. Its milestones will show here when it arrives.'));
   else {
-    const open = G.waits(d, c.m), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let last = 0, next = 0;
+    const open = G.waits(d, c.m), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let next = 0;
     for (const [w, L] of all) {
-      const won = c.open && c.best >= w, isNext = c.open && !won && !next, real = L.filter(x => !x.gift), row = el('div', 'mile' + (won ? ' won' : '') + (isNext ? ' next' : '') + (real.length ? ' main' : '')); if (isNext) next = w; let sh = 0; if (D.ultsReady) for (let i = Math.floor(last / 10) + 1; i <= Math.floor(w / 10); i++) sh += U.rare(i, t); last = w;
+      const won = c.open && c.best >= w, isNext = c.open && !won && !next, real = L.filter(x => !x.gift), row = el('div', 'mile' + (won ? ' won' : '') + (isNext ? ' next' : '') + (real.length ? ' main' : '')); if (isNext) next = w;
       const g = U.gift(w, D.maps[c.m]), gem = U.shards(w, t), can = open.includes(w), rew = el(can ? 'button' : 'div', 'mrew' + (can ? ' can' : ''));
-      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (gem) rew.insertBefore(el('b', 'gem', `${RARE} ${gem}`), rew.lastChild); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)} on the way`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got.coins && !got.shards) return; G.sound.play('gift'); app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got.coins) + (got.shards ? ` ${RARE}${got.shards}` : ''))); row.classList.add('pop'); tell(); };
+      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (gem) { const q = el('b', 'gem', `${RARE} ${gem}`); q.append(el('small', '', RNAME)); rew.prepend(q); } if (gem) row.classList.add('rare'); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got.coins && !got.shards) return; G.sound.play('gift'); app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector(':scope>small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got.coins) + (got.shards ? ` ${RARE}${got.shards}` : ''))); row.classList.add('pop'); tell(); };
       const what = el('div', 'mt'); for (const x of real) { const p = el('div'); if (x.art) p.append(icon(x.art, 64)); const q = el('div'); q.append(el('b', '', x.name)); if (x.text) q.append(el('small', '', x.text)); p.append(q); what.append(p); }
       row.append(rew, el('b', 'mw', G.num(w)), what); rows.push(row);
       if (isNext) { here = el('div', 'mine'); const f = el('span', 'mbar'), i = el('i'); const was = all[all.findIndex(a => a[0] === w) - 1]?.[0] || 0; i.style.width = Math.max(3, (c.best - was) / (w - was) * 100) + '%'; f.append(i); here.append(el('b', '', c.best ? `You: wave ${G.num(c.best)}` : 'You start here'), f, el('small', '', `${G.num(w - c.best)} more ${w - c.best === 1 ? 'wave' : 'waves'} to go`)); rows.splice(rows.length - 1, 0, here); }
@@ -1864,12 +1883,12 @@ function ultShop(box) {
   const s = app.save; if (!D.ultsReady || !s.rareEver) return; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = 'Ultimates'; const wrap = document.createElement('div'); wrap.className = 'group ults'; wrap.append(h, sec); box.append(wrap); const own = owned(), left = Object.keys(D.ults).filter(k => !s.ults[k]), cost = U.ultCost(own.length);
   const card = (title, text, k) => { const c = document.createElement('div'); c.className = 'ult'; c.innerHTML = '<b></b><p></p>'; if (k) c.firstChild.append(icon(k)); c.firstChild.append(title); c.children[1].textContent = text; sec.append(c); return c; };
   for (const id of own) { const c = card(D.ults[id].name, D.ults[id].blurb, id), row = document.createElement('div'); row.className = 'row4'; c.append(row); D.ults[id].stats.forEach((t, k) => { const d = document.createElement('div'); d.className = 'stat'; d.dataset.ult = id; d.dataset.i = k; d.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; d.querySelector('span').textContent = t.name; hold(d.querySelector('.buy'), () => ultBuy(id, k, d)); row.append(d); }); }
-  if (own.length < 1 && s.rare >= cost) once('ult', () => setTimeout(() => hint('You can choose your first ultimate!'), 0)); if (!left.length) return; if (s.rare < cost) { card(own.length ? 'Your next ultimate' : 'Your first ultimate', `${RARE} ${s.rare} of ${cost} ${RNAME}. Every 10 new best waves earn some, on any map.`); return; }
+  if (own.length < 1 && s.rare >= cost) once('ult', () => setTimeout(() => hint('You can choose your first ultimate!'), 0)); if (!left.length) return; if (s.rare < cost) { card(own.length ? 'Your next ultimate' : 'Your first ultimate', `${RARE} ${s.rare} of ${cost} ${RNAME}. Milestones with a ${RARE} pay them, on any map.`); return; }
   s.offer = s.offer.filter(k => left.includes(k)); while (s.offer.length < Math.min(D.ult.offer, left.length)) { const pool = left.filter(k => !s.offer.includes(k)); s.offer.push(pool[Math.floor(Math.random() * pool.length)]); } // the same offer stays until you pick
   const c = card(`Choose ${own.length ? 'another' : 'your first'} ultimate for ${RARE} ${cost} ${RNAME}`, own.length ? 'The others stay in the pool for next time.' : 'It is yours for good. The others stay in the pool for next time.'), o = document.createElement('div'); o.className = 'offers'; c.append(o);
   for (const k of s.offer) { const b = document.createElement('button'); b.dataset.offer = k; b.innerHTML = '<span></span><small></small>'; b.children[0].textContent = D.ults[k].name; b.children[1].textContent = D.ults[k].blurb; b.onclick = () => { if (picking !== k) { picking = k; for (const q of o.children) { q.classList.toggle('on', q === b); q.children[0].textContent = q === b ? 'Tap again to choose' : D.ults[q.dataset.offer].name; } return; } picking = null; if (s.rare < cost) return; s.rare -= cost; s.ults[k] = [0, 0, 0, 0]; G.sound.play('big'); s.offer = []; shop(); hint(`${D.ults[k].name} is yours. Place it in your next run for ${D.ult.cash} cash.`); app.persist(); }; o.append(b); }
 }
-function ultBuy(id, k, d) { const s = app.save, l = s.ults[id][k], c = U.ultStatCost(l); if (l >= D.ult.levels) return false; if (s.rare < c) { hint(`You need ${c - s.rare} more ${RNAME}. New best waves earn them.`); return false; } s.rare -= c; s.ults[id][k]++; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); price(); app.persist(); return true; }
+function ultBuy(id, k, d) { const s = app.save, l = s.ults[id][k], c = U.ultStatCost(l); if (l >= D.ult.levels) return false; if (s.rare < c) { hint(`You need ${c - s.rare} more ${RNAME}. Milestones pay them.`); return false; } s.rare -= c; s.ults[id][k]++; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); price(); app.persist(); return true; }
 // what a stat does at level l, and after `by` more levels
 const effect = (k, l, max, by = 1) => { const fk = D.stats[k].form; if (fk) { return max ? 'Both forms are at full strength' : l ? 'Next level makes both stronger' : 'Level 1 opens both forms'; } const [f, end = ''] = show[k], n = max ? l : l + by; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
 const bought = () => Object.keys(D.stats).reduce((a, k) => a + (app.save.stats[k] || 0), 0); // groups open one by one, as you buy upgrades
@@ -1940,7 +1959,7 @@ function queenList() {
   $('queen').querySelector('header p').textContent = n ? `Every enemy pays ${x(1 + Q.coin * n)} coins, but has ${x(Q.hp ** n)} health and does ${x(Q.dmg ** n)} damage.` : 'Give something up for your next runs. The horde grows stronger, and every enemy pays more coins.';
   const grid = el('div', 'foods'); for (const id in Q.foods) {
     const why = G.queen.why(s, id), on = meal.includes(id), won = !!M.queen?.[id], b = el('button', 'food' + (on ? ' on' : '') + (won ? ' won' : '')), txt = el('div'); b.dataset.food = id; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', on); b.disabled = !!why; if (D.towers[id]) b.append(icon(id)); else b.append(el('i', '', { hands: '✋', armour: '⛨', ults: '★' }[id]));
-    txt.append(el('b', '', G.queen.name(id)), el('small', '', why === 'few' ? `She wants at least ${Q.needs}. Raise your limit first.` : why ? 'You have none yet.' : G.queen.text(id)), el('em', '', won ? `Beaten: +${Q.first * 100}% coins here` : `Reach wave ${G.queen.target(m, id).toLocaleString('en-US')}: +${Q.first * 100}% coins, ${RARE} ${Q.shards * t}`)); b.append(txt);
+    txt.append(el('b', '', G.queen.name(id)), el('small', '', why === 'few' ? `She wants at least ${Q.needs}. Raise your limit first.` : why ? 'You have none yet.' : G.queen.text(id)), el('em', '', won ? `Beaten: +${Q.first * 100}% coins here` : `Reach wave ${G.queen.target(m, id).toLocaleString('en-US')}: +${Q.first * 100}% coins, ${RARE} ${Q.shards}`)); b.append(txt);
     b.onclick = () => { M.meal = on ? meal.filter(k => k !== id) : [...meal, id]; app.persist(); queenList(); }; grid.append(b);
   }
   const foot = el('div', 'pair'); if (n) { const c = el('button', 'mid', 'Take it all back'); c.onclick = () => { M.meal = []; app.persist(); queenList(); }; foot.append(c); } foot.append(el('p', '', `${wins} of ${Object.keys(Q.foods).length} beaten on this map${wins ? `: +${wins * Q.first * 100}% coins here for good` : ''}. Fed towers come back to their places when you stop feeding them.`)); box.append(foot, grid); box.scrollTop = top;
