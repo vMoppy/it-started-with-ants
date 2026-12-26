@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="settings" class="cover" hidden><h2>Settings and save</h2><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0802","notes":"Coins, upgrades that last, the Bomb, and saving."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.0804","notes":"Coins, upgrades that last, the Bomb, and saving."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -99,15 +99,15 @@ G.data = {
   },
   stats: {
     dmg: { group: 'attack', name: 'Damage', blurb: 'Everything you own hits harder: the orb, your turret, taps and Bombs.', cost: 5, up: 1.18, after: 1 },
-    speed: { group: 'attack', name: 'Attack speed', blurb: 'The orb and your turret shoot more often.', cost: 12, up: 1.26, max: 30, after: 1 },
+    speed: { group: 'attack', name: 'Attack speed', blurb: 'The orb and your turret shoot more often.', cost: 12, up: 1.9, max: 30, after: 1 },
     hp: { group: 'defence', name: 'Orb health', blurb: 'The orb can take more hits.', cost: 5, up: 1.18, after: 2 },
     regen: { group: 'defence', name: 'Health regrowth', blurb: 'The orb slowly heals itself.', cost: 10, up: 1.2, after: 2 },
-    armour: { group: 'defence', name: 'Armour', blurb: 'Every hit on the orb hurts less.', cost: 25, up: 1.28, max: 30, after: 2 },
+    armour: { group: 'defence', name: 'Armour', blurb: 'Every hit on the orb hurts less.', cost: 25, up: 1.9, max: 30, after: 2 },
     coin: { group: 'economy', name: 'Coin bonus', blurb: 'Every beaten enemy pays more coins.', cost: 15, up: 1.21, after: 3 },
-    cash: { group: 'economy', name: 'Cash bonus', blurb: 'Every beaten enemy pays more cash.', cost: 12, up: 1.22, max: 60, after: 3 },
-    tap: { group: 'hands', name: 'Tap power', blurb: 'Your taps hit harder and wider.', cost: 60, up: 2.7, max: 10, after: 6 },
-    bombPower: { group: 'hands', name: 'Bomb power', blurb: 'Bombs hit harder and catch more enemies.', cost: 60, up: 2.7, max: 10, bomb: true },
-    bombWait: { group: 'hands', name: 'Bomb recharge', blurb: 'Your next Bomb is ready sooner.', cost: 60, up: 2.2, max: 10, bomb: true },
+    cash: { group: 'economy', name: 'Cash bonus', blurb: 'Every beaten enemy pays more cash.', cost: 12, up: 1.4, max: 60, after: 3 },
+    tap: { group: 'hands', name: 'Tap power', blurb: 'Your taps hit harder and wider.', cost: 60, up: 6, max: 10, after: 6 },
+    bombPower: { group: 'hands', name: 'Bomb power', blurb: 'Bombs hit harder and catch more enemies.', cost: 60, up: 6, max: 10, bomb: true },
+    bombWait: { group: 'hands', name: 'Bomb recharge', blurb: 'Your next Bomb is ready sooner.', cost: 60, up: 5, max: 10, bomb: true },
   },
   lumps: { minutes: 10, waves: w => w % 100 === 0 && (w <= 1000 || w % 250 === 0) },   // a gift of coins at these best waves
   enemies: {
@@ -149,8 +149,8 @@ const D = G.data;
 // Formulas from Appendix A of the overview
 G.rules = {
   waveSize: w => D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.every / D.waves.cross,
-  enemyHp: (w, m) => 5 * Math.pow(1 + w / 15, 4.5) * m.enemyHp,
-  enemyDmg: (w, m) => 4 * Math.pow(1 + w / 40, 1.2) * m.enemyDmg,
+  enemyHp: (w, m) => 6.1 * Math.pow(1 + w / 10, 3.1) * m.enemyHp,
+  enemyDmg: (w, m) => 4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg,
   cash: w => 1 + w / 50,
   upCost: (k, l) => Math.round(D.runUpgrades[k].cost * Math.pow(D.runUpgrades[k].costUp, l)),
   upGain: (k, l) => Math.pow(D.runUpgrades[k].gain, l),
@@ -158,7 +158,7 @@ G.rules = {
   statCost: (k, l) => { const s = D.stats[k], c = s.cost * Math.pow(s.up, l); return c < 1e6 ? Math.round(c) : c; },
   // what each permanent upgrade does at level l
   stat: {
-    dmg: l => (1 + 0.1 * l) * Math.pow(1.05, l), speed: l => 1 + 0.04 * l, hp: l => (1 + 0.12 * l) * Math.pow(1.05, l), regen: l => 0.2 * l * Math.pow(1.03, l), armour: l => 1 - 0.02 * l,
+    dmg: l => (1 + 0.1 * l) * Math.pow(1.05, l), speed: l => 1 + 0.04 * l, hp: l => (1 + 0.12 * l) * Math.pow(1.05, l), regen: l => 0.1 * l * Math.pow(1.035, l), armour: l => 1 - 0.02 * l,
     coin: l => (1 + 0.06 * l) * Math.pow(1.055, l), cash: l => 1 + 0.05 * l, tap: l => 1 + 0.04 * l, tapHits: l => D.spark.hits + (l >= 4) + (l >= 8), tapRadius: l => D.spark.radius + 0.05 * l,
     bombPower: l => 1 + 0.04 * l, bombHits: l => Math.floor(D.bomb.hits + 1.5 * l), bombWait: l => D.bomb.wait * (1 - 0.027 * l),
   },
@@ -348,7 +348,7 @@ G.Sim = class {
   }
   step() {
     const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT;
-    const grow = this.stat('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+    const grow = this.stat('regen') * U.upGain('hp', S.up.hp); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
     if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
     if ((S.next -= DT) <= 0) { S.next += D.waves.every; this.waveStart(); }
     this.spawns(); this.walk(); this.guns(); this.fly(); this.sweep();
@@ -560,7 +560,7 @@ function goal() { const b = map().best, next = !app.save.got.bomb ? [D.bomb.from
 
 // ---- permanent upgrades
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
-const show = { dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(1), ' a second'], armour: [l => 2 * l + '%', ' less damage'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
+const show = { dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => 2 * l + '%', ' less damage'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
 const effect = (k, l, max) => { const [f, end = ''] = show[k], n = max ? l : l + 1; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
 const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || (app.save.runs >= (t.after || 0) && (!t.bomb || app.save.got.bomb)); };
 const hint = t => { $('hint').textContent = t; };
