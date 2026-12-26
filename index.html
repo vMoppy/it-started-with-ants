@@ -218,7 +218,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* buying game speeds, and saving up for them */
 .tick{width:100%;margin-top:4px}.ticks.rest{opacity:.4}#speedP{width:min(400px,calc(100% - 20px))}#speedP .ticks{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));margin:8px 0}#speedP .ticks button{justify-content:center;padding:0 6px;font-size:17px}#speedP .ticks button:before{display:none}
-#paceBuy{position:relative;overflow:hidden;width:100%;height:58px;margin:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}#paceBuy span{font-size:14px;font-weight:600}#paceBuy b{font-size:18px}#paceBuy.no{color:#d5defc;background:linear-gradient(90deg,#35508a var(--p),#1d2445 0)}#paceBuy[hidden]{display:none}
+#presets .shut{color:#a9b4e0;align-self:center;padding:10px 6px}.mrew .gem{color:#c9a2ff;grid-column:1/-1;justify-self:end;margin-left:auto}
 .pair{display:flex;gap:8px;align-items:center}.pair .tick{flex:1;margin:0}#speedP .ticks .on{background:#2c3a78;box-shadow:inset 0 0 0 2px #79dcff}
 @container (max-width:760px){#stage:has(#autoB:not([hidden])):has(#pace:not([hidden])) #bar{padding-right:246px}}
 /* turret upgrades: a card for each kind between runs, three buttons for the tapped tower in a run */
@@ -309,15 +309,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="music" class="cover sheet" hidden><header><h2>Music</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="welcome" class="cover" hidden><h2>Welcome back</h2><p></p><b></b><div class="pins"></div><p class="next"></p><button class="go">Collect</button></section>
-<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="tick" id="autoK" role="checkbox">Save my cash</button><button class="mid" id="autoU">Open upgrades</button></div><button class="tick" id="autoV" role="checkbox" hidden>Visit background maps once a day</button><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
-<div id="speedP" class="panel" hidden><header><b>Game speed</b></header><div class="ticks" role="radiogroup" aria-label="Game speed"></div><p></p><button id="paceBuy" class="mid"><b></b><span></span></button><button class="tick" id="paceSave" role="checkbox">Save my cash: Auto buys nothing</button></div>
+<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="mid" id="autoU">Open upgrades</button></div><button class="tick" id="autoV" role="checkbox" hidden>Visit background maps once a day</button><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
+<div id="speedP" class="panel" hidden><header><b>Game speed</b></header><div class="ticks" role="radiogroup" aria-label="Game speed"></div><p></p></div>
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="banner" hidden></div>
 <div id="info" class="panel" role="tooltip" hidden></div>
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1936","v":"0.6.15","notes":"Music player with next, shuffle and repeat, plus a song to earn on each map"}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1941","v":"0.6.16","notes":"Speeds for coins in steps of 0.5, Restful nights, presets to unlock, Orb Shards on the milestone path"}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -338,6 +338,7 @@ G.data = {
     towers: { name: 'Towers', intro: 'New: Towers. Raise how many you can have at once.' },
     turrets: { name: 'Turret upgrades', intro: 'New: Turret upgrades. Make one kind of tower stronger, faster and further reaching.', note: 'Each one counts for every tower of that kind. Once you own a level, you can buy more with cash in a run: tap a tower.' },
     forms: { name: 'Tower forms', intro: 'New: Tower forms. Pick one of two ways for each kind of tower to fight.', note: 'Pick how each kind of tower fights. All towers of that kind use the form you pick. One level makes both forms stronger, and swapping is free between runs.' },
+    pace: { name: 'Game speed', intro: 'New: Game speed. Buy faster speeds for good, then pick one during a run.', note: 'Runs go faster, and nothing else changes. Pick your speed with the button at the top of a run.' },
     economy: { name: 'Economy', intro: 'New: Economy. Earn more, so everything comes sooner.' },
     hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
   },
@@ -350,6 +351,7 @@ G.data = {
     backlash: { group: 'defence', name: 'Backlash', short: 'Backlash', blurb: "Every enemy that hits your orb takes damage, measured against the orb's full health.", cost: 6e4, up: 1.246, max: 50, run: [100, 1.15], got: 'backlash' },
     coin: { group: 'economy', name: 'Coin bonus', short: 'Coins', blurb: 'Every beaten enemy pays more coins.', cost: 8, up: 1.21, max: 100, run: [20, 1.1], after: 25 },
     cash: { group: 'economy', name: 'Cash bonus', short: 'Cash', blurb: 'Every beaten enemy pays more cash.', cost: 6, up: 1.224, max: 100, run: [15, 1.1], after: 25 },
+    pace: { group: 'pace', name: 'Fastest speed', blurb: 'How fast your runs can go. Every speed you own stays, and time away counts the fastest one.', prices: [5e4, 2e7, 3e9, 1e11, 1.5e12, 2e13, 3e14, 3e15], up: 10, max: 8, got: 'speeds' },
     awayTime: { group: 'economy', name: 'Away time', blurb: 'How long the orb keeps earning coins while the game is closed.', cost: 100, up: 2.5, max: 20, after: 25 },
     awaySpeed: { group: 'economy', name: 'Away speed', blurb: 'How much of your best recent pace the orb earns while the game is closed.', cost: 100, up: 3, max: 15, after: 25 },
     slots: { group: 'towers', name: 'Total towers', blurb: 'How many towers you can have at once, of any kind.', prices: [15, 40, 100, 1e3, 8e3, 6e4, 5e5, 4e6, 25e6, 125e6, 5e8, 2e9, 6e9, 18e9, 5e10, 14e10, 4e11, 1e12, 2.5e12], up: 2.5, max: 29, got: 'arrow' },
@@ -422,8 +424,11 @@ G.data = {
   slowMost: 0.45, slowAll: 0.6,
   autoTap: 1 / 3,
   openBack: 0.5, moveWait: 4, moveFee: 0.25, movePebble: 3, moveGrow: 2, /* each move of the same tower in a run costs this many times its last one */   // a moved tower needs a few seconds before it shoots again
-  // Game speeds: bought with cash in a run, in this order, and kept for good. Saves remember how many are owned, so only add at the end. show: the unlock that brings the button out
-  speeds: { show: 'again.map1', list: [{ x: 1.5, cost: 1e5 }, { x: 2, cost: 1e6 }, { x: 3, cost: 1e7 }, { x: 4, cost: 5e7 }, { x: 5, cost: 25e7 }] },
+  // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
+  speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
+  presets: ['preset2', 'preset3', 'preset4'],   // the first preset is free, and each of these unlocks opens one more
+  // Orb Shards to tap on the milestone path, on top of the ones every 10 waves. Times the map's number
+  shards: { first: { 100: 5, 250: 5, 500: 10, 1000: 20 }, from: 1500, every: 500, start: 25, more: 5, to: 5000 },
   // Feed the Queen: give things up for one run. Each one makes the horde stronger (multiplied) and adds to the coins (added up). at: the wave to reach without it, on map 1 and on every later map.
   // needs: how many of a tower kind must be allowed. first: more coins on that map for good, for each first win. shards: times the map's number. Saves use the ids: only add
   queen: { name: 'Feed the Queen', hp: 1.4, dmg: 1.2, coin: 0.6, needs: 3, first: 0.02, shards: 3, foods: {
@@ -441,6 +446,7 @@ G.data = {
     { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
     { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
     { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
+    { id: 'speeds', wave: 30, goal: 'game speeds', news: 'New: game speeds! Buy a faster one with coins between runs, and keep it for good.' },
     { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
     { id: 'again.map1', wave: 50, goal: 'automatic runs', news: 'New: automatic runs! Press Auto at the top, and the next run starts by itself.' },
     { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of the most levels you bought in a run.' },
@@ -449,10 +455,15 @@ G.data = {
     { id: 'map2', wave: 150, goal: 'the second map', news: 'New map: the squirrel forest! Pick it between runs.' },
     { id: 'storm', wave: 200, goal: 'the Storm Spire', news: 'New: the Storm Spire! Its lightning jumps between enemies.' },
     { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', news: 'New: feed the Queen! Give something up before a run, and every enemy pays more.' },
+    { id: 'rest.map1', wave: 250, rest: true, goal: 'Restful nights', news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.' },
     { id: 'backlash', wave: 300, goal: 'Backlash', news: 'New in Defence: Backlash! Enemies that hit your orb get hurt.' },
     { id: 'head2', wave: 350, head: 0.5, goal: 'a bigger Head start', news: 'Your Head start is now 50%.' },
     { id: 'ants', wave: 600, goal: 'the Ant Tower', news: 'New: the Ant Tower! It started with ants, and now they work for you.' },
     { id: 'head3', wave: 750, head: 0.75, goal: 'the biggest Head start', news: 'Your Head start is now 75%.' },
+    { id: 'preset3', wave: 1000, goal: 'another preset', news: 'New: another preset, to save one more setup.' },
+    { id: 'preset4', wave: 2000, goal: 'a fourth preset', news: 'New: another preset, to save one more setup.' },
+    { id: 'preset2', map: 'map2', wave: 250, goal: 'a second preset', news: 'New: a second preset! Save another setup and swap between them.' },
+    { id: 'rest.map2', map: 'map2', wave: 250, rest: true, goal: 'Restful nights', news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.' },
     { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
     { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower', news: 'New: the Fire Tower! Its fire spreads through a packed crowd.' },
     { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the squirrel forest too!' },
@@ -483,7 +494,7 @@ G.data = {
     civil: { kind: 'Feat', name: 'Civil War', text: 'Reach wave # in the ant nest using only Ant Towers', steps: [250] },
     nut: { kind: 'Feat', name: 'Nutcracker', text: 'Beat # enemies with a single Acorn Bomb burst', steps: [8] },
     blue: { kind: 'Feat', name: 'Feeling Blue', text: 'Have # enemies burning blue at once', steps: [25] },
-    dress: { kind: 'Feat', name: 'Costume Change', text: 'Reach wave 100 on one map with # different presets', steps: [3] },
+    dress: { kind: 'Feat', got: 'preset3', name: 'Costume Change', text: 'Reach wave 100 on one map with # different presets', steps: [3] },
     meal: { kind: 'Feat', name: 'Three-Course Meal', text: 'Reach wave # after feeding the Queen 3 things', steps: [100], got: 'queen.map1' },
     feast: { kind: 'Feat', name: 'All You Can Eat', text: "Reach wave # after feeding the Queen everything she'll take, at least 6 things", steps: [50], got: 'queen.map1' },
     miss: { kind: 'Secret', name: 'Missed!', text: 'Use a Bomb that hits nothing', steps: [1] },
@@ -498,7 +509,7 @@ G.data = {
   // Songs work the same way: the ones with a map are earned by best wave there. The songs themselves are in sound.js
   songGain: 0.02, songs: [{ id: 'glow' }, { id: 'late' }, { id: 'ants', map: 'map1', wave: 3500 }, { id: 'squirrel', map: 'map2', wave: 2250 }],
   skinGain: 0.01, skins: [{ id: 'map', wave: 1000 }, { id: 'orb', wave: 2500 }, { id: 'horde', wave: 4500 }],
-  away: { least: 300, long: 7 * 86400, before: { share: 0.25, most: 8 * 3600 } },   // seconds. How much and how long are the stats awaySpeed and awayTime. before: the rule until v0.6.6, for time away that began under it
+  away: { rest: 0.025, most: 0.8, unknown: 0.6, least: 300, long: 7 * 86400, before: { share: 0.25, most: 8 * 3600 } },   // seconds. How much and how long are the stats awaySpeed and awayTime. rest: more share for each Restful nights. most: the closed game never pays more than this share of what Auto earns at the same speed. unknown: what Auto is taken to earn, as a share of the recent pace, until a whole run was played by it. before: the rule until v0.6.6, for time away that began under it
   maps: {
     map1: {
       // feat: the ground Prime Real Estate asks for, the triangle between the two ways
@@ -590,6 +601,7 @@ G.rules = {
     wild: l => 0.3 * l, blue: l => 1.5 + 0.5 * l, swarm: l => 5 + Math.ceil(0.4 * l), soldier: l => 1 + 0.04 * l, soldierHold: l => 0.15 * l, hard: l => 1 + 0.02 * l, acorn: l => 0.1 * l,   // wild: seconds of burning, all at once
   },
   // rare currency for the i-th block of 10 waves on map number t, what the n-th ultimate costs, and what an upgrade costs
+  shards: (w, t) => { const L = D.shards; return t * (L.first[w] || (w >= L.from && w <= L.to && (w - L.from) % L.every === 0 ? L.start + L.more * (w - L.from) / L.every : 0)); },
   rare: (i, t) => t * (1 + Math.floor((10 * i - 1) / 500)), ultCost: owned => D.ult.firstCost * Math.pow(2, owned), ultStatCost: l => 5 + 3 * l,
   ultStat: (id, k, l) => { const s = D.ults[id].stats[k], v = s.from + (s.to - s.from) * Math.min(l, D.ult.levels) / D.ult.levels; return s.whole ? Math.round(v) : v; },
   headStart: got => { let h = 0; for (const u of D.unlocks) if (u.head && got[u.id]) h = Math.max(h, u.head); return h; },
@@ -597,7 +609,7 @@ G.rules = {
   stat: {
     dmg: l => Math.pow(1 + l / 8, 1.2) * Math.pow(1.00147, l), speed: l => 1 + 0.012 * l, hp: l => Math.pow(1 + l / 7, 1.2) * Math.pow(1.00147, l), regen: l => 0.4 * l * Math.pow(1.0015, l), armour: l => 1 - 0.006 * l,
     coin: l => 1 + 0.02 * l, cash: l => 1 + 0.03 * l, tap: l => 1 + 0.01 * l, tapHits: l => D.spark.hits + (l >= 16) + (l >= 32), tapRadius: l => D.spark.radius + 0.0125 * l,
-    awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l, backShare: l => 0.1 + 0.01 * l,
+    pace: l => l ? D.speeds.list[l - 1] : 1, awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l, backShare: l => 0.1 + 0.01 * l,
     backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
     bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.01 * l),
   },
@@ -684,7 +696,7 @@ const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret), AUTO = [...Obj
 G.DT = DT;
 G.Sim = class {
   constructor(o = {}) {
-    this.S = o.state || { v: 2, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { ...(o.up || {}) }, auto: o.auto || null, autoCd: 0, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
+    this.S = o.state || { v: 2, map: o.map || 'map1', seed: (o.seed ?? 1) >>> 0, t: 0, wave: 0, next: 0.5, carry: 0, queue: [], rel: 0, uid: 1, enemies: [], shots: [], towers: [], up: { ...(o.up || {}) }, auto: o.auto || null, byAuto: 1, autoCd: 0, cash: 0, earned: 0, kills: 0, taps: 0, hp: 0, orbCd: 0, sparkCd: 0, over: false,
       perm: { ...(o.perm || {}) }, coins: 0, got: { ...(o.got || {}) }, forms: { ...(o.forms || {}) }, craters: [], ults: JSON.parse(JSON.stringify(o.ults || {})), ultSlots: o.ultSlots || 1, balls: [], gold: [], giants: [], bombCd: 0, bombs: [], bombUses: 0, bombKills: 0, boost: { all: 0, coin: 0, ...(o.boost || {}) }, fed: [...(o.fed || [])], menu: o.menu || 0 };
     // what the Queen ate: gone for this run, and the horde grows with every bite
     const fed = this.S.fed ??= [], Q = D.queen; this.fed = new Set(fed); this.noStat = new Set(fed.flatMap(k => Q.foods[k]?.stats || [])); this.tough = Q.hp ** fed.length; this.bite = Q.dmg ** fed.length;
@@ -713,7 +725,7 @@ G.Sim = class {
   // cheap: the cheapest that isn't in skip. order: the first in the list that can be paid, then the next. share: all cash is split into pots by weight, and each buys from its own
   autoNext(k) { let b = null, m = Infinity; for (const q of k === 'turrets' ? TUPS : [k]) if (this.opened(q) && this.lvl(q) < D.stats[q].max && (q === k || this.countOf(D.stats[q].turret))) { const c = this.cost(q); if (c < m) { m = c; b = q; } } return b && { k: b, c: m }; }
   spend() {
-    const S = this.S, A = S.auto; if (A.save) return; const all = AUTO.filter(k => this.autoNext(k)), order = A.mode === 'order' ? A.order.filter(k => all.includes(k)) : [];
+    const S = this.S, A = S.auto; const all = AUTO.filter(k => this.autoNext(k)), order = A.mode === 'order' ? A.order.filter(k => all.includes(k)) : [];
     if (order.length) { for (const k of order) for (let i = 0; i < 2000; i++) { const n = this.autoNext(k); if (!n || n.c > S.cash) break; this.buy(n.k, 1, true); } return; }
     const w = k => A.share[k] ?? 1, can = A.mode === 'share' ? all.filter(w) : [];
     if (can.length) {
@@ -915,7 +927,7 @@ G.Sim = class {
     Q.length = n;
   }
   step() {
-    const S = this.S; if (S.over) return; S.t += DT; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT; if (S.auto && (S.autoCd -= DT) <= 0) { S.autoCd = 0.5; this.spend(); }
+    const S = this.S; if (S.over) return; S.t += DT; if (!S.auto) S.byAuto = 0; if (S.sparkCd > 0) S.sparkCd -= DT; if (S.bombCd > 0) S.bombCd -= DT; if (S.auto && (S.autoCd -= DT) <= 0) { S.autoCd = 0.5; this.spend(); }
     const grow = this.stat('regen'); if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
     if (S.bombs.length) { for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b); S.bombs = S.bombs.filter(b => b.t > 0); }
     if (S.craters.length) { for (const c of S.craters) c.t -= DT; S.craters = S.craters.filter(c => c.t > 0); }
@@ -932,7 +944,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false, mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -962,6 +974,7 @@ function grants(d) {
 }
 function upgrade(d) { if (!isObj(d) || !Number.isInteger(d.v) || d.v < 1) throw Error('not a save'); if (d.v > VERSION) throw Error('newer'); while (d.v < VERSION) { d = steps[d.v](d); d.v++; }
   if (d.speeds === undefined) d.speeds = [200, 500, 1000, 2000].filter((w, i) => d.got?.['speed' + (i + 1)] || d.maps?.map1?.best >= w).length; // speeds were earned at waves until v0.6.6, and stay
+  if (isObj(d.stats) && d.stats.pace === undefined && d.speeds > 0) d.stats.pace = G.data.speeds.was[Math.min(5, d.speeds)]; // until v0.6.15 there were 5 speeds, for cash. Now 8, in steps of 0.5, as a stat
   fill(d, fresh()); if (!G.data.maps[d.map]) d.map = 'map1'; return grants(d); } // things this version doesn't know stay in the save untouched
 // A paused run that this version can't continue is ended, and its coins are paid
 function checkRun(d) {
@@ -971,11 +984,15 @@ function checkRun(d) {
 }
 // Gifts from milestones wait on the Milestones screen until they are tapped. A save from before this gets the ones that didn't exist then
 G.gifts = m => m.gifts ??= Array.from({ length: m.best || 0 }, (_, i) => i + 1).filter(w => G.data.lumps.waves(w) && !(w % 100 === 0 && (w <= 1000 || w % 250 === 0)));
-G.claim = (d, id, w) => { let n = 0; for (const k in d.maps) if (G.data.maps[k] && (!id || k === id)) { const m = d.maps[k]; m.gifts = G.gifts(m).filter(q => { if (w && q !== w) return true; n += G.rules.gift(q, G.data.maps[k]); return false; }); } d.coins += n; d.ever += n; return n; };
+G.claim = (d, id, w) => { let coins = 0, shards = 0; for (const k in d.maps) if (G.data.maps[k] && (!id || k === id)) { const m = d.maps[k]; for (const q of G.gems(d, k)) if (!w || q === w) { (m.gems ??= {})[q] = 1; shards += G.rules.shards(q, tierOf(k)); } m.gifts = G.gifts(m).filter(q => { if (w && q !== w) return true; coins += G.rules.gift(q, G.data.maps[k]); return false; }); } d.coins += coins; d.ever += coins; d.rare += shards; d.rareEver += shards; return { coins, shards }; };
+// Orb Shards wait there too. A map keeps `gems`, the waves whose shards were taken, so every wave ever reached can still pay
+const tierOf = id => Object.keys(G.data.maps).indexOf(id) + 1;
+G.gems = (d, id) => { const m = d.maps[id], L = G.data.shards, o = []; for (const w of [...Object.keys(L.first).map(Number), ...Array.from({ length: (L.to - L.from) / L.every + 1 }, (_, i) => L.from + i * L.every)]) if (m && w <= m.best && !m.gems?.[w]) o.push(w); return o; };
+G.waits = (d, id) => d.maps[id] ? [...new Set([...G.gifts(d.maps[id]), ...G.gems(d, id)])] : [];
 // Adds a finished run to the save
 G.bank = (d, r) => {
   const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0; G.queen.win(d, r); if (r.fed?.length >= 5 && r.wave < 10 && r.hp <= 0) d.spoilt = 1; if (r.preset >= 0 && r.wave >= 100) (m.worn ??= {})[r.preset] = 1; // Costume Change: which presets got to wave 100 here
-  d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) { const now = coins / r.t; d.rate = Math.max(d.rate * .9, now); m.rate = Math.max((m.rate || 0) * .9, now); m.at = Date.now(); m.pow = G.rules.stat.dmg(d.stats.dmg || 0); } // coins per second of game time, lately: for all maps together, and for this one
+  d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) { const now = coins / r.t; d.rate = Math.max(d.rate * .9, now); if (r.byAuto && d.rate > 0) d.autoPart = Math.max((d.autoPart || 0) * .9, now / d.rate); m.rate = Math.max((m.rate || 0) * .9, now); m.at = Date.now(); m.pow = G.rules.stat.dmg(d.stats.dmg || 0); } // coins per second of game time, lately: for all maps together, and for this one. autoPart: what whole runs played by Auto earn, as a share of that
   for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); } m.lump = Math.max(m.lump, m.best);
   for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.tanks = (T.tanks || 0) + (r.tanks || 0); d.most = Math.max(d.most || 0, (r.towers || []).length); T.time += r.t || 0;
   Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {})); d.run = null; grants(d); return { coins, gift, old, best: m.best };
@@ -1011,7 +1028,7 @@ const how = {
 };
 const L = D.goals;
 // ---- background maps. The save keeps: places and share (levels bought), on (map: when it began), visit, home (where a daily visit goes back to), last (map: when a visit began)
-const B = D.back, U = G.rules, fastest = d => d.speeds ? D.speeds.list[Math.min(d.speeds, D.speeds.list.length) - 1].x : 1;
+const B = D.back, U = G.rules, fastest = d => U.stat.pace(d.stats.pace || 0);
 const back = G.back = {
   maps: d => Object.keys(D.maps).filter(m => m === 'map1' || d.got[m]),
   room: d => Math.min(d.back.places, back.maps(d).length - 1),
@@ -1060,9 +1077,11 @@ const goals = G.goals = {
   owns: (d, m, kind) => (d.maps[m]?.best || 0) >= D.skins.find(k => k.id === kind).wave,
   boost: d => ({ all: D.goalGain * goals.count(d), coin: D.skinGain * goals.skins(d).length + D.songGain * goals.songs(d).filter(s => s.map).length, map: D.queen.first * Object.keys(d.maps[d.map]?.queen || {}).length }),
   // ---- time away: a share of your best recent pace, up to a limit. awayNew: this save has been open since the limits became upgrades
+  // the share of the pace at level l of Away speed, with what Restful nights add
+  rest: d => D.away.rest * D.unlocks.filter(u => u.rest && d.got[u.id]).length, awayShare: (d, l = d.stats.awaySpeed || 0) => U.stat.awaySpeed(l) + goals.rest(d),
   away(d, now = Date.now()) {
-    const secs = Math.max(0, (now - d.seen) / 1000), A = D.away, st = k => G.rules.stat[k](d.stats[k] || 0), { share, most } = d.awayNew ? { share: st('awaySpeed'), most: st('awayTime') } : A.before, fast = d.awayNew ? fastest(d) : 1, time = Math.min(secs, most) * share * fast; if (secs >= A.long) d.longAway = 1;
-    const older = d.awayNew ? Math.floor(time * back.rate(d)) : 0, n = Math.floor(time * d.rate) + older; d.seen = now; d.awayNew = 1; if (secs < A.least || n < 1) return null; d.coins += n; d.ever += n; d.backEver = (d.backEver || 0) + older; return { secs, coins: n, older, fast, share, most, full: secs >= most };
+    const secs = Math.max(0, (now - d.seen) / 1000), A = D.away, { share, most } = d.awayNew ? { share: goals.awayShare(d), most: U.stat.awayTime(d.stats.awayTime || 0) } : A.before, fast = d.awayNew ? fastest(d) : 1, time = Math.min(secs, most) * fast; if (secs >= A.long) d.longAway = 1;
+    const own = d.awayNew ? Math.min(share, A.most * (d.autoPart || A.unknown)) : share, older = d.awayNew ? Math.floor(time * share * back.rate(d)) : 0, n = Math.floor(time * own * d.rate) + older; d.seen = now; d.awayNew = 1; if (secs < A.least || n < 1) return null; d.coins += n; d.ever += n; d.backEver = (d.backEver || 0) + older; return { secs, coins: n, older, fast, share: own, most, full: secs >= most };
   },
 };
 })();
@@ -1566,7 +1585,7 @@ function steps(m) { // wave -> what it gives, on one map
   for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.');
   for (const q of D.songs) if (q.map === m) add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`);
   for (const s of D.soon) if (s.on === m) add(s.wave, 'New map: ' + s.name.replace(/^The /, 'the '), 'Still being built.');
-  const top = Math.max(...Object.keys(at)); for (let w = 1; w <= top; w++) if (D.lumps.waves(w)) (at[w] ??= []).push({ gift: true });
+  const top = Math.max(D.shards.to, ...Object.keys(at)); for (let w = 1; w <= top; w++) if (D.lumps.waves(w)) (at[w] ??= []).push({ gift: true });
   return Object.entries(at).map(([w, l]) => [+w, l]).sort((a, b) => a[0] - b[0]);
 }
 // how one milestone path is drawn: highest wave at the top, your place in the middle, gifts you tap to collect
@@ -1575,25 +1594,26 @@ function tierList() {
   const d = app.save, cols = Object.keys(D.maps).map(m => ({ m, name: D.maps[m].name, best: d.maps[m].best, open: m === 'map1' || !!d.got[m], by: D.unlocks.find(u => u.id === m) })); for (const s of D.soon) cols.push({ name: s.name, soon: s });
   const shut = cols.findIndex(c => !c.open); return shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
 }
-const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + (app.save.maps[m] ? G.gifts(app.save.maps[m]).length : 0), 0);
+const gave = g => [g.coins ? G.num(g.coins) + ' coins' : '', g.shards ? `${RARE} ${G.num(g.shards)} ${RNAME}` : ''].filter(Boolean).join(' and ');
+const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + G.waits(app.save, m).length, 0);
 const milesDot = () => { const n = waitingGifts(); $('milesB').dataset.n = n || ''; $('milesB').setAttribute('aria-label', n ? `Milestones, ${n} ${n === 1 ? 'gift' : 'gifts'} to collect` : 'Milestones'); $('milesB').classList.toggle('gifts', n > 0); };
 const lower = n => n.replace(/^The /, 'the ');
 function miles(at) {
   const show = tierList(), box = $('miles').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, d = app.save;
   tierAt = Number.isInteger(at) ? Math.max(0, Math.min(show.length - 1, at)) : Math.max(0, show.findIndex(c => c.m === d.map)); const c = show[tierAt], calm = R.calm; box.textContent = ''; $('miles').style.setProperty('--c', c.m ? D.maps[c.m].colors.edge : '#8a96cc');
   // the tier, with arrows to the ones beside it
-  const nav = el('div', 'mnav'), arrow = (t, by, name) => { const b = el('button', 'marrow', t); b.setAttribute('aria-label', name); b.disabled = !show[tierAt + by]; b.onclick = () => miles(tierAt + by); if (by && show[tierAt + by]?.m && show[tierAt + by].open && G.gifts(d.maps[show[tierAt + by].m]).length) b.classList.add('gifts'); return b; }, name = el('div', 'mtier');
+  const nav = el('div', 'mnav'), arrow = (t, by, name) => { const b = el('button', 'marrow', t); b.setAttribute('aria-label', name); b.disabled = !show[tierAt + by]; b.onclick = () => miles(tierAt + by); if (by && show[tierAt + by]?.m && show[tierAt + by].open && G.waits(d, show[tierAt + by].m).length) b.classList.add('gifts'); return b; }, name = el('div', 'mtier');
   const need = c.soon ? c.soon.wave : c.by?.wave, from = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name;
   name.append(el('small', '', 'Tier ' + (tierAt + 1)), el('b', '', c.name), el('span', '', c.open ? c.best ? `Best wave ${G.num(c.best)}` : 'Not played yet' : from ? `Opens at wave ${G.num(need)} in ${lower(from)}` : c.soon.after)); nav.append(arrow('‹', -1, 'Tier before'), name, arrow('›', 1, 'Next tier'));
   const path = el('div', 'mpath'); box.append(nav, path); let here = null;
-  const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect its coins.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); G.sound.play('big'); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${G.num(got)} coins.`; }; top.append(b); } }; tell();
+  const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect it.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); G.sound.play('big'); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${gave(got)}.`; }; top.append(b); } }; tell();
   if (c.soon) path.append(el('p', 'tnote', 'This map is still being built. Its milestones will show here when it arrives.'));
   else {
-    const M = d.maps[c.m], open = G.gifts(M), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let last = 0, next = 0;
+    const open = G.waits(d, c.m), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let last = 0, next = 0;
     for (const [w, L] of all) {
       const won = c.open && c.best >= w, isNext = c.open && !won && !next, real = L.filter(x => !x.gift), row = el('div', 'mile' + (won ? ' won' : '') + (isNext ? ' next' : '') + (real.length ? ' main' : '')); if (isNext) next = w; let sh = 0; if (D.ultsReady) for (let i = Math.floor(last / 10) + 1; i <= Math.floor(w / 10); i++) sh += U.rare(i, t); last = w;
-      const g = U.gift(w, D.maps[c.m]), can = open.includes(w), rew = el(can ? 'button' : 'div', 'mrew' + (can ? ' can' : ''));
-      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)}`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got) return; G.sound.play('gift'); app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got))); row.classList.add('pop'); tell(); };
+      const g = U.gift(w, D.maps[c.m]), gem = U.shards(w, t), can = open.includes(w), rew = el(can ? 'button' : 'div', 'mrew' + (can ? ' can' : ''));
+      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (gem) rew.insertBefore(el('b', 'gem', `${RARE} ${gem}`), rew.lastChild); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)} on the way`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got.coins && !got.shards) return; G.sound.play('gift'); app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got.coins) + (got.shards ? ` ${RARE}${got.shards}` : ''))); row.classList.add('pop'); tell(); };
       const what = el('div', 'mt'); for (const x of real) { const p = el('div'); if (x.art) p.append(icon(x.art, 64)); const q = el('div'); q.append(el('b', '', x.name)); if (x.text) q.append(el('small', '', x.text)); p.append(q); what.append(p); }
       row.append(rew, el('b', 'mw', G.num(w)), what); rows.push(row);
       if (isNext) { here = el('div', 'mine'); const f = el('span', 'mbar'), i = el('i'); const was = all[all.findIndex(a => a[0] === w) - 1]?.[0] || 0; i.style.width = Math.max(3, (c.best - was) / (w - was) * 100) + '%'; f.append(i); here.append(el('b', '', c.best ? `You: wave ${G.num(c.best)}` : 'You start here'), f, el('small', '', `${G.num(w - c.best)} more ${w - c.best === 1 ? 'wave' : 'waves'} to go`)); rows.splice(rows.length - 1, 0, here); }
@@ -1615,19 +1635,15 @@ function looks() {
   $('looks').hidden = false;
 }
 
-// ---- game speeds: bought with cash in a run, one after the other, and kept for good
-const SP = D.speeds.list, paces = () => [1, ...SP.slice(0, app.save.speeds).map(q => q.x)], nextPace = () => SP[app.save.speeds];
-const paceB = () => { const s = app.save, l = paces(); if (!l.includes(s.pace)) s.pace = l[l.length - 1] < s.pace ? l[l.length - 1] : 1; app.pace = s.pace; $('pace').hidden = l.length < 2 && !s.got[D.speeds.show]; $('pace').textContent = app.pace + 'x'; $('pace').classList.toggle('on', app.pace > 1); };
+// ---- game speeds: bought with coins between runs, picked in a run
+const paces = () => [1, ...D.speeds.list.slice(0, app.save.stats.pace || 0)];
+const paceB = () => { const s = app.save, l = paces(); if (!l.includes(s.pace)) s.pace = l.filter(v => v <= s.pace).pop() || 1; app.pace = s.pace; $('pace').hidden = l.length < 2 && !s.got.speeds; $('pace').textContent = app.pace + 'x'; $('pace').classList.toggle('on', app.pace > 1); };
 $('pace').onclick = () => speedPanel($('speedP').hidden);
 function speedPanel(on) {
-  autoPanel(false); const P = $('speedP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, n = nextPace(), box = P.querySelector('.ticks'); box.textContent = '';
-  for (const v of paces()) { const b = document.createElement('button'); b.dataset.pace = v; b.className = v === s.pace ? 'on' : ''; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === s.pace); b.textContent = v + 'x'; b.onclick = () => { s.pace = v; paceB(); app.persist(); speedPanel(true); }; box.append(b); }
-  P.querySelector('p').textContent = n ? `Buy ${n.x}x once with cash from this run, and it's yours for good.` : 'You own every speed.'; $('paceBuy').hidden = !n; const k = $('paceSave'); k.hidden = !n || !autoOn(); k.className = 'tick' + (s.auto.save ? ' on' : ''); k.setAttribute('aria-checked', s.auto.save); speedCash();
+  autoPanel(false); const P = $('speedP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, l = paces(), n = D.speeds.list[l.length - 1], box = P.querySelector('.ticks'); box.textContent = '';
+  for (const v of l) { const b = document.createElement('button'); b.dataset.pace = v; b.className = v === s.pace ? 'on' : ''; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === s.pace); b.textContent = v + 'x'; b.onclick = () => { s.pace = v; paceB(); app.persist(); speedPanel(true); }; box.append(b); }
+  P.querySelector('p').textContent = n ? `Next: ${n}x for ${G.num(U.statCost('pace', l.length - 1))} coins, in your upgrades between runs.` : 'You own every speed.';
 }
-// only the words change while the panel is open, so a tap is never lost
-function speedCash() { const n = nextPace(), c = app.sim.S.cash; if (!n) return; const b = $('paceBuy'); b.classList.toggle('no', c < n.cost); b.children[0].textContent = `Buy ${n.x}x for ${G.num(n.cost)}`; b.children[1].textContent = `You have ${G.num(Math.floor(c))} cash`; b.style.setProperty('--p', Math.min(100, c / n.cost * 100) + '%'); }
-$('paceBuy').onclick = () => { const s = app.save, n = nextPace(), S = app.sim.S; if (!n || !app.playing || S.over || S.cash < n.cost) return; S.cash -= n.cost; s.speeds++; G.sound.play('big'); s.pace = n.x; s.auto.save = false; paceB(); app.persist(); speedPanel(false); hudT = 0; say(`${n.x}x speed is yours for good.`, 5); };
-$('paceSave').onclick = () => { app.save.auto.save = !app.save.auto.save; app.persist(); speedPanel(true); };
 
 // ---- automatic runs: the next run starts by itself and cash is spent for you. Earned on each map
 const autoOpen = () => !!app.save.got['again.' + app.save.map], autoOn = () => autoOpen() && app.save.auto.on;
@@ -1637,12 +1653,11 @@ let lock = null; const awake = async () => { try { if (autoOn() && !document.hid
 function autoPanel(on) {
   $('speedP').hidden = true; const P = $('autoP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, A = s.auto, set = () => { app.sim.S.auto = autoOn() ? A : null; app.persist(); autoB(); awake(); autoPanel(true); };
   const how = { cheap: 'your cash is spent on the cheapest upgrade you ticked.', order: A.order.length ? 'number 1 gets your cash first, then number 2, and so on.' : 'tap upgrades in the order you want them. Until then it buys the cheapest.', share: 'each upgrade gets its share of your cash. Tap one to give it more, or none.' }[A.mode];
-  P.querySelector('p').textContent = !A.on ? 'Turn this on and the next run starts by itself, with your cash spent for you.' : A.save ? 'The next run starts by itself. Your cash is being saved, so nothing is bought until you turn that off.' : 'The next run starts by itself, and ' + how;
+  P.querySelector('p').textContent = !A.on ? 'Turn this on and the next run starts by itself, with your cash spent for you.' : 'The next run starts by itself, and ' + how;
   $('autoS').classList.toggle('on', A.on); $('autoS').setAttribute('aria-checked', A.on); $('autoS').lastChild.textContent = A.on ? 'On' : 'Off'; $('autoS').onclick = () => { A.on = !A.on; set(); };
-  $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); };
   $('autoV').hidden = !s.back.places; $('autoV').className = 'tick' + (s.back.visit ? ' on' : ''); $('autoV').setAttribute('aria-checked', s.back.visit); $('autoV').onclick = () => { s.back.visit = !s.back.visit; set(); };
   for (const b of $('autoM').children) { b.classList.toggle('on', b.dataset.mode === A.mode); b.setAttribute('aria-checked', b.dataset.mode === A.mode); b.onclick = () => { A.mode = b.dataset.mode; set(); }; }
-  const box = P.querySelector('.ticks'), keys = [...RUN, 'turrets'].filter(k => k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]), w = k => A.share[k] ?? 1, W = keys.reduce((a, k) => a + w(k), 0); box.classList.toggle('rest', A.save); box.textContent = '';
+  const box = P.querySelector('.ticks'), keys = [...RUN, 'turrets'].filter(k => k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]), w = k => A.share[k] ?? 1, W = keys.reduce((a, k) => a + w(k), 0); box.textContent = '';
   for (const k of keys) {
     const b = document.createElement('button'), at = A.order.indexOf(k), yes = A.mode === 'cheap' ? !A.skip.includes(k) : A.mode === 'order' ? at >= 0 : w(k) > 0, name = (D.stats[k] || D.groups[k]).name; b.dataset.tick = k; b.className = yes ? 'on' : ''; b.textContent = name;
     if (A.mode === 'cheap') { b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); } else { b.dataset.no = A.mode === 'order' ? yes ? at + 1 : '' : yes ? Math.round(w(k) / W * 100) + '%' : '0'; b.setAttribute('aria-label', `${name}: ${A.mode === 'order' ? yes ? 'number ' + (at + 1) : 'not bought' : b.dataset.no + ' of your cash'}`); }
@@ -1694,7 +1709,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden || !ap
 
 // ---- permanent upgrades
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
-const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'], awaySpeed: [l => pct(U.stat.awaySpeed(l)), ' of your pace'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
+const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'], awaySpeed: [l => pct(G.goals.awayShare(app.save, l)), ' of your pace'], pace: [l => U.stat.pace(l) + 'x'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
 const pct = v => Math.round(v * 1000) / 10 + '%', formText = { hunter: l => x(U.form.hunter(l)) + ' to special, ' + x(U.form.hunterAll(l)) + ' to others', volley: l => U.form.volley(l) + ' enemies at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower in the crater', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies', freeze: l => pct(U.form.freeze(l)) + ' chance each hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' enemies', clap: l => pct(U.form.clap(l)) + ' of its damage', wild: l => 'Burst hits like ' + per(U.form.wild(l)) + ' s of fire', blue: l => 'Blue fire is ' + x(U.form.blue(l)) + ' as hot', swarm: l => U.form.swarm(l) + ' ants', soldier: l => '+' + pct(U.form.soldier(l) - 1) + ' bite, holds ' + per(D.towers.ants.hold + U.form.soldierHold(l)) + ' seconds', hard: l => '+' + pct(U.form.hard(l) - 1) + ' damage each bounce', acorn: l => 'Bursts for ' + pct(U.form.acorn(l)) + ' of its damage' };
 const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret); for (const k of TUP) show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
 const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
@@ -1731,7 +1746,7 @@ const LOTS = [1, 10, 100, 'max'], lotText = w => 'Buy ' + (w === 'max' ? 'max' :
 const nextLot = where => { const L = app.save.lots; L[where] = LOTS[(LOTS.indexOf(L[where]) + 1) % LOTS.length]; app.persist(); };
 const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins); };
 $('lotS').onclick = () => { nextLot('shop'); price(); };
-function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
+function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; if (k === 'pace') { s.pace = U.stat.pace(l + n); paceB(); } c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
 function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
   const act = f; f = () => { const ok = act(); G.sound.play(ok ? 'buy' : 'no'); return ok; };
@@ -1758,14 +1773,16 @@ app.arrange = on => {
 const again = () => { const n = app.sim.S.towers.length - app.sim.ultCount; $('prep').lastChild.textContent = `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}${n && app.save.runs ? `. ${n} of ${app.sim.slots} tower ${app.sim.slots === 1 ? 'spot' : 'spots'} used` : ''}`; if (needsOne()) pick(null, starter(), true); $('begin').hidden = needsOne(); const fed = mealNow().length; $('queenB').hidden = !G.queen.open(app.save, app.save.map); $('queenB').textContent = fed ? `Queen: ${fed} fed` : 'Feed the Queen'; $('queenB').classList.toggle('on', fed > 0); $('upsB').hidden = !app.save.runs; $('presetB').hidden = !app.save.got.stay; if (!needsOne()) setupSay(); };
 // ---- presets: a tower layout for each map, the tower forms and the Auto settings, saved together. A part that a preset doesn't have is left as it is, so more can be added later
 const PRESETS = ['Farming', 'Pushing', 'Preset 3', 'Preset 4'], copy = x => JSON.parse(JSON.stringify(x)); let before = null;
-const snap = name => { const s = app.save, { on, save, ...auto } = s.auto; return copy({ name, towers: { [s.map]: lay() }, forms: s.forms, auto }); };
+const snap = name => { const s = app.save, { on, ...auto } = s.auto; return copy({ name, towers: { [s.map]: lay() }, forms: s.forms, auto }); };
 // only what the player still has room for, and what stands on free ground
 const allowed = list => { const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere() }); for (const t of list) { const T = D.towers[t.type]; if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)) m.place(t.type, t.c, t.r); } return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r })); };
 function usePreset(p) { const s = app.save, t = p.towers?.[s.map]; if (t?.length) { const fed = mealNow(), a = allowed(t.filter(q => !isFed(fed, q))); if (a.length) setLay(a); } if (p.forms) s.forms = { ...s.forms, ...copy(p.forms) }; if (p.auto) Object.assign(s.auto, copy(p.auto)); app.persist(); app.arrange(true); }
 const sameAs = p => { const now = snap(''), key = l => (l || []).map(t => [t.type, t.c, t.r].join()).sort().join(';'); return key(p.towers?.[app.save.map]) === key(now.towers[app.save.map]) && Object.keys(D.forms).every(k => (p.forms?.[k] || D.forms[k][0].id) === (now.forms[k] || D.forms[k][0].id)) && JSON.stringify(p.auto) === JSON.stringify(now.auto); };
 function presets() {
   const s = app.save, box = $('presets').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }; hush(); box.textContent = ''; $('presets').hidden = false; $('presets').querySelector('p').textContent = `Each one keeps your towers on this map, your tower forms and what Auto buys.`;
+  const room = 1 + D.presets.filter(k => s.got[k]).length, shut = D.unlocks.filter(u => D.presets.includes(u.id) && !s.got[u.id]).sort((a, b) => ((a.map || 'map1') !== s.map) - ((b.map || 'map1') !== s.map) || a.wave - b.wave)[0]; let empty = 0;
   PRESETS.forEach((d, i) => {
+    if (!s.presets[i] && i >= room) { if (!empty++ && shut) box.append(el('p', 'shut', `Your next preset opens at wave ${G.num(shut.wave)} in ${D.maps[shut.map || 'map1'].name.replace(/^The /, 'the ')}.`)); return; }
     const p = s.presets[i], c = el('div', 'preset' + (p && sameAs(p) ? ' on' : '')), name = el('input'), row = el('div', 'pair'), T = p?.towers?.[s.map]; name.value = p?.name || d; name.maxLength = 16; name.setAttribute('aria-label', 'Name'); name.disabled = !p; name.onchange = () => { p.name = name.value.trim() || d; name.value = p.name; app.persist(); };
     const kinds = {}; for (const t of T || []) kinds[t.type] = (kinds[t.type] || 0) + 1; const art = el('div', 'part'); for (const k in kinds) if (D.towers[k]) { const q = el('span'); q.append(icon(k), kinds[k] + ''); art.append(q); }
     const buys = { cheap: 'the cheapest', order: 'in your order', share: 'by share' }[p?.auto?.mode]; c.append(name, p ? T?.length ? art : el('p', '', 'No towers saved on this map yet.') : el('p', '', 'Empty.')); if (p) c.append(el('p', '', `Auto buys ${buys}.`));
@@ -1825,7 +1842,7 @@ function ups() {
   for (const b of all) { const k = b.dataset.up; b.hidden = !told || !at.includes(b) || (solo && now === 'towers'); if (b.hidden) continue; const l = s.lvl(k), full = l >= D.stats[k].max, { n, cost } = s.lot(k, lots ? app.save.lots.run : 1); b.children[0].textContent = slim ? D.stats[k].short : D.stats[k].name; b.children[1].textContent = 'Lv ' + G.num(l) + (n > 1 ? ' +' + G.num(n) : ''); b.children[2].textContent = upText(k, l, full, n); b.children[3].textContent = full ? 'Max' : G.num(cost); b.classList.toggle('no', full || s.S.cash < cost); b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`); }
 }
 function hud(dt) {
-  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if (chosen) tUps(); if (!$('speedP').hidden) speedCash(); if (!$('pace').hidden && $('speedP').hidden && S.cash >= nextPace()?.cost) once('pace' + app.save.speeds, () => say(`You can buy ${nextPace().x}x speed now, for good. Press ${app.pace}x at the top.`, 8)); if ((goalT = (goalT + 1) % 5) === 0) check();
+  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if (chosen) tUps(); if ((goalT = (goalT + 1) % 5) === 0) check();
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb || s.fed.has('hands'); b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
 // which sound goes with what happens in a run
@@ -1893,7 +1910,7 @@ app.light('');
 
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
-addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],#paceBuy,[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
+addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
 addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && !$('bomb').hidden && !app.paused) $('bomb').click(); });
