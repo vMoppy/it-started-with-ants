@@ -1,2 +1,5 @@
-# it-started-with-ants
-A game about ants that eventually turn into skeletons
+# It Started With Ants
+
+Play it here: https://vmoppy.github.io/it-started-with-ants/
+
+The game is still being built. It updates itself.
