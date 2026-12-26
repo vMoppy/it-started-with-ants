@@ -348,7 +348,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2346","v":"0.6.24","notes":"New: a mute button for the music, always in sight."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2353","v":"0.6.25","notes":"Frost Towers do more than twice the damage."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -457,7 +457,7 @@ G.data = {
     pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.5, hits: 1, color: '#b9c4e6', speed: 8 },
     arrow: { name: 'Arrow Tower', short: 'Arrow', blurb: 'Cheap and steady. Hits one enemy at a time.', cost: 15, dmg: 10, rate: 1.2, range: 3, hits: 1, color: '#79dcff', speed: 15 },
     cannon: { name: 'Cannon', short: 'Cannon', blurb: 'Slow, but each shot hits up to 5 enemies packed together.', cost: 60, dmg: 22.5, rate: 0.45, range: 2.7, hits: 5, splash: 0.9, color: '#ffd05a', speed: 9 },
-    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 20%. More Frosts slow them more.', cost: 60, dmg: 2.7, rate: 0.8, range: 2.3, hits: 4, splash: 0.9, slow: 0.2, color: '#a9c8ff', speed: 10 },
+    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 20%. More Frosts slow them more.', cost: 60, dmg: 6, rate: 0.8, range: 2.3, hits: 4, splash: 0.9, slow: 0.2, color: '#a9c8ff', speed: 10 },
     storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 7.2, rate: 0.8, range: 3, hits: 7, jump: 1.6, color: '#d59bff' },
     // fire: dmg is per second. Each enemy the shot lights passes it on to `spread` others, and those pass it on no further
     fire: { name: 'Fire Tower', short: 'Fire', blurb: 'Sets up to 3 enemies alight. The fire spreads to others they touch.', cost: 140, dmg: 4, rate: 0.5, range: 3, hits: 3, splash: 0.9, burn: 4, spread: 2, hurt: 1.1, color: '#ff7b42', speed: 10 },
@@ -472,7 +472,7 @@ G.data = {
   ults: {
     ballista: { name: 'Gravity Ballista', short: 'Ballista', blurb: 'Its bolt pulls enemies into a clump, then rolls back up the path and drags them along.', color: '#8f7bff', range: 7,
       stats: [{ id: 'wait', name: 'Cooldown', from: 6, to: 3, unit: ' seconds' }, { id: 'pull', name: 'Pull size', from: 2.5, to: 5, unit: ' tiles' }, { id: 'roll', name: 'Roll distance', from: 4, to: 12, unit: ' tiles' }, { id: 'dmg', name: 'Damage', from: 22, to: 150, unit: '' }] },
-    midas: { name: 'Midas', short: 'Midas', blurb: 'Turns a stretch of path to gold. Enemies that walk on it pay more, but are 25% tougher.', color: '#ffcf3f',
+    midas: { name: 'Midas', short: 'Midas', blurb: 'Turns a stretch of path to gold. Enemies that walk on it pay more, but are up to 25% tougher.', color: '#ffcf3f',
       stats: [{ id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' }, { id: 'bonus', name: 'Bonus', from: 75, to: 105, unit: '%' }, { id: 'len', name: 'Path length', from: 6, to: 9, unit: ' tiles' }, { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' }] },
     turncoat: { name: 'Turncoat', short: 'Turncoat', blurb: 'Enemies you beat raise a giant traitor, who walks back up the path and fights for you.', color: '#5ff0b0',
       stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
@@ -513,11 +513,16 @@ G.data = {
   labs: {
     cell: 'Cell', cells: 'Cells', open: [3, 5, 7, 9, 12], wave: 10, auto: 6, drops: [[12, 3], [8, 2], [4, 1]], every: 40, speeds: [{ x: 1, cells: 0, maps: 0 }, { x: 2, cells: 2, maps: 4 }, { x: 3, cells: 6, maps: 7 }, { x: 4, cells: 18, maps: 10 }],
     // per: what each level adds. Research with 50 levels takes twice as long and has its own prices
-    minutes: 10, grow: 1.5, long: { 100: { cost: 2e7, up: 1.13, time: 1 }, 50: { cost: 4e7, up: 1.28, time: 2 } },
+    minutes: 10, grow: 1.5, long: { 100: { cost: 2e7, up: 1.13, time: 1 }, 50: { cost: 4e7, up: 1.28, time: 2 }, 25: { cost: 8e7, up: 1.63, time: 4 } },
+    // research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level. It shows once a player owns that ultimate and has `ultRooms` labs. To add one, add a line. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
+    ultRooms: 2,
     list: {
       dmg: { name: 'Damage', per: 0.01, max: 100, text: '# damage' }, hp: { name: 'Orb health', per: 0.01, max: 100, text: '# orb health' }, regen: { name: 'Health regrowth', per: 0.01, max: 100, text: '# regrowth' },
       coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' }, cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' }, bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' }, ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power', midas: 0.4 },
       haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
+      ballHits: { off: true, ult: 'ballista', knob: 'ballHits', to: 25, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { off: true, ult: 'ballista', knob: 'tankPull', to: 0.75, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
+      goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' }, goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
+      giantHits: { off: true, ult: 'turncoat', knob: 'giantHits', to: 10, name: 'Long arms', max: 25, text: 'Each swing hits # enemies on average' }, giantEvery: { off: true, ult: 'turncoat', knob: 'giantEvery', to: 0.3, name: 'Quick arms', max: 25, text: 'A giant swings every # seconds' },
     },
   },
   // Orb Shards come only from these milestones (and the Queen's first wins), like The Tower's stones: rare, and worth chasing.
@@ -871,6 +876,8 @@ G.Sim = class {
   tw(type) { return this.tws[type] ??= (T => { if (!D.turret.kinds[type]) return T; const f = u => this.stat(`up.${type}.${u}`), hz = f('speed'); return { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') }; })(D.towers[type]); }
   get bombWait() { return this.stat('bombWait'); }
   lab(k) { return 1 + (this.S.boost.lab?.[k] || 0); } // what research adds
+  tool(k) { return D.ult[k] + (this.S.boost.lab?.[k] || 0); } // a number of the ultimates, with its research
+  about(v) { const n = Math.floor(v + 1e-9), f = v - n; return f > 1e-6 && this.rnd() < f ? n + 1 : n; } // 15.4 is 15 or 16, and 15.4 on average
   get maxHp() { return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.lab('hp'); }
   get dmg() { return (1 + this.S.boost.all) * this.lab('dmg') * this.stat('dmg') * this.mods.dmg; }
   cost(k) { return U.runCost(k, this.S.up[k] || 0); }
@@ -1076,12 +1083,12 @@ G.Sim = class {
     const S = this.S, x = t.c + .5, y = t.r + .5; if ((t.cd -= DT) > 0) return; t.cd = 0;
     if (t.type === 'ballista') { // aims at the thickest crowd in reach
       const R = D.ults.ballista.range, near = S.enemies.filter(e => e.x > 0 && (e.x - x) ** 2 + (e.y - y) ** 2 < R * R); if (near.length < 3) return; let b = null, m = 0; for (let i = 0; i < near.length; i += Math.ceil(near.length / 24)) { let n = 0; for (const e of near) if ((e.x - near[i].x) ** 2 + (e.y - near[i].y) ** 2 < 2.25) n++; if (n > m) { m = n; b = near[i]; } }
-      const [L, i] = this.onLine(b.x, b.y); t.a = Math.atan2(b.y - y, b.x - x); t.cd = this.ult('ballista', 0); S.balls.push({ id: S.uid++, x: b.x, y: b.y, fx: x, fy: y, wait: D.ult.flight, L, i, left: this.ult('ballista', 2) }); this.ev.push({ k: 'bolt', x, y });
+      const [L, i] = this.onLine(b.x, b.y); t.a = Math.atan2(b.y - y, b.x - x); t.cd = this.ult('ballista', 0); S.balls.push({ id: S.uid++, x: b.x, y: b.y, fx: x, fy: y, most: this.about(this.tool('ballHits')), wait: D.ult.flight, L, i, left: this.ult('ballista', 2) }); this.ev.push({ k: 'bolt', x, y });
     } else if (t.type === 'midas') { // paints the busiest stretch in reach
       const R = this.ult('midas', 0), n = Math.round(this.ult('midas', 2) * 4), wide = D.ult.goldWide ** 2; let best = null, m = 0;
       for (const L of this.lines()) { const w = L.map(() => 0); for (const e of S.enemies) { if (e.x < 0) continue; let q = -1, d = wide; for (let i = 0; i < L.length; i += 2) { const k = (e.x - L[i][0]) ** 2 + (e.y - L[i][1]) ** 2; if (k < d) { d = k; q = i; } } if (q >= 0) w[q]++; }
         for (let i = 0; i < L.length; i += 2) { if ((L[i][0] - x) ** 2 + (L[i][1] - y) ** 2 > R * R) continue; let j = i, c = 0; while (j < L.length && j - i < n && (L[j][0] - x) ** 2 + (L[j][1] - y) ** 2 <= R * R) c += w[j++]; if (c > m) { m = c; best = L.slice(i, j).filter((p, k) => k % 2 === 0); } } }
-      if (!best) return; t.cd = this.ult('midas', 3); S.gold.push({ pts: best, t: D.ult.goldTime }); this.ev.push({ k: 'gold', x, y });
+      if (!best) return; t.cd = this.ult('midas', 3); S.gold.push({ pts: best, t: this.tool('goldTime'), all: this.tool('goldTime') }); this.ev.push({ k: 'gold', x, y });
     } else if (t.type === 'turncoat' && (t.k || 0) >= this.ult('turncoat', 0) && S.giants.length < this.ult('turncoat', 3)) {
       const [L, i] = this.onLine(x, y), time = this.ult('turncoat', 2); S.giants.push({ id: S.uid++, L, i, x: this.lines()[L][i][0], y: this.lines()[L][i][1], a: Math.PI, t: time, life: time, rate: t.sum * this.ult('turncoat', 1) * this.lab('ult') / time, bank: 0, cd: 0 }); t.k = 0; t.sum = 0; this.ev.push({ k: 'giant', x, y });
     }
@@ -1093,16 +1100,16 @@ G.Sim = class {
   drag(e) { // the ball's pull. Each ball can hold an ant for a moment only, and pulls weaken when they follow each other
     const S = this.S, N = D.ult, R = this.ult('ballista', 1); let b = null, m = R; for (const q of S.balls) { if (q.wait > 0) continue; const d = Math.hypot(q.x - e.x, q.y - e.y); if (d < m) { m = d; b = q; } } if (!b || m < 0.3) return;
     if (e.pid !== b.id) { e.weak = e.pt !== undefined && S.t - e.pt < N.pullAgain; e.pid = b.id; e.held = 0; } if (e.held > N.pullMost) return; e.held += DT; e.pt = S.t;
-    const v = N.pullSpeed * (1 - 0.4 * m / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'tank' ? N.tankPull : 1) * DT; e.x += (b.x - e.x) / m * v; e.y += (b.y - e.y) / m * v;
+    const v = N.pullSpeed * (1 - 0.4 * m / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'tank' ? this.tool('tankPull') : 1) * DT; e.x += (b.x - e.x) / m * v; e.y += (b.y - e.y) / m * v;
   }
   covered(x, y) { for (const t of this.S.towers) { const T = this.tw(t.type); if (!T.ult && (x - t.c - .5) ** 2 + (y - t.r - .5) ** 2 < T.range * T.range) return true; } return false; } // the ball stops where your towers can't reach
   wonders() { // everything ultimates leave on the map
     const S = this.S, N = D.ult;
-    if (S.balls.length) { const d = this.ult('ballista', 3) * this.dmg * this.lab('ult'); for (const b of S.balls) { if (b.wait > 0) { if ((b.wait -= DT) <= 0) { this.back(b, 0); this.ev.push({ k: 'land', x: b.x, y: b.y, r: this.ult('ballista', 1) }); } continue; } const was = [b.i, b.x, b.y]; this.back(b, N.ballSpeed * DT); if (!this.covered(b.x, b.y)) [b.i, b.x, b.y] = was; b.left -= N.ballSpeed * DT; if (b.i <= 4) b.left = 0; b.hits ??= 0; for (const e of S.enemies) { if (b.hits >= N.ballHits) break; if (e.hp > 0 && e.bid !== b.id && (e.x - b.x) ** 2 + (e.y - b.y) ** 2 < N.touch * N.touch) { e.bid = b.id; b.hits++; this.hurt(e, d, 'ballista'); } } } S.balls = S.balls.filter(b => b.left > 0); }
-    if (S.gold.length) { const au = 1 + this.ult('midas', 1) / 100 * (1 + (this.lab('ult') - 1) * D.labs.list.ult.midas), w = N.goldWide ** 2; for (const g of S.gold) { g.t -= DT; for (const e of S.enemies) if (!e.au) for (const p of g.pts) if ((e.x - p[0]) ** 2 + (e.y - p[1]) ** 2 < w) { e.au = au; e.hp *= N.goldTough; e.mhp *= N.goldTough; break; } } S.gold = S.gold.filter(g => g.t > 0); }
+    if (S.balls.length) { const d = this.ult('ballista', 3) * this.dmg * this.lab('ult'); for (const b of S.balls) { if (b.wait > 0) { if ((b.wait -= DT) <= 0) { this.back(b, 0); this.ev.push({ k: 'land', x: b.x, y: b.y, r: this.ult('ballista', 1) }); } continue; } const was = [b.i, b.x, b.y]; this.back(b, N.ballSpeed * DT); if (!this.covered(b.x, b.y)) [b.i, b.x, b.y] = was; b.left -= N.ballSpeed * DT; if (b.i <= 4) b.left = 0; b.hits ??= 0; for (const e of S.enemies) { if (b.hits >= (b.most ?? N.ballHits)) break; if (e.hp > 0 && e.bid !== b.id && (e.x - b.x) ** 2 + (e.y - b.y) ** 2 < N.touch * N.touch) { e.bid = b.id; b.hits++; this.hurt(e, d, 'ballista'); } } } S.balls = S.balls.filter(b => b.left > 0); }
+    if (S.gold.length) { const au = 1 + this.ult('midas', 1) / 100 * (1 + (this.lab('ult') - 1) * D.labs.list.ult.midas), w = N.goldWide ** 2, tough = this.tool('goldTough'); for (const g of S.gold) { g.t -= DT; for (const e of S.enemies) if (!e.au) for (const p of g.pts) if ((e.x - p[0]) ** 2 + (e.y - p[1]) ** 2 < w) { e.au = au; e.hp *= tough; e.mhp *= tough; break; } } S.gold = S.gold.filter(g => g.t > 0); }
     if (S.giants.length) { for (const g of S.giants) { g.t -= DT; g.bank += g.rate * DT; const near = []; for (const e of S.enemies) { const dx = e.x - g.x, dy = e.y - g.y, d = Math.hypot(dx, dy); if (e.hp > 0 && d < N.giantReach) near.push([d, e]); const r = N.giantSize + D.enemies[e.type].r; if (d < r && d > 0) { e.x += dx / d * (r - d) * 0.5; e.y += dy / d * (r - d) * 0.5; } }
         g.busy = near.length > 0; const x = g.x, y = g.y; this.back(g, N.giantSpeed * (near.length > 3 ? 0.3 : 1) * DT); if (g.x !== x || g.y !== y) g.a = Math.atan2(g.y - y, g.x - x);
-        if ((g.cd -= DT) <= 0 && near.length) { g.cd = N.giantEvery; near.sort((a, b) => a[0] - b[0]); for (const [, e] of near.slice(0, N.giantHits)) { const d = Math.min(g.bank, e.hp / (e.sh > S.t ? 1 - D.enemies.shielder.shield : 1)); if (d <= 0) break; g.bank -= d; this.hurt(e, d, 'turncoat'); } this.ev.push({ k: 'smash', x: g.x, y: g.y }); } } S.giants = S.giants.filter(g => g.t > 0); }
+        if ((g.cd -= DT) <= 0 && near.length) { g.cd = this.tool('giantEvery') + (g.cd > -DT ? g.cd : 0); near.sort((a, b) => a[0] - b[0]); for (const [, e] of near.slice(0, this.about(this.tool('giantHits')))) { const d = Math.min(g.bank, e.hp / (e.sh > S.t ? 1 - D.enemies.shielder.shield : 1)); if (d <= 0) break; g.bank -= d; this.hurt(e, d, 'turncoat'); } this.ev.push({ k: 'smash', x: g.x, y: g.y }); } } S.giants = S.giants.filter(g => g.t > 0); }
   }
   splash(s, T) { const near = []; for (const e of this.S.enemies) { const d = (e.x - s.tx) ** 2 + (e.y - s.ty) ** 2; if (e.hp > 0 && d < T.splash ** 2) near.push([d, e]); } near.sort((a, b) => a[0] - b[0]); const S = this.S, m = this.fm, N = D.form; let d = s.d;
     if (s.kind === 'cannon' && m.packed && near.length >= N.packedAt) d *= U.form.packed(m.packed);
@@ -1298,14 +1305,15 @@ const missions = G.missions = {
 const N = D.labs, labs = G.labs = {
   maps: d => Math.max(back.maps(d).length, d.labs.as || 0), rooms: d => Math.max(N.open.filter(n => n <= d.labs.as).length, D.unlocks.filter(u => u.lab && d.got[u.id]).length), open: d => labs.rooms(d) > 0,
   drops: d => N.drops.find(q => q[0] <= labs.maps(d))?.[1] || 0, speeds: d => N.speeds.filter(q => q.maps <= labs.maps(d)), autoOpen: d => labs.maps(d) >= N.auto,
-  lv: (d, k) => d.labs.lv[k] || 0, of: (d, k) => N.list[k].per * labs.lv(d, k),
+  lv: (d, k) => d.labs.lv[k] || 0, of: (d, k) => labs.per(k) * labs.lv(d, k), per: k => { const q = N.list[k]; return q.knob ? (q.to - D.ult[q.knob]) / q.max : q.per; },
+  shown: (d, k) => !N.list[k].off && (!N.list[k].ult || labs.lv(d, k) > 0 || !!d.ults[N.list[k].ult] && labs.rooms(d) >= N.ultRooms),
   secs: (k, l) => N.minutes * 60 * N.long[N.list[k].max].time * l ** N.grow, cost: (d, k, l) => { const q = N.long[N.list[k].max]; return Math.round(q.cost * q.up ** (l - 1) * (1 - labs.of(d, 'cheaper'))); },
-  boost: d => Object.fromEntries(['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult'].map(k => [k, labs.of(d, k)])), haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
+  boost: d => Object.fromEntries(['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult', ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k))].map(k => [N.list[k].knob || k, labs.of(d, k)])), haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
   // how fast a lab works right now: its own speed while there are Cells to pay for it, and Faster research
   rate: (d, j) => (d.labs.cells > 0 ? j.x : 1) * (1 + labs.of(d, 'faster')), burn: j => (N.speeds.find(q => q.x === j.x)?.cells || 0) / 3600, left: (d, j) => Math.max(0, labs.secs(j.k, labs.lv(d, j.k) + 1) - j.done),
   why(d, k) { return labs.lv(d, k) >= N.list[k].max ? 'max' : d.labs.jobs.some(j => j?.k === k) ? 'on' : ''; },
   free(d) { for (let i = 0; i < labs.rooms(d); i++) if (!d.labs.jobs[i]) return i; return -1; },
-  begin(d, i, k, x = 1) { const l = labs.lv(d, k) + 1, c = labs.cost(d, k, l); if (i < 0 || i >= labs.rooms(d) || d.labs.jobs[i] || labs.why(d, k) || d.coins < c) return false; d.coins -= c; d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x }; delete d.labs.part[k]; return true; },
+  begin(d, i, k, x = 1) { const l = labs.lv(d, k) + 1, c = labs.cost(d, k, l); if (i < 0 || i >= labs.rooms(d) || !labs.shown(d, k) || d.labs.jobs[i] || labs.why(d, k) || d.coins < c) return false; d.coins -= c; d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x }; delete d.labs.part[k]; return true; },
   // all the coins come back, and the time worked on this level is kept for later
   cancel(d, i) { const j = d.labs.jobs[i]; if (!j) return false; d.coins += j.paid; if (j.done > 0) d.labs.part[j.k] = j.done; d.labs.jobs[i] = null; return true; },
   speed(d, i, x) { const j = d.labs.jobs[i]; if (!j || !labs.speeds(d).some(q => q.x === x)) return false; j.x = x; return true; },
@@ -1542,7 +1550,7 @@ G.Renderer = class {
     base(); this.cracks(g, sim);
     if (S.wave >= D.enemies.shielder.from) { g.fillStyle = 'rgba(102,228,238,.09)'; g.strokeStyle = 'rgba(102,228,238,.45)'; g.lineWidth = .04; for (const e of S.enemies) if (e.type === 'shielder') { base(); g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies.shielder.aura, 0, TAU); g.fill(); g.stroke(); } }
     base(); for (const c of S.craters) { g.globalAlpha = Math.min(1, c.t); g.fillStyle = '#1b2036'; g.beginPath(); g.ellipse(c.x, c.y, .85, .7, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,208,90,.5)'; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < 7; i++) { const a = i * .9 + c.x; g.moveTo(c.x + Math.cos(a) * .3, c.y + Math.sin(a) * .25); g.lineTo(c.x + Math.cos(a + .2) * .8, c.y + Math.sin(a + .2) * .68); } g.stroke(); } g.globalAlpha = 1;
-    for (const v of S.gold) { const q = Math.min(1, v.t, (D.ult.goldTime - v.t) * 2); g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[2.7, `rgba(255,200,50,${.16 * q})`], [2.1, `rgba(255,205,70,${.2 * q})`]]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); v.pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); if (v.pts.length < 2) g.lineTo(v.pts[0][0] + .01, v.pts[0][1]); g.stroke(); } g.fillStyle = `rgba(255,240,170,${.8 * q})`; v.pts.forEach((p, i) => { const a = i * 2.4, w = .5 + .5 * Math.sin(time * 5 + i * 1.7); g.fillRect(p[0] + Math.cos(a) * .9, p[1] + Math.sin(a) * .9, .09 * w, .09 * w); }); }
+    for (const v of S.gold) { const q = Math.min(1, v.t, ((v.all || D.ult.goldTime) - v.t) * 2); g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[2.7, `rgba(255,200,50,${.16 * q})`], [2.1, `rgba(255,205,70,${.2 * q})`]]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); v.pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); if (v.pts.length < 2) g.lineTo(v.pts[0][0] + .01, v.pts[0][1]); g.stroke(); } g.fillStyle = `rgba(255,240,170,${.8 * q})`; v.pts.forEach((p, i) => { const a = i * 2.4, w = .5 + .5 * Math.sin(time * 5 + i * 1.7); g.fillRect(p[0] + Math.cos(a) * .9, p[1] + Math.sin(a) * .9, .09 * w, .09 * w); }); }
     // cold ground, and frost under slowed ants
     base(); for (const t of S.towers) if (t.type === 'frost') { g.fillStyle = 'rgba(150,195,255,.07)'; g.strokeStyle = `rgba(170,205,255,${.16 + .08 * Math.sin(time * 2 + t.c)})`; g.lineWidth = .05; g.beginPath(); g.arc(t.c + .5, t.r + .5, sim.tw('frost').range, 0, TAU); g.fill(); g.stroke(); }
     g.fillStyle = 'rgba(175,212,255,.34)'; for (const e of S.enemies) if (e.slT > S.t) g.fillRect(e.px + (e.x - e.px) * al - .14, e.py + (e.y - e.py) * al - .14, .28, .28);
@@ -2281,7 +2289,8 @@ requestAnimationFrame(t => { last = t; loop(t + 1); });
 const G = globalThis.G, app = G.app, D = G.data, N = D.labs, L = G.labs, $ = id => document.getElementById(id), sheet = $('labs'), box = sheet.querySelector('.list');
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const pct = v => Math.round(v * 1000) / 10 + '%', time = s => { s = Math.ceil(s); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : m ? `${m} min` + (s % 60 ? ` ${s % 60} s` : '') : `${s} s`; };
-const does = (k, l) => { const q = N.list[k], v = pct(q.per * l); return q.text.replace('#', q.down || k === 'faster' ? v : '+' + v) + (q.midas ? ` (+${pct(q.per * l * q.midas)} for Midas's coins)` : ''); };
+const num = (q, v) => q.show ? pct(q.show === 'over' ? v - 1 : v) : String(Math.round(v * 1000) / 1000), at = (k, l) => num(N.list[k], D.ult[N.list[k].knob] + L.per(k) * l);
+const does = (k, l) => { const q = N.list[k]; if (q.knob) return q.text.replace('#', at(k, l)); const v = pct(q.per * l); return q.text.replace('#', q.down || k === 'faster' ? v : '+' + v) + (q.midas ? ` (+${pct(q.per * l * q.midas)} for Midas's coins)` : ''); };
 let rows = [];
 function tell() {
   const d = app.save, burn = d.labs.jobs.reduce((a, j) => a + (j ? L.burn(j) * 3600 : 0), 0); let t = `You have ${G.num(d.coins)} coins`;
@@ -2300,14 +2309,15 @@ function paint() {
   }
   if (n < N.open.length) cards.append(el('p', 'shut', `Lab ${n + 1} opens at wave ${N.wave} on map ${N.open[n]}.`)); box.append(cards);
   if (L.autoOpen(d)) { const b = el('button', 'tick' + (d.labs.auto ? ' on' : ''), 'Start the next level by itself'); b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', d.labs.auto); b.onclick = act(() => { d.labs.auto = !d.labs.auto; }); box.append(b); }
-  box.append(el('h3', '', 'What to research')); const list = el('div', 'bmaps'); box.append(list);
+  let list, group; const wait = L.rooms(d) < N.ultRooms && Object.values(N.list).some(q => !q.off && d.ults[q.ult]);
   for (const k in N.list) {
-    const q = N.list[k], l = L.lv(d, k), why = L.why(d, k), cost = why === 'max' ? 0 : L.cost(d, k, l + 1), c = el('div', 'boffer'), t = el('div'), b = el('button', 'mid'); c.dataset.res = k; t.append(el('b', '', q.name), el('em', '', `Lv ${l}/${q.max}`), el('p', '', why === 'max' ? does(k, l) : l ? q.midas ? `${does(k, l)}, then +${pct(q.per * (l + 1))}` : `${does(k, l)} › ${pct(q.per * (l + 1))}` : does(k, 1)));
+    if (!L.shown(d, k)) continue; const g = N.list[k].ult || ''; if (g !== group) { group = g; list = el('div', 'bmaps'); box.append(el('h3', '', g ? `For ${g === 'midas' ? '' : 'the '}${D.ults[g].name}` : 'What to research'), list); }
+    const q = N.list[k], l = L.lv(d, k), why = L.why(d, k), cost = why === 'max' ? 0 : L.cost(d, k, l + 1), c = el('div', 'boffer'), t = el('div'), b = el('button', 'mid'); c.dataset.res = k; t.append(el('b', '', q.name), el('em', '', `Lv ${l}/${q.max}`), el('p', '', why === 'max' ? does(k, l) : q.knob ? q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`) : l ? q.midas ? `${does(k, l)}, then +${pct(q.per * (l + 1))}` : `${does(k, l)} › ${pct(q.per * (l + 1))}` : does(k, 1)));
     if (why !== 'max') t.append(el('p', '', `Takes ${time((L.secs(k, l + 1) - (d.labs.part[k] || 0)) / (1 + L.of(d, 'faster')))}` + (d.labs.part[k] ? ', partly done' : ''))); c.append(t, b); list.append(c);
     b.textContent = why === 'max' ? 'Done' : why ? 'Running' : G.num(cost); b.disabled = !!why; if (!why) { rows.push(() => b.classList.toggle('no', L.free(d) < 0 || d.coins < cost)); b.setAttribute('aria-label', `Start ${q.name} for ${G.num(cost)} coins`); }
     b.onclick = () => { const i = L.free(d); if (i < 0 || d.coins < cost) { G.sound.play('no'); sheet.querySelector('header p').textContent = i < 0 ? 'Every lab is busy. Cancel one, or wait until it is done.' : `You need ${G.num(cost - d.coins)} more coins.`; return; } L.begin(d, i, k); G.sound.play('big'); app.persist(); paint(); };
   }
-  tell(); box.scrollTop = top;
+  if (wait) box.append(el('p', 'shut', `Research for your ultimates opens with lab ${N.ultRooms}.`)); tell(); box.scrollTop = top;
 }
 app.labs = paint;
 sheet.querySelector('header .mid').onclick = () => { sheet.hidden = true; app.prices(); };
