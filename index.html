@@ -341,7 +341,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2133","v":"0.6.22","notes":"Small things under the hood, ready for what's coming with map 4."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2152","v":"0.6.23","notes":"New: the Gnome Tower, earned at wave 400 on the gnome map. Its mushrooms wait on the road and burst under the next crowd."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -421,6 +421,7 @@ G.data = {
     'kind.fire': { group: 'towers', name: 'Fire Towers', blurb: 'How many of your towers can be Fire Towers.', prices: [1e6, 4 * 1e6], up: 8, max: 9, got: 'fire' },
     'kind.ants': { group: 'towers', name: 'Ant Towers', blurb: 'How many of your towers can be Ant Towers.', prices: [5e7, 4 * 5e7], up: 8, max: 9, got: 'ants' },
     'kind.squirrel': { group: 'towers', name: 'Squirrel Towers', blurb: 'How many of your towers can be Squirrel Towers.', prices: [1e8, 4 * 1e8], up: 8, max: 9, got: 'squirrel' },
+    'kind.gnome': { group: 'towers', name: 'Gnome Towers', blurb: 'How many of your towers can be Gnome Towers.', prices: [2e8, 4 * 2e8], up: 8, max: 9, got: 'gnome' },
     'form.arrow': { group: 'forms', name: 'Arrow forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'arrow' },
     'form.cannon': { group: 'forms', name: 'Cannon forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'cannon' },
     'form.frost': { group: 'forms', name: 'Frost forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'frost' },
@@ -428,6 +429,7 @@ G.data = {
     'form.fire': { group: 'forms', name: 'Fire forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'fire' },
     'form.ants': { group: 'forms', name: 'Ant forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'ants' },
     'form.squirrel': { group: 'forms', name: 'Squirrel forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'squirrel' },
+    'form.gnome': { group: 'forms', name: 'Gnome forms', blurb: 'Makes the form you picked stronger. Swapping is free.', cost: 1000, up: 6, max: 10, form: 'gnome' },
     tap: { group: 'hands', name: 'Tap power', short: 'Tap', blurb: 'Your taps hit harder and wider.', cost: 15, up: 1.4, max: 50, run: [20, 1.15], after: 50 },
     bombPower: { group: 'hands', name: 'Bomb power', short: 'Bomb', blurb: 'Bombs hit harder and catch more enemies.', cost: 15, up: 1.4, max: 50, run: [30, 1.15], got: 'bomb' },
     bombWait: { group: 'hands', name: 'Bomb recharge', short: 'Reload', blurb: 'Your next Bomb is ready sooner.', cost: 15, up: 1.35, max: 50, run: [30, 1.15], got: 'bomb' },
@@ -455,6 +457,8 @@ G.data = {
     // crew: how many ants run out. They hold an enemy for `hold` seconds (tanks half as long), and it can't be held again for `free` seconds
     ants: { name: 'Ant Tower', short: 'Ants', blurb: 'Four ants of your own run out, bite, and hold enemies in place.', cost: 120, dmg: 8, rate: 1, range: 2.5, crew: 4, run: 4.5, hold: 3, free: 5, bite: 0.3, color: '#ffa262' },
     squirrel: { name: 'Squirrel Tower', short: 'Squirrel', blurb: 'Throws nuts from far away. Each nut bounces between 4 enemies.', cost: 120, dmg: 13.5, rate: 0.6, range: 4.5, hits: 4, bounce: 2.5, color: '#d99a5b', speed: 11 },
+    // plant: how many mushrooms can wait on the road. edge: how far from the side of the road they grow. ripe: seconds until one is ready. near: how close an enemy has to come. burst: how far it reaches
+    gnome: { name: 'Gnome Tower', short: 'Gnomes', blurb: 'Gnomes plant mushrooms on the road. They burst under up to 8 enemies.', cost: 120, dmg: 20, rate: 0.5, range: 3, hits: 8, plant: 10, edge: 0.4, ripe: 0.5, near: 0.5, burst: 1.2, color: '#ff8d9c' },
   },
   // Ultimates: bought with the rare currency, one of each per run, in slots of their own.
   // stats go from the first value (level 0) to the last (level 15).
@@ -479,6 +483,7 @@ G.data = {
     fire: [{ id: 'wild', name: 'Wildfire', blurb: 'Burning enemies burst when beaten and hurt the ones around them.', best: 'Best against tight crowds' }, { id: 'blue', name: 'Blue Flame', blurb: 'Can hit burning enemies again. Their fire turns blue and burns much hotter.', best: 'Best against tough enemies' }],
     ants: [{ id: 'swarm', name: 'Swarm', blurb: 'More ants run out, each biting for 70% damage.', best: 'Best for holding many enemies at once' }, { id: 'soldier', name: 'Soldier Ants', blurb: 'Your ants bite harder and hold enemies for longer.', best: 'Best against tough enemies' }],
     squirrel: [{ id: 'hard', name: 'Hard Nuts', blurb: 'Nuts hit harder with every bounce.', best: 'Best when enemies are spread out' }, { id: 'acorn', name: 'Acorn Bomb', blurb: 'Every 10th nut bursts and hits everything within 2 tiles.', best: 'Best against tight crowds' }],
+    gnome: [{ id: 'spores', name: 'Sleepy Spores', blurb: 'Bursts can put enemies to sleep. Sleeping enemies take 75% more damage.', best: 'Best next to towers that hit hard' }],
   },
   form: { needs: 3, volleyDmg: 0.7, packedAt: 3, craterTime: 4, wildRadius: 1, swarmDmg: 0.7, acornEvery: 10, acornRadius: 2, freezeTime: 1.5, freezeWait: 5, freezeSize: 0.8, freezeHurt: 1.75, clapEvery: 10, clapRadius: 2 },
   slowMost: 0.45, slowAll: 0.6,
@@ -490,12 +495,12 @@ G.data = {
   presets: ['preset2', 'preset3', 'preset4'],   // the first preset is free, and each of these unlocks opens one more
   // Weekly missions: every finished daily quest fills the bar, and a box pays Orb Shards at so many quests. They open with map number `map`.
   // The quests below are an idea that isn't approved yet, so `on` stays false and players never see them.
-  // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, at least `least` and at most `most`
+  // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, and at least `least`
   missions: {
     map: 4, boxes: [{ at: 7, pay: 5 }, { at: 13, pay: 10 }, { at: 18, pay: 15 }],
     quests: { on: false, aDay: 3, wait: 3, minutes: 10, runs: 5, special: ['tank', 'shielder', 'ranger', 'fast'], kinds: {
       kills: { text: 'Defeat # enemies', least: 50 }, special: { text: 'Defeat # @', least: 5, names: { tank: 'tanks', shielder: 'shielders', ranger: 'shooters', fast: 'fast enemies' } }, coins: { text: 'Earn # coins in runs', least: 100 },
-      waves: { text: 'Survive # waves', least: 5 }, buys: { text: 'Buy # upgrades with cash', least: 5, most: 200 }, spend: { text: 'Spend # coins on permanent stats', least: 100, like: 'coins' } } },
+      waves: { text: 'Survive # waves', least: 5 }, buys: { text: 'Buy # upgrades with cash', least: 5 }, spend: { text: 'Spend # coins on permanent stats', least: 100, like: 'coins' } } },
   },
   // Research labs. Everything opens with the number of maps a player has. open: the maps that bring a lab, at their wave `wave` (the unlocks with lab: true); cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
   labs: {
@@ -516,7 +521,7 @@ G.data = {
   queen: { name: 'Feed the Queen', hp: 1.4, dmg: 1.2, coin: 0.6, needs: 3, first: 0.02, shards: 5, foods: {
     hands: { name: 'Your hands', text: 'No taps, no auto-tap and no Bomb.', at: [250, 125], stats: ['tap', 'bombPower', 'bombWait'] },
     frost: { at: [300, 150] }, armour: { name: 'Your armour', text: 'No Armour, Health regrowth or Backlash.', at: [350, 175], stats: ['armour', 'regen', 'backlash'] },
-    arrow: { at: [400, 200] }, cannon: { at: [450, 225] }, storm: { at: [500, 250] }, ults: { name: 'Your ultimates', text: 'No ultimate towers.', at: [600, 300] }, fire: { at: [700, 350] }, ants: { at: [800, 400] }, squirrel: { at: [1000, 500] },
+    arrow: { at: [400, 200] }, cannon: { at: [450, 225] }, storm: { at: [500, 250] }, ults: { name: 'Your ultimates', text: 'No ultimate towers.', at: [600, 300] }, fire: { at: [700, 350] }, ants: { at: [800, 400] }, squirrel: { at: [1000, 500] }, gnome: { at: [1200, 600] },
   } },
   // Background maps: older maps earn a share of their own recent pay while you play another one. Place n needs n + 1 open maps. grown: damage this many times as strong as in the run that set the pay
   back: { show: 'map2', places: [1e8, 5e11, 2e13], share: { cost: 1e8, up: 2.4, max: 15 }, every: 86400, grown: 2 },
@@ -555,6 +560,7 @@ G.data = {
     { id: 'queen.map3', map: 'map3', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
     { id: 'rest.map3', map: 'map3', wave: 250, rest: true, goal: 'Restful nights', news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.' },
     { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower', news: 'New: the Squirrel Tower! Its nuts bounce between enemies.' },
+    { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower', news: 'New: the Gnome Tower! Its mushrooms burst under the next crowd.' },
   ],
   // Achievements. Each step reached gives goalGain more coins, damage and orb health for good. '#' is the step's number.
   goalGain: 0.005,
@@ -698,7 +704,7 @@ G.data = {
 };
 const D = G.data;
 // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
-D.turret = { after: 60, kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000 }, stats: {
+D.turret = { after: 60, kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000 }, stats: {
   dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.025, max: 40, cost: 15, up: 1.6, run: [40, 1.25] },
   speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 25, up: 2.6, run: [60, 1.5] },
   range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 1 / 60, max: 20, cost: 25, up: 2.6, run: [60, 1.5] } } };
@@ -725,7 +731,7 @@ G.rules = {
   // what a form does at level l
   form: {
     hunter: l => 1 + 0.25 * l, hunterAll: l => 1 + 0.15 * l, volley: l => 2 + Math.floor((l - 1) / 3), packed: l => 1 + 0.08 * l, crater: l => 0.06 * l, brittle: l => 1 + 0.025 * l, freeze: l => 0.02 * l, chain: l => 1 + 0.04 * l, chainHits: l => Math.floor(l / 5), clap: l => 0.1 * l,
-    wild: l => 0.3 * l, blue: l => 1.5 + 0.5 * l, swarm: l => 5 + Math.ceil(0.4 * l), soldier: l => 1 + 0.04 * l, soldierHold: l => 0.15 * l, hard: l => 1 + 0.02 * l, acorn: l => 0.1 * l,   // wild: seconds of burning, all at once
+    wild: l => 0.3 * l, blue: l => 1.5 + 0.5 * l, swarm: l => 5 + Math.ceil(0.4 * l), soldier: l => 1 + 0.04 * l, soldierHold: l => 0.15 * l, hard: l => 1 + 0.02 * l, acorn: l => 0.1 * l, spores: l => 0.05 * l,   // wild: seconds of burning, all at once
   },
   // Orb Shards at wave w on map number t, what the next ultimate costs, and what its next stat level costs
   shards: (w, t) => D.shards.extra[t]?.[w] || Math.round((D.shards.at[w] || 0) * (1 + D.shards.more * (t - 1)) / 5) * 5,
@@ -737,7 +743,7 @@ G.rules = {
     dmg: l => Math.pow(1 + l / 8, 1.2) * Math.pow(1.00147, l), speed: l => 1 + 0.012 * l, hp: l => Math.pow(1 + l / 7, 1.2) * Math.pow(1.00147, l), regen: l => 0.4 * l * Math.pow(1.0015, l), armour: l => 1 - 0.006 * l,
     coin: l => 1 + 0.02 * l, cash: l => 1 + 0.03 * l, tap: l => 1 + 0.01 * l, tapHits: l => D.spark.hits + (l >= 16) + (l >= 32), tapRadius: l => D.spark.radius + 0.0125 * l,
     pace: l => l ? D.speeds.list[l - 1] : 1, awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l, backShare: l => 0.1 + 0.01 * l,
-    backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
+    backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l, 'kind.gnome': l => 1 + l,
     bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.01 * l),
   },
 };
@@ -1024,7 +1030,7 @@ G.Sim = class {
   guns() {
     const S = this.S, F = this.F, O = D.orb, fast = this.stat('speed');
     S.orbCd -= DT; if (S.orbCd <= 0) { const e = this.nearest(F.ox, F.oy, O.range); if (e) { S.orbCd = Math.max(0, S.orbCd + 1 / O.rate / fast); const a = Math.atan2(e.y - F.oy, e.x - F.ox); this.shoot('orb', F.ox + Math.cos(a) * O.size * .8, F.oy + Math.sin(a) * O.size * .8, e, O.dmg * this.dmg, 13); } else S.orbCd = 0; }
-    for (const t of S.towers) { const T = this.tw(t.type); if (T.ult) { this.ultimate(t); continue; } t.cd -= DT; if (T.crew) { this.crew(t, T, fast); continue; } if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else if (T.burn) { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, 0, T.speed); e.lit = S.t + 0.6; } else { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] }); } }
+    for (const t of S.towers) { const T = this.tw(t.type); if (T.ult) { this.ultimate(t); continue; } t.cd -= DT; if (T.crew) { this.crew(t, T, fast); continue; } if (T.plant) { this.garden(t, T, fast); continue; } if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else if (T.burn) { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, 0, T.speed); e.lit = S.t + 0.6; } else { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] }); } }
   }
   // ---- fire
   unlit(x, y, range) { const S = this.S; let b = null, m = range * range; for (const e of S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0 || (e.bt > S.t && (e.blue || !this.fm.blue)) || e.lit > S.t) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
@@ -1045,6 +1051,18 @@ G.Sim = class {
       if (!e || d > stop + v * 2) return; if (!m.on) { m.on = true; m.cd = 0; if (!(e.hw > S.t)) { e.hu = S.t + T.hold * (e.type === 'tank' ? 0.5 : 1); e.hw = e.hu + T.free; } }
       if ((m.cd -= DT) <= 0) { m.cd += T.bite; this.hurt(e, T.dmg * T.bite * T.hz * fast * this.dmg, 'ants'); }
     });
+  }
+  // ---- the Gnome Tower's mushrooms: planted on the road all the time, they wait, and burst under the first enemy that comes close
+  soil(t, T) { const F = this.F, x = t.c + .5, y = t.r + .5, M = this.beds ??= new Map(), b = M.get(t); if (b && b.F === F && b.x === x && b.y === y && b.R === T.range) return b.at; const at = F.cells.filter(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 < T.range ** 2 && F.wall(p[0], p[1]) > T.edge); M.set(t, { F, x, y, R: T.range, at }); return at; }
+  garden(t, T, fast) {
+    const S = this.S, L = t.mush ??= [], nap = this.fm.spores ? U.form.spores(this.fm.spores) : 0;
+    if (t.cd <= 0) { const at = this.soil(t, T); if (!at.length) t.cd = 1; else { t.cd = Math.max(0, t.cd + 1 / T.rate / fast); const p = at[Math.floor(this.rnd() * at.length)]; if (L.length >= T.plant) L.shift(); L.push({ x: p[0], y: p[1], at: S.t + T.ripe }); } }
+    let gone = 0; for (const m of L) {
+      if (m.at > S.t) continue; let on = false; for (const e of S.enemies) { const dx = e.x - m.x, dy = e.y - m.y; if (e.hp > 0 && dx * dx + dy * dy < T.near * T.near) { on = true; break; } } if (!on) continue;
+      const near = []; for (const e of S.enemies) { if (e.hp <= 0) continue; const q = (e.x - m.x) ** 2 + (e.y - m.y) ** 2; if (q < T.burst * T.burst) near.push([q, e]); } near.sort((a, b) => a[0] - b[0]); m.x0 = 1; gone++; let slept = 0;
+      for (const [, e] of near.slice(0, T.hits)) { this.hurt(e, T.dmg * this.dmg, 'gnome'); if (nap && e.hp > 0 && !(e.frW > S.t) && this.rnd() < nap) { e.frz = e.nap = S.t + D.form.freezeTime * (e.type === 'tank' ? 0.5 : 1); e.frW = S.t + D.form.freezeWait; slept++; } }
+      this.ev.push({ k: 'puff', x: m.x, y: m.y }); if (slept) this.ev.push({ k: 'nap', x: m.x, y: m.y });
+    } if (gone) t.mush = L.filter(m => !m.x0);
   }
   // ---- ultimates
   ultimate(t) {
@@ -1250,7 +1268,7 @@ const missions = G.missions = {
   // counts what this run did since the last look. Only runs that are really played come here, so time away and background maps never count
   tally(d, S) { const now = did(S), old = S.told ??= {}; for (const k in now) { missions.add(d, k, now[k] - (old[k] || 0)); old[k] = now[k]; } },
   ended(d, S) { missions.tally(d, S); if (S.secs > 5) d.recent = [...d.recent, { ...did(S), secs: S.secs }].slice(-MQ.runs); },
-  goal(d, S, k, kind) { const q = MQ.kinds[k], l = d.recent.length ? d.recent : S?.secs > 5 ? [{ ...did(S), secs: S.secs }] : [], secs = l.reduce((a, r) => a + r.secs, 0), sum = l.reduce((a, r) => a + (r[kind || q.like || k] || 0), 0); return Math.min(q.most || Infinity, Math.max(q.least, secs ? tidy(sum / secs * MQ.minutes * 60) : 0)); },
+  goal(d, S, k, kind) { const q = MQ.kinds[k], l = d.recent.length ? d.recent : S?.secs > 5 ? [{ ...did(S), secs: S.secs }] : [], secs = l.reduce((a, r) => a + r.secs, 0), sum = l.reduce((a, r) => a + (r[kind || q.like || k] || 0), 0); return Math.max(q.least, secs ? tidy(sum / secs * MQ.minutes * 60) : 0); },
   has: (d, q) => Math.min(q.goal, Math.max(0, (d.count[q.kind || q.k] || 0) - q.from)), text: q => MQ.kinds[q.k].text.replace('#', G.num ? G.num(q.goal) : q.goal).replace('@', MQ.kinds[q.k].names?.[q.kind] || ''),
   boxes: d => M.boxes.map((b, i) => ({ ...b, i, full: d.week.n >= b.at, took: !!d.week.took[i] })), waiting: d => missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length : 0,
   take(d, i) { const b = missions.boxes(d)[i]; if (!b || !b.full || b.took) return 0; d.week.took[i] = 1; d.rare += b.pay; d.rareEver += b.pay; return b.pay; },
@@ -1404,6 +1422,7 @@ G.towerArt = {
   fire(g, b, t = 0) { const w = Math.sin(t * 9) * .03; g.beginPath(); g.moveTo(.02 + w, -.38); g.bezierCurveTo(.1, -.18, .34, -.06, .27, .16); g.bezierCurveTo(.22, .36, -.22, .36, -.27, .14); g.bezierCurveTo(-.3, -.02, -.16, -.08, -.13, -.22); g.bezierCurveTo(-.04, -.16, -.02, -.24, .02 + w, -.38); g.fill(); g.fillStyle = '#ffe08a'; g.beginPath(); g.moveTo(.03, -.08); g.bezierCurveTo(.16, .06, .16, .26, 0, .27); g.bezierCurveTo(-.16, .26, -.12, .08, .03, -.08); g.fill(); },
   ants(g) { g.beginPath(); g.moveTo(-.36, .28); g.quadraticCurveTo(-.2, -.28, 0, -.3); g.quadraticCurveTo(.2, -.28, .36, .28); g.fill(); g.fillStyle = '#2a1408'; g.beginPath(); g.ellipse(0, .12, .12, .16, 0, 0, TAU); g.fill(); g.fillStyle = '#fff3e0'; for (const q of [-1, 1]) { g.beginPath(); g.arc(q * .045, .08, .028, 0, TAU); g.fill(); } },
   squirrel(g, b) { g.beginPath(); g.ellipse(0, .08, .23, .27, 0, 0, TAU); g.fill(); g.fillStyle = '#8a5526'; g.beginPath(); g.ellipse(0, -.1, .28, .15, 0, 0, TAU); g.fill(); g.fillRect(-.035, -.36, .07, .16); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(-.09, .1, .045, .1, .3, 0, TAU); g.fill(); },
+  gnome(g) { const c = g.fillStyle; g.fillStyle = '#f6ead8'; g.beginPath(); g.roundRect(-.1, -.02, .2, .34, .08); g.fill(); g.fillStyle = c; g.beginPath(); g.moveTo(-.34, .06); g.quadraticCurveTo(-.3, -.34, 0, -.34); g.quadraticCurveTo(.3, -.34, .34, .06); g.quadraticCurveTo(0, .16, -.34, .06); g.fill(); g.fillStyle = '#fff'; for (const [x, y, r] of [[-.15, -.1, .055], [.05, -.2, .06], [.18, -.04, .045]]) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } },
   cannon(g, b) { g.beginPath(); g.roundRect(-.1 - b, -.15, .48, .3, .07); g.fill(); g.beginPath(); g.arc(-.05, 0, .25, 0, TAU); g.fill(); g.fillStyle = '#6b4a10'; g.beginPath(); g.arc(-.05, 0, .11, 0, TAU); g.fill(); g.fillRect(.3 - b, -.1, .07, .2); },
 };
 // the rows this map's path uses, plus one of ground on each side
@@ -1479,6 +1498,7 @@ G.Renderer = class {
       if (e.k === 'giant') { this.ring(e.x, e.y, 2.4, '95,240,176', .6, .25); this.burst(e.x, e.y, '#8dffd0', 26, 5, .12); this.shake = Math.max(this.shake, 1); }
       if (e.k === 'smash') this.burst(e.x, e.y, '#8dffd0', 3, 3, .07);
       if (e.k === 'wild') { this.ring(e.x, e.y, D.form.wildRadius, '255,150,60', .3, .2); this.burst(e.x, e.y, '#ffb45c', 5, 4, .08); }
+      if (e.k === 'puff') { this.ring(e.x, e.y, D.towers.gnome.burst, '255,160,175', .3, .1); this.burst(e.x, e.y, '#ffc2cc', 5, 3, .08); }
       if (e.k === 'acorn') { this.ring(e.x, e.y, D.form.acornRadius, '225,165,100', .4, .3); this.burst(e.x, e.y, '#f0c890', 14, 6, .1); }
       if (e.k === 'clap') { this.ring(e.x, e.y, D.form.clapRadius, '226,184,255', .4, .3); this.burst(e.x, e.y, '#f0dcff', 14, 6, .1); }
       if (e.k === 'open' && this.sim.map.lanes) { this.shake = 2; const { shut, open } = this.sim.map.lanes, R = this.sim.map.routes, old = R.slice(0, shut.length).flat(); for (const n of R[open.length - 1]) if (!old.includes(n)) this.sim.map.roads[n].p.forEach((p, i) => { if (i % 2) this.burst(p[0], p[1], ['#a08aa6', '#6b566e', '#ff9fc3'][i % 3], 9, 3.2, .16); }); }
@@ -1524,6 +1544,8 @@ G.Renderer = class {
     if (S.fed?.length) { base(); g.globalAlpha = Math.min(1, .4 + .1 * S.fed.length); for (const e of S.enemies) { const r = D.enemies[e.type].r * 2.3; g.drawImage(this.gRed, e.px + (e.x - e.px) * al - r, e.py + (e.y - e.py) * al - r, r * 2, r * 2); } g.globalAlpha = 1; }
     // enemies that carry Cells glow green
     for (const e of S.enemies) if (e.cell) { base(); const r = D.enemies[e.type].r * 3.2 * (this.calm ? 1 : 1 + .12 * Math.sin(time * 6)); g.drawImage(this.gCell, e.px + (e.x - e.px) * al - r, e.py + (e.y - e.py) * al - r, r * 2, r * 2); }
+    // mushrooms waiting on the road
+    base(); for (const t of S.towers) if (t.mush) for (const m of t.mush) this.mushroom(g, m, S.t);
     // the horde
     for (const e of S.enemies) {
       const A = this.ants[e.type][e.tint], x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, c = Math.cos(e.a), s = Math.sin(e.a), f = ((time * (3 + (e.mv || 0) * 9) + e.ph * 3) | 0) % FR;
@@ -1538,7 +1560,8 @@ G.Renderer = class {
     base(); for (const b of S.balls) { if (b.wait > 0) { const q = 1 - b.wait / D.ult.flight, x = b.fx + (b.x - b.fx) * q, y = b.fy + (b.y - b.fy) * q - Math.sin(q * Math.PI) * .9; g.fillStyle = '#cfc2ff'; g.beginPath(); g.arc(x, y, .2, 0, TAU); g.fill(); continue; }
       const R2 = sim.ult('ballista', 1), q = Math.min(1, b.left * 2); g.globalAlpha = q; g.fillStyle = 'rgba(110,80,230,.13)'; g.beginPath(); g.arc(b.x, b.y, R2, 0, TAU); g.fill(); g.strokeStyle = 'rgba(180,160,255,.5)'; g.lineWidth = .06; for (let i = 0; i < 3; i++) { const z = 1 - ((time * 1.2 + i / 3) % 1); g.globalAlpha = q * (1 - z) * .9; g.beginPath(); g.arc(b.x, b.y, .4 + (R2 - .4) * z, 0, TAU); g.stroke(); }
       g.globalAlpha = q; g.fillStyle = '#120a30'; g.beginPath(); g.arc(b.x, b.y, .46, 0, TAU); g.fill(); g.strokeStyle = '#b9a6ff'; g.lineWidth = .1; g.stroke(); g.lineWidth = .06; for (let i = 0; i < 3; i++) { const a = -time * 7 + i * TAU / 3; g.beginPath(); g.arc(b.x, b.y, .26, a, a + 1.3); g.stroke(); } g.globalAlpha = 1; }
-    base(); if (sim.fm.freeze) for (const e of S.enemies) if (e.frz > S.t) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, r = D.enemies[e.type].r * 1.7; g.fillStyle = 'rgba(190,225,255,.6)'; g.strokeStyle = '#f0f8ff'; g.lineWidth = .04; g.beginPath(); g.roundRect(x - r, y - r, r * 2, r * 2, .08); g.fill(); g.stroke(); }
+    base(); if (sim.fm.spores) { g.fillStyle = '#ffe3f3'; g.font = '800 .34px Ants Text, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const e of S.enemies) if (e.nap > S.t) { const q = (time * .9 + e.ph) % 1; g.globalAlpha = 1 - q * .7; g.fillText('z', e.x + .12 + q * .16, e.y - .22 - q * .32); } g.globalAlpha = 1; }
+    if (sim.fm.freeze) for (const e of S.enemies) if (e.frz > S.t && !(e.nap > S.t)) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, r = D.enemies[e.type].r * 1.7; g.fillStyle = 'rgba(190,225,255,.6)'; g.strokeStyle = '#f0f8ff'; g.lineWidth = .04; g.beginPath(); g.roundRect(x - r, y - r, r * 2, r * 2, .08); g.fill(); g.stroke(); }
     for (const e of S.enemies) if (e.type === 'tank' && e.hp < e.mhp) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x - .3, y - .45, .6, .09); g.fillStyle = '#ff8d8b'; g.fillRect(x - .3, y - .45, .6 * Math.max(0, e.hp / e.mhp), .09); }
     for (const d of this.drops) { d.t += dt; const q = Math.min(1, d.t / D.bomb.fuse); g.strokeStyle = 'rgba(255,190,110,.8)'; g.lineWidth = .06; g.beginPath(); g.arc(d.x, d.y, D.bomb.radius * (1 - q * .85), 0, TAU); g.stroke(); g.fillStyle = '#ffe2ae'; g.beginPath(); g.arc(d.x, d.y - (1 - q) * 2.2, .24, 0, TAU); g.fill(); }
     if (this.aim) { const [x, y] = this.aim; g.fillStyle = 'rgba(255,170,90,.16)'; g.strokeStyle = 'rgba(255,195,120,.9)'; g.lineWidth = .07; g.beginPath(); g.arc(x, y, D.bomb.radius, 0, TAU); g.fill(); g.stroke(); }
@@ -1590,6 +1613,8 @@ G.Renderer = class {
   signs(g, sim) {
     if (sim.S.open) return; for (const t of sim.S.towers) { const w = sim.breaks(t.c, t.r); if (!w) continue; const left = Math.max(1, w - sim.S.wave), n = String(left), x = t.c + .5, y = t.r - .1, wide = .56 + n.length * .21, hot = left <= 10 && Math.sin(this.time * 6) > 0; g.fillStyle = 'rgba(24,16,10,.92)'; g.strokeStyle = hot ? '#ff6a4a' : '#ffb040'; g.lineWidth = .05; g.beginPath(); g.roundRect(x - wide / 2, y - .23, wide, .46, .12); g.fill(); g.stroke(); crack(g, x - wide / 2 + .23, y, .9); g.font = '700 .36px Ants Text, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffd9a0'; g.fillText(n, x - wide / 2 + .4, y + .02); }
   }
+  // it pops up out of the ground, then waits with a slow breath
+  mushroom(g, m, now) { const up = Math.min(1, 1 - (m.at - now) / D.towers.gnome.ripe), z = .5 * (.3 + .7 * up) * (1 + .04 * Math.sin(this.time * 3 + m.x * 9)); g.save(); g.translate(m.x, m.y); g.globalAlpha = up < 1 ? .6 : 1; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(0, .13 * z * 2, .24 * z * 2, .1 * z * 2, 0, 0, TAU); g.fill(); g.scale(z, z); g.fillStyle = D.towers.gnome.color; G.towerArt.gnome(g); g.restore(); }
   // setting up: where enemies come in, what to protect, and how far each tower reaches
   guide(g, sim) {
     const F = sim.F, rows = []; for (let r = 0; r < F.R; r++) if (F.open(0, r)) rows.push(r); const on = .5 + .5 * Math.sin(this.time * 2.5);
@@ -1604,7 +1629,7 @@ G.Renderer = class {
     const C = D.towers[t.type].color, T = this.sim.tw(t.type), power = this.power || 0;
     g.fillStyle = '#141829'; g.strokeStyle = sel ? '#fff' : D.towers[t.type].color; g.lineWidth = .06; g.beginPath(); g.roundRect(t.c + .1, t.r + .1, .8, .8, .16); g.fill(); g.stroke();
     if (t.cd > 1 / T.rate + .1) g.globalAlpha = .5; if (power > .15) { g.strokeStyle = C; g.globalAlpha *= .35 + power * .4; g.lineWidth = .05 + power * .07; g.beginPath(); g.roundRect(t.c + .01, t.r + .01, .98, .98, .22); g.stroke(); g.globalAlpha = 1; }
-    const back = Math.min(.12, Math.max(0, t.cd - 1 / T.rate + .15) * .8); const still = t.type === 'fire' || t.type === 'ants' || t.type === 'squirrel'; g.save(); g.translate(x, y); if (!still) g.rotate(t.a); g.fillStyle = D.towers[t.type].color; G.towerArt[t.type](g, back, this.time + t.c); g.restore(); const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]); if (fi >= 0) { g.fillStyle = '#fff'; for (let i = 0; i <= fi; i++) { g.beginPath(); g.arc(t.c + .23 + i * .16, t.r + .23, .055, 0, TAU); g.fill(); } } // one dot or two: which form it has
+    const back = Math.min(.12, Math.max(0, t.cd - 1 / T.rate + .15) * .8); const still = t.type === 'fire' || t.type === 'ants' || t.type === 'squirrel' || t.type === 'gnome'; g.save(); g.translate(x, y); if (!still) g.rotate(t.a); g.fillStyle = D.towers[t.type].color; G.towerArt[t.type](g, back, this.time + t.c); g.restore(); const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]); if (fi >= 0) { g.fillStyle = '#fff'; for (let i = 0; i <= fi; i++) { g.beginPath(); g.arc(t.c + .23 + i * .16, t.r + .23, .055, 0, TAU); g.fill(); } } // one dot or two: which form it has
     if (sel) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.beginPath(); g.arc(x, y, this.sim.tw(t.type).range, 0, TAU); g.stroke(); }
   }
 };
@@ -1722,6 +1747,7 @@ const RUN = {
   clap: { name: 'Thunderclap', gap: .35, form: 'clap', play: o => { o.hiss([5000, 700], 0, .16, .32, 'bandpass'); o.hiss([500, 120], .03, .35, .3); o.tone('sine', [50, 34, .2], .01, .15, .35, .2); } },
   ice: { name: 'Deep Freeze', gap: .45, form: 'freeze', play: o => { [95, 100, 103].forEach((m, i) => o.tone('sine', m, i * .03, .05, .09, .25)); o.hiss([7000, 9000], 0, .06, .05, 'highpass'); } },
   acorn: { name: 'Acorn Bomb', gap: .35, form: 'acorn', play: o => { o.tone('triangle', [74, 62, .05], 0, .05, .4, .06); o.tone('triangle', [69, 57, .05], .05, .04, .25, .06); o.hiss([1800, 500], 0, .12, .25, 'bandpass'); } },
+  nap: { name: 'Sleepy Spores', gap: .6, form: 'spores', play: o => { o.tone('sine', [76, 69, .25], 0, .2, .1, .2); o.tone('sine', [72, 64, .3], .14, .22, .08, .25); o.hiss([900, 400], 0, .2, .08, 'bandpass'); } },
   bolt: { name: 'Gravity Ballista', gap: .5, ult: 'ballista', play: o => { o.tone('sine', [74, 43, .32], 0, .28, .3, .15); o.tone('triangle', [62, 38, .32], .02, .26, .16, .15); o.hiss([400, 1600], 0, .2, .1, 'bandpass'); } },
   gold: { name: 'Midas', gap: .8, ult: 'midas', play: o => [88, 91, 95, 100].forEach((m, i) => o.tone('sine', m, i * .045, .06, .1, .3)) },
   giant: { name: 'Turncoat', gap: .6, ult: 'turncoat', play: o => { o.tone('triangle', [40, 45, .25], 0, .35, .5, .25); o.tone('triangle', [47, 52, .25], .02, .33, .22, .25); o.hiss([260, 420], 0, .3, .2); } },
@@ -2004,8 +2030,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden || !ap
 
 // ---- permanent upgrades
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
-const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'], awaySpeed: [l => pct(G.goals.awayShare(app.save, l)), ' of your pace'], pace: [l => U.stat.pace(l) + 'x'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
-const pct = v => Math.round(v * 1000) / 10 + '%', formText = { hunter: l => x(U.form.hunter(l)) + ' to special, ' + x(U.form.hunterAll(l)) + ' to others', volley: l => U.form.volley(l) + ' enemies at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower in the crater', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies', freeze: l => pct(U.form.freeze(l)) + ' chance each hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' enemies', clap: l => pct(U.form.clap(l)) + ' of its damage', wild: l => 'Burst hits like ' + per(U.form.wild(l)) + ' s of fire', blue: l => 'Blue fire is ' + x(U.form.blue(l)) + ' as hot', swarm: l => U.form.swarm(l) + ' ants', soldier: l => '+' + pct(U.form.soldier(l) - 1) + ' bite, holds ' + per(D.towers.ants.hold + U.form.soldierHold(l)) + ' seconds', hard: l => '+' + pct(U.form.hard(l) - 1) + ' damage each bounce', acorn: l => 'Bursts for ' + pct(U.form.acorn(l)) + ' of its damage' };
+const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, 'kind.gnome': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'], awaySpeed: [l => pct(G.goals.awayShare(app.save, l)), ' of your pace'], pace: [l => U.stat.pace(l) + 'x'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
+const pct = v => Math.round(v * 1000) / 10 + '%', formText = { spores: l => pct(U.form.spores(l)) + ' chance to fall asleep', hunter: l => x(U.form.hunter(l)) + ' to special, ' + x(U.form.hunterAll(l)) + ' to others', volley: l => U.form.volley(l) + ' enemies at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower in the crater', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies', freeze: l => pct(U.form.freeze(l)) + ' chance each hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' enemies', clap: l => pct(U.form.clap(l)) + ' of its damage', wild: l => 'Burst hits like ' + per(U.form.wild(l)) + ' s of fire', blue: l => 'Blue fire is ' + x(U.form.blue(l)) + ' as hot', swarm: l => U.form.swarm(l) + ' ants', soldier: l => '+' + pct(U.form.soldier(l) - 1) + ' bite, holds ' + per(D.towers.ants.hold + U.form.soldierHold(l)) + ' seconds', hard: l => '+' + pct(U.form.hard(l) - 1) + ' damage each bounce', acorn: l => 'Bursts for ' + pct(U.form.acorn(l)) + ' of its damage' };
 const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret); for (const k of TUP) show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
 const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
 // ---- ultimates, bought with Orb Shards (◆)
@@ -2024,7 +2050,7 @@ function ultShop(box) {
 }
 function ultBuy(id, k, d) { const s = app.save, l = s.ults[id][k], c = U.ultStatCost(l); if (l >= D.ult.levels) return false; if (s.rare < c) { hint(`You need ${c - s.rare} more ${RNAME}. Milestones pay them.`); return false; } s.rare -= c; s.ults[id][k]++; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); price(); app.persist(); return true; }
 // what a stat does at level l, and after `by` more levels
-const effect = (k, l, max, by = 1) => { const fk = D.stats[k].form; if (fk) { return max ? 'Both forms are at full strength' : l ? 'Next level makes both stronger' : 'Level 1 opens both forms'; } const [f, end = ''] = show[k], n = max ? l : l + by; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
+const effect = (k, l, max, by = 1) => { const fk = D.stats[k].form; if (fk) { const one = D.forms[fk].length === 1; return max ? (one ? 'At full strength' : 'Both forms are at full strength') : l ? 'Next level makes ' + (one ? 'it' : 'both') + ' stronger' : 'Level 1 opens ' + (one ? 'its first form' : 'both forms'); } const [f, end = ''] = show[k], n = max ? l : l + by; return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end); };
 const bought = () => Object.keys(D.stats).reduce((a, k) => a + (app.save.stats[k] || 0), 0); // groups open one by one, as you buy upgrades
 const open = k => { const t = D.stats[k]; return app.save.stats[k] > 0 || ((!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) && (bought() >= (t.after || 0) || app.save.told['group.' + t.group]) && (!t.got || app.save.got[t.got])); };
 const hint = t => { $('hint').textContent = t; };
@@ -2156,7 +2182,7 @@ function hud(dt) {
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb || s.fed.has('hands'); b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
 // which sound goes with what happens in a run
-const HEAR = { boom: 'bomb', over: 'fall', place: 'place', sold: 'place', unlock: 'news', open: 'open', clap: 'clap', ice: 'ice', acorn: 'acorn', bolt: 'bolt', gold: 'gold', giant: 'giant', cell: 'cell' }, hear = k => { if (!document.hidden) G.sound.run(k); };
+const HEAR = { boom: 'bomb', over: 'fall', place: 'place', sold: 'place', unlock: 'news', open: 'open', clap: 'clap', ice: 'ice', acorn: 'acorn', nap: 'nap', bolt: 'bolt', gold: 'gold', giant: 'giant', cell: 'cell' }, hear = k => { if (!document.hidden) G.sound.run(k); };
 // the switches in Settings: one for each sound this player can already hear
 const mutes = () => { const s = app.save, box = $('mutes'), L = G.sound.RUN; box.textContent = ''; for (const k in L) { const q = L[k]; if (q.ult ? !s.ults[q.ult] : q.form ? !Object.keys(D.forms).some(t => s.stats['form.' + t] && D.forms[t].some(f => f.id === q.form)) : k === 'bomb' && !s.got.bomb || k === 'cell' && !G.labs.drops(s)) continue; const b = document.createElement('button'), on = !s.set.mute[k]; b.className = 'switch' + (on ? ' on' : ''); b.dataset.mute = k; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on); b.append(document.createElement('i'), q.name); b.onclick = () => { if (on) s.set.mute[k] = 1; else { delete s.set.mute[k]; G.sound.run(k, true); } show2(); mutes(); app.persist(); }; box.append(b); } };
 $('mutesB').onclick = () => { const on = $('mutes').hidden; if (on) mutes(); $('mutes').hidden = !on; $('mutesB').setAttribute('aria-expanded', on); $('mutesB').textContent = on ? 'Hide run sounds' : 'Choose run sounds'; };
