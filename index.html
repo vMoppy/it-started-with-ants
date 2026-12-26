@@ -162,15 +162,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @container (max-width:959.9px) or (max-height:559.9px){#deck.tabbed.many #tows{flex:1 1 0;gap:5px}#deck.tabbed.many #tows button{flex:0 1 84px;min-width:0;padding:0 2px}#deck.tabbed.many #tows button span:before{display:none}}
 @container (max-width:760px){#deck.tabbed.many #tows button{font-size:13px}#deck.tabbed.many #tows button span{font-size:12px}}
 
-/* Milestones: one column per tier. Each column scrolls by itself; on a small screen the columns slide sideways */
+/* Milestones */
 #goal{text-align:left;padding:0}
-#miles .list{display:flex;gap:12px;overflow:auto hidden;margin-top:10px;scroll-snap-type:x proximity}
-.tier{flex:1 0 300px;max-width:560px;min-height:0;display:flex!important;flex-direction:column;border-radius:16px;background:#151a33;border-top:4px solid var(--c,#4d5d99);overflow:hidden;scroll-snap-align:start}
-.thead{padding:9px 14px 10px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 10px;background:#1b2140;flex:none}.thead small{grid-column:1/3;font-size:13px;font-weight:700;color:var(--c,#9fb0e6)}.thead b{font-size:19px;font-weight:800}.thead span{font-size:14px;font-weight:600;color:#ffd35c}.tier.shut .thead span{grid-column:1/3;color:#aebcf0}
-.tlist{overflow-y:auto;flex:1;min-height:0;padding:6px 8px 12px;touch-action:pan-x pan-y;overscroll-behavior-y:contain}.tnote{padding:12px 8px;font-size:15px;font-weight:500;color:#aebcf0}
-.mile{display:grid;grid-template-columns:52px 1fr 18px;gap:10px;padding:9px 8px;border-radius:12px;align-items:start}.mile+.mile{margin-top:2px}.mw{font-size:17px;font-weight:800;text-align:right;color:#c9d6ff;font-variant-numeric:tabular-nums}
-.mt{display:flex;flex-direction:column;gap:7px;min-width:0}.mt>div{display:flex;gap:9px;align-items:flex-start}.mt canvas{position:static;width:26px;height:26px;flex:none}.mt b{display:block;font-size:16px;line-height:1.3}.mt small{display:block;font-size:14px;font-weight:500;color:#aebcf0;line-height:1.3}.mt .gift{color:#ffa94d}
-.mk{color:#74e0a4;font-weight:800}.mile.won{opacity:.62}.mile.next{background:#263161;box-shadow:inset 0 0 0 2px #79dcff}.mile.next .mw{color:#79dcff}.mt .togo{color:#fff;font-weight:700}.mbar{display:block;height:7px;border-radius:4px;background:#151a33;overflow:hidden}.mbar i{display:block;height:100%;background:#79dcff;border-radius:4px}
+.tnote{padding:40px 12px;font-size:17px;font-weight:500;color:#aebcf0;text-align:center}
+.mt{display:flex;flex-direction:column;gap:7px;min-width:0}.mt>div{display:flex}.mt canvas{position:static;flex:none}.mt b{display:block;line-height:1.3}.mt small{display:block;font-size:14px;font-weight:500;color:#aebcf0;line-height:1.3}
+.mbar{display:block;height:8px;border-radius:4px;background:#0f1530;overflow:hidden}.mbar i{display:block;height:100%;background:#79dcff;border-radius:4px}
 /* four links under the big button */
 @container (max-width:959.9px) or (max-height:559.9px){#links{width:100%;gap:4px;justify-content:space-between}#left #links .quiet{padding:0;font-size:15px}}
 @container (max-width:760px){#left #links .quiet{font-size:13px}}
@@ -225,13 +221,42 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #paceBuy{position:relative;overflow:hidden;width:100%;height:58px;margin:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}#paceBuy span{font-size:14px;font-weight:600}#paceBuy b{font-size:18px}#paceBuy.no{color:#d5defc;background:linear-gradient(90deg,#35508a var(--p),#1d2445 0)}#paceBuy[hidden]{display:none}
 .pair{display:flex;gap:8px;align-items:center}.pair .tick{flex:1;margin:0}#speedP .ticks .on{background:#2c3a78;box-shadow:inset 0 0 0 2px #79dcff}
 @container (max-width:760px){#stage:has(#autoB:not([hidden])):has(#pace:not([hidden])) #bar{padding-right:246px}}
+/* turret upgrades: a card for each kind between runs, three buttons for the tapped tower in a run */
+.group:has(.tkind){flex:1 1 100%!important}.group:has(.tkind) section{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))!important}
+.tkind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1b2140;border-radius:12px;padding:8px}.tkind>b{grid-column:1/4;display:flex;align-items:center;gap:8px;font-size:16px}.tkind>b canvas{position:static;width:28px;height:28px}
+.tkind .stat{flex-direction:column;min-width:0;border-radius:10px}.tkind .stat .nm{padding:6px 4px 5px 9px;font-size:15px}.tkind .stat .nm small{font-size:13px;white-space:nowrap}.tkind .stat .buy{flex:0 0 44px;width:100%;font-size:15px}.tkind .nm span[data-lv]:after{margin-left:5px!important;padding:1px 4px!important;font-size:12px!important}
+#tUps{display:flex;gap:6px;flex:1 1 auto;max-width:640px}#tUps[hidden]{display:none}#tUps button{position:static;flex:1 1 0;min-width:0;height:54px;padding:0 9px;border-radius:11px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 6px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}#tUps button.no{opacity:.6}
+#tUps b{font-size:14px!important}#tUps i{font-style:normal;font-size:12px;font-weight:700;color:#aebcf0;align-self:center;justify-self:end}#tUps em{font-style:normal;font-size:12px;font-weight:500;color:#c9d6ff;overflow:hidden}#tUps span{font-size:13px;font-weight:800;color:#ffd35c;justify-self:end}
+#tower.ups p{flex:0 1 auto}
+@container (max-width:959.9px) or (max-height:559.9px){#tower.ups{gap:6px;padding-left:10px}#tower.ups p{width:66px;flex:none}#tower.ups p b{font-size:14px;white-space:normal}#tower.ups p span{display:none}#tower.ups .mid{padding:0 6px;font-size:13.5px;width:64px;height:54px;white-space:normal;line-height:1.2;flex:none}}
+@container (max-width:760px){#tUps button{padding:0 6px}#tUps em{display:none}#tUps span{grid-column:1/3;justify-self:start}}
+@container (min-width:960px) and (min-height:560px){#tUps button{height:84px;padding:0 14px;gap:5px 8px}#tUps b{font-size:18px!important}#tUps i,#tUps em{font-size:15px}#tUps span{font-size:17px}}
+
+/* Milestones: one path per tier, highest wave at the top. Gifts on the left, unlocks on the right */
+#miles{padding-bottom:0}#miles .list{display:flex;flex-direction:column;overflow:hidden;margin-top:8px}#miles header p{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.claimall{height:38px;padding:0 14px;font-size:15px;background:#ffd35c;color:#2b1c00}
+.mnav{flex:none;display:flex;align-items:center;gap:10px;background:#1b2140;border-radius:16px;border-bottom:3px solid var(--c)}.marrow{width:64px;height:58px;font-size:38px;font-weight:700;line-height:1;color:#fff;position:relative}.marrow:disabled{opacity:.2}.marrow.gifts:after{content:'';position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%;background:#ffd35c}
+.mtier{flex:1;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 12px}.mtier small{font-size:14px;font-weight:700;color:var(--c)}.mtier b{font-size:21px;font-weight:800;color:#fff}.mtier span{font-size:15px;font-weight:600;color:#ffd35c}
+.mpath{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:26px 6px 40px;-webkit-mask:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent);mask:linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.mile{position:relative;display:grid;grid-template-columns:1fr 104px 1fr;align-items:center;gap:0 22px;padding:9px 0;min-height:66px;margin:0!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1!important}.mile.main{min-height:92px}
+.mile:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#2a3258}.mile.won:before{background:var(--c);box-shadow:0 0 12px var(--c)}
+.mile>*{opacity:calc(1 - .5*var(--k,0));scale:calc(1 - .16*var(--k,0))}.mile>.mw{opacity:1}
+.mw{position:relative;justify-self:center;min-width:76px;padding:5px 10px;border-radius:12px;border:2.5px solid #46548f;background:#151a33;text-align:center!important;font-size:18px;font-weight:800;color:#c9d6ff}.mile.main .mw{font-size:22px;padding:8px 12px;min-width:92px}.mile.won .mw{border-color:#fff;background:color-mix(in srgb,var(--c) 70%,#10142a);color:#fff}.mile.next .mw{border-color:#79dcff;color:#79dcff;animation:beat 1.6s infinite}@keyframes beat{50%{box-shadow:0 0 0 7px rgba(121,220,255,.18)}}
+.mrew{justify-self:end;position:relative;display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;gap:0 7px;text-align:right;min-height:44px;padding:4px 12px;border-radius:14px;transform-origin:100% 50%}.mrew b{font-size:18px;font-weight:800;color:#ffa94d}.mrew small{grid-column:1/3;font-size:13px;font-weight:600;color:#aebcf0}.mrew em{grid-column:1/3;font-style:normal;font-size:14px;font-weight:700;color:#c9a6ff}
+.coin{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb03b 60%,#c97a12);display:block}.mile.won .mrew:not(.can):not(:has(.burst)){filter:grayscale(.75);opacity:calc(.6 - .3*var(--k,0))}
+.mrew.can{background:#4a3410;box-shadow:inset 0 0 0 2px #ffd35c,0 0 18px rgba(255,200,80,.45);opacity:1;animation:gift 1.5s infinite}.mrew.can small{color:#ffe9a8}@keyframes gift{50%{box-shadow:inset 0 0 0 2px #fff0b8,0 0 30px rgba(255,200,80,.8)}}.mrew:active{transform:scale(.95)}
+.burst{position:absolute;right:10px;top:-4px;font-size:22px;font-weight:800;color:#ffd35c;pointer-events:none;animation:burst 1.1s forwards}@keyframes burst{to{transform:translateY(-44px);opacity:0}}.mile.pop{z-index:2}.mile.pop .mw{animation:pop .4s}@keyframes pop{40%{scale:1.25}}
+#miles .mt{transform-origin:0 50%}#miles .mt>div{align-items:center;gap:12px}#miles .mt canvas{width:34px;height:34px}#miles .mt b{font-size:18px;color:#fff}#miles .mt small{max-width:44ch}.mile:not(.won):not(.next) .mt b{color:#c9d6ff}.mile:not(.won) .mt canvas{opacity:.65}
+.mine{position:relative;display:grid;justify-items:center;gap:4px;margin:2px auto;width:min(330px,80%);padding:10px 16px;border-radius:16px;background:linear-gradient(#24507a,#1a3a63);box-shadow:0 0 0 2.5px #79dcff,0 0 26px rgba(121,220,255,.35);z-index:1}.mine b{font-size:20px;font-weight:800;color:#fff}.mine small{font-size:14px;font-weight:600;color:#c9f3ff}.mine .mbar{width:100%}
+#milesB.gifts{color:#ffd35c}
+@container (max-width:959.9px) or (max-height:559.9px){.mnav{border-radius:12px}.marrow{height:44px;width:54px;font-size:32px}.mtier b{font-size:17px}.mtier span{font-size:14px}.mile{grid-template-columns:1fr 78px 1fr;gap:0 10px;min-height:56px;padding:6px 0}.mile.main{min-height:74px}.mile.main .mw{font-size:18px;min-width:72px;padding:6px 8px}.mw{min-width:62px;font-size:16px}.mrew{padding:3px 8px}.mrew b{font-size:16px}#miles .mt b{font-size:15.5px}#miles .mt small{font-size:13px}#miles .mt canvas{width:26px;height:26px}#miles .mt>div{gap:8px}#miles header p{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.mrew.can,.mile.next .mw{animation:none}}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
 <div id="hud" hidden>
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"></div><div id="ups"></div></div>
-<div id="tower" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
+<div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Place your towers</b><span></span></div><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
@@ -259,7 +284,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1208","v":"0.6.6","notes":"Game speeds up to 5x can be bought with cash, for good. The orb earns less while the game is closed, and two new Economy upgrades raise it."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1216","v":"0.6.7","notes":"Turret upgrades! Towers start with a shorter reach and deep waves are tougher. The Milestones screen is new, with bigger gifts to tap, and the Bomb takes longer to recharge."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -267,10 +292,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 const G = globalThis.G ??= {};
 const arc = (cx, rx, cy, ry, n = 48) => Array.from({ length: n + 1 }, (_, k) => [cx - rx * Math.cos(Math.PI * k / n), cy + ry * Math.sin(Math.PI * k / n)]); // half way round a tree
 G.data = {
-  waves: { every: 8, gapMore: 6, gapFade: 20, soft: 0.8, softFade: 12, cross: 25, cap: 420, flatAt: 600, sparse: 0.6, spawnOver: 6 },   // early waves come further apart (gap) with weaker ants (soft)
-  orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 7, size: 0.85, maxAttackers: 40, hitEvery: 2 },
+  waves: { every: 8, gapMore: 6, gapFade: 20, soft: 0.8, softFade: 12, deep: 400, deepMost: 3, cross: 25, cap: 420, flatAt: 600, sparse: 0.6, spawnOver: 6 },   // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
+  orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
   spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 },   // dmg is a share of the orb's damage; wait is the shortest time between taps that count
-  bomb: { hits: 30, radius: 2.5, dmg: 12, wait: 45, fuse: 0.3, push: 5 },   // dmg is times the orb's damage
+  bomb: { hits: 30, radius: 2.5, dmg: 12, wait: 180, fuse: 0.3, push: 5 },   // dmg is times the orb's damage
   // Upgrades. Coins raise a level for good, between runs. A stat with `run` can also be bought with cash: a run starts at the permanent level
   // and cash adds to it, up to the same max. run: first cash price and how much each level bought in the run adds. always: sold for cash from the start;
   // the others join once their first permanent level is owned. ease: how soon the price starts to climb. `after`: levels bought (of any kind) before it shows. `got`: shows once that is unlocked.
@@ -278,6 +303,7 @@ G.data = {
     attack: { name: 'Attack', intro: 'Attack upgrades last forever. Spend your coins here.' },
     defence: { name: 'Defence', intro: 'New: Defence. Keep the orb standing for longer.' },
     towers: { name: 'Towers', intro: 'New: Towers. Raise how many you can have at once.' },
+    turrets: { name: 'Turret upgrades', intro: 'New: Turret upgrades. Make one kind of tower stronger, faster and further reaching.', note: 'Each one counts for every tower of that kind. Once you own a level, you can buy more with cash in a run: tap a tower.' },
     forms: { name: 'Tower forms', intro: 'New: Tower forms. Pick one of two ways for each kind of tower to fight.', note: 'Pick how each kind of tower fights. All towers of that kind use the form you pick. One level makes both forms stronger, and swapping is free between runs.' },
     economy: { name: 'Economy', intro: 'New: Economy. Earn more, so everything comes sooner.' },
     hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
@@ -309,7 +335,8 @@ G.data = {
     bombPower: { group: 'hands', name: 'Bomb power', short: 'Bomb', blurb: 'Bombs hit harder and catch more enemies.', cost: 15, up: 1.4, max: 50, run: [30, 1.15], got: 'bomb' },
     bombWait: { group: 'hands', name: 'Bomb recharge', short: 'Reload', blurb: 'Your next Bomb is ready sooner.', cost: 15, up: 1.35, max: 50, run: [30, 1.15], got: 'bomb' },
   },
-  lumps: { minutes: 10, waves: w => w % 100 === 0 && (w <= 1000 || w % 250 === 0) },   // a gift of coins at these best waves
+  // a gift of coins at these best waves: a share of what a run to that wave pays without Coin bonus. The same for everyone, so the Milestones screen can show it
+  lumps: { share: 0.4, big: 1.2, from: 0.25, waves: w => w > 0 && w % (w <= 100 ? 10 : w <= 500 ? 25 : w <= 1000 ? 50 : 100) === 0, isBig: w => w % (w <= 1000 ? 100 : 500) === 0 },
   // hp, speed, dmg and pay multiply a basic enemy's. from: first wave. r: size in tiles. mass: how hard it is to shove.
   enemies: {
     basic: { name: 'ant', hp: 1, speed: 1, dmg: 1, pay: 1, from: 1, r: 0.15, mass: 1, look: 'ant', colors: ['#ff8a47', '#ff7a35', '#ff9d5c'] },
@@ -320,16 +347,16 @@ G.data = {
   },
   special: { from: 8, most: 0.4, flatAt: 2000, power: 0.45 },
   towers: {
-    pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 3.2, hits: 1, color: '#b9c4e6', speed: 8 },
-    arrow: { name: 'Arrow Tower', short: 'Arrow', blurb: 'Cheap and steady. Hits one enemy at a time.', cost: 15, dmg: 10, rate: 1.2, range: 4, hits: 1, color: '#79dcff', speed: 15 },
-    cannon: { name: 'Cannon', short: 'Cannon', blurb: 'Slow, but each shot hits up to 5 enemies packed together.', cost: 60, dmg: 22.5, rate: 0.45, range: 3.5, hits: 5, splash: 0.9, color: '#ffd05a', speed: 9 },
-    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 10%. More Frosts slow them more.', cost: 60, dmg: 2.7, rate: 0.8, range: 3, hits: 4, splash: 0.9, slow: 0.1, color: '#a9c8ff', speed: 10 },
-    storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 7.2, rate: 0.8, range: 4, hits: 7, jump: 1.6, color: '#d59bff' },
+    pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.5, hits: 1, color: '#b9c4e6', speed: 8 },
+    arrow: { name: 'Arrow Tower', short: 'Arrow', blurb: 'Cheap and steady. Hits one enemy at a time.', cost: 15, dmg: 10, rate: 1.2, range: 3, hits: 1, color: '#79dcff', speed: 15 },
+    cannon: { name: 'Cannon', short: 'Cannon', blurb: 'Slow, but each shot hits up to 5 enemies packed together.', cost: 60, dmg: 22.5, rate: 0.45, range: 2.7, hits: 5, splash: 0.9, color: '#ffd05a', speed: 9 },
+    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 10%. More Frosts slow them more.', cost: 60, dmg: 2.7, rate: 0.8, range: 2.3, hits: 4, splash: 0.9, slow: 0.1, color: '#a9c8ff', speed: 10 },
+    storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 7.2, rate: 0.8, range: 3, hits: 7, jump: 1.6, color: '#d59bff' },
     // fire: dmg is per second. Each enemy the shot lights passes it on to `spread` others, and those pass it on no further
-    fire: { name: 'Fire Tower', short: 'Fire', blurb: 'Sets up to 3 enemies alight. The fire spreads to others they touch.', cost: 140, dmg: 4, rate: 0.5, range: 3.5, hits: 3, splash: 0.9, burn: 4, spread: 2, hurt: 1.1, color: '#ff7b42', speed: 10 },
+    fire: { name: 'Fire Tower', short: 'Fire', blurb: 'Sets up to 3 enemies alight. The fire spreads to others they touch.', cost: 140, dmg: 4, rate: 0.5, range: 3, hits: 3, splash: 0.9, burn: 4, spread: 2, hurt: 1.1, color: '#ff7b42', speed: 10 },
     // crew: how many ants run out. They hold an enemy for `hold` seconds (tanks half as long), and it can't be held again for `free` seconds
-    ants: { name: 'Ant Tower', short: 'Ants', blurb: 'Four ants of your own run out, bite, and hold enemies in place.', cost: 120, dmg: 8, rate: 1, range: 3, crew: 4, run: 4.5, hold: 3, free: 5, bite: 0.3, color: '#ffa262' },
-    squirrel: { name: 'Squirrel Tower', short: 'Squirrel', blurb: 'Throws nuts from far away. Each nut bounces between 4 enemies.', cost: 120, dmg: 13.5, rate: 0.6, range: 6, hits: 4, bounce: 2.5, color: '#d99a5b', speed: 11 },
+    ants: { name: 'Ant Tower', short: 'Ants', blurb: 'Four ants of your own run out, bite, and hold enemies in place.', cost: 120, dmg: 8, rate: 1, range: 2.5, crew: 4, run: 4.5, hold: 3, free: 5, bite: 0.3, color: '#ffa262' },
+    squirrel: { name: 'Squirrel Tower', short: 'Squirrel', blurb: 'Throws nuts from far away. Each nut bounces between 4 enemies.', cost: 120, dmg: 13.5, rate: 0.6, range: 4.5, hits: 4, bounce: 2.5, color: '#d99a5b', speed: 11 },
   },
   // Ultimates: bought with the rare currency, one of each per run, in slots of their own.
   // stats go from the first value (level 0) to the last (level 15).
@@ -360,7 +387,7 @@ G.data = {
   speeds: { show: 'again.map1', list: [{ x: 1.5, cost: 1e5 }, { x: 2, cost: 1e6 }, { x: 3, cost: 1e7 }, { x: 4, cost: 5e7 }, { x: 5, cost: 25e7 }] },
   // Tiers that are decided but not in the game yet, for the Milestones screen. Take one out when its map arrives.
   again: { wait: 3 },   // automatic runs: seconds between the orb falling and the next run
-  soon: [{ name: 'The tiny goblins', on: 'map2', wave: 250 }],
+  soon: [{ name: 'The tiny gnomes', on: 'map2', wave: 250 }, { name: 'The goblins', after: 'Opens after the tiny gnomes' }],
   // Reached by best wave on map 1, or on `map` if it names one. orRuns: or after this many runs.
   unlocks: [
     { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
@@ -439,7 +466,7 @@ G.data = {
     map2: {
       name: 'The squirrel forest', short: 'Squirrels', feat: (c, r) => (c >= 7 && c <= 13 && r >= 4 && r <= 10) || (c >= 21 && c <= 25 && r >= 6 && r <= 10),
       skin: { map: 'Autumn forest', orb: 'Acorn orb', horde: 'Squirrels everywhere', look: 'squirrel', colors: { ground: '#4a3324', dot: '#6e4d34', path: '#120c0a', edge: '#e88f4a', rim: '160,90,50', speck: '230,170,120', hint: '#ff6fa3', leaf: ['200,95,40', '225,130,50', '245,180,80'] }, light: ['214,255,170', '130,230,90', '60,170,60'], body: [190, 245, 140] },
-      one: 'squirrel', many: 'squirrels', look: 'squirrel', enemyHp: 6, enemyDmg: 3, pay: 9, walk: 1.32,
+      one: 'squirrel', many: 'squirrels', look: 'squirrel', enemyHp: 6, enemyDmg: 3, pay: 8.5, walk: 1.32,
       hello: 'It started with ants. Now there are squirrels.',
       // '+' is ground partly cut by the curved path: no towers there
       grid: [
@@ -468,17 +495,27 @@ G.data = {
   },
 };
 const D = G.data;
+// Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
+D.turret = { after: 60, kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000 }, stats: {
+  dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.025, max: 40, cost: 15, up: 1.6, run: [40, 1.25] },
+  speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 25, up: 2.6, run: [60, 1.5] },
+  range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 1 / 60, max: 20, cost: 25, up: 2.6, run: [60, 1.5] } } };
+for (const k in D.turret.kinds) for (const u in D.turret.stats) { const { word, blurb, each, ...t } = D.turret.stats[u], n = D.towers[k].name; D.stats[`up.${k}.${u}`] = { ...t, group: 'turrets', turret: k, name: `${n} ${word}`, blurb: `Every ${n} ${blurb}.`, cost: t.cost * D.turret.kinds[k], after: D.turret.after, got: k }; }
 for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
 // Formulas from Appendix A of the overview
 G.rules = {
   waveSize: w => D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.every / D.waves.cross,
   waveGap: w => D.waves.every + D.waves.gapMore * Math.exp(-w / D.waves.gapFade),   // seconds from this wave to the next
-  enemyHp: (w, m) => 6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp,
+  enemyHp: (w, m) => 6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep),
   enemyDmg: (w, m) => 4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg,
   special: w => w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power)),
   cash: w => 1 + w / 50,
   runCost: (k, r) => Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r)),   // r: levels of it this run already has
   coins: (w, m) => Math.pow(1 + w / 42, 3.25) * (m.pay || 1),
+  runPay: (w, m) => { let n = 0; for (let i = 1; i <= w; i++) n += G.rules.waveSize(i) * G.rules.coins(i, m); return n; },
+  // on later maps, part of what the run that opened the map paid, so the first gifts there are worth having
+  giftFrom: m => { const id = Object.keys(D.maps).find(k => D.maps[k] === m), u = D.unlocks.find(q => q.id === id); return u ? D.lumps.from * G.rules.runPay(u.wave, D.maps[u.map || 'map1']) : 0; },
+  gift: (w, m) => { const L = D.lumps; if (!L.waves(w)) return 0; const n = (G.rules.runPay(w, m) + G.rules.giftFrom(m)) * (L.isBig(w) ? L.big : L.share), z = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); return Math.round(n / z) * z; },   // two round digits
   statCost: (k, l) => { const s = D.stats[k], P = s.prices, n = P ? Math.min(l, P.length - 1) : 0, c = (P ? P[n] : s.cost) * (s.ease ? (1 + l / s.ease) ** 2 : 1) * Math.pow(s.up, l - n); return c < 1e6 ? Math.round(c) : c; },
   // several levels at once. want: how many, or 'max' for all that `purse` can pay (at least one, so there is a price to show)
   lot(price, from, room, want, purse) { let n = 0, cost = 0; const top = want === 'max' ? room : Math.min(want, room); while (n < top) { const p = price(from + n); if (want === 'max' && n && cost + p > purse) break; cost += p; n++; } return { n, cost }; },
@@ -497,9 +534,10 @@ G.rules = {
     coin: l => 1 + 0.02 * l, cash: l => 1 + 0.03 * l, tap: l => 1 + 0.01 * l, tapHits: l => D.spark.hits + (l >= 16) + (l >= 32), tapRadius: l => D.spark.radius + 0.0125 * l,
     awayTime: l => 7200 + 1800 * l, awaySpeed: l => 0.1 + 0.01 * l,
     backlash: l => 0.004 * l, slots: l => 1 + l, 'kind.arrow': l => 1 + l, 'kind.cannon': l => 1 + l, 'kind.frost': l => 1 + l, 'kind.storm': l => 1 + l, 'kind.fire': l => 1 + l, 'kind.ants': l => 1 + l, 'kind.squirrel': l => 1 + l,
-    bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.0054 * l),
+    bombPower: l => 1 + 0.01 * l, bombHits: l => Math.floor(D.bomb.hits + 0.375 * l), bombWait: l => D.bomb.wait * (1 - 0.01 * l),
   },
 };
+for (const k in D.stats) if (D.stats[k].turret) { const e = D.turret.stats[k.split('.')[2]].each; G.rules.stat[k] = l => 1 + e * l; }
 })();
 </script>
 <script>
@@ -586,7 +624,7 @@ G.Sim = class {
     const Z = this.S; Z.boost ??= { all: 0, coin: 0 }; Z.log ??= Z.wave ? { most: 99, kinds: [], out: 1 } : { most: 0, kinds: [], out: 0 }; Z.got ??= Z.bombOn ? { bomb: 1 } : {}; for (const t of Z.towers) { t.paid ??= 0; t.free ??= true; } // runs paused in an older version
     this.map = D.maps[this.S.map]; this.F = G.field(this.S.map, this.S.open);
     Z.ults ??= {}; Z.ultSlots ??= 1; Z.balls ??= []; Z.gold ??= []; Z.giants ??= []; Z.craters ??= []; Z.forms ??= {}; this.fm = {}; for (const k in D.forms) { const l = this.lv('form.' + k); if (l) this.fm[Z.forms[k] || D.forms[k][0].id] = l; } // form in use -> its level
-    this.mods = { dmg: 1, taken: 1 }; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
+    this.mods = { dmg: 1, taken: 1 }; this.tws = {}; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
     this.HW = (this.F.C + G.PAD) * 2 + 2; this.HH = this.F.R * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
   }
   rnd() { let a = this.S.seed = (this.S.seed + 0x6D2B79F5) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; }
@@ -595,14 +633,16 @@ G.Sim = class {
   lvl(k) { const t = D.stats[k]; return t?.run ? Math.min(t.max, this.lv(k) + (this.S.up[k] || 0)) : this.lv(k); }
   stat(k) { return U.stat[k](this.lvl(k === 'tapHits' || k === 'tapRadius' ? 'tap' : k === 'bombHits' ? 'bombPower' : k)); }
   opened(k) { const t = D.stats[k]; return !!t.run && (t.always || this.lv(k) > 0); }
+  // a tower's numbers with its own upgrades in them. hz: how much faster it is
+  tw(type) { return this.tws[type] ??= (T => { if (!D.turret.kinds[type]) return T; const f = u => this.stat(`up.${type}.${u}`), hz = f('speed'); return { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') }; })(D.towers[type]); }
   get bombWait() { return this.stat('bombWait'); }
   get maxHp() { return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all); }
   get dmg() { return (1 + this.S.boost.all) * this.stat('dmg') * this.mods.dmg; }
   cost(k) { return U.runCost(k, this.S.up[k] || 0); }
   lot(k, want = 1) { return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash); }
-  buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
-  // automatic runs: keeps buying the cheapest upgrade that isn't in S.auto.skip
-  spend() { const S = this.S; if (S.auto.save) return; const can = Object.keys(D.stats).filter(k => this.opened(k) && !S.auto.skip.includes(k)); for (let i = 0; i < 2000; i++) { let b = null, m = S.cash; for (const k of can) if (this.lvl(k) < D.stats[k].max) { const c = this.cost(k); if (c <= m && (!b || c < m)) { m = c; b = k; } } if (!b) return; this.buy(b, 1, true); } }
+  buy(k, want = 1, quiet) { const S = this.S; if (S.over || !this.opened(k)) return false; const { n, cost } = this.lot(k, want); if (!n || S.cash < cost) return false; const before = this.maxHp; S.cash -= cost; S.up[k] = (S.up[k] || 0) + n; this.tws = {}; if (k === 'hp') S.hp += this.maxHp - before; if (!quiet) this.ev.push({ k: 'buy', what: k }); return true; }
+  // automatic runs: keeps buying the cheapest upgrade that isn't in S.auto.skip. Tower upgrades share one entry there, and only count for towers that stand
+  spend() { const S = this.S; if (S.auto.save) return; const can = Object.keys(D.stats).filter(k => this.opened(k) && (D.stats[k].turret ? !S.auto.skip.includes('turrets') && this.countOf(D.stats[k].turret) : !S.auto.skip.includes(k))); for (let i = 0; i < 2000; i++) { let b = null, m = S.cash; for (const k of can) if (this.lvl(k) < D.stats[k].max) { const c = this.cost(k); if (c <= m && (!b || c < m)) { m = c; b = k; } } if (!b) return; this.buy(b, 1, true); } }
   limit(type) { return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)); }
   get slots() { return U.count(this.lv('slots')); }
   countOf(type) { let n = 0; for (const t of this.S.towers) if (t.type === type) n++; return n; }
@@ -712,7 +752,7 @@ G.Sim = class {
   }
   shields() { const S = this.S, T = D.enemies.shielder, m = T.aura * T.aura; for (const s of S.enemies) if (s.type === 'shielder') for (const e of S.enemies) if (e !== s && (e.x - s.x) ** 2 + (e.y - s.y) ** 2 < m) e.sh = S.t + 0.22; }
   // Frost Towers slow everything in reach, and several add up
-  chill() { const S = this.S, T = D.towers.frost, F = S.towers.filter(t => t.type === 'frost' && t.cd <= 1 / T.rate + 0.1); const C = S.craters, cs = this.fm.crater ? U.form.crater(this.fm.crater) : 0, R = D.towers.cannon.splash ** 2; if (!F.length && !C.length) return; for (const e of S.enemies) { let n = 0; for (const t of F) if ((e.x - t.c - .5) ** 2 + (e.y - t.r - .5) ** 2 < T.range * T.range) n++; const pit = cs && C.some(c => (e.x - c.x) ** 2 + (e.y - c.y) ** 2 < R) ? cs : 0; if (n || pit) { e.sl = Math.min(D.slowAll, Math.min(D.slowMost, n * T.slow) + pit); e.slT = S.t + 0.22; } } }
+  chill() { const S = this.S, T = this.tw('frost'), F = S.towers.filter(t => t.type === 'frost' && t.cd <= 1 / T.rate + 0.1); const C = S.craters, cs = this.fm.crater ? U.form.crater(this.fm.crater) : 0, R = D.towers.cannon.splash ** 2; if (!F.length && !C.length) return; for (const e of S.enemies) { let n = 0; for (const t of F) if ((e.x - t.c - .5) ** 2 + (e.y - t.r - .5) ** 2 < T.range * T.range) n++; const pit = cs && C.some(c => (e.x - c.x) ** 2 + (e.y - c.y) ** 2 < R) ? cs : 0; if (n || pit) { e.sl = Math.min(D.slowAll, Math.min(D.slowMost, n * T.slow) + pit); e.slT = S.t + 0.22; } } }
   // lightning: from the tower to the nearest ant, then on to whoever is closest
   arc(t, x, y, e, T) { const L = this.fm.chain, hits = T.hits + (L ? U.form.chainHits(L) : 0), jump = T.jump * (L ? U.form.chain(L) : 1), first = e; const pts = [[x, y]], hit = new Set(), d = T.dmg * this.dmg; while (e && hit.size < hits) { hit.add(e); pts.push([e.x, e.y]); let b = null, m = jump * jump; for (const o of this.S.enemies) { if (o.hp <= 0 || hit.has(o)) continue; const q = (o.x - e.x) ** 2 + (o.y - e.y) ** 2; if (q < m) { m = q; b = o; } } e = b; } for (const o of hit) this.hurt(o, d, t.type); this.ev.push({ k: 'arc', pts });
     if (this.fm.clap && (t.n = (t.n || 0) + 1) % D.form.clapEvery === 0) { const R = D.form.clapRadius; for (const o of this.S.enemies) if (o.hp > 0 && (o.x - first.x) ** 2 + (o.y - first.y) ** 2 < R * R) this.hurt(o, d * U.form.clap(this.fm.clap), t.type); this.ev.push({ k: 'clap', x: first.x, y: first.y }); } }
@@ -727,12 +767,12 @@ G.Sim = class {
   guns() {
     const S = this.S, F = this.F, O = D.orb, fast = this.stat('speed');
     S.orbCd -= DT; if (S.orbCd <= 0) { const e = this.nearest(F.ox, F.oy, O.range); if (e) { S.orbCd = Math.max(0, S.orbCd + 1 / O.rate / fast); const a = Math.atan2(e.y - F.oy, e.x - F.ox); this.shoot('orb', F.ox + Math.cos(a) * O.size * .8, F.oy + Math.sin(a) * O.size * .8, e, O.dmg * this.dmg, 13); } else S.orbCd = 0; }
-    for (const t of S.towers) { const T = D.towers[t.type]; if (T.ult) { this.ultimate(t); continue; } t.cd -= DT; if (T.crew) { this.crew(t, T, fast); continue; } if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else if (T.burn) { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, 0, T.speed); e.lit = S.t + 0.6; } else { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] }); } }
+    for (const t of S.towers) { const T = this.tw(t.type); if (T.ult) { this.ultimate(t); continue; } t.cd -= DT; if (T.crew) { this.crew(t, T, fast); continue; } if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else if (T.burn) { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, 0, T.speed); e.lit = S.t + 0.6; } else { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] }); } }
   }
   // ---- fire
   unlit(x, y, range) { const S = this.S; let b = null, m = range * range; for (const e of S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0 || e.bt > S.t || e.lit > S.t) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
   light(e, pass) { const S = this.S; if (e.hp <= 0 || e.bt > S.t) return; e.bt = S.t + D.towers.fire.burn; e.bn = pass; S.hot = e.bt; }
-  burn(secs) { const S = this.S, d = D.towers.fire.dmg * this.dmg * secs; for (const e of S.enemies) { if (!(e.bt > S.t)) continue; if (e.bn) { const r = D.enemies[e.type].r + 0.12; for (const o of S.enemies) { if (!e.bn) break; if (o.bt > S.t || o.hp <= 0) continue; const m = r + D.enemies[o.type].r; if ((o.x - e.x) ** 2 + (o.y - e.y) ** 2 < m * m) { this.light(o, 0); e.bn--; } } } this.hurt(e, d, 'fire'); } }
+  burn(secs) { const S = this.S, d = this.tw('fire').dmg * this.dmg * secs; for (const e of S.enemies) { if (!(e.bt > S.t)) continue; if (e.bn) { const r = D.enemies[e.type].r + 0.12; for (const o of S.enemies) { if (!e.bn) break; if (o.bt > S.t || o.hp <= 0) continue; const m = r + D.enemies[o.type].r; if ((o.x - e.x) ** 2 + (o.y - e.y) ** 2 < m * m) { this.light(o, 0); e.bn--; } } } this.hurt(e, d, 'fire'); } }
   // ---- the Ant Tower's own ants: run to an enemy, hold it for a moment, and bite until it falls or gets away
   crew(t, T, fast) {
     const S = this.S, x = t.c + .5, y = t.r + .5; t.crew ??= Array.from({ length: T.crew }, (_, i) => ({ x, y, px: x, py: y, a: i * 1.57, to: 0, cd: 0 })); if (t.at !== t.c * 99 + t.r) { t.at = t.c * 99 + t.r; for (const m of t.crew) { m.x = m.px = x; m.y = m.py = y; m.to = 0; } }
@@ -743,7 +783,7 @@ G.Sim = class {
       const gx = e ? e.x : x + Math.cos(i * 1.57 + .8) * .3, gy = e ? e.y : y + Math.sin(i * 1.57 + .8) * .3, dx = gx - m.x, dy = gy - m.y, d = Math.hypot(dx, dy), stop = e ? D.enemies[e.type].r + 0.1 : 0.02, v = T.run * DT; if (e) { e.by = 1; e.bu = S.t + 0.3; }
       if (d > stop) { const g = Math.min(v, d - stop); m.x += dx / d * g; m.y += dy / d * g; } if (d > 0.02) m.a = Math.atan2(dy, dx); m.mv = d > stop + 0.02 ? 1 : 0;
       if (!e || d > stop + v * 2) return; if (!m.on) { m.on = true; m.cd = 0; if (!(e.hw > S.t)) { e.hu = S.t + T.hold * (e.type === 'tank' ? 0.5 : 1); e.hw = e.hu + T.free; } }
-      if ((m.cd -= DT) <= 0) { m.cd += T.bite; this.hurt(e, T.dmg * T.bite * fast * this.dmg, 'ants'); }
+      if ((m.cd -= DT) <= 0) { m.cd += T.bite; this.hurt(e, T.dmg * T.bite * T.hz * fast * this.dmg, 'ants'); }
     });
   }
   // ---- ultimates
@@ -770,7 +810,7 @@ G.Sim = class {
     if (e.pid !== b.id) { e.weak = e.pt !== undefined && S.t - e.pt < N.pullAgain; e.pid = b.id; e.held = 0; } if (e.held > N.pullMost) return; e.held += DT; e.pt = S.t;
     const v = N.pullSpeed * (1 - 0.4 * m / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'tank' ? N.tankPull : 1) * DT; e.x += (b.x - e.x) / m * v; e.y += (b.y - e.y) / m * v;
   }
-  covered(x, y) { for (const t of this.S.towers) { const T = D.towers[t.type]; if (!T.ult && (x - t.c - .5) ** 2 + (y - t.r - .5) ** 2 < T.range * T.range) return true; } return false; } // the ball stops where your towers can't reach
+  covered(x, y) { for (const t of this.S.towers) { const T = this.tw(t.type); if (!T.ult && (x - t.c - .5) ** 2 + (y - t.r - .5) ** 2 < T.range * T.range) return true; } return false; } // the ball stops where your towers can't reach
   wonders() { // everything ultimates leave on the map
     const S = this.S, N = D.ult;
     if (S.balls.length) { const d = this.ult('ballista', 3) * this.dmg; for (const b of S.balls) { if (b.wait > 0) { if ((b.wait -= DT) <= 0) { this.back(b, 0); this.ev.push({ k: 'land', x: b.x, y: b.y, r: this.ult('ballista', 1) }); } continue; } const was = [b.i, b.x, b.y]; this.back(b, N.ballSpeed * DT); if (!this.covered(b.x, b.y)) [b.i, b.x, b.y] = was; b.left -= N.ballSpeed * DT; if (b.i <= 4) b.left = 0; b.hits ??= 0; for (const e of S.enemies) { if (b.hits >= N.ballHits) break; if (e.hp > 0 && e.bid !== b.id && (e.x - b.x) ** 2 + (e.y - b.y) ** 2 < N.touch * N.touch) { e.bid = b.id; b.hits++; this.hurt(e, d, 'ballista'); } } } S.balls = S.balls.filter(b => b.left > 0); }
@@ -846,11 +886,14 @@ function checkRun(d) {
   if (ok) try { ok = r.enemies.every(e => G.data.enemies[e.type] && Number.isFinite(e.x + e.y + e.hp)) && r.towers.every(t => G.data.towers[t.type]) && Number.isFinite(r.hp + r.coins + r.cash + r.wave); const s = new G.Sim({ state: JSON.parse(JSON.stringify(r)) }); s.step(); ok = ok && Number.isFinite(s.S.hp); } catch { ok = false; }
   if (!ok) { G.bank(d, r); d.paidOut = true; } else d.map = r.map; return d;
 }
+// Gifts from milestones wait on the Milestones screen until they are tapped. A save from before this gets the ones that didn't exist then
+G.gifts = m => m.gifts ??= Array.from({ length: m.best || 0 }, (_, i) => i + 1).filter(w => G.data.lumps.waves(w) && !(w % 100 === 0 && (w <= 1000 || w % 250 === 0)));
+G.claim = (d, id, w) => { let n = 0; for (const k in d.maps) if (G.data.maps[k] && (!id || k === id)) { const m = d.maps[k]; m.gifts = G.gifts(m).filter(q => { if (w && q !== w) return true; n += G.rules.gift(q, G.data.maps[k]); return false; }); } d.coins += n; d.ever += n; return n; };
 // Adds a finished run to the save
 G.bank = (d, r) => {
-  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best; let gift = 0;
+  const coins = Number.isFinite(r.coins) ? r.coins : 0, m = d.maps[r.map] ??= { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, old = m.best, wait = G.gifts(m); let gift = 0;
   d.coins += coins; d.ever += coins; d.runs++; m.runs++; m.best = Math.max(m.best, r.wave || 0); if (r.t > 20) d.rate = Math.max(d.rate * .9, coins / r.t);
-  for (let w = m.lump + 1; w <= m.best; w++) { if (G.data.lumps.waves(w)) gift += d.rate * 60 * G.data.lumps.minutes; } m.lump = Math.max(m.lump, m.best); d.coins += gift; d.ever += gift;
+  for (let w = m.lump + 1; w <= m.best; w++) if (G.data.lumps.waves(w)) { wait.push(w); gift += G.rules.gift(w, G.data.maps[r.map] || G.data.maps.map1); } m.lump = Math.max(m.lump, m.best);
   for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]); const T = d.totals; T.kills += r.kills || 0; T.taps += r.taps || 0; T.bombs += r.bombUses || 0; T.bombKills += r.bombKills || 0; T.tanks = (T.tanks || 0) + (r.tanks || 0); d.most = Math.max(d.most || 0, (r.towers || []).length); T.time += r.t || 0;
   Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {})); d.run = null; grants(d); return { coins, gift, old, best: m.best };
 };
@@ -1062,12 +1105,12 @@ G.Renderer = class {
     const hp = Math.min(1, S.hp / sim.maxHp), power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg'))) / 3);
     if (this.prep) { base(); this.guide(g, sim); }
     // where a turret may go
-    if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, this.placing.type === 'midas' ? sim.ult('midas', 0) : D.towers[this.placing.type].range, 0, TAU); g.stroke(); } }
+    if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, this.placing.type === 'midas' ? sim.ult('midas', 0) : sim.tw(this.placing.type).range, 0, TAU); g.stroke(); } }
     if (S.wave >= D.enemies.shielder.from) { g.fillStyle = 'rgba(102,228,238,.09)'; g.strokeStyle = 'rgba(102,228,238,.45)'; g.lineWidth = .04; for (const e of S.enemies) if (e.type === 'shielder') { base(); g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies.shielder.aura, 0, TAU); g.fill(); g.stroke(); } }
     base(); for (const c of S.craters) { g.globalAlpha = Math.min(1, c.t); g.fillStyle = '#1b2036'; g.beginPath(); g.ellipse(c.x, c.y, .85, .7, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,208,90,.5)'; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < 7; i++) { const a = i * .9 + c.x; g.moveTo(c.x + Math.cos(a) * .3, c.y + Math.sin(a) * .25); g.lineTo(c.x + Math.cos(a + .2) * .8, c.y + Math.sin(a + .2) * .68); } g.stroke(); } g.globalAlpha = 1;
     for (const v of S.gold) { const q = Math.min(1, v.t, (D.ult.goldTime - v.t) * 2); g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[2.7, `rgba(255,200,50,${.16 * q})`], [2.1, `rgba(255,205,70,${.2 * q})`]]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); v.pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); if (v.pts.length < 2) g.lineTo(v.pts[0][0] + .01, v.pts[0][1]); g.stroke(); } g.fillStyle = `rgba(255,240,170,${.8 * q})`; v.pts.forEach((p, i) => { const a = i * 2.4, w = .5 + .5 * Math.sin(time * 5 + i * 1.7); g.fillRect(p[0] + Math.cos(a) * .9, p[1] + Math.sin(a) * .9, .09 * w, .09 * w); }); }
     // cold ground, and frost under slowed ants
-    base(); for (const t of S.towers) if (t.type === 'frost') { g.fillStyle = 'rgba(150,195,255,.07)'; g.strokeStyle = `rgba(170,205,255,${.16 + .08 * Math.sin(time * 2 + t.c)})`; g.lineWidth = .05; g.beginPath(); g.arc(t.c + .5, t.r + .5, D.towers.frost.range, 0, TAU); g.fill(); g.stroke(); }
+    base(); for (const t of S.towers) if (t.type === 'frost') { g.fillStyle = 'rgba(150,195,255,.07)'; g.strokeStyle = `rgba(170,205,255,${.16 + .08 * Math.sin(time * 2 + t.c)})`; g.lineWidth = .05; g.beginPath(); g.arc(t.c + .5, t.r + .5, sim.tw('frost').range, 0, TAU); g.fill(); g.stroke(); }
     g.fillStyle = 'rgba(175,212,255,.34)'; for (const e of S.enemies) if (e.slT > S.t) g.fillRect(e.px + (e.x - e.px) * al - .14, e.py + (e.y - e.py) * al - .14, .28, .28);
     if (S.gold.length || S.ults.midas) { g.fillStyle = 'rgba(255,214,80,.5)'; for (const e of S.enemies) if (e.au) { g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies[e.type].r * 1.35, 0, TAU); g.fill(); } }
     // the horde
@@ -1120,18 +1163,18 @@ G.Renderer = class {
   // setting up: where enemies come in, what to protect, and how far each tower reaches
   guide(g, sim) {
     const F = sim.F, rows = []; for (let r = 0; r < F.R; r++) if (F.open(0, r)) rows.push(r); const on = .5 + .5 * Math.sin(this.time * 2.5);
-    g.strokeStyle = 'rgba(190,215,255,.2)'; g.fillStyle = 'rgba(150,195,255,.05)'; g.lineWidth = .04; for (const t of sim.S.towers) if (!D.towers[t.type].ult) { g.beginPath(); g.arc(t.c + .5, t.r + .5, D.towers[t.type].range, 0, TAU); g.fill(); g.stroke(); }
+    g.strokeStyle = 'rgba(190,215,255,.2)'; g.fillStyle = 'rgba(150,195,255,.05)'; g.lineWidth = .04; for (const t of sim.S.towers) if (!D.towers[t.type].ult) { g.beginPath(); g.arc(t.c + .5, t.r + .5, sim.tw(t.type).range, 0, TAU); g.fill(); g.stroke(); }
     const label = (text, x, y, c, align) => { g.font = '700 .5px Inter, system-ui, sans-serif'; g.textAlign = align; g.textBaseline = 'middle'; g.lineWidth = .16; g.lineJoin = 'round'; g.strokeStyle = 'rgba(11,13,24,.85)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); };
     let i = 0; while (i < rows.length) { let j = i; while (rows[j + 1] === rows[j] + 1) j++; const y = (rows[i] + rows[j] + 1) / 2; g.strokeStyle = `rgba(255,140,90,${.55 + .45 * on})`; g.lineWidth = .11; g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { const x = .35 + k * .35 + on * .12; g.beginPath(); g.moveTo(x, y - .3); g.lineTo(x + .28, y); g.lineTo(x, y + .3); g.stroke(); } label('Enemies come in here', 1.45, y, '#ffb48f', 'left'); i = j + 1; }
     label('Protect the orb', F.ox, F.oy - 1.15, '#c9f3ff', 'center');
   }
   tower(g, t) {
     const x = t.c + .5, y = t.r + .5; const sel = this.placing?.moving === t || this.picked === t; if (D.towers[t.type].ult) { const id = t.type, c = D.towers[id].color, tm = this.time; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .22 + .1 * Math.sin(tm * 3); g.fillStyle = c; g.beginPath(); g.arc(x, y, .95, 0, TAU); g.fill(); g.restore(); g.fillStyle = '#161030'; g.strokeStyle = sel ? '#fff' : c; g.lineWidth = .08; g.beginPath(); for (let i = 0; i < 8; i++) g.lineTo(x + Math.cos(i * TAU / 8 + TAU / 16) * .6, y + Math.sin(i * TAU / 8 + TAU / 16) * .6); g.closePath(); g.fill(); g.stroke(); g.save(); g.translate(x, y); if (id === 'ballista') g.rotate(t.a); g.fillStyle = c; G.towerArt[id](g, 0, tm); g.restore(); if (id === 'turncoat') { g.strokeStyle = '#dcfff0'; g.lineWidth = .1; g.beginPath(); g.arc(x, y, .72, -TAU / 4, -TAU / 4 + TAU * Math.min(1, (t.k || 0) / this.sim.ult(id, 0))); g.stroke(); } if (sel) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(x, y, id === 'midas' ? this.sim.ult(id, 0) : D.ults[id].range, 0, TAU); g.stroke(); } return; }
-    const C = D.towers[t.type].color, T = D.towers[t.type], power = this.power || 0;
+    const C = D.towers[t.type].color, T = this.sim.tw(t.type), power = this.power || 0;
     g.fillStyle = '#141829'; g.strokeStyle = sel ? '#fff' : D.towers[t.type].color; g.lineWidth = .06; g.beginPath(); g.roundRect(t.c + .1, t.r + .1, .8, .8, .16); g.fill(); g.stroke();
     if (t.cd > 1 / T.rate + .1) g.globalAlpha = .5; if (power > .15) { g.strokeStyle = C; g.globalAlpha *= .35 + power * .4; g.lineWidth = .05 + power * .07; g.beginPath(); g.roundRect(t.c + .01, t.r + .01, .98, .98, .22); g.stroke(); g.globalAlpha = 1; }
     const back = Math.min(.12, Math.max(0, t.cd - 1 / T.rate + .15) * .8); const still = t.type === 'fire' || t.type === 'ants' || t.type === 'squirrel'; g.save(); g.translate(x, y); if (!still) g.rotate(t.a); g.fillStyle = D.towers[t.type].color; G.towerArt[t.type](g, back, this.time + t.c); g.restore(); const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]); if (fi >= 0) { g.fillStyle = '#fff'; for (let i = 0; i <= fi; i++) { g.beginPath(); g.arc(t.c + .23 + i * .16, t.r + .23, .055, 0, TAU); g.fill(); } } // one dot or two: which form it has
-    if (sel) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.beginPath(); g.arc(x, y, D.towers[t.type].range, 0, TAU); g.stroke(); }
+    if (sel) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.beginPath(); g.arc(x, y, this.sim.tw(t.type).range, 0, TAU); g.stroke(); }
   }
 };
 })();
@@ -1182,23 +1225,23 @@ app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; re
 function base() {
   const s = app.save; app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
   $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
-  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` Milestone gift: ${G.num(result.gift)} coins!` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
-  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = mapsOpen().length > 1 && !(result && result.old && result.best > result.old) && !!map().best; goal(); mapPick(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
+  $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` A milestone gift of ${G.num(result.gift)} coins is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
+  $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = mapsOpen().length > 1 && !(result && result.old && result.best > result.old) && !!map().best; goal(); mapPick(); milesDot(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
 }
 // ---- explanations with real numbers: rest the mouse on an upgrade or a tower button
 const per = v => (v < 10 ? Math.round(v * 100) / 100 : G.num(v)) + '';
 function explain(k, inRun) { // k: a permanent stat, a run upgrade or a tower
-  const s = app.sim, T = D.towers[k], st = app.save.stats, S = s.S, dmg = inRun ? s.dmg : U.stat.dmg(st.dmg || 0), fast = inRun ? s.stat('speed') : U.stat.speed(st.speed || 0);
-  if (T) { const d = T.dmg * dmg, r = T.rate * fast; return [T.name, T.blurb, ...(T.burn ? [`Burns for ${per(d)} a second, for ${T.burn} seconds. Lights ${T.hits} enemies every ${per(1 / r)} seconds.`] : T.crew ? [`${T.crew} ants, each biting for ${per(d * fast)} a second.`] : T.dmg ? [`Hits for ${per(d)}, ${per(r)} times a second${T.hits > 1 ? `, up to ${T.hits} enemies each time` : ''}.`] : []), `Reaches ${T.range} tiles. You have ${s.countOf(k)} of ${s.limit(k)}.`]; }
+  const s = app.sim, T = D.towers[k] && s.tw(k), st = app.save.stats, S = s.S, dmg = inRun ? s.dmg : U.stat.dmg(st.dmg || 0), fast = inRun ? s.stat('speed') : U.stat.speed(st.speed || 0);
+  if (T) { const d = T.dmg * dmg, r = T.rate * fast; return [T.name, T.blurb, ...(T.burn ? [`Burns for ${per(d)} a second, for ${T.burn} seconds. Lights ${T.hits} enemies every ${per(1 / r)} seconds.`] : T.crew ? [`${T.crew} ants, each biting for ${per(d * T.hz * fast)} a second.`] : T.dmg ? [`Hits for ${per(d)}, ${per(r)} times a second${T.hits > 1 ? `, up to ${T.hits} enemies each time` : ''}.`] : []), `Reaches ${per(T.range)} tiles. You have ${s.countOf(k)} of ${s.limit(k)}.`]; }
   const t = D.stats[k], l = inRun ? s.lvl(k) : st[k] || 0, max = l >= (t.max || 1e9), eff = inRun ? upText : effect, out = [`${t.name}, level ${l}`, t.blurb, max ? `Now ${eff(k, l, true)}. This is the top level.` : `Now ${eff(k, l, true)}. Next level: ${eff(k, l + 1, true)}.`];
   if (inRun) out.splice(1, 0, `${G.num(s.lv(k))} permanent, ${G.num(l - s.lv(k))} from this run`);
-  if (k === 'dmg') out.push(`The orb hits for ${per(D.orb.dmg * dmg)}.` + (app.save.got.arrow ? ` An Arrow Tower hits for ${per(D.towers.arrow.dmg * dmg)}.` : ''));
+  if (k === 'dmg') out.push(`The orb hits for ${per(D.orb.dmg * dmg)}.` + (app.save.got.arrow ? ` An Arrow Tower hits for ${per(D.towers.arrow.dmg * dmg * (inRun ? s.stat('up.arrow.dmg') : U.stat['up.arrow.dmg'](st['up.arrow.dmg'] || 0)))}.` : ''));
   if (k === 'speed') out.push(`The orb shoots ${per(D.orb.rate * fast)} times a second.`);
   if (k === 'cash' || k === 'coin') { const w = inRun ? S.wave : map().best || 1, m = D.maps[app.save.map]; out.push(`At wave ${w}, a basic ${m.one || 'ant'} pays ${k === 'cash' ? per(U.cash(w) * (inRun ? s.stat('cash') : U.stat.cash(l))) + ' cash' : per(U.coins(w, m) * (inRun ? s.stat('coin') : U.stat.coin(l))) + ' coins'}.`); }
   return out;
 }
-let infoT = 0, infoOn = null; const info = el => { clearTimeout(infoT); infoOn = el; const t = $('info'); t.hidden = true; if (!el) return; infoT = setTimeout(() => { if (!el.isConnected || !el.offsetWidth) return; const run = !!el.closest('#deck'), L = explain(el.dataset.up || el.dataset.tower || el.closest('.stat').dataset.k, run); t.textContent = ''; for (const [i, a] of L.entries()) { const p = document.createElement(i ? 'p' : 'b'); p.textContent = a; t.append(p); } t.hidden = false; const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(8, Math.min(app.w - w - 8, r.left)) + 'px'; const above = run ? $('deck').getBoundingClientRect().top : r.top; t.style.top = (above > h + 14 ? above - h - 8 : Math.min(app.h - h - 8, r.bottom + 8)) + 'px'; }, 400); };
-stage.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest?.('#deck [data-up],#deck [data-tower],.stat[data-k] .nm'); if (el !== infoOn) info(el || null); }); stage.addEventListener('pointerleave', () => info(null)); stage.addEventListener('pointerdown', () => info(null), true);
+let infoT = 0, infoOn = null; const info = el => { clearTimeout(infoT); infoOn = el; const t = $('info'); t.hidden = true; if (!el) return; infoT = setTimeout(() => { if (!el.isConnected || !el.offsetWidth) return; const run = !!el.closest('#deck,#tower'), L = explain(el.dataset.up || el.dataset.tower || el.closest('.stat').dataset.k, run); t.textContent = ''; for (const [i, a] of L.entries()) { const p = document.createElement(i ? 'p' : 'b'); p.textContent = a; t.append(p); } t.hidden = false; const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(8, Math.min(app.w - w - 8, r.left)) + 'px'; const above = run ? el.closest('#deck,#tower').getBoundingClientRect().top : r.top; t.style.top = (above > h + 14 ? above - h - 8 : Math.min(app.h - h - 8, r.bottom + 8)) + 'px'; }, 400); };
+stage.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest?.('#deck [data-up],#tower [data-up],#deck [data-tower],.stat[data-k] .nm'); if (el !== infoOn) info(el || null); }); stage.addEventListener('pointerleave', () => info(null)); stage.addEventListener('pointerdown', () => info(null), true);
 function goal() { const b = map().best, u = D.unlocks.filter(u => (u.map || 'map1') === app.save.map && !app.save.got[u.id]).sort((a, b) => a.wave - b.wave)[0], k = D.skins.find(k => k.wave > b), next = u && (!k || u.wave <= k.wave) ? [u.wave, `Next: ${u.goal} at wave `] : k ? [k.wave, `Next: ${k.id === 'horde' ? 'a horde look' : k.id === 'orb' ? 'an orb look' : 'a map look'} at wave `] : [Math.ceil((b + 1) / 10) * 10, 'Next goal: wave ']; const [w, t] = next; $('goal').firstElementChild.textContent = t + w.toLocaleString('en-US'); $('goal').querySelector('i').style.width = Math.min(100, b / w * 100) + '%'; }
 
 // ---- choosing a map, once there is more than one
@@ -1221,7 +1264,7 @@ function goalList() {
 const closeSheets = () => { $('goals').hidden = $('looks').hidden = $('miles').hidden = true; if (!$('base').hidden) shop(); }; for (const i of ['goals', 'looks', 'miles']) $(i).querySelector('.mid').onclick = closeSheets;
 $('goalsB').onclick = goalList; $('looksB').onclick = () => looks();
 
-// ---- milestones: every tier as a column, with what each wave unlocks. All of it is read from the data, so new unlocks appear by themselves
+// ---- milestones: a path for every tier, with what each wave unlocks. All of it is read from the data, so new unlocks appear by themselves
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '', plain = t => t.replace(/^(the|a) (?=[A-Z0-9b])/, '');
 function steps(m) { // wave -> what it gives, on one map
   const M = D.maps[m], at = {}, add = (w, name, text, art) => (at[w] ??= []).push({ name, text, art });
@@ -1233,21 +1276,43 @@ function steps(m) { // wave -> what it gives, on one map
   const top = Math.max(...Object.keys(at)); for (let w = 1; w <= top; w++) if (D.lumps.waves(w)) (at[w] ??= []).push({ gift: true });
   return Object.entries(at).map(([w, l]) => [+w, l]).sort((a, b) => a[0] - b[0]);
 }
-function miles() {
-  const d = app.save, box = $('miles').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }; box.textContent = ''; $('miles').querySelector('p').textContent = `Your best wave on each map unlocks these for good.${D.ultsReady ? ` Every 10 new best waves also earn ${RNAME} ${RARE}.` : ''}`;
-  const tiers = Object.keys(D.maps), cols = tiers.map(m => ({ m, name: D.maps[m].name, best: d.maps[m].best, open: m === 'map1' || !!d.got[m], by: D.unlocks.find(u => u.id === m) })); for (const s of D.soon) cols.push({ name: s.name, soon: s });
-  const shut = cols.findIndex(c => !c.open), show = shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
-  show.forEach((c, i) => {
-    const col = el('section', 'tier' + (c.open ? '' : ' shut')), head = el('div', 'thead'), from = c.soon ? D.maps[c.soon.on].name : c.by ? D.maps[c.by.map || 'map1'].name : '', need = c.soon ? c.soon.wave : c.by?.wave; if (c.m) col.style.setProperty('--c', D.maps[c.m].colors.edge); head.append(el('small', '', 'Tier ' + (i + 1)), el('b', '', c.name), el('span', '', c.open ? c.best ? `Best wave ${G.num(c.best)}` : 'Not played yet' : `Opens at wave ${need} in ${from.replace(/^The /, 'the ')}`)); col.append(head);
-    const list = el('div', 'tlist'); col.append(list); box.append(col); if (c.soon) { list.append(el('p', 'tnote', 'This map is still being built. Its milestones will show here when it arrives.')); return; }
-    let next = null; for (const [w, L] of steps(c.m)) { const real = L.filter(x => !x.gift), won = c.open && c.best >= w, here = c.open && !won && !next, row = el('div', 'mile' + (won ? ' won' : here ? ' next' : '')); if (here) next = row; row.append(el('b', 'mw', G.num(w))); const what = el('div', 'mt');
-      for (const x of real) { const p = el('div'); if (x.art) p.append(icon(x.art, 52)); const t = el('div'); t.append(el('b', '', x.name)); if (x.text) t.append(el('small', '', x.text)); p.append(t); what.append(p); } if (L.length > real.length) what.append(el('small', 'gift', 'A gift of coins')); if (here) { const g = el('span', 'mbar'), f = el('i'); f.style.width = Math.min(100, c.best / w * 100) + '%'; g.append(f); what.append(el('small', 'togo', `${G.num(w - c.best)} more ${w - c.best === 1 ? 'wave' : 'waves'}`), g); }
-      row.append(what, el('span', 'mk', won ? '✓' : '')); list.append(row); }
-    c.jump = () => { if (next) list.scrollTop = next.offsetTop - list.offsetTop - 70; };
-  });
-  $('miles').hidden = false; for (const c of show) c.jump?.(); const now = show.findIndex(c => c.m === d.map); box.scrollLeft = box.children[now].offsetLeft - box.offsetLeft;
+// how one milestone path is drawn: highest wave at the top, your place in the middle, gifts you tap to collect
+let tierAt = 0;
+function tierList() {
+  const d = app.save, cols = Object.keys(D.maps).map(m => ({ m, name: D.maps[m].name, best: d.maps[m].best, open: m === 'map1' || !!d.got[m], by: D.unlocks.find(u => u.id === m) })); for (const s of D.soon) cols.push({ name: s.name, soon: s });
+  const shut = cols.findIndex(c => !c.open); return shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
 }
-$('milesB').onclick = $('goal').onclick = miles;
+const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + (app.save.maps[m] ? G.gifts(app.save.maps[m]).length : 0), 0);
+const milesDot = () => { const n = waitingGifts(); $('milesB').textContent = n ? `Milestones (${n})` : 'Milestones'; $('milesB').classList.toggle('gifts', n > 0); };
+const lower = n => n.replace(/^The /, 'the ');
+function miles(at) {
+  const show = tierList(), box = $('miles').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, d = app.save;
+  tierAt = Number.isInteger(at) ? Math.max(0, Math.min(show.length - 1, at)) : Math.max(0, show.findIndex(c => c.m === d.map)); const c = show[tierAt], calm = R.calm; box.textContent = ''; $('miles').style.setProperty('--c', c.m ? D.maps[c.m].colors.edge : '#8a96cc');
+  // the tier, with arrows to the ones beside it
+  const nav = el('div', 'mnav'), arrow = (t, by, name) => { const b = el('button', 'marrow', t); b.setAttribute('aria-label', name); b.disabled = !show[tierAt + by]; b.onclick = () => miles(tierAt + by); if (by && show[tierAt + by]?.m && show[tierAt + by].open && G.gifts(d.maps[show[tierAt + by].m]).length) b.classList.add('gifts'); return b; }, name = el('div', 'mtier');
+  const need = c.soon ? c.soon.wave : c.by?.wave, from = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name;
+  name.append(el('small', '', 'Tier ' + (tierAt + 1)), el('b', '', c.name), el('span', '', c.open ? c.best ? `Best wave ${G.num(c.best)}` : 'Not played yet' : from ? `Opens at wave ${G.num(need)} in ${lower(from)}` : c.soon.after)); nav.append(arrow('‹', -1, 'Tier before'), name, arrow('›', 1, 'Next tier'));
+  const path = el('div', 'mpath'); box.append(nav, path); let here = null;
+  const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect its coins.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${G.num(got)} coins.`; }; top.append(b); } }; tell();
+  if (c.soon) path.append(el('p', 'tnote', 'This map is still being built. Its milestones will show here when it arrives.'));
+  else {
+    const M = d.maps[c.m], open = G.gifts(M), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let last = 0, next = 0;
+    for (const [w, L] of all) {
+      const won = c.open && c.best >= w, isNext = c.open && !won && !next, real = L.filter(x => !x.gift), row = el('div', 'mile' + (won ? ' won' : '') + (isNext ? ' next' : '') + (real.length ? ' main' : '')); if (isNext) next = w; let sh = 0; if (D.ultsReady) for (let i = Math.floor(last / 10) + 1; i <= Math.floor(w / 10); i++) sh += U.rare(i, t); last = w;
+      const g = U.gift(w, D.maps[c.m]), can = open.includes(w), rew = el(can ? 'button' : 'div', 'mrew' + (can ? ' can' : ''));
+      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)}`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got) return; app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got))); row.classList.add('pop'); tell(); };
+      const what = el('div', 'mt'); for (const x of real) { const p = el('div'); if (x.art) p.append(icon(x.art, 64)); const q = el('div'); q.append(el('b', '', x.name)); if (x.text) q.append(el('small', '', x.text)); p.append(q); what.append(p); }
+      row.append(rew, el('b', 'mw', G.num(w)), what); rows.push(row);
+      if (isNext) { here = el('div', 'mine'); const f = el('span', 'mbar'), i = el('i'); const was = all[all.findIndex(a => a[0] === w) - 1]?.[0] || 0; i.style.width = Math.max(3, (c.best - was) / (w - was) * 100) + '%'; f.append(i); here.append(el('b', '', c.best ? `You: wave ${G.num(c.best)}` : 'You start here'), f, el('small', '', `${G.num(w - c.best)} more ${w - c.best === 1 ? 'wave' : 'waves'} to go`)); rows.splice(rows.length - 1, 0, here); }
+    }
+    path.append(...rows.reverse());
+  }
+  $('miles').hidden = false; const mid = here || (c.open ? path.firstElementChild : path.lastElementChild); path.scrollTop = mid.offsetTop - path.offsetTop - (path.clientHeight - mid.offsetHeight) / 2;
+  // what is near the middle is bigger and brighter
+  const list = [...path.querySelectorAll('.mile')]; let ask = 0; const lens = () => { ask = 0; const h = path.clientHeight / 2, y = path.scrollTop + path.offsetTop + h; for (const r of list) { const k = Math.min(1, Math.abs(r.offsetTop + r.offsetHeight / 2 - y) / h); r.style.setProperty('--k', k.toFixed(2)); } }; if (!calm && list.length) { lens(); path.onscroll = () => { ask ||= requestAnimationFrame(lens); }; }
+}
+$('milesB').onclick = $('goal').onclick = () => miles();
+addEventListener('keydown', e => { if ($('miles').hidden || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); miles(tierAt + (e.key === 'ArrowLeft' ? -1 : 1)); });
 
 // ---- looks: skins you own. They only change how things look
 const dressUp = () => { const w = {}; for (const [k, v] of Object.entries(app.save.wear)) if (v && (D.maps[k] ? G.goals.owns(app.save, k, 'map') : k === 'orb' ? D.maps[v] && G.goals.owns(app.save, v, 'orb') : Object.keys(D.maps).some(m => D.maps[m].skin.look === v && G.goals.owns(app.save, m, 'horde')))) w[k] = v; R.wear = w; R.drawn = null; };
@@ -1280,7 +1345,7 @@ function autoPanel(on) {
   $('speedP').hidden = true; const P = $('autoP'); P.hidden = !on; if (!on) return; hush(); const s = app.save, A = s.auto, set = () => { app.sim.S.auto = autoOn() ? A : null; app.persist(); autoB(); awake(); autoPanel(true); };
   P.querySelector('p').textContent = A.on && A.save ? 'The next run starts by itself. Your cash is being saved, so nothing is bought until you turn that off.' : A.on ? 'The next run starts by itself, and your cash is spent on the cheapest upgrade you ticked. You can still place towers, tap and drop Bombs.' : 'Turn this on and the next run starts by itself, with your cash spent for you.';
   $('autoS').classList.toggle('on', A.on); $('autoS').setAttribute('aria-checked', A.on); $('autoS').lastChild.textContent = A.on ? 'On' : 'Off'; $('autoS').onclick = () => { A.on = !A.on; set(); };
-  $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); }; const box = P.querySelector('.ticks'); box.classList.toggle('rest', A.save); box.textContent = ''; for (const k of RUN) if (D.stats[k].always || s.stats[k]) { const b = document.createElement('button'), yes = !A.skip.includes(k); b.dataset.tick = k; b.className = yes ? 'on' : ''; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); b.textContent = D.stats[k].name; b.onclick = () => { A.skip = yes ? [...A.skip, k] : A.skip.filter(q => q !== k); set(); }; box.append(b); }
+  $('autoK').className = 'tick' + (A.save ? ' on' : ''); $('autoK').setAttribute('aria-checked', A.save); $('autoK').onclick = () => { A.save = !A.save; set(); }; const box = P.querySelector('.ticks'); box.classList.toggle('rest', A.save); box.textContent = ''; for (const k of [...RUN, 'turrets']) if (k === 'turrets' ? TUP.some(k => s.stats[k]) : D.stats[k].always || s.stats[k]) { const b = document.createElement('button'), yes = !A.skip.includes(k); b.dataset.tick = k; b.className = yes ? 'on' : ''; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', yes); b.textContent = (D.stats[k] || D.groups[k]).name; b.onclick = () => { A.skip = yes ? [...A.skip, k] : A.skip.filter(q => q !== k); set(); }; box.append(b); }
 }
 $('autoB').onclick = () => autoPanel($('autoP').hidden); $('autoU').onclick = () => { autoPanel(false); peek(); };
 // the upgrade screen on top of a run that goes on
@@ -1297,6 +1362,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden || !ap
 const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)), one = k => l => x(U.stat[k](l));
 const howMany = [l => U.count(l)], show = { slots: howMany, 'kind.arrow': howMany, 'kind.cannon': howMany, 'kind.frost': howMany, 'kind.storm': howMany, 'kind.fire': howMany, 'kind.ants': howMany, 'kind.squirrel': howMany, dmg: [one('dmg')], speed: [one('speed')], hp: [l => G.num(D.orb.hp * U.stat.hp(l))], regen: [l => U.stat.regen(l).toFixed(2), ' a second'], armour: [l => pct(1 - U.stat.armour(l)), ' less damage'], backlash: [l => pct(U.stat.backlash(l)), ' of orb health'], awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'], awaySpeed: [l => pct(U.stat.awaySpeed(l)), ' of your pace'], coin: [one('coin')], cash: [one('cash')], tap: [one('tap'), l => ', hits ' + U.stat.tapHits(l)], bombPower: [one('bombPower'), l => ', hits ' + U.stat.bombHits(l)], bombWait: [l => U.stat.bombWait(l).toFixed(1), ' seconds'] };
 const pct = v => Math.round(v * 1000) / 10 + '%', formText = { hunter: l => x(U.form.hunter(l)) + ' damage to special enemies', volley: l => U.form.volley(l) + ' enemies at once', packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage', crater: l => pct(U.form.crater(l)) + ' slower in the crater', brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies', freeze: l => pct(U.form.freeze(l)) + ' chance each hit', chain: l => '+' + pct(U.form.chain(l) - 1) + ' jump, ' + (D.towers.storm.hits + U.form.chainHits(l)) + ' enemies', clap: l => pct(U.form.clap(l)) + ' of its damage' };
+const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret); for (const k of TUP) show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
 const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
 // ---- ultimates, bought with Orb Shards (◆)
 const RARE = '◆', RNAME = 'Orb Shards', icon = (k, px = 60) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = px; g.translate(px / 2, px / 2); g.scale(px * 1.05, px * 1.05); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0, 0); return c; };
@@ -1321,8 +1387,8 @@ const hint = t => { $('hint').textContent = t; };
 function shop() {
   const s = app.save, box = $('shop'); box.textContent = ''; picking = null; if (goalsOpen()) { const c = document.createElement('div'); c.className = 'group pins'; pinBox(c); box.append(c); } ultShop(box);
   for (const g in D.groups) { const list = Object.keys(D.stats).filter(k => D.stats[k].group === g && open(k)); if (!list.length) continue; const h = document.createElement('h3'), sec = document.createElement('section'); h.textContent = D.groups[g].name; const card = document.createElement('div'); card.className = 'group'; card.append(h, sec); if (D.groups[g].note) { const n = document.createElement('p'); n.className = 'gnote'; n.textContent = D.groups[g].note; h.after(n); } box.append(card); once('group.' + g, () => { hint(D.groups[g].intro); h.style.color = '#ffd35c'; setTimeout(() => { if (!box.querySelector('[data-offer]')) h.scrollIntoView({ block: 'nearest' }); }, 50); });
-    for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; c.querySelector('span').textContent = D.stats[k].name; c.querySelector('.nm').onclick = () => hint(explain(k).slice(1).join(' ')); hold(c.querySelector('.buy'), () => buy(k, c)); sec.append(c); const fk = D.stats[k].form; if (fk) { const p = document.createElement('div'); p.className = 'pickform'; for (const f of D.forms[fk]) { const b = document.createElement('button'); for (const [t, w] of [['b', f.name], ['em', ''], ['span', f.blurb], ['span', f.best], ['strong', ''], ['small', '']]) { const e = document.createElement(t); e.textContent = w; b.append(e); } b.dataset.form = f.id; b.onclick = () => { if (!s.stats[k]) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`); s.forms[fk] = f.id; hint(`${f.name}: ${f.blurb}`); price(); app.persist(); }; p.append(b); } c.prepend(icon(fk, 64)); c.append(p); } } }
-  const next = Object.keys(D.stats).filter(k => !open(k) && D.stats[k].after && !D.stats[k].got).sort((a, b) => D.stats[a].after - D.stats[b].after)[0]; if (next) { const p = document.createElement('p'); p.id = 'soon'; p.dataset.at = D.stats[next].after; p.dataset.name = D.stats[next].group === 'hands' ? D.stats[next].name : D.groups[D.stats[next].group].name; box.append(p); }
+    for (const k of list) { const c = document.createElement('div'); c.className = 'stat'; c.dataset.k = k; c.innerHTML = '<button class="nm"><span></span><small></small></button><button class="buy"></button>'; const kind = D.stats[k].turret; c.querySelector('span').textContent = kind ? D.stats[k].short : D.stats[k].name; c.querySelector('.nm').onclick = () => hint(explain(k).slice(1).join(' ')); hold(c.querySelector('.buy'), () => buy(k, c)); if (!kind) sec.append(c); else { let w = sec.querySelector(`[data-kind=${kind}]`); if (!w) { w = document.createElement('div'); w.className = 'tkind'; w.dataset.kind = kind; const b = document.createElement('b'); b.append(icon(kind), D.towers[kind].name); w.append(b); sec.append(w); } w.append(c); } const fk = D.stats[k].form; if (fk) { const p = document.createElement('div'); p.className = 'pickform'; for (const f of D.forms[fk]) { const b = document.createElement('button'); for (const [t, w] of [['b', f.name], ['em', ''], ['span', f.blurb], ['span', f.best], ['strong', ''], ['small', '']]) { const e = document.createElement(t); e.textContent = w; b.append(e); } b.dataset.form = f.id; b.onclick = () => { if (!s.stats[k]) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`); s.forms[fk] = f.id; hint(`${f.name}: ${f.blurb}`); price(); app.persist(); }; p.append(b); } c.prepend(icon(fk, 64)); c.append(p); } } }
+  const next = Object.keys(D.stats).filter(k => !open(k) && D.stats[k].after && (!D.stats[k].got || s.got[D.stats[k].got])).sort((a, b) => D.stats[a].after - D.stats[b].after)[0]; if (next) { const p = document.createElement('p'); p.id = 'soon'; p.dataset.at = D.stats[next].after; p.dataset.name = D.stats[next].group === 'hands' ? D.stats[next].name : D.groups[D.stats[next].group].name; box.append(p); }
   price(); app.persist();
 }
 function price() { const s = app.save; if ($('soon')) { const n = $('soon').dataset.at - bought(); $('soon').textContent = `Buy ${n} more ${n === 1 ? 'level' : 'levels'} to open ${$('soon').dataset.name}.`; } $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins); $('lotS').hidden = !lotsOpen(); $('lotS').textContent = lotText(s.lots.shop); $('rare').hidden = !D.ultsReady || !s.rareEver; $('rare').textContent = `${RARE} ${s.rare}`; $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`); for (const c of $('shop').querySelectorAll('[data-ult]')) { const id = c.dataset.ult, k = +c.dataset.i, l = s.ults[id][k], t = D.ults[id].stats[k], max = l >= D.ult.levels, b = c.querySelector('.buy'); c.querySelector('small').textContent = ultVal(id, k, l) + (max ? '' : ' › ' + ultVal(id, k, l + 1)) + t.unit; b.textContent = max ? 'Max' : `${RARE} ${U.ultStatCost(l)}`; b.classList.toggle('no', max || s.rare < U.ultStatCost(l)); } for (const c of $('shop').querySelectorAll('.stat[data-k]')) { const k = c.dataset.k, l = s.stats[k] || 0, max = l >= (D.stats[k].max || 1e9), { n, cost } = shopLot(k), b = c.querySelector('.buy'); c.querySelector('.nm span').dataset.lv = l ? 'Lv ' + G.num(l) : ''; c.querySelector('small').textContent = effect(k, l, max, n); b.dataset.n = n > 1 ? '+' + G.num(n) : ''; for (const q of c.querySelectorAll('[data-form]')) { const on = l > 0 && formOf(D.stats[k].form).id === q.dataset.form, say = formText[q.dataset.form], top = D.stats[k].max; let n = l + 1; while (l && n < top && say(n) === say(l)) n++; q.classList.toggle('on', on); q.setAttribute('aria-pressed', on); q.querySelector('em').textContent = on ? 'In use' : l ? 'Use this' : 'Locked'; q.querySelector('strong').textContent = say(l || 1); q.querySelector('small').textContent = l ? n <= top && say(n) !== say(l) ? `Level ${n}: ${say(n)}` : 'Full strength' : `Level ${top}: ${say(top)}`; } b.textContent = max ? 'Max' : G.num(Math.ceil(cost)); b.classList.toggle('no', max || s.coins < cost); b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`); } }
@@ -1356,7 +1422,15 @@ $('begin').onclick = () => { cancel(); app.newRun(); banner(`Wave ${app.sim.S.wa
 
 // ---- tower buttons and the panel for a tapped tower
 let chosen = null; const cancel = () => { R.placing = null; hush(); hudT = 0; };
-const choose = t => { chosen = R.picked = t; $('tower').hidden = !t; if (!t) return; hush(); const T = D.towers[t.type], v = app.sim.sellFor(t); $('tower').querySelector('b').textContent = T.name; const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]); $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb; const fee = app.sim.moveFee(t); $('tMove').textContent = app.arranging ? 'Move' : 'Move -' + G.num(fee); $('tMove').classList.toggle('no', !app.arranging && app.sim.S.cash < fee); $('tSell').hidden = t.type === 'pebble'; $('tSell').textContent = v ? 'Sell +' + G.num(v) : 'Remove'; };
+const choose = t => { chosen = R.picked = t; $('tower').hidden = !t; if (!t) return; hush(); const T = D.towers[t.type], v = app.sim.sellFor(t); $('tower').querySelector('b').textContent = T.name; const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]); $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb; const fee = app.sim.moveFee(t); $('tMove').textContent = app.arranging ? 'Move' : 'Move -' + G.num(fee); $('tMove').classList.toggle('no', !app.arranging && app.sim.S.cash < fee); $('tSell').hidden = t.type === 'pebble'; $('tSell').textContent = v ? 'Sell +' + G.num(v) : 'Remove'; tUps(); };
+// the tapped tower's own upgrades, for every tower of its kind
+$('tUps').innerHTML = Object.keys(D.turret.stats).map(u => `<button class="panel" data-u="${u}"><b>${D.turret.stats[u].short}</b><i></i><em></em><span></span></button>`).join('');
+function tUps() {
+  const s = app.sim, t = chosen, on = !!t && app.playing && !!D.turret.kinds[t.type] && TUP.some(k => D.stats[k].turret === t.type && s.opened(k)); $('tUps').hidden = !on; $('tower').classList.toggle('ups', on); if (!t) return; if (app.playing) $('tMove').classList.toggle('no', s.S.cash < s.moveFee(t));
+  if (!on) { if (app.playing && D.turret.kinds[t.type] && app.save.told['group.turrets'] && !(D.forms[t.type] || []).some(f => s.fm[f.id])) $('tower').querySelector('span').textContent = `Buy ${D.towers[t.type].name} upgrades with coins between runs, and you can add more here with cash.`; return; }
+  for (const b of $('tUps').children) { const k = b.dataset.up = `up.${t.type}.${b.dataset.u}`, l = s.lvl(k), own = s.opened(k), full = l >= D.stats[k].max, { n, cost } = s.lot(k, lotsOpen() ? app.save.lots.run : 1); b.children[1].textContent = 'Lv ' + l + (n > 1 && own ? ' +' + n : ''); b.children[2].textContent = own ? effect(k, l, full, n) : ''; b.children[3].textContent = full ? 'Max' : own ? G.num(cost) : 'Coins first'; b.classList.toggle('no', full || !own || s.S.cash < cost); b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : own ? `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash` : `${D.stats[k].name}: buy a level with coins first`); }
+}
+for (const b of $('tUps').children) hold(b, () => { const k = b.dataset.up, ok = app.playing && app.sim.buy(k, lotsOpen() ? app.save.lots.run : 1); if (!ok) say(!app.sim.opened(k) ? `Buy the first level of ${D.stats[k].name} with coins between runs. Then you can add more here.` : D.stats[k].blurb, 4); tUps(); return ok; });
 $('tMove').onclick = () => { if (!chosen) return; const fee = app.sim.moveFee(chosen); if (!app.arranging && app.sim.S.cash < fee) { choose(null); return say(`Moving this one costs ${G.num(fee)} cash. Each move of the same tower costs twice as much as the last. Between runs it's free.`, 5); } pick(chosen, chosen.type); }; $('tSell').onclick = () => { if (chosen) app.sim.sell(chosen); choose(null); keep(); if (app.arranging) again(); app.persist(); hudT = 0; };
 for (const k in D.towers) if (D.towers[k].cost && !D.towers[k].ult) { const b = document.createElement('button'), c = document.createElement('canvas'), g = c.getContext('2d'); b.className = 'panel'; b.dataset.tower = k; b.hidden = true; b.innerHTML = '<div><b></b><span></span> <i></i></div>'; b.querySelector('b').textContent = D.towers[k].short; c.width = c.height = 60; g.translate(30, 30); g.scale(66, 66); g.rotate(-.6); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0); b.prepend(c); $('tows').append(b);
   b.onclick = () => { const s = app.sim, P = R.placing; if (P?.free) return; if (P?.type === k && !P.moving) return cancel(); const w = s.why(k), T = D.towers[k]; choose(null); if (w === 'cash') return say(`${T.name}: ${T.blurb} You need ${G.num(Math.ceil(T.cost - s.S.cash))} more cash.`, 4); if (w === 'slots') return say(`You can have ${s.slots} ${s.slots === 1 ? 'tower' : 'towers'} for now. Raise Total towers between runs.`, 5); if (w === 'kind') return say(`You can have ${s.limit(k)} ${T.short} for now. Raise that between runs.`, 5); pick(null, k); }; }
@@ -1367,7 +1441,7 @@ function tows() { const s = app.sim; for (const b of $('ulDeck').children) { con
 // One level per stat: a run starts at the permanent level and cash carries on from there
 const upText = (k, l, max, by) => k === 'hp' ? (f => max ? f(l) : f(l) + ' › ' + f(l + (by || 1)))(q => G.num(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all))) : effect(k, l, max, by);
 // With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
-const TABS = { towers: 'Towers', attack: 'Attack', defence: 'Defence', economy: 'Economy' }, RUN = Object.keys(D.stats).filter(k => D.stats[k].run), tabOf = k => D.stats[k].group === 'hands' ? 'attack' : D.stats[k].group; let tab = 'towers';
+const TABS = { towers: 'Towers', attack: 'Attack', defence: 'Defence', economy: 'Economy' }, RUN = Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), tabOf = k => D.stats[k].group === 'hands' ? 'attack' : D.stats[k].group; let tab = 'towers';
 RUN.sort((a, b) => Object.keys(TABS).indexOf(tabOf(a)) - Object.keys(TABS).indexOf(tabOf(b)));
 $('ups').innerHTML = RUN.map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span></button>`).join('');
 $('tabs').innerHTML = Object.keys(TABS).map(k => `<button data-tab="${k}">${TABS[k]}</button>`).join('') + '<button id="lotR" hidden></button>'; const tabBs = [...$('tabs').children].slice(0, -1); for (const b of tabBs) b.onclick = () => { tab = b.dataset.tab; ups(); tows(); }; $('lotR').onclick = () => { nextLot('run'); ups(); };
@@ -1381,7 +1455,7 @@ function ups() {
   for (const b of all) { const k = b.dataset.up; b.hidden = !told || !at.includes(b) || (solo && now === 'towers'); if (b.hidden) continue; const l = s.lvl(k), full = l >= D.stats[k].max, { n, cost } = s.lot(k, lots ? app.save.lots.run : 1); b.children[0].textContent = slim ? D.stats[k].short : D.stats[k].name; b.children[1].textContent = 'Lv ' + G.num(l) + (n > 1 ? ' +' + G.num(n) : ''); b.children[2].textContent = upText(k, l, full, n); b.children[3].textContent = full ? 'Max' : G.num(cost); b.classList.toggle('no', full || s.S.cash < cost); b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`); }
 }
 function hud(dt) {
-  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if (!$('speedP').hidden) speedCash(); if (!$('pace').hidden && $('speedP').hidden && S.cash >= nextPace()?.cost) once('pace' + app.save.speeds, () => say(`You can buy ${nextPace().x}x speed now, for good. Press ${app.pace}x at the top.`, 8)); if ((goalT = (goalT + 1) % 5) === 0) check();
+  if (sayT > 0 && (sayT -= dt) <= 0) hush(); if ((hudT -= dt) > 0) return; hudT = .1; const s = app.sim, S = s.S; $('wave').children[1].textContent = S.wave; $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0); $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`; const h = Math.max(0, S.hp / s.maxHp); $('hpfill').style.transform = `scaleX(${h})`; $('hpfill').style.background = h < .3 ? '#ff6b7d' : '#79dcff'; $('cash').lastChild.textContent = G.num(S.cash); $('coins').hidden = !app.save.runs; $('coins').lastChild.textContent = '+' + G.num(S.coins); tows(); ups(); if (chosen) tUps(); if (!$('speedP').hidden) speedCash(); if (!$('pace').hidden && $('speedP').hidden && S.cash >= nextPace()?.cost) once('pace' + app.save.speeds, () => say(`You can buy ${nextPace().x}x speed now, for good. Press ${app.pace}x at the top.`, 8)); if ((goalT = (goalT + 1) % 5) === 0) check();
   const b = $('bomb'), left = Math.max(0, S.bombCd), full = left <= 0; b.hidden = !S.got.bomb; b.classList.toggle('ready', full); b.style.setProperty('--p', (1 - left / s.bombWait) * 100 + '%'); b.lastElementChild.textContent = b.classList.contains('armed') ? 'Tap map' : full ? 'Ready' : Math.ceil(left) + 's';
 }
 function events() {
@@ -1393,7 +1467,7 @@ function events() {
   }
   ev.length = 0; if (dead) {
     app.finish(); const mine = result; if (!autoOn()) return void setTimeout(() => { if (result === mine && !app.playing) base(); }, 1000);
-    app.waiting = true; app.mark(); say(`Wave ${mine.wave}: ${G.num(mine.coins + mine.gift)} coins. The next run starts in a moment.`, 5); if (app.peeking) price(); G.update?.safe?.();
+    app.waiting = true; app.mark(); say(`Wave ${mine.wave}: ${G.num(mine.coins)} coins.${mine.gift ? ' A milestone gift is waiting.' : ''} The next run starts in a moment.`, 5); if (app.peeking) price(); G.update?.safe?.();
     setTimeout(() => { if (result !== mine || !app.waiting) return; app.waiting = false; if (autoOn()) app.newRun(); else if (!app.peeking) base(); else unpeek(); }, D.again.wait * 1000);
   }
 }
