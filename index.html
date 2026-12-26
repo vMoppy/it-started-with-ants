@@ -331,7 +331,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2047","v":"0.6.19","notes":"Milestone rewards: fewer and bigger. Orb Shards are rare, ultimate prices to match"}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2120","v":"0.6.20","notes":"Put turrets anywhere on solid ground, no grid. Ground that breaks open later is striped and cracked, and turrets standing on it show how many waves are left."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -439,6 +439,7 @@ G.data = {
   form: { needs: 3, volleyDmg: 0.7, packedAt: 3, craterTime: 4, wildRadius: 1, swarmDmg: 0.7, acornEvery: 10, acornRadius: 2, freezeTime: 1.5, freezeWait: 5, freezeSize: 0.8, freezeHurt: 1.75, clapEvery: 10, clapRadius: 2 },
   slowMost: 0.45, slowAll: 0.6,
   autoTap: 1 / 3,
+  foot: { deep: 0.42, edge: 0.5, pull: 0.7, near: 0.22 }, // turrets: how far inside solid ground the middle must be, how far in it lines up along an edge, how far a tap is pulled to a spot that fits, and how close to an edge or a neighbour it clicks into place
   openBack: 0.5, moveWait: 4, moveFee: 0.25, movePebble: 3, moveGrow: 2, /* each move of the same tower in a run costs this many times its last one */   // a moved tower needs a few seconds before it shoots again
   // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
   speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
@@ -567,6 +568,7 @@ G.data = {
         '################################',
         '################################',
       ],
+      sign: [13.1, 5.9], // where "Breaks at wave" is written
       shortcut: { wave: 100, outline: [[10, 2], [16, 8], [16, 9], [15, 9], [10, 4]],
         // the same shape, reaching into the path at both ends so there is no seam. plug: tiles shut while working out the way through the shortcut
         reach: [[9, 2], [10, 2], [17, 9], [17, 10], [16, 10], [9, 3]], plug: [[12, 9], [12, 10], [12, 11], [13, 9], [13, 10], [13, 11]] },
@@ -624,6 +626,7 @@ G.data = {
         '########++++###++++++###ssss####',
       ],
       // third lane: rock (s) until its wave. shut and open: the share of enemies in each lane. wobble: how much the shares shift from wave to wave. pick: enemies still left of and above this choose again when it opens
+      sign: [29.3, 7.5],
       lanes: { wave: 150, shut: [0.4, 0.6], open: [0.2, 0.3, 0.5], wobble: 0.05, pick: [16, 4] },
       inlet: [1, 2], last: [9, 7.55],
       // a road point is [x, y, width]
@@ -833,10 +836,26 @@ G.Sim = class {
   sellFor(t) { return t.free ? 0 : Math.max(0, t.paid - this.moveFee(t)); }
   sell(t) { const S = this.S, i = S.towers.indexOf(t); if (i < 0) return; S.cash += this.sellFor(t); ((S.sold ??= {})[t.type] ??= []).push((t.mv || 0) + 1); S.towers.splice(i, 1); this.ev.push({ k: 'sold', x: t.c + .5, y: t.r + .5 }); }
   grow() { for (const t of this.S.towers) if (t.type === 'pebble') { t.type = 'arrow'; this.ev.push({ k: 'place', x: t.c + .5, y: t.r + .5 }); } } // the Arrow Tower replaces the Pebble Turret
-  canPlace(c, r) { return this.F.ground(c, r) && !this.S.towers.some(t => t.c === c && t.r === r); }
+  // Turrets go anywhere on solid ground: c and r are the footprint's corner, so its middle is half a tile further. The footprint is a circle one tile wide.
+  // Whole numbers are spots from the old grid. They stay good forever, so no turret from an older save ever moves.
+  canStand(c, r, F = this.F) { const x = c + .5, y = r + .5; return x >= .5 && x <= F.C - .5 && y >= .5 && y <= F.R - .5 && (F.wall(x, y) < -D.foot.deep || (Number.isInteger(c) && Number.isInteger(r) && F.ground(c, r))); }
+  canPlace(c, r, but) { return this.canStand(c, r) && !this.S.towers.some(t => t !== but && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6); }
+  // Where a turret put down at this point would really go: it clicks to the edge of the road and to its neighbours when it's close to them.
+  // Gives back [c, r, true], or the point itself with false when nothing near it fits.
+  settle(px, py, but) {
+    const f = D.foot, F = this.F, n = v => Math.round(v * 1000) / 1000, raw = [n(px - .5), n(py - .5)], ok = p => this.canPlace(p[0], p[1], but) && Math.hypot(p[0] - raw[0], p[1] - raw[1]) <= f.pull, all = this.S.towers.filter(t => t !== but && Math.hypot(t.c - raw[0], t.r - raw[1]) < 2.6);
+    const nudge = (near, deep) => { let x = px, y = py; for (let i = 0; i < 24; i++) {
+      for (const t of all) { const dx = x - t.c - .5, dy = y - t.r - .5, d = Math.hypot(dx, dy); if (d < 1.003 || d < 1 + near) { const k = d > .01 ? 1.004 / d : 0; x = t.c + .5 + (k ? dx * k : 1.004); y = t.r + .5 + dy * k; } }
+      const w = F.wall(x, y) + deep; if (w > 0 || w > -near) { const h = .12, gx = F.wall(x + h, y) - F.wall(x - h, y), gy = F.wall(x, y + h) - F.wall(x, y - h), g = Math.hypot(gx, gy); if (g > .02) { const s = Math.max(-.3, Math.min(.3, w)); x -= gx / g * s; y -= gy / g * s; } }
+      x = Math.max(.5, Math.min(F.C - .5, x)); y = Math.max(.5, Math.min(F.R - .5, y)); } return [n(x - .5), n(y - .5)]; };
+    for (const p of [nudge(f.near, f.edge), nudge(f.near, f.deep + .006), nudge(0, f.deep + .006), raw, [Math.floor(px), Math.floor(py)]]) if (ok(p)) return [...p, true];
+    let best = null, bd = f.pull; for (let a = 0; a < 16; a++) for (const d of [.2, .4, .6]) { const p = [n(raw[0] + Math.cos(a * Math.PI / 8) * d), n(raw[1] + Math.sin(a * Math.PI / 8) * d)]; if (d < bd && ok(p)) { best = p; bd = d; } } return best ? [...best, true] : [...raw, false];
+  }
+  // The wave when the ground here breaks open, or 0 if it never does
+  breaks(c, r) { const M = this.map, x = c + .5, y = r + .5, W = M.shortcut || M.lanes; if (!W || this.S.open) return 0; if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0; return (M.shortcut ? G.inside(M.shortcut.reach, x, y) : this.F.rock(x, y)) > -D.foot.deep ? W.wave : 0; }
   place(type, c, r, paid = 0, free = true) { if (!this.canPlace(c, r)) return null; const t = { type, c, r, cd: 0.4, a: 0, paid, free }; this.S.towers.push(t); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return t; }
   moveFee(t) { return (t.type === 'pebble' ? D.movePebble : Math.ceil(D.towers[t.type].cost * D.moveFee)) * Math.pow(D.moveGrow, t.mv || 0); }
-  move(t, c, r, free) { if (!this.canPlace(c, r)) return false; if (!free) { const fee = this.moveFee(t); if (this.S.cash < fee) return false; this.S.cash -= fee; t.mv = (t.mv || 0) + 1; } t.c = c; t.r = r; t.cd = Math.max(t.cd, D.moveWait); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return true; }
+  move(t, c, r, free) { if (!this.canPlace(c, r, t) || Math.hypot(t.c - c, t.r - r) < .05) return false; if (!free) { const fee = this.moveFee(t); if (this.S.cash < fee) return false; this.S.cash -= fee; t.mv = (t.mv || 0) + 1; } t.c = c; t.r = r; t.cd = Math.max(t.cd, D.moveWait); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return true; }
   tap(x, y) {
     const S = this.S, P = D.spark; if (!S.over && Math.hypot(x - this.F.ox, y - this.F.oy) < D.orb.size) S.pokes = (S.pokes || 0) + 1; if (S.over || this.fed.has('hands') || S.sparkCd > 0) return false; S.sparkCd = P.wait; S.taps++;
     const hits = this.stat('tapHits'), rad = this.stat('tapRadius'), near = []; for (const e of S.enemies) { const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (e.hp > 0 && d < rad ** 2) near.push([d, e]); }
@@ -865,11 +884,11 @@ G.Sim = class {
   }
   // The shortcut opens. Towers standing on it go, half their price comes back, and half the horde goes that way.
   openUp() {
-    const S = this.S; S.open = true; this.F = G.field(S.map, true); S.gone = S.towers.filter(t => !this.F.ground(t.c, t.r)); S.towers = S.towers.filter(t => this.F.ground(t.c, t.r));
+    const S = this.S; S.gone = S.towers.filter(t => this.breaks(t.c, t.r)); S.towers = S.towers.filter(t => !S.gone.includes(t)); S.open = true; this.F = G.field(S.map, true);
     let back = 0; for (const t of S.gone) back += t.free ? 0 : t.paid * D.openBack; S.cash += back; for (const e of S.enemies) if (!this.F.lanes) e.cut = this.rnd() < 0.5; else if (e.x < this.map.lanes.pick[0] && e.y < this.map.lanes.pick[1]) e.lane = this.lane(); this.ev.push({ k: 'open', lost: S.gone.length, back });
   }
   waveStart() {
-    const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(t.c, t.r)) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && S.wave >= ((this.map.shortcut || this.map.lanes)?.wave ?? 1e9)) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
+    const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && S.wave >= ((this.map.shortcut || this.map.lanes)?.wave ?? 1e9)) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
     if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
     S.queue.push({ w: S.wave, n });
     let extra = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
@@ -1223,6 +1242,8 @@ const goals = G.goals = {
 (() => {
 const G = globalThis.G ??= {}, D = G.data;
 const TAU = Math.PI * 2, FR = 6;
+// a small crack, for signs
+const crack = (g, x, y, k = 1) => { g.save(); g.translate(x, y); g.scale(k, k); g.strokeStyle = '#ffb040'; g.lineWidth = .06; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(.05, -.17); g.lineTo(-.06, -.05); g.lineTo(.05, .03); g.lineTo(-.04, .17); g.moveTo(.05, .03); g.lineTo(.14, .08); g.moveTo(-.06, -.05); g.lineTo(-.15, -.07); g.stroke(); g.restore(); };
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
 // One ant, facing right, drawn once per size, colour and leg position, then stamped for every ant on screen
 function antSheet(px, color, look, who) {
@@ -1326,10 +1347,13 @@ G.Renderer = class {
     const x0 = Math.floor(-X / T) - 1, x1 = Math.ceil((w - X) / T) + 1, y0 = Math.floor(-Y / T) - 1, y1 = Math.ceil((h - Y) / T) + 1;
     let q = 7; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < 260; i++) { g.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.01)' : 'rgba(0,0,0,.025)'; g.beginPath(); g.ellipse(x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0), .2 + rnd() * 1.1, .15 + rnd() * .6, rnd() * 3, 0, TAU); g.fill(); }
-    const lay = (roads, more, col) => { g.strokeStyle = col; for (const q of roads) q.p.forEach((b, i) => { if (!i) return; const a = q.p[i - 1]; g.lineWidth = Math.max(.01, ((a[2] ?? q.w) + (b[2] ?? q.w)) / 2 + more); g.beginPath(); g.moveTo(Math.min(a[0], a[0] < 0 ? x0 - 2 : a[0]), a[1]); g.lineTo(b[0], b[1]); g.stroke(); }); };
+    const lay = (roads, more, col, g = c.getContext('2d')) => { g.strokeStyle = col; for (const q of roads) q.p.forEach((b, i) => { if (!i) return; const a = q.p[i - 1]; g.lineWidth = Math.max(.01, ((a[2] ?? q.w) + (b[2] ?? q.w)) / 2 + more); g.beginPath(); g.moveTo(Math.min(a[0], a[0] < 0 ? x0 - 2 : a[0]), a[1]); g.lineTo(b[0], b[1]); g.stroke(); }); };
     const blend = (from, to, a) => { const h = (c, i) => parseInt(c.slice(i, i + 2), 16); return `rgb(${[1, 3, 5].map(i => Math.round(h(from, i) + (h(to, i) - h(from, i)) * a)).join(',')})`; };
-    if (F.rock) { g.lineCap = g.lineJoin = 'round'; const shut = sim.map.roads.filter((_, n) => !F.used.includes(n)); lay(shut, 0, blend(K.ground, K.hint, .42)); lay(shut, -.12, blend(K.ground, K.hint, .2)); } // the lane that is still rock, marked from the start
-    g.fillStyle = K.dot; for (let r = y0; r < y1; r++) for (let x = x0; x < x1; x++) { g.beginPath(); g.arc(x + .5, r + .5, .055, 0, TAU); g.fill(); }
+    // ground that breaks open later: warning stripes and cracks, only as wide as the road that will be there
+    const weak = draw => { const m = mk(c.width, c.height), p = m.getContext('2d'); p.setTransform(g.getTransform()); draw(p); p.globalCompositeOperation = 'source-atop'; p.lineCap = 'butt'; p.strokeStyle = 'rgba(255,176,64,.2)'; p.lineWidth = .3; p.beginPath(); for (let v = x0 - (y1 - y0); v < x1; v += .95) { p.moveTo(v, y1); p.lineTo(v + y1 - y0, y0); } p.stroke();
+      let z = 11; const any = () => (z = z * 16807 % 2147483647) / 2147483647; p.lineCap = p.lineJoin = 'round'; for (const [col, lw, off] of [['rgba(255,200,130,.3)', .05, .035], ['rgba(8,8,16,.85)', .07, 0]]) { z = 11; p.strokeStyle = col; p.lineWidth = lw; p.beginPath(); for (let i = 0; i < 190; i++) { let x = any() * F.C, y = any() * F.R, a = any() * TAU; p.moveTo(x + off, y + off); for (let k = 0; k < 4; k++) { a += (any() - .5) * 1.7; const l = .18 + any() * .3; x += Math.cos(a) * l; y += Math.sin(a) * l; p.lineTo(x + off, y + off); } } p.stroke(); }
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(m, 0, 0); g.restore(); };
+    if (F.rock) { g.lineCap = g.lineJoin = 'round'; const shut = sim.map.roads.filter((_, n) => !F.used.includes(n)); lay(shut, 0, blend(K.ground, K.hint, .42)); weak(p => { p.lineCap = p.lineJoin = 'round'; lay(shut, -.12, blend(K.ground, K.hint, .16), p); }); }
     const leaf = K.leaf || ['70,150,105', '85,175,120', '110,205,145']; for (const [cx, cy, R] of sim.map.trees || []) for (const [f, col] of [[1, `rgba(${leaf[0]},.22)`], [.72, `rgba(${leaf[1]},.22)`], [.42, `rgba(${leaf[2]},.24)`]]) { g.fillStyle = col; g.beginPath(); for (let k = 0; k < 72; k++) { const a = k * Math.PI / 36, z = R * f * (1 + .07 * Math.sin(a * 9 + cx)); g.lineTo(cx + z * Math.cos(a), cy + z * Math.sin(a)); } g.fill(); }
     const orbLight = () => { const o = g.createRadialGradient(F.ox, F.oy, 0, F.ox, F.oy, 7); o.addColorStop(0, `rgba(${light[0]},${this.orbSkin ? .34 : .5})`); o.addColorStop(.45, `rgba(${light[1]},${this.orbSkin ? .13 : .2})`); o.addColorStop(1, `rgba(${light[2]},0)`); g.fillStyle = o; g.fillRect(F.ox - 7, F.oy - 7, 14, 14); };
     if (sim.map.roads) { // roads with round bends: the same strokes at smaller and smaller widths make an even edge
@@ -1349,7 +1373,7 @@ G.Renderer = class {
     for (let i = 0; i < 420; i++) { const x = x0 + rnd() * (x1 - x0), y = rnd() * F.R; g.fillStyle = `rgba(150,165,220,${.05 + rnd() * .09})`; g.beginPath(); g.ellipse(x, y, .03 + rnd() * .05, .02 + rnd() * .04, 0, 0, TAU); g.fill(); }
     g.restore(); g.lineWidth = .07; g.lineCap = 'round'; g.strokeStyle = K.edge; g.stroke(rim);
     if (S && !F.isOpen) { // the closed doorway: darker floor, plain sides, and a darker door where it meets the path at each end
-      const O = S.outline, poly = new Path2D(); O.forEach((p, i) => i ? poly.lineTo(...p) : poly.moveTo(...p)); poly.closePath(); g.fillStyle = 'rgba(11,13,24,.42)'; g.fill(poly); g.lineCap = 'butt';
+      const O = S.outline, poly = new Path2D(); O.forEach((p, i) => i ? poly.lineTo(...p) : poly.moveTo(...p)); poly.closePath(); weak(p => { p.fillStyle = blend(K.ground, '#0b0d18', .42); p.fill(poly); }); g.lineCap = 'butt';
       for (let i = 0; i < O.length; i++) { const p = O[i], q = O[(i + 1) % O.length], side = p[0] !== q[0] && p[1] !== q[1]; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.lineWidth = side ? .05 : .1; g.strokeStyle = side ? '#46527f' : '#8a4f7d'; g.stroke(); } }
     orbLight();
   }
@@ -1399,7 +1423,8 @@ G.Renderer = class {
     const hp = Math.min(1, S.hp / sim.maxHp), power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg'))) / 3);
     if (this.prep) { base(); this.guide(g, sim); }
     // where a turret may go
-    if (this.placing) { base(); const p = .5 + .5 * Math.sin(time * 4); g.fillStyle = `rgba(160,190,255,${.1 + .08 * p})`; for (const [c, r] of this.placing.spots) g.fillRect(c + .08, r + .08, .84, .84); const hv = this.placing.hover; if (hv && sim.canPlace(...hv)) { g.fillStyle = 'rgba(190,215,255,.45)'; g.fillRect(hv[0] + .04, hv[1] + .04, .92, .92); g.strokeStyle = 'rgba(190,215,255,.5)'; g.lineWidth = .05; g.beginPath(); g.arc(hv[0] + .5, hv[1] + .5, this.placing.type === 'midas' ? sim.ult('midas', 0) : sim.tw(this.placing.type).range, 0, TAU); g.stroke(); } }
+    if (this.placing) { base(); this.spots(g, sim); }
+    base(); this.cracks(g, sim);
     if (S.wave >= D.enemies.shielder.from) { g.fillStyle = 'rgba(102,228,238,.09)'; g.strokeStyle = 'rgba(102,228,238,.45)'; g.lineWidth = .04; for (const e of S.enemies) if (e.type === 'shielder') { base(); g.beginPath(); g.arc(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, D.enemies.shielder.aura, 0, TAU); g.fill(); g.stroke(); } }
     base(); for (const c of S.craters) { g.globalAlpha = Math.min(1, c.t); g.fillStyle = '#1b2036'; g.beginPath(); g.ellipse(c.x, c.y, .85, .7, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,208,90,.5)'; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < 7; i++) { const a = i * .9 + c.x; g.moveTo(c.x + Math.cos(a) * .3, c.y + Math.sin(a) * .25); g.lineTo(c.x + Math.cos(a + .2) * .8, c.y + Math.sin(a + .2) * .68); } g.stroke(); } g.globalAlpha = 1;
     for (const v of S.gold) { const q = Math.min(1, v.t, (D.ult.goldTime - v.t) * 2); g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[2.7, `rgba(255,200,50,${.16 * q})`], [2.1, `rgba(255,205,70,${.2 * q})`]]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); v.pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); if (v.pts.length < 2) g.lineTo(v.pts[0][0] + .01, v.pts[0][1]); g.stroke(); } g.fillStyle = `rgba(255,240,170,${.8 * q})`; v.pts.forEach((p, i) => { const a = i * 2.4, w = .5 + .5 * Math.sin(time * 5 + i * 1.7); g.fillRect(p[0] + Math.cos(a) * .9, p[1] + Math.sin(a) * .9, .09 * w, .09 * w); }); }
@@ -1429,7 +1454,7 @@ G.Renderer = class {
     for (const e of S.enemies) if (e.type === 'tank' && e.hp < e.mhp) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x - .3, y - .45, .6, .09); g.fillStyle = '#ff8d8b'; g.fillRect(x - .3, y - .45, .6 * Math.max(0, e.hp / e.mhp), .09); }
     for (const d of this.drops) { d.t += dt; const q = Math.min(1, d.t / D.bomb.fuse); g.strokeStyle = 'rgba(255,190,110,.8)'; g.lineWidth = .06; g.beginPath(); g.arc(d.x, d.y, D.bomb.radius * (1 - q * .85), 0, TAU); g.stroke(); g.fillStyle = '#ffe2ae'; g.beginPath(); g.arc(d.x, d.y - (1 - q) * 2.2, .24, 0, TAU); g.fill(); }
     if (this.aim) { const [x, y] = this.aim; g.fillStyle = 'rgba(255,170,90,.16)'; g.strokeStyle = 'rgba(255,195,120,.9)'; g.lineWidth = .07; g.beginPath(); g.arc(x, y, D.bomb.radius, 0, TAU); g.fill(); g.stroke(); }
-    for (const t of S.towers) this.tower(g, t);
+    for (const t of S.towers) this.tower(g, t); this.signs(g, sim);
     g.globalCompositeOperation = 'lighter';
     // the orb
     if (!this.boom) {
@@ -1457,6 +1482,25 @@ G.Renderer = class {
     if (this.pops.length) { n = 0; g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of this.pops) { if ((p.t += dt) > 1) continue; this.pops[n++] = p; const q = p.t, up = 1 - (1 - q) * (1 - q), big = Math.min(1, Math.log10(1 + p.n) / 5); base(); g.translate(p.x, p.y - .35 - up * .8 - (p.kind === 'cash' && this.show.coins ? .42 : 0)); g.scale(.05, .05); g.globalAlpha = q < .6 ? 1 : (1 - q) / .4; g.font = `700 ${8 + big * 6}px system-ui, sans-serif`; g.lineWidth = 2.2; g.strokeStyle = 'rgba(8,10,24,.85)'; g.fillStyle = p.kind === 'cell' ? '#a6ff7a' : p.kind === 'cash' ? '#ffe27a' : '#ffa94d'; const t = '+' + G.num(Math.max(1, p.n)) + (p.kind === 'coins' ? ' c' : ''); g.strokeText(t, 0, 0); g.fillText(t, 0, 0); } this.pops.length = n; g.globalAlpha = 1; }
     if (this.flash > 0) { this.flash -= dt * 5; if (this.flash > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = this.flash * .16; g.fillStyle = '#ffe9c4'; g.fillRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; } }
     if (hp < .3 && !this.boom && S.t > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = (.3 - hp) * (.6 + .3 * Math.sin(time * 6)); g.strokeStyle = '#ff4a5e'; g.lineWidth = 14 * dpr; g.strokeRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; }
+  }
+  // where a turret may go: ground near the road glows, and the turret in your hand shows its footprint, green where it fits and red where it doesn't
+  spots(g, sim) {
+    const P = this.placing, F = sim.F, on = .5 + .5 * Math.sin(this.time * 4), key = sim.S.towers.map(t => t.c + ',' + t.r).join() + F.used + F.isOpen;
+    if (P.key !== key) { P.key = key; const n = 6, m = P.glow = mk(F.C * n, F.R * n), q = m.getContext('2d'); q.fillStyle = '#fff'; for (let j = 0; j < m.height; j++) for (let i = 0; i < m.width; i++) { const x = (i + .5) / n, y = (j + .5) / n, w = F.wall(x, y); if (w < -.04 && w > -1.5 && !sim.S.towers.some(t => t !== P.moving && (t.c + .5 - x) ** 2 + (t.r + .5 - y) ** 2 < .3)) { q.globalAlpha = Math.min(1, (1.5 + w) * 1.4) * Math.min(1, 2 * Math.min(x, F.C - x, y, F.R - y)); q.fillRect(i, j, 1, 1); } } q.globalCompositeOperation = 'source-in'; q.globalAlpha = 1; q.fillStyle = '#a0beff'; q.fillRect(0, 0, m.width, m.height); }
+    g.globalAlpha = .16 + .1 * on; g.imageSmoothingEnabled = true; g.drawImage(P.glow, 0, 0, F.C, F.R); g.globalAlpha = 1;
+    g.lineWidth = .045; g.strokeStyle = 'rgba(190,215,255,.45)'; for (const t of sim.S.towers) if (t !== P.moving) { g.beginPath(); g.arc(t.c + .5, t.r + .5, .5, 0, TAU); g.stroke(); }
+    const a = P.at; if (!a) return; const x = a.c + .5, y = a.r + .5, col = !a.ok ? '255,90,100' : a.wave ? '255,176,64' : '110,240,150';
+    if (a.ok) { g.strokeStyle = 'rgba(190,215,255,.5)'; g.fillStyle = 'rgba(150,195,255,.06)'; g.lineWidth = .05; g.beginPath(); g.arc(x, y, P.type === 'midas' ? sim.ult('midas', 0) : D.ults[P.type]?.range ?? sim.tw(P.type).range, 0, TAU); g.fill(); g.stroke(); }
+    g.fillStyle = `rgba(${col},.38)`; g.strokeStyle = `rgb(${col})`; g.lineWidth = .08; g.beginPath(); g.arc(x, y, .5, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.translate(x, y); if (a.ok) { g.globalAlpha = .9; g.fillStyle = D.towers[P.type].color; G.towerArt[P.type](g, 0, this.time); if (a.wave) { g.globalAlpha = 1; crack(g, .5, -.5); } } else { g.lineWidth = .1; g.lineCap = 'round'; g.beginPath(); g.moveTo(-.2, -.2); g.lineTo(.2, .2); g.moveTo(.2, -.2); g.lineTo(-.2, .2); g.stroke(); } g.restore();
+  }
+  // ground that breaks open later: the wave is written on it while you place or set up, and turrets standing there wear a crack sign with the waves left
+  cracks(g, sim) {
+    const W = sim.map.shortcut || sim.map.lanes, at = sim.map.sign; if (!W || !at || sim.S.open || !(this.placing || this.prep)) return; const t = 'Breaks at wave ' + W.wave;
+    g.font = '700 .46px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = .2; g.strokeStyle = 'rgba(11,13,24,.9)'; g.strokeText(t, ...at); g.fillStyle = '#ffc164'; g.fillText(t, ...at);
+  }
+  signs(g, sim) {
+    if (sim.S.open) return; for (const t of sim.S.towers) { const w = sim.breaks(t.c, t.r); if (!w) continue; const left = Math.max(1, w - sim.S.wave), n = String(left), x = t.c + .5, y = t.r - .1, wide = .56 + n.length * .21, hot = left <= 10 && Math.sin(this.time * 6) > 0; g.fillStyle = 'rgba(24,16,10,.92)'; g.strokeStyle = hot ? '#ff6a4a' : '#ffb040'; g.lineWidth = .05; g.beginPath(); g.roundRect(x - wide / 2, y - .23, wide, .46, .12); g.fill(); g.stroke(); crack(g, x - wide / 2 + .23, y, .9); g.font = '700 .36px Inter, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#ffd9a0'; g.fillText(n, x - wide / 2 + .4, y + .02); }
   }
   // setting up: where enemies come in, what to protect, and how far each tower reaches
   guide(g, sim) {
@@ -1915,7 +1959,22 @@ function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop 
 
 // ---- turret placing. The very first time, the run waits for you.
 const starter = () => app.save.got.arrow ? 'arrow' : 'pebble';
-function pick(moving, type, free) { const spots = [], F = app.sim.F; for (let r = 0; r < F.R; r++) for (let c = 0; c < F.C; c++) if (app.sim.canPlace(c, r)) { let near = false; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (F.open(c + a, r + b)) near = true; if (near) spots.push([c, r]); } R.placing = { spots, moving, type, free, hover: null }; choose(null); say(moving ? app.arranging ? 'Tap its new spot.' : 'Tap its new spot. It needs a few seconds to set up.' : !free ? 'Tap a glowing square to place it.' : type === 'pebble' ? 'You have one small turret. Tap a glowing square to place it.' : 'Your first Arrow Tower is free. Tap a glowing square.', 999); hudT = 0; }
+function pick(moving, type, free) { R.placing = { moving, type, free, at: null, glow: null }; choose(null); say(moving ? 'Tap its new spot, or hold and slide to line it up.' + (app.arranging ? '' : ' It needs a few seconds to set up.') : !free ? 'Tap the ground beside the path, or hold and slide to line it up.' : type === 'pebble' ? 'You have one small turret. Tap the glowing ground beside the path to place it.' : 'Your first Arrow Tower is free. Tap the glowing ground beside the path.', 999); hudT = 0; }
+// what happens to a turret on ground that breaks open later
+const breaking = (wave, paid) => `This breaks at wave ${wave}. ` + (paid ? 'You get half back' + (app.sim.S.got.stay ? ', and it returns next run.' : '.') : 'It returns next run.');
+const paidFor = P => P.moving ? !P.moving.free && P.moving.paid > 0 : !P.free && !app.arranging;
+// the turret in your hand: follows the mouse, or sits above your finger once you slide, so you can see where it goes
+function aimAt(e, first) {
+  const P = R.placing, q = toStage(e); if (first) { P.finger = e.pointerId; P.from = q; P.slid = false; } if (e.pointerType !== 'mouse' && P.finger === e.pointerId && !P.slid && Math.hypot(q[0] - P.from[0], q[1] - P.from[1]) > 7) P.slid = true;
+  const [x, y] = R.toMap(q[0], q[1] - (P.slid ? 46 : 0)), a = app.sim.settle(x, y, P.moving); P.at = { c: a[0], r: a[1], ok: a[2], wave: a[2] ? app.sim.breaks(a[0], a[1]) : 0 };
+  const w = P.at.wave; if (w !== P.told) { if (w) { P.was ??= $('say').textContent; say(breaking(w, paidFor(P)), 999); } else if (P.was) say(P.was, 999); P.told = w; }
+}
+function putDown() {
+  const s = app.sim, P = R.placing, { c, r, ok: fits, wave } = P.at, x = c + .5, y = r + .5, paid = paidFor(P); P.finger = null; if (P.slid) P.slid = false;
+  const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
+  if (ok) { keep(); cancel(); if (app.arranging) again(); else if (P.free) say('It will be here every run.', 3); if (wave) say(breaking(wave, paid), 6); app.persist(); }
+  else if (fits && P.moving) { cancel(); if (app.arranging) again(); } else { P.at = null; P.told = 0; say(s.S.towers.some(t => t !== P.moving && Math.hypot(t.c + .5 - x, t.r + .5 - y) < 1) ? 'Turrets can\'t overlap. Pick a spot with more room.' : s.F.wall(x, y) > 0 ? 'That is the path. Pick solid ground beside it.' : 'It doesn\'t fit there. Pick a spot with more room.', 999); P.was = null; }
+}
 // before towers stay, only the free one is remembered
 // towers the shortcut knocked out come back next run, if there is still room for them
 const keep = () => { const s = app.sim, ult = t => D.towers[t.type].ult, ok = t => t.free || s.S.got.stay, all = s.S.towers.filter(ok); for (const t of (s.S.gone || []).filter(ok)) if (ult(t) ? !all.some(a => a.type === t.type) && all.filter(ult).length < s.S.ultSlots : all.filter(a => !ult(a)).length < s.slots && all.filter(a => a.type === t.type).length < s.limit(t.type)) all.push(t); setLay(all.map(t => ({ type: t.type, c: t.c, r: t.r })), s.S.fed); };
@@ -1925,7 +1984,7 @@ const lay = (fed = mealNow()) => { const k = mealKey(fed), m = map(); return k ?
 const setLay = (list, fed = mealNow()) => { const k = mealKey(fed), m = map(); if (!k) return m.towers = list; const M = { ...m.meals }; delete M[k]; M[k] = list; for (const old of Object.keys(M).slice(0, -6)) delete M[old]; m.meals = M; };
 
 // ---- setting up towers before a run
-const setupSay = () => say(!needsOne() ? 'Tap a tower to move it. It\'s free until the run starts.' + (app.save.runs ? ' Buy more with cash during the run.' : '') : 'Tap a glowing square to place your tower. Enemies walk the dark path to your orb.', 999);
+const setupSay = () => say(!needsOne() ? 'Tap a tower to move it. It\'s free until the run starts.' + (app.save.runs ? ' Buy more with cash during the run.' : '') : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.', 999);
 app.arrange = on => {
   app.arranging = on; tip(null); $('hud').classList.toggle('arr', on); $('hud').hidden = !on; if (!on) { cancel(); choose(null); return base(); }
   app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), boost: G.goals.boost(app.save), fed: mealNow() }); R.reset(); for (const t of lay()) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = $('title').hidden = true; again(); app.mark();
@@ -2016,7 +2075,7 @@ function events() {
   const s = app.sim, ev = s.ev, left = s.S.hp / s.maxHp; if (left < .25 && !danger && !s.S.over) { danger = true; hear('low'); } else if (left > .5) danger = false; if (topped !== s && map().best >= 10 && s.S.wave > map().best) { topped = s; hear('best'); }
   if (!ev.length) return; for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]); R.events(ev); let dead = false;
   for (const e of ev) {
-    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === (s.map.shortcut || s.map.lanes)?.wave - 5 && s.S.towers.some(t => s.map.grid[t.r][t.c] === 's')) say(`The ${s.map.lanes ? 'third lane' : 'shortcut'} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
+    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === (s.map.shortcut || s.map.lanes)?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r))) say(`The ${s.map.lanes ? 'third lane' : 'shortcut'} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
     else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say((s.map.lanes ? `The third lane is open! About half the ${s.map.many} go that way now.` : 'The shortcut is open! Half the ants go that way now.') + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
     else if (e.k === 'cell') { app.save.labs.cells += e.n; once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8)); }
     else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); autoB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
@@ -2040,13 +2099,13 @@ function loop(now) {
   if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
 stage.addEventListener('pointerdown', e => {
-  if (!($('autoP').hidden && $('speedP').hidden) && !e.target.closest?.('#autoP,#autoB,#speedP,#pace')) autoPanel(false); if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), c = Math.floor(x), r = Math.floor(y), s = app.sim, P = R.placing;
-  if (P) { const ok = P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r); if (ok) { keep(); cancel(); if (app.arranging) again(); else if (P.free) say('It will be here every run.', 3); app.persist(); } else if (P.moving) { cancel(); if (app.arranging) again(); } else say(!s.F.ground(c, r) ? 'That is the path. Pick solid ground beside it.' : 'That spot is taken.', 999); return; }
+  if (!($('autoP').hidden && $('speedP').hidden) && !e.target.closest?.('#autoP,#autoB,#speedP,#pace')) autoPanel(false); if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), s = app.sim;
+  if (R.placing) return aimAt(e, true);
   if ($('bomb').classList.contains('armed')) { s.bomb(x, y); return arm(false); }
-  const t = s.S.towers.find(t => t.c === c && t.r === r); if (t) return choose(chosen === t ? null : t); if (chosen) choose(null); if (app.arranging) return app.tipAt(e); if (s.fed.has('hands')) return say('You fed your hands to the Queen, so tapping does nothing in this run.', 3); s.tap(x, y); held = { id: e.pointerId, p: [x, y], at: s.S.t }; // holding does nothing until auto-tap is earned
+  const far = t => Math.hypot(t.c + .5 - x, t.r + .5 - y), t = s.S.towers.filter(t => far(t) < .6).sort((a, b) => far(a) - far(b))[0]; if (t) return choose(chosen === t ? null : t); if (chosen) choose(null); if (app.arranging) return app.tipAt(e); if (s.fed.has('hands')) return say('You fed your hands to the Queen, so tapping does nothing in this run.', 3); s.tap(x, y); held = { id: e.pointerId, p: [x, y], at: s.S.t }; // holding does nothing until auto-tap is earned
 });
-stage.addEventListener('pointermove', e => { const p = R.toMap(...toStage(e)); if (R.placing) R.placing.hover = p.map(Math.floor); if (R.aim) R.aim = p; if (held?.id === e.pointerId) held.p = p; });
-for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (held?.id === e.pointerId) held = null; });
+stage.addEventListener('pointermove', e => { const p = R.toMap(...toStage(e)); if (R.placing && (R.placing.finger === e.pointerId || (e.pointerType === 'mouse' && R.placing.finger == null))) { if (e.pointerType === 'mouse' && e.target !== $('cv')) R.placing.at = null; else aimAt(e); } if (R.aim) R.aim = p; if (held?.id === e.pointerId) held.p = p; });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { const P = R.placing; if (P && P.finger === e.pointerId) { if (k === 'pointerup' && P.at && !app.paused && !app.sim.S.over) putDown(); else { P.finger = P.at = null; P.slid = false; } } if (held?.id === e.pointerId) held = null; });
 
 // ---- what the shortcut lines mean: rest the mouse there, or tap there while setting up
 let tipT = 0; const onCut = (x, y) => { const s = app.sim, C = s.map.shortcut; return (app.playing || app.arranging) && !app.paused && !s.S.open && (C ? G.inside(C.outline, x, y) > -.2 : s.F.rock ? s.F.rock(x, y) > 0 && s.F.wall(x, y) < 0 : false); };
