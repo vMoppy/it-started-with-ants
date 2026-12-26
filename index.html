@@ -250,6 +250,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #milesB.gifts{color:#ffd35c}
 @container (max-width:959.9px) or (max-height:559.9px){.mnav{border-radius:12px}.marrow{height:44px;width:54px;font-size:32px}.mtier b{font-size:17px}.mtier span{font-size:14px}.mile{grid-template-columns:1fr 78px 1fr;gap:0 10px;min-height:56px;padding:6px 0}.mile.main{min-height:74px}.mile.main .mw{font-size:18px;min-width:72px;padding:6px 8px}.mw{min-width:62px;font-size:16px}.mrew{padding:3px 8px}.mrew b{font-size:16px}#miles .mt b{font-size:15.5px}#miles .mt small{font-size:13px}#miles .mt canvas{width:26px;height:26px}#miles .mt>div{gap:8px}#miles header p{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.mrew.can,.mile.next .mw{animation:none}}
+/* notes and buttons that must not get in each other's way */
+#milesB{position:relative;white-space:nowrap}#milesB.gifts:after{content:attr(data-n);position:absolute;left:100%;top:0;translate:-6px -5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ffd35c;color:#2b1500;font-size:12px;font-weight:800;line-height:19px;text-align:center}
+#stage:has(.cover:not([hidden])) #toast{top:auto;bottom:12px}
+@container (max-height:559.9px){#setX{position:absolute;right:16px;top:12px}#settings h2{font-size:26px;margin:0}#settings:has(#setX){justify-content:flex-start}}
+#stage:has(#title:not([hidden])) #say{bottom:10px}
+.vols{gap:8px 18px!important}.vols>div{display:flex;align-items:center;gap:4px}.vols span{margin-right:6px;font-size:15px;font-weight:600}.vols button{height:44px;min-width:50px;padding:0 8px;border-radius:9px;background:#1b2140;color:#aebcf0;font-size:14px;font-weight:700}.vols button.on{background:#79dcff;color:#0a1420}
 </style></head><body>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
@@ -270,7 +276,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="right"><div id="purse"><b></b><b id="rare" hidden></b><button id="lotS" class="panel" aria-label="How many levels to buy at once" hidden></button><p id="hint"></p></div><div id="shop"></div></div>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
-<section id="settings" class="cover" hidden><h2>Settings</h2><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
+<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -284,7 +290,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1216","v":"0.6.7","notes":"Turret upgrades! Towers start with a shorter reach and deep waves are tougher. The Milestones screen is new, with bigger gifts to tap, and the Bomb takes longer to recharge."}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.1225","v":"0.6.8","notes":"Music and menu sounds, with their own volumes in Settings. Messages no longer cover buttons, and full hordes run smoother at high speeds."}};</script>
 <script>
 // Every number and list a designer might change lives here. The rules (sim.js) and the drawing (render.js) only read it.
 // Ids are permanent: saves will point at them. Add new ones, never rename or reuse one.
@@ -849,7 +855,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false }, lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, music: 2, sounds: 2 }, ach: {}, pins: [], wear: {}, pace: 1, speeds: 0, auto: { on: false, skip: [], save: false }, lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1180,6 +1186,79 @@ G.Renderer = class {
 })();
 </script>
 <script>
+// Music and menu sounds. No sound files: two songs are worked out from the notes below, once, into short loops the browser repeats by itself,
+// so music costs next to nothing during a run and never stutters when the horde is big.
+(() => {
+const G = globalThis.G ??= {};
+const RATE = 32000, BARS = 32, hz = m => 440 * Math.pow(2, (m - 69) / 12), LOUD = [0, .3, .6, 1];
+// Chill chiptune over soft drum and bass. chords: two bars each, lowest note first (the bass plays that one, lower). tunes: [beat, note, beats long]. plan: the tune in each eight bars
+const SONGS = [
+  { bpm: 172, chords: [[49, 56, 60, 63, 65], [51, 55, 58, 60, 65], [48, 55, 58, 63, 67], [53, 56, 60, 63, 67]], plan: [-1, 0, 1, 0], tunes: [
+    [[0, 72, 1.5], [2, 75, .75], [3, 77, 2], [6, 75, 1], [7, 72, 1], [8, 70, 2.5], [11, 72, .5], [12, 75, 3], [16, 72, 1.5], [18, 70, .75], [19, 67, 2], [22, 70, 1], [24, 68, 3], [28, 65, 3]],
+    [[0, 77, 1.5], [2, 80, .75], [3, 82, 2], [6, 80, 1], [7, 77, 1], [8, 75, 3], [12, 77, .75], [13, 75, .75], [14, 72, 2], [16, 75, 1.5], [18, 72, .75], [19, 70, 3], [24, 72, 1], [25.5, 75, .5], [26, 77, 5]]] },
+  { bpm: 168, chords: [[55, 59, 62, 66, 69], [57, 61, 64, 66, 71], [54, 57, 61, 64, 69], [47, 62, 66, 69, 73]], plan: [0, -1, 1, 0], tunes: [
+    [[0, 78, 1], [1.5, 76, .5], [2, 74, 2], [5, 76, .5], [6, 78, 1.5], [8, 81, 2], [10.5, 78, .5], [11, 76, 3], [16, 73, 1.5], [18, 76, .75], [19, 78, 2], [22, 76, 1], [24, 74, 2], [26.5, 71, .5], [27, 74, 4]],
+    [[0, 83, 1.5], [2, 81, .75], [3, 78, 2.5], [6, 81, 1], [8, 76, 1.5], [10, 78, .5], [11, 76, .75], [12, 73, 3], [16, 81, 1], [17.5, 78, .5], [18, 76, 2], [21, 73, .5], [22, 76, 1], [24, 78, 1.5], [26, 74, .5], [27, 71, 4]]] },
+];
+// a loop with its ring-out folded back over the start, so the repeat has no gap
+async function loop(n, play) {
+  const tail = RATE * 2, c = new OfflineAudioContext(1, n + tail, RATE); play(c); const all = (await c.startRendering()).getChannelData(0), b = new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: RATE }), d = b.getChannelData(0);
+  d.set(all.subarray(0, n)); for (let i = 0; i < tail; i++) d[i] += all[n + i]; return b;
+}
+const noise = c => { const b = new AudioBuffer({ length: RATE, numberOfChannels: 1, sampleRate: RATE }), d = b.getChannelData(0); let s = 7; for (let i = 0; i < d.length; i++) { s = Math.imul(s, 1103515245) + 12345 | 0; d[i] = (s >>> 8 & 65535) / 32768 - 1; } return b; };
+const filter = (c, type, f, to, q = .7) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; x.connect(to); return x; };
+const level = (c, v, to) => { const x = c.createGain(); x.gain.value = v; x.connect(to); return x; };
+function note(c, to, wave, f, at, long, v, rise = .005, fade = .08) { // one note with a soft start and end
+  const o = c.createOscillator(), g = c.createGain(); if (typeof wave === 'string') o.type = wave; else o.setPeriodicWave(wave); o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + rise); g.gain.setTargetAtTime(v * .55, at + rise, long * .5); g.gain.setTargetAtTime(0, at + long, fade / 3); o.connect(g).connect(to); o.start(at); o.stop(at + long + fade * 2.5); return o;
+}
+function tune(c, song, beat) {
+  const out = level(c, .8, c.destination), soft = filter(c, 'lowpass', 1500, out), chip = filter(c, 'lowpass', 2600, level(c, .5, out)), sub = filter(c, 'lowpass', 420, out);
+  const echo = c.createDelay(1), back = level(c, .34, echo); echo.delayTime.value = beat * .75; echo.connect(back); echo.connect(level(c, .4, out)); chip.connect(echo);
+  const pulse = c.createPeriodicWave(new Float32Array(16), Float32Array.from({ length: 16 }, (_, n) => n ? 2 / (n * Math.PI) * Math.sin(n * Math.PI * .25) : 0)); // the thin sound of old game consoles
+  const sway = c.createOscillator(), depth = c.createGain(); sway.frequency.value = .45; depth.gain.value = 7; sway.connect(depth); sway.start(); // a slight tape wobble
+  for (let bar = 0; bar < BARS; bar += 2) {
+    const at = bar * 4 * beat, [low, ...top] = song.chords[bar / 2 % 4], root = low > 52 ? low - 24 : low - 12;
+    for (const [i, m] of top.entries()) for (const [b, long, v] of [[0, 3.2, .085], [3.5, 3.6, .06]]) { depth.connect(note(c, soft, 'triangle', hz(m), at + b * beat + i * .012, long * beat, v, .02, .5).detune); note(c, soft, 'sine', hz(m) * 2, at + b * beat + i * .012, .5 * beat, v * .35, .004, .3); }
+    for (const [b, m, long] of [[0, root, 1.8], [2.5, root, 1], [4, root, 1.3], [5.5, root + 12, .4], [6, root + 7, 1.6]]) note(c, sub, 'triangle', hz(m), at + b * beat, long * beat, .34, .012, .06);
+    const part = song.plan[bar >> 3]; if (part < 0 || bar >= 24) for (let i = 0; i < 16; i++) { if (i % 8 === 3 || i % 8 === 6) continue; note(c, chip, 'square', hz(top[[0, 2, 1, 3, 2, 0, 3, 1][i % 8] % top.length] + 12), at + i * .5 * beat, .22 * beat, .035); }
+  }
+  song.plan.forEach((p, i) => { if (p >= 0) for (const [b, m, long] of song.tunes[p]) depth.connect(note(c, chip, pulse, hz(m), (i * 32 + b) * beat, long * beat * .9, .15, .012, .12).detune); });
+}
+function drums(c, beat) { // eight bars: a soft two-step break
+  const out = filter(c, 'lowpass', 7000, level(c, .8, c.destination)), N = noise(c), hiss = (at, f, type, v, long) => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = N; g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0005, at + long); s.connect(filter(c, type, f, g)); g.connect(out); s.start(at, at * 7 % .5, long + .02); };
+  const kick = (at, v) => { const o = note(c, out, 'sine', 48, at, .12, v, .002, .1); o.frequency.setValueAtTime(130, at); o.frequency.exponentialRampToValueAtTime(48, at + .07); }, snare = (at, v) => { hiss(at, 1900, 'bandpass', v, .16); hiss(at, 5200, 'highpass', v * .35, .1); note(c, out, 'triangle', 190, at, .05, v * .5, .002, .06); };
+  for (let bar = 0; bar < 8; bar++) { const at = b => (bar * 4 + b) * beat, last = bar % 4 === 3;
+    kick(at(0), .6); kick(at(2.5), .5); if (bar % 2) kick(at(1.75), .22); snare(at(1), .42); snare(at(3), .42); snare(at(last ? 3.75 : 2.25), .09); if (last) snare(at(3.5), .16);
+    for (let i = 0; i < 8; i++) hiss(at(i * .5 + (i % 2 ? .04 : 0)), 7000, 'highpass', i % 2 ? .1 : .055, i === 5 ? .12 : .04); }
+}
+let ctx = null, music, menu, fx, beatBus, muffle, vol = { music: 2, sounds: 2 }, scene = 'menu', made = [], now = null, swap = 0, busy = false, last = 0;
+const make = i => made[i] ??= (async () => { const s = SONGS[i], n = Math.round(8 * 4 * 60 / s.bpm * RATE), beat = n / RATE / 32; return { song: await loop(n * BARS / 8, c => tune(c, s, beat)), drums: await loop(n, c => drums(c, beat)) }; })();
+const ease = (p, v, t = .5) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, t); };
+function set() { if (!ctx) return; const run = scene === 'run'; ease(music.gain, LOUD[vol.music] * .5, .2); ease(fx.gain, LOUD[vol.sounds] * .5, .02); ease(muffle.frequency, run ? 15000 : 1500); ease(beatBus.gain, run ? 1 : 0); }
+async function start(i) {
+  if (busy || !vol.music) return; busy = true; try {
+    const m = await make(i), g = ctx.createGain(), at = ctx.currentTime + .05; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 2); g.connect(muffle); const d = ctx.createGain(); d.gain.setValueAtTime(0, at); d.gain.linearRampToValueAtTime(1, at + 2); d.connect(beatBus);
+    const src = [[m.song, g], [m.drums, d]].map(([b, to]) => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(to); s.start(at); return s; });
+    if (now) { const old = now; for (const x of old.gains) x.gain.linearRampToValueAtTime(0, at + 3); for (const s of old.src) s.stop(at + 3.2); } now = { i, src, gains: [g, d] }; for (const x of now.gains) x.gain.setValueAtTime(1, at + 2); swap = at + m.song.duration * 4;
+  } catch { } busy = false;
+}
+const stop = () => { if (now) for (const s of now.src) s.stop(); now = null; };
+const SOUNDS = { // [note, starts after, length, loudness]
+  tick: [[76, 0, .03, .22]], buy: [[76, 0, .05, .22], [83, .05, .08, .22]], no: [[52, 0, .07, .28]], gift: [[72, 0, .07, .22], [76, .07, .07, .22], [79, .14, .07, .22], [84, .21, .18, .24]], big: [[60, 0, .1, .22], [67, .1, .1, .22], [72, .2, .1, .22], [79, .3, .3, .24]],
+};
+G.sound = {
+  // browsers only allow sound after a tap, so this is called on each one until it runs
+  wake() { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C || document.hidden || !(vol.music || vol.sounds)) return; if (!ctx) { try { ctx = new C(); } catch { return; } music = level(ctx, 0, ctx.destination); fx = level(ctx, 0, ctx.destination); menu = filter(ctx, 'lowpass', 3500, fx); muffle = filter(ctx, 'lowpass', 1500, music); beatBus = level(ctx, 0, muffle); set(); }
+    if (ctx.state !== 'running') ctx.resume().catch(() => {}); if (!now && vol.music) start(0); },
+  volume(v) { vol = { music: v.music, sounds: v.sounds }; set(); if (!ctx) return; if (!vol.music) stop(); else if (!now) start(0); },
+  scene(s) { if (s !== scene) { scene = s; set(); } if (now && ctx.currentTime > swap && !busy) start((now.i + 1) % SONGS.length); },
+  play(k) { if (!ctx || ctx.state !== 'running' || !vol.sounds) return; const t = ctx.currentTime; if (t - last < .05) return; last = t; for (const [m, at, long, v] of SOUNDS[k]) note(ctx, menu, 'square', hz(m), t + at + .005, long, v, .003, .05); },
+  get on() { return !!now && ctx.state === 'running'; }, make, SONGS,
+};
+document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume().catch(() => {}); });
+})();
+</script>
+<script>
 // Ties the rules, the save, the drawing and the buttons together.
 (() => {
 const G = globalThis.G, D = G.data, U = G.rules, V = G.saves, $ = i => document.getElementById(i);
@@ -1192,7 +1271,7 @@ const once = (k, f) => { if (!app.save.told[k]) { app.save.told[k] = 1; f(); ret
 const map = () => app.save.maps[app.save.map], here = () => app.playing || app.arranging ? app.sim.map : D.maps[app.save.map];
 const words = t => { const o = app.save?.wear.horde, m = o ? D.maps[Object.keys(D.maps).find(k => D.maps[k].skin.look === o)] : here(); return m.many ? t.replace(/\ban ant\b/g, 'a ' + m.one).replace(/\bants\b/g, m.many).replace(/\bant\b/g, m.one) : t; }; // the same sentence on every map
 // the switches in Settings
-const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
+const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; G.sound.volume(app.save.set); for (const b of document.querySelectorAll('[data-vol] button')) { const on = app.save.set[b.parentNode.dataset.vol] === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
 function fit() {
   const W = innerWidth, H = innerHeight; app.turned = H > W && matchMedia('(pointer:coarse)').matches; // a phone held upright plays the game turned on its side
   const w = app.turned ? H : W, h = app.turned ? W : H; stage.style.width = w + 'px'; stage.style.height = h + 'px'; stage.style.transform = app.turned ? `translateX(${W}px) rotate(90deg)` : 'none'; app.w = w; app.h = h; R.inset = (app.roomy = w >= 960 && h >= 560) ? [64, 116] : [40, 62]; R.resize(w, h, app.sim);
@@ -1223,7 +1302,7 @@ app.newRun = () => {
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) }; check(); app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
 function base() {
-  const s = app.save; app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
+  hush();   const s = app.save; app.waiting = app.peeking = false; autoPanel(false); $('again').textContent = 'Go again'; $('hud').hidden = true; $('base').hidden = false; if (!app.demo && !result) demo();
   $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
   $('overText').textContent = result ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` A milestone gift of ${G.num(result.gift)} coins is waiting: open Milestones.` : ''}` : s.paidOut ? 'An update ended your last run early. Its coins are yours.' : 'Everything you bought is still here.'; delete s.paidOut;
   $('overBest').textContent = result && result.old && result.best > result.old ? `New best! It was wave ${result.old}.` : map().best ? `Your best is wave ${map().best}.` : 'You haven\'t been here yet.'; $('overBest').hidden = mapsOpen().length > 1 && !(result && result.old && result.best > result.old) && !!map().best; goal(); mapPick(); milesDot(); hint(''); shop(); $('goalsB').hidden = !goalsOpen(); $('looksB').hidden = !G.goals.skins(s).length; for (const u of D.unlocks) if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) { s.told['u.' + u.id] = 1; hint(u.news); } if (s.got.map2 && !s.told.map2) { s.told.map2 = 1; if (!s.maps.map2.runs) hint(D.unlocks.find(u => u.id === 'map2').news); } if (result?.lost && !s.got.stay) hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`); app.persist(); G.update?.safe?.();
@@ -1246,14 +1325,14 @@ function goal() { const b = map().best, u = D.unlocks.filter(u => (u.map || 'map
 
 // ---- choosing a map, once there is more than one
 const mapsOpen = () => Object.keys(D.maps).filter(k => k === 'map1' || app.save.got[k]);
-function mapPick() { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2; box.textContent = ''; for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); } }
+function mapPick() { const box = $('maps'), list = mapsOpen(); box.hidden = list.length < 2; box.textContent = ''; for (const k of list) { const b = document.createElement('button'), m = D.maps[k]; b.dataset.map = k; b.innerHTML = '<b></b><small></small>'; b.firstChild.textContent = m.short; b.lastChild.textContent = app.save.maps[k].best ? 'Best ' + app.save.maps[k].best.toLocaleString('en-US') : 'New'; b.style.setProperty('--c', m.colors.edge); b.classList.toggle('on', k === app.save.map); b.setAttribute('aria-label', m.name); b.onclick = () => { app.save.map = k; result = null; base(); if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`); }; box.append(b); } }
 
 // ---- goals: pinned ones on the upgrade screen, the whole list on its own screen
 const goalsOpen = () => app.save.runs >= 3 || G.goals.count(app.save) > 0;
 const bar = (id, d, S) => { const s = D.goals[id].steps, i = G.goals.done(id, d); return i >= s.length ? 1 : Math.min(1, G.goals.value(id, d, S) / s[i]); };
 let toasts = [], toastT = 0; const toast = () => { if (toastT || !toasts.length) return; const g = D.goals[toasts.shift()]; $('toast').innerHTML = '<b></b><span></span>'; $('toast').firstChild.textContent = g.name; $('toast').lastChild.textContent = '+0.5% coins, damage and orb health'; $('toast').hidden = false; toastT = setTimeout(() => { $('toast').hidden = true; toastT = setTimeout(() => { toastT = 0; toast(); }, 300); }, 3500); };
 // looks for goals just reached. quiet: when a save is opened, for goals added since
-const check = quiet => { if (!app.save || app.locked) return; const n = G.goals.look(app.save, app.playing ? app.sim.S : null); if (!n.length) return; if (!quiet || n.length < 3) toasts.push(...n); else setTimeout(() => say(`Your progress already earned ${n.length} goals. See them between runs.`, 6), 600); toast(); };
+const check = quiet => { if (!app.save || app.locked) return; const n = G.goals.look(app.save, app.playing ? app.sim.S : null); if (!n.length) return; if (!quiet || n.length < 3) toasts.push(...n); else setTimeout(() => $('base').hidden ? say(`Your progress already earned ${n.length} goals. See them between runs.`, 6) : hint(`Your progress already earned ${n.length} goals.`), 600); toast(); };
 app.check = check;
 function pinBox(box) { box.textContent = ''; for (const id of G.goals.pins(app.save)) { const b = document.createElement('button'); b.className = 'pin'; b.dataset.goal = id; b.innerHTML = '<b></b><small></small><span><i></i></span>'; b.children[0].textContent = D.goals[id].name; b.children[1].textContent = G.goals.text(id, app.save); b.querySelector('i').style.width = bar(id, app.save) * 100 + '%'; b.onclick = goalList; box.append(b); } }
 function goalList() {
@@ -1283,7 +1362,7 @@ function tierList() {
   const shut = cols.findIndex(c => !c.open); return shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
 }
 const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + (app.save.maps[m] ? G.gifts(app.save.maps[m]).length : 0), 0);
-const milesDot = () => { const n = waitingGifts(); $('milesB').textContent = n ? `Milestones (${n})` : 'Milestones'; $('milesB').classList.toggle('gifts', n > 0); };
+const milesDot = () => { const n = waitingGifts(); $('milesB').dataset.n = n || ''; $('milesB').setAttribute('aria-label', n ? `Milestones, ${n} ${n === 1 ? 'gift' : 'gifts'} to collect` : 'Milestones'); $('milesB').classList.toggle('gifts', n > 0); };
 const lower = n => n.replace(/^The /, 'the ');
 function miles(at) {
   const show = tierList(), box = $('miles').querySelector('.list'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, d = app.save;
@@ -1293,14 +1372,14 @@ function miles(at) {
   const need = c.soon ? c.soon.wave : c.by?.wave, from = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name;
   name.append(el('small', '', 'Tier ' + (tierAt + 1)), el('b', '', c.name), el('span', '', c.open ? c.best ? `Best wave ${G.num(c.best)}` : 'Not played yet' : from ? `Opens at wave ${G.num(need)} in ${lower(from)}` : c.soon.after)); nav.append(arrow('‹', -1, 'Tier before'), name, arrow('›', 1, 'Next tier'));
   const path = el('div', 'mpath'); box.append(nav, path); let here = null;
-  const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect its coins.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${G.num(got)} coins.`; }; top.append(b); } }; tell();
+  const top = $('miles').querySelector('p'); top.textContent = ''; const tell = () => { const n = waitingGifts(); top.textContent = n ? 'Tap a glowing gift to collect its coins.' : 'New best waves unlock these for good.'; if (n > 1) { const b = el('button', 'mid claimall', `Collect all ${n}`); b.onclick = () => { const got = G.claim(d); G.sound.play('big'); app.persist(); milesDot(); miles(tierAt); top.textContent = `Collected ${G.num(got)} coins.`; }; top.append(b); } }; tell();
   if (c.soon) path.append(el('p', 'tnote', 'This map is still being built. Its milestones will show here when it arrives.'));
   else {
     const M = d.maps[c.m], open = G.gifts(M), t = Object.keys(D.maps).indexOf(c.m) + 1, all = steps(c.m), rows = []; let last = 0, next = 0;
     for (const [w, L] of all) {
       const won = c.open && c.best >= w, isNext = c.open && !won && !next, real = L.filter(x => !x.gift), row = el('div', 'mile' + (won ? ' won' : '') + (isNext ? ' next' : '') + (real.length ? ' main' : '')); if (isNext) next = w; let sh = 0; if (D.ultsReady) for (let i = Math.floor(last / 10) + 1; i <= Math.floor(w / 10); i++) sh += U.rare(i, t); last = w;
       const g = U.gift(w, D.maps[c.m]), can = open.includes(w), rew = el(can ? 'button' : 'div', 'mrew' + (can ? ' can' : ''));
-      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)}`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got) return; app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got))); row.classList.add('pop'); tell(); };
+      if (g) rew.append(el('i', 'coin'), el('b', '', G.num(g)), el('small', '', can ? 'Tap to collect' : won ? 'Collected' : 'coins')); if (sh) rew.append(el('em', '', `${RARE} ${G.num(sh)}`)); if (can) rew.onclick = () => { const got = G.claim(d, c.m, w); if (!got) return; G.sound.play('gift'); app.persist(); milesDot(); rew.className = 'mrew'; rew.disabled = true; rew.querySelector('small').textContent = 'Collected'; rew.append(el('span', 'burst', '+' + G.num(got))); row.classList.add('pop'); tell(); };
       const what = el('div', 'mt'); for (const x of real) { const p = el('div'); if (x.art) p.append(icon(x.art, 64)); const q = el('div'); q.append(el('b', '', x.name)); if (x.text) q.append(el('small', '', x.text)); p.append(q); what.append(p); }
       row.append(rew, el('b', 'mw', G.num(w)), what); rows.push(row);
       if (isNext) { here = el('div', 'mine'); const f = el('span', 'mbar'), i = el('i'); const was = all[all.findIndex(a => a[0] === w) - 1]?.[0] || 0; i.style.width = Math.max(3, (c.best - was) / (w - was) * 100) + '%'; f.append(i); here.append(el('b', '', c.best ? `You: wave ${G.num(c.best)}` : 'You start here'), f, el('small', '', `${G.num(w - c.best)} more ${w - c.best === 1 ? 'wave' : 'waves'} to go`)); rows.splice(rows.length - 1, 0, here); }
@@ -1333,7 +1412,7 @@ function speedPanel(on) {
 }
 // only the words change while the panel is open, so a tap is never lost
 function speedCash() { const n = nextPace(), c = app.sim.S.cash; if (!n) return; const b = $('paceBuy'); b.classList.toggle('no', c < n.cost); b.children[0].textContent = `Buy ${n.x}x for ${G.num(n.cost)}`; b.children[1].textContent = `You have ${G.num(Math.floor(c))} cash`; b.style.setProperty('--p', Math.min(100, c / n.cost * 100) + '%'); }
-$('paceBuy').onclick = () => { const s = app.save, n = nextPace(), S = app.sim.S; if (!n || !app.playing || S.over || S.cash < n.cost) return; S.cash -= n.cost; s.speeds++; s.pace = n.x; s.auto.save = false; paceB(); app.persist(); speedPanel(false); hudT = 0; say(`${n.x}x speed is yours for good.`, 5); };
+$('paceBuy').onclick = () => { const s = app.save, n = nextPace(), S = app.sim.S; if (!n || !app.playing || S.over || S.cash < n.cost) return; S.cash -= n.cost; s.speeds++; G.sound.play('big'); s.pace = n.x; s.auto.save = false; paceB(); app.persist(); speedPanel(false); hudT = 0; say(`${n.x}x speed is yours for good.`, 5); };
 $('paceSave').onclick = () => { app.save.auto.save = !app.save.auto.save; app.persist(); speedPanel(true); };
 
 // ---- automatic runs: the next run starts by itself and cash is spent for you. Earned on each map
@@ -1376,7 +1455,7 @@ function ultShop(box) {
   if (own.length < 1 && s.rare >= cost) once('ult', () => setTimeout(() => hint('You can choose your first ultimate!'), 0)); if (!left.length) return; if (s.rare < cost) { card(own.length ? 'Your next ultimate' : 'Your first ultimate', `${RARE} ${s.rare} of ${cost} ${RNAME}. Every 10 new best waves earn some, on any map.`); return; }
   s.offer = s.offer.filter(k => left.includes(k)); while (s.offer.length < Math.min(D.ult.offer, left.length)) { const pool = left.filter(k => !s.offer.includes(k)); s.offer.push(pool[Math.floor(Math.random() * pool.length)]); } // the same offer stays until you pick
   const c = card(`Choose ${own.length ? 'another' : 'your first'} ultimate for ${RARE} ${cost} ${RNAME}`, own.length ? 'The others stay in the pool for next time.' : 'It is yours for good. The others stay in the pool for next time.'), o = document.createElement('div'); o.className = 'offers'; c.append(o);
-  for (const k of s.offer) { const b = document.createElement('button'); b.dataset.offer = k; b.innerHTML = '<span></span><small></small>'; b.children[0].textContent = D.ults[k].name; b.children[1].textContent = D.ults[k].blurb; b.onclick = () => { if (picking !== k) { picking = k; for (const q of o.children) { q.classList.toggle('on', q === b); q.children[0].textContent = q === b ? 'Tap again to choose' : D.ults[q.dataset.offer].name; } return; } picking = null; if (s.rare < cost) return; s.rare -= cost; s.ults[k] = [0, 0, 0, 0]; s.offer = []; shop(); hint(`${D.ults[k].name} is yours. Place it in your next run for ${D.ult.cash} cash.`); app.persist(); }; o.append(b); }
+  for (const k of s.offer) { const b = document.createElement('button'); b.dataset.offer = k; b.innerHTML = '<span></span><small></small>'; b.children[0].textContent = D.ults[k].name; b.children[1].textContent = D.ults[k].blurb; b.onclick = () => { if (picking !== k) { picking = k; for (const q of o.children) { q.classList.toggle('on', q === b); q.children[0].textContent = q === b ? 'Tap again to choose' : D.ults[q.dataset.offer].name; } return; } picking = null; if (s.rare < cost) return; s.rare -= cost; s.ults[k] = [0, 0, 0, 0]; G.sound.play('big'); s.offer = []; shop(); hint(`${D.ults[k].name} is yours. Place it in your next run for ${D.ult.cash} cash.`); app.persist(); }; o.append(b); }
 }
 function ultBuy(id, k, d) { const s = app.save, l = s.ults[id][k], c = U.ultStatCost(l); if (l >= D.ult.levels) return false; if (s.rare < c) { hint(`You need ${c - s.rare} more ${RNAME}. New best waves earn them.`); return false; } s.rare -= c; s.ults[id][k]++; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); price(); app.persist(); return true; }
 // what a stat does at level l, and after `by` more levels
@@ -1400,6 +1479,7 @@ $('lotS').onclick = () => { nextLot('shop'); price(); };
 function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; s.stats[k] = l + n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
 function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
+  const act = f; f = () => { const ok = act(); G.sound.play(ok ? 'buy' : 'no'); return ok; };
   b.addEventListener('pointerdown', e => { stop(); n = 0; held = false; xx = e.clientX; y = e.clientY; t = setTimeout(again, 420); }); b.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - xx, e.clientY - y) > 12) stop(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, stop); b.addEventListener('click', () => { if (!held) f(); held = false; }); }
 
 // ---- turret placing. The very first time, the run waits for you.
@@ -1476,11 +1556,11 @@ $('bomb').onclick = () => { const S = app.sim.S; if ($('bomb').classList.contain
 function loop(now) {
   requestAnimationFrame(loop); const raw = now - last; last = now; const dt = Math.min(.1, raw / 1000); if (dt <= 0) return;
   const t0 = performance.now(), live = app.playing && !app.paused && !R.placing?.free, moving = live || app.demo; let steps = 0;
-  if (moving) { acc += dt * (app.demo ? 1 : app.speed * app.pace); const max = Math.ceil(app.speed * app.pace * 3) + 1; while (acc >= G.DT && steps < max && !app.sim.S.over) { app.sim.step(); steps++; acc -= G.DT; } if (acc > G.DT) acc = G.DT * .99; } // a slow phone slows the game down a little instead of skipping ahead
+  if (moving) { acc += dt * (app.demo ? 1 : app.speed * app.pace); const max = Math.ceil(app.speed * app.pace * 3) + 1; while (acc >= G.DT && steps < max && !app.sim.S.over && (steps < 2 || performance.now() - t0 < 18)) { app.sim.step(); steps++; acc -= G.DT; } if (acc > G.DT) acc = G.DT * .99; } // a slow phone slows the game down a little instead of skipping ahead or drawing less often
   if (live && held && app.sim.S.got.auto && app.sim.S.t - held.at >= D.autoTap) { held.at = app.sim.S.t; app.sim.tap(...held.p); }
   const t1 = performance.now(); if (app.demo) { R.events(app.sim.ev); app.sim.ev.length = 0; } else if (app.playing) { events(); } if (app.playing) hud(dt); else if (sayT > 0 && (sayT -= dt) <= 0) hush();
   if (live && (saveT += dt) > 5) { saveT = 0; app.persist(); }
-  R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
+  G.sound.scene(live ? 'run' : 'menu'); R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
   if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
 stage.addEventListener('pointerdown', e => {
@@ -1503,8 +1583,8 @@ app.tipAt = e => { const p = toStage(e); if (!onCut(...R.toMap(...p))) return; t
 app.pause = on => { if (!app.playing || app.sim.S.over) return; autoPanel(false); app.paused = on; held = null; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.`; $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
 $('pauseB').onclick = () => app.pause(true); $('resume').onclick = () => app.pause(false); $('endRun').onclick = e => { if (!/again/.test(e.target.textContent)) { e.target.textContent = 'Tap again to end this run'; return; } app.finish(); $('pause').hidden = true; app.paused = false; base(); };
 let undo = null, ready = null; const note = t => { $('saveNote').textContent = t; };
-const settings = on => { $('settings').hidden = !on; if (on) { $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = `Version ${G.build.v} (${G.build.id})`; } };
-$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch[data-set]')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
+const settings = on => { $('settings').hidden = !on; if (on) { hush(); $('settings').scrollTop = 0; $('saveText').value = ''; ready = null; $('loadSave').hidden = true; $('undoSave').hidden = !undo; note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : ''); $('ver').textContent = `Version ${G.build.v} (${G.build.id})`; } };
+$('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true); for (const b of document.querySelectorAll('.switch[data-set]')) b.onclick = () => { app.save.set[b.dataset.set] = !app.save.set[b.dataset.set]; show2(); app.persist(); }; for (const box of document.querySelectorAll('[data-vol]')) ['Off', 'Low', 'Mid', 'High'].forEach((t, v) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = v; b.setAttribute('role', 'radio'); b.onclick = () => { app.save.set[box.dataset.vol] = v; show2(); G.sound.wake(); G.sound.play('tick'); app.persist(); }; box.append(b); }); $('setX').onclick = () => { settings(false); G.update?.safe?.(); };
 $('copySave').onclick = () => { app.persist(); const t = V.toText(app.save), done = () => note('Copied. Paste it somewhere safe, like a note or a message to yourself.' + (app.playing ? ' The run you are in now is not part of it.' : '')); $('saveText').value = t; ready = null; $('loadSave').hidden = true; (navigator.clipboard?.writeText(t) || Promise.reject()).then(done).catch(() => { $('saveText').select(); note('Your save is in the box. Select all of it and copy it.'); }); };
 $('saveText').oninput = () => { const t = $('saveText').value.trim(); ready = null; $('loadSave').hidden = true; if (!t) return note(''); try { ready = V.fromText(t); $('loadSave').hidden = false; note(`This save has best wave ${Math.max(...Object.values(ready.maps).map(m => m.best || 0))} and ${G.num(ready.coins)} coins. Loading it replaces your game here.`); } catch (e) { note(e.message === 'newer' ? 'This save is from a newer version. Reopen the game to update it, then try again.' : "That isn't a complete save. Check that you copied all of it."); } };
 $('loadSave').onclick = () => { if (!ready) return; app.persist(); undo = JSON.stringify(app.save); V.put(app.key + '.beforePaste', undo); ready.seen = Date.now(); app.use(ready); app.persist(); say('Save loaded.', 3); }; $('undoSave').onclick = () => { if (!undo) return; app.use(V.checkRun(V.upgrade(JSON.parse(undo)))); undo = null; app.persist(); say('Your earlier game is back.', 3); };
@@ -1515,6 +1595,8 @@ $('badge').onclick = () => { if (light === 'old') { app.persist(); return G.upda
 app.light('');
 
 // ---- everything else
+// a small sound for every button; the ones that buy or collect make their own
+addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],#paceBuy,[data-vol] *')) G.sound.play('tick'); }, true);
 addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (e.target.nodeName !== 'TEXTAREA') e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('keydown', e => { if (e.target.nodeName === 'TEXTAREA' || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && app.sim.S.got.bomb && !app.paused) $('bomb').click(); });
