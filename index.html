@@ -15,7 +15,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bar{left:12px;top:8px;display:flex;align-items:center;gap:18px;padding:0 16px;height:40px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #bar button{height:100%}
 #hpbox{display:flex;align-items:center;gap:8px}
-#hpbar{width:clamp(70px,14vw,170px);height:12px;border-radius:6px;background:#2a3152;overflow:hidden;display:block}
+#hpbar{width:clamp(70px,calc(var(--vw)*14),170px);height:12px;border-radius:6px;background:#2a3152;overflow:hidden;display:block}
 #hpfill{display:block;height:100%;width:100%;background:#79dcff;transform-origin:0 50%}
 #cash{color:#ffd35c}
 #full{right:12px;top:8px;width:44px;height:40px;display:grid;place-items:center}
@@ -32,8 +32,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #say.off{opacity:0}
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px}
 #title{background:radial-gradient(ellipse 48% 78% at 50% 50%,rgba(11,13,24,.93) 40%,rgba(11,13,24,.12))}
-#title h1{font-size:clamp(34px,8.5vmin,76px);font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-#title p{font-size:clamp(16px,2.9vmin,21px);font-weight:500;color:#c9d6ff;max-width:34em}
+#title h1{font-size:clamp(34px,calc(var(--vm)*8.5),76px);font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+#title p{font-size:clamp(16px,calc(var(--vm)*2.9),21px);font-weight:500;color:#c9d6ff;max-width:34em}
 .go{margin-top:8px;min-width:200px;height:58px;padding:0 30px;border-radius:16px;background:#79dcff;color:#08202e;font-size:21px;font-weight:800;box-shadow:0 0 34px rgba(90,210,255,.45)}
 .go:active{transform:scale(.97)}
 @keyframes in{from{opacity:0}}
@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .quiet{min-height:44px;padding:0 14px;color:#b9c9ff;text-decoration:underline;text-underline-offset:3px;font-size:16px}
 #base{flex-direction:row;align-items:stretch;padding:12px 14px;gap:16px;text-align:left;background:rgba(11,13,24,.9);animation:in .3s}
 #left{flex:0 0 33%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;overflow-y:auto}
-#left h2{font-size:clamp(24px,6.4vmin,46px);font-weight:800;line-height:1.05;text-wrap:balance}#left p{font-size:16px;color:#d5defc}#left .best{color:#ffd35c}#left .go{box-shadow:none;width:100%;min-width:0;flex:none}
+#left h2{font-size:clamp(24px,calc(var(--vm)*6.4),46px);font-weight:800;line-height:1.05;text-wrap:balance}#left p{font-size:16px;color:#d5defc}#left .best{color:#ffd35c}#left .go{box-shadow:none;width:100%;min-width:0;flex:none}
 #left .quiet{padding-left:0}
 #goal{width:100%;margin-top:4px}#goal p{font-size:15px}#goal span{display:block;height:10px;border-radius:5px;background:#2a3152;overflow:hidden;margin-top:4px}#goal i{display:block;height:100%;background:#ff9a63;border-radius:5px}
 #right{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -61,7 +61,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes pop{40%{background:#4d5fa8}}
 #pause,#settings{background:rgba(11,13,24,.92);z-index:4}#settings{background:#0b0d18;z-index:7;gap:7px;justify-content:safe center;overflow-y:auto;touch-action:pan-y}
 #full{z-index:5}
-#pause h2,#settings h2{font-size:clamp(24px,6vmin,42px);font-weight:800}#pause p,#settings p{font-size:16px;font-weight:500;color:#d5defc;max-width:38em}
+#pause h2,#settings h2{font-size:clamp(24px,calc(var(--vm)*6),42px);font-weight:800}#pause p,#settings p{font-size:16px;font-weight:500;color:#d5defc;max-width:38em}
 #settings textarea{width:min(560px,90%);height:56px;flex:none;border-radius:10px;border:2px solid #4d5d99;background:#0b0d18;color:#eef2ff;font:16px/1.3 ui-monospace,monospace;padding:8px;resize:none;user-select:text;-webkit-user-select:text}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.mid{min-height:46px;padding:0 18px;border-radius:12px;background:#79dcff;color:#08202e;font-weight:800}#ver{font-size:14px!important;color:#9fb0e6!important}
 
@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #maps{display:flex;gap:6px;width:100%}#maps[hidden]{display:none}#maps button{flex:1;min-height:44px;border-radius:10px;border:2px solid transparent;background:#1a2140;color:#c9d6ff;padding:2px 8px;text-align:left;line-height:1.2}#maps b{display:block;font-size:14px}#maps small{font-size:12.5px;color:#aebcf0}#maps button.on{border-color:var(--c);background:#262f58;color:#fff}
 #deck{max-width:calc(100% - 128px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}#deck::-webkit-scrollbar{display:none}#deck>div{flex:none}
 #left{justify-content:safe center}#ups{position:sticky;right:0;background:rgba(11,13,24,.75);border-radius:12px}
-@media(max-height:380px){#left{gap:3px}#left h2{font-size:20px}#left p{font-size:14.5px;line-height:1.25}#left .go{min-height:46px;padding-top:8px;padding-bottom:8px}}
+#stage.low #left{gap:3px}#stage.low #left h2{font-size:20px}#stage.low #left p{font-size:14.5px;line-height:1.25}#stage.low #left .go{min-height:46px;padding-top:8px;padding-bottom:8px}
 
 /* The upgrade screen on a computer or tablet: one centred block. The run's result and Go again on top, the upgrades lined up below. Phones keep the two halves. */
 #stage{container-type:size}
@@ -111,7 +111,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #hud:not(.arr) #prep,#hud.arr #bar,#hud.arr #pauseB{translate:0 -60px;opacity:0;pointer-events:none}
 #hud:not(.arr) #setup,#hud.arr #deck,#hud.arr #ulDeck,#hud.arr #bomb{translate:0 90px;opacity:0;pointer-events:none}
 @starting-style{#bar,#pauseB,#hud.arr #prep{translate:0 -60px;opacity:0}#deck,#ulDeck,#bomb,#hud.arr #setup{translate:0 90px;opacity:0}}
-#banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(40px,11vmin,92px);font-weight:800;letter-spacing:-.02em;text-shadow:0 0 30px #0b0d18,0 0 10px #0b0d18;pointer-events:none;z-index:3;animation:wave 1.5s both}
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(40px,calc(var(--vm)*11),92px);font-weight:800;letter-spacing:-.02em;text-shadow:0 0 30px #0b0d18,0 0 10px #0b0d18;pointer-events:none;z-index:3;animation:wave 1.5s both}
 @keyframes wave{0%{opacity:0;transform:scale(.8)}18%,65%{opacity:1;transform:none}to{opacity:0;transform:scale(1.06)}}
 
 /* speed button, goals, looks, welcome back */
@@ -120,7 +120,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #links{display:flex;gap:16px;align-items:center}
 .pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}.pin{text-align:left;padding:7px 11px;border-radius:12px;background:#1b2140;line-height:1.25;border:2px solid transparent;touch-action:pan-x pan-y;display:flex;flex-direction:column;min-width:0}.pin b{font-size:14.5px}.pin small{font-size:13px;font-weight:500;color:#aebcf0;flex:1}.pin span{display:block;width:100%;height:6px;border-radius:3px;background:#2a3152;overflow:hidden;margin-top:5px;flex:none}.pin i{display:block;height:100%;background:#74e0a4;border-radius:3px}.pin.on{border-color:#ffd35c}.pin.full b{color:#74e0a4}.pin.no{opacity:.6}
 .sheet{background:#0b0d18;z-index:7;justify-content:flex-start;align-items:stretch;text-align:left;padding:12px max(16px,calc(50% - 560px))}.sheet header{display:flex;align-items:center;gap:16px;flex:none}.sheet header h2{font-size:26px;font-weight:800}.sheet header p{flex:1;font-size:14.5px;font-weight:500;color:#c9d6ff;line-height:1.3}.sheet .list{overflow-y:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;flex:1;min-height:0}.sheet h3{font-size:15px;color:#9fb0e6;margin:10px 0 6px}.sheet section{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-#welcome{background:#0b0d18;z-index:7}#welcome h2{font-size:clamp(26px,7vmin,46px);font-weight:800}#welcome p{font-size:16px;font-weight:500;color:#d5defc}#welcome>b{font-size:clamp(30px,9vmin,56px);font-weight:800;color:#ffa94d;line-height:1}#welcome .pins{width:min(760px,94%)}
+#welcome{background:#0b0d18;z-index:7}#welcome h2{font-size:clamp(26px,calc(var(--vm)*7),46px);font-weight:800}#welcome p{font-size:16px;font-weight:500;color:#d5defc}#welcome>b{font-size:clamp(30px,calc(var(--vm)*9),56px);font-weight:800;color:#ffa94d;line-height:1}#welcome .pins{width:min(760px,94%)}
 #toast{top:56px;left:50%;transform:translateX(-50%);z-index:8;padding:7px 18px;text-align:center;border-color:#74e0a4;pointer-events:none;line-height:1.25;animation:in .25s;white-space:nowrap}#toast b{display:block;color:#74e0a4}#toast span{font-size:13.5px;font-weight:500;color:#d5defc}
 @container (min-width:960px) and (min-height:560px){#left #links{grid-column:2;grid-row:4;justify-self:center;align-self:end}#left #links .quiet{padding:0 8px}.group.pins{padding:0;background:none;flex-basis:100%;margin:0}.pins .pin{background:#1b2140}}
 @container (max-width:760px){#links{gap:10px}#links .quiet{font-size:14.5px}#left #links .quiet{padding:0 4px 0 0}}
@@ -306,6 +306,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage:has(#full:not([hidden])) #mute{right:64px}#stage:has(#hud:not([hidden])) #mute{right:0;top:var(--top);border-color:transparent;background:none}#stage:has(#hud:not([hidden])) #badge{right:44px;top:calc(var(--top) + 7px)}
 #stage:has(.sheet:not([hidden]),#settings:not([hidden]),#welcome:not([hidden])) #mute{right:max(12px,calc(50% - 560px));top:14px;border-color:#4d5d99;background:#1d2445}.sheet header{padding-right:58px}
 @container (max-height:559.9px){#setX{right:72px}}@container (max-width:959.9px) or (max-height:559.9px){#purse #lotS{margin-right:108px}#stage:has(#full[hidden]) #purse #lotS{margin-right:56px}}@container (min-width:960px) and (min-height:560px){#mute{--top:64px}}
+/* the button the keyboard or controller is on, and the lines about them in Settings */
+.hl{outline:4px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 9px rgba(121,220,255,.45)!important}#deck .hl,#tabs .hl,#tower .hl,.list .hl{outline-offset:-1px;box-shadow:0 0 0 6px rgba(121,220,255,.45)!important}
+#keysT{white-space:pre-line}
+#deck .hl,#tabs .hl,#tower .hl,.stat .hl,#shop .hl{outline-width:3px!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 4px #0b0d18!important}
+@container (min-width:960px) and (min-height:560px){#stage:not(:has(#hud.arr)) #tower{padding-right:144px}#tower.ups p{flex:0 1 200px;min-width:110px}}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -328,7 +333,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="right"><div id="purse"><b></b><b id="rare" hidden></b><button id="lotS" class="panel" aria-label="How many levels to buy at once" hidden></button><p id="hint"></p></div><div id="shop"></div></div>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
-<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row"><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
+<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row"><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3 id="keysH" hidden>Keyboard and controller</h3><p id="keysT" hidden></p><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -348,7 +353,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0008","v":"0.6.27","notes":"More room around the orb on every map, and a rounder ant nest."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0024","v":"0.6.28","notes":"The game now grows with your screen, up to 4K, and can be played with a keyboard or a controller."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -521,7 +526,7 @@ G.data = {
       coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' }, cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' }, bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' }, ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power', midas: 0.4 },
       tower: { name: 'Turret damage', per: 0.005, max: 50, text: '# damage for every turret' }, reach: { name: 'Turret range', per: 0.002, max: 50, text: '# range for every turret' },
       haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
-      ballHits: { ult: 'ballista', knob: 'ballHits', to: 20, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { off: true, ult: 'ballista', knob: 'tankPull', to: 0.75, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
+      ballHits: { ult: 'ballista', knob: 'ballHits', to: 20, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { ult: 'ballista', knob: 'tankPull', to: 0.8, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
       goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' }, goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
       giantHits: { off: true, ult: 'turncoat', knob: 'giantHits', to: 10, name: 'Long arms', max: 25, text: 'Each swing hits # enemies on average' }, giantEvery: { off: true, ult: 'turncoat', knob: 'giantEvery', to: 0.3, name: 'Quick arms', max: 25, text: 'A giant swings every # seconds' },
     },
@@ -977,7 +982,8 @@ G.Sim = class {
     const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
     if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
     S.queue.push({ w: S.wave, n });
-    let extra = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
+    const lost = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; let extra = lost; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
+    if (lost > 5 && S.enemies.length >= D.waves.cap - 5) for (const e of S.enemies.filter(e => e.hp > 0 && e.w < S.wave).sort((a, b) => a.w - b.w || a.id - b.id).slice(0, lost)) { const k = U.enemyHp(S.wave, this.map) / U.enemyHp(e.w, this.map); e.hp *= k; e.mhp *= k; e.w = S.wave; } // a full map lets no more in, so as many of the oldest grow as tough as the new wave: a crowd can't be used to hide from the waves
     this.ev.push({ k: 'wave', w: S.wave });
   }
   spawns() {
@@ -1457,8 +1463,8 @@ G.towerArt = {
 const usedRows = m => { let a = 99, b = 0; m.grid.forEach((row, r) => { if (/[.sO]/.test(row)) { a = Math.min(a, r); b = Math.max(b, r); } }); return [Math.max(0, a - 1), Math.min(m.grid.length, b + 2)]; };
 G.Renderer = class {
   constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.pops = []; this.show = {}; this.bits = []; this.rings = []; this.zaps = []; this.flyers = []; this.drops = []; this.aim = null; this.flash = 0; this.quality = 2; this.shake = 0; this.orbKick = 0; this.boom = 0; this.time = 0; this.placing = null; this.wear = {}; this.slow = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  resize(w, h, sim) {
-    this.w = w; this.h = h; this.sim = sim; this.on = sim.map; const dpr = Math.min(window.devicePixelRatio || 1, this.quality); this.dpr = dpr;
+  resize(w, h, sim, k = 1) {
+    this.w = w; this.h = h; this.sim = sim; this.on = sim.map; const full = Math.min(window.devicePixelRatio || 1, 2) * k, dpr = this.dpr = Math.min(full, Math.max(Math.min(full, 1), full * this.quality / 2)); // k: how much bigger the page draws everything
     this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
     const F = sim.F; const [top, low] = this.inset || [0, 0], [r0, r1] = usedRows(sim.map); // the path and the ground right beside it stay clear of the bars above and below
     this.T = Math.min(w / F.C, (h - top - low) / (r1 - r0)); this.X = (w - F.C * this.T) / 2; this.Y = top + (h - top - low - (r1 - r0) * this.T) / 2 - r0 * this.T;
@@ -1604,6 +1610,7 @@ G.Renderer = class {
     n = 0; for (const r of this.rings) { if ((r.t += dt) > r.life) continue; this.rings[n++] = r; if (r.fill) { const q = r.t / r.life; g.globalAlpha = .75 * (1 - q); g.fillStyle = q < .3 ? '#fff3d6' : '#ff9a4d'; g.beginPath(); g.arc(r.x, r.y, r.r * (.35 + .65 * Math.sqrt(q)), 0, TAU); g.fill(); continue; } const q = r.t / r.life, e = 1 - (1 - q) * (1 - q); g.globalAlpha = 1 - q; g.strokeStyle = `rgb(${r.col})`; g.lineWidth = r.w * (1 - q * .7); g.beginPath(); g.arc(r.x, r.y, r.r * e, 0, TAU); g.stroke(); } this.rings.length = n;
     n = 0; g.globalCompositeOperation = 'source-over'; for (const p of this.bits) { if ((p.t += dt) > p.life) continue; this.bits[n++] = p; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .94; p.vy *= .94; g.globalAlpha = 1 - p.t / p.life; g.fillStyle = p.col; const z = p.size; g.fillRect(p.x - z / 2, p.y - z / 2, z, z); } this.bits.length = n; g.globalAlpha = 1;
     if (this.pops.length) { n = 0; g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of this.pops) { if ((p.t += dt) > 1) continue; this.pops[n++] = p; const q = p.t, up = 1 - (1 - q) * (1 - q), big = Math.min(1, Math.log10(1 + p.n) / 5); base(); g.translate(p.x, p.y - .35 - up * .8 - (p.kind === 'cash' && this.show.coins ? .42 : 0)); g.scale(.05, .05); g.globalAlpha = q < .6 ? 1 : (1 - q) / .4; g.font = `700 ${8 + big * 6}px Ants Text, system-ui, sans-serif`; g.lineWidth = 2.2; g.strokeStyle = 'rgba(8,10,24,.85)'; g.fillStyle = p.kind === 'cell' ? '#a6ff7a' : p.kind === 'cash' ? '#ffe27a' : '#ffa94d'; const t = '+' + G.num(Math.max(1, p.n)) + (p.kind === 'coins' ? ' c' : ''); g.strokeText(t, 0, 0); g.fillText(t, 0, 0); } this.pops.length = n; g.globalAlpha = 1; }
+    if (this.cursor && !this.placing) { const [x, y] = this.cursor, r = .36 + .03 * Math.sin(this.time * 6); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; for (const [c, lw] of [['rgba(8,10,20,.85)', .17], ['#fff', .08]]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.arc(x, y, r, 0, TAU); for (let i = 0; i < 4; i++) { const a = i * TAU / 4; g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.lineTo(x + Math.cos(a) * (r + .2), y + Math.sin(a) * (r + .2)); } g.stroke(); } } // the keyboard's or controller's pointer
     if (this.flash > 0) { this.flash -= dt * 5; if (this.flash > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = this.flash * .16; g.fillStyle = '#ffe9c4'; g.fillRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; } }
     if (hp < .3 && !this.boom && S.t > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = (.3 - hp) * (.6 + .3 * Math.sin(time * 6)); g.strokeStyle = '#ff4a5e'; g.lineWidth = 14 * dpr; g.strokeRect(0, 0, this.cv.width, this.cv.height); g.globalAlpha = 1; }
   }
@@ -1817,9 +1824,11 @@ const words = t => { const o = app.save?.wear.horde, m = o ? D.maps[Object.keys(
 const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; const hush = app.save.set.quiet, still = hush || !app.save.set.music; G.sound.volume({ ...app.save.set, music: hush ? 0 : app.save.set.music }); mix(); $('mute').classList.toggle('off', still); $('mute').setAttribute('aria-checked', !still); for (const b of document.querySelectorAll('[data-vol] button')) { const k = b.parentNode.dataset.vol, on = (k === 'music' && hush ? 0 : app.save.set[k]) === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
 function fit() {
   const W = innerWidth, H = innerHeight; app.turned = H > W && matchMedia('(pointer:coarse)').matches; // a phone held upright plays the game turned on its side
-  const w = app.turned ? H : W, h = app.turned ? W : H; stage.style.width = w + 'px'; stage.style.height = h + 'px'; stage.style.transform = app.turned ? `translateX(${W}px) rotate(90deg)` : 'none'; app.w = w; app.h = h; R.inset = (app.roomy = w >= 960 && h >= 560) ? [64, 116] : [40, 62]; R.resize(w, h, app.sim);
+  const real = app.turned ? [H, W] : [W, H], k = app.scale = Math.max(Math.min(1, real[0] / 600, real[1] / 320), Math.min(real[0] / 1280, real[1] / 720)); // everything is laid out for a screen between a small phone and 1280 x 720, then drawn bigger or smaller to fill the real one
+  const w = real[0] / k, h = real[1] / k; stage.style.width = w + 'px'; stage.style.height = h + 'px'; stage.style.transform = (app.turned ? `translateX(${W}px) rotate(90deg)` : '') + (k === 1 ? '' : ` scale(${k})`) || 'none'; stage.style.setProperty('--vw', w / 100 + 'px'); stage.style.setProperty('--vm', Math.min(w, h) / 100 + 'px'); stage.classList.toggle('low', h <= 380);
+  app.w = w; app.h = h; R.inset = (app.roomy = w >= 960 && h >= 560) ? [64, 116] : [40, 62]; R.resize(w, h, app.sim, k);
 }
-app.fit = fit; const toStage = e => app.turned ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY];
+app.fit = fit; const toStage = app.toStage = e => (app.turned ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY]).map(v => v / app.scale);
 
 // ---- saving
 app.persist = () => { if (!app.save || app.locked) return; app.save.seen = Date.now(); if (app.playing) app.save.run = app.sim.S.over ? null : app.sim.S; app.mark(); // on the title screen a waiting run stays as it is
@@ -1961,7 +1970,6 @@ function miles(at) {
   const list = [...path.querySelectorAll('.mile')]; let ask = 0; const lens = () => { ask = 0; const h = path.clientHeight / 2, y = path.scrollTop + path.offsetTop + h; for (const r of list) { const k = Math.min(1, Math.abs(r.offsetTop + r.offsetHeight / 2 - y) / h); r.style.setProperty('--k', k.toFixed(2)); } }; if (!calm && list.length) { lens(); path.onscroll = () => { ask ||= requestAnimationFrame(lens); }; }
 }
 $('milesB').onclick = $('goal').onclick = () => miles();
-addEventListener('keydown', e => { if ($('miles').hidden || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); miles(tierAt + (e.key === 'ArrowLeft' ? -1 : 1)); });
 
 // ---- looks: skins you own. They only change how things look
 const dressUp = () => { const w = {}; for (const [k, v] of Object.entries(app.save.wear)) if (v && (D.maps[k] ? G.goals.owns(app.save, k, 'map') : k === 'orb' ? D.maps[v] && G.goals.owns(app.save, v, 'orb') : Object.keys(D.maps).some(m => D.maps[m].skin.look === v && G.goals.owns(app.save, m, 'horde')))) w[k] = v; R.wear = w; R.drawn = null; };
@@ -2084,7 +2092,7 @@ const shopLot = k => { const s = app.save, t = D.stats[k], l = s.stats[k] || 0; 
 $('lotS').onclick = () => { nextLot('shop'); price(); };
 function buy(k, c) { const s = app.save, l = s.stats[k] || 0, { n, cost } = shopLot(k); if (!n) return false; if (s.coins < cost) { hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`); return false; } s.coins -= cost; s.spent += cost; G.missions.add(s, 'spend', cost); s.stats[k] = l + n; if (k === 'pace') { s.pace = U.stat.pace(l + n); paceB(); } c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); if ($('soon') && bought() >= +$('soon').dataset.at) { shop(); return false; } price(); app.persist(); return true; }
 // press once to buy one, hold to keep buying. A swipe that scrolls the list never buys.
-function hold(b, f) { let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
+function hold(b, f) { b.hold = true; let t = 0, n = 0, y = 0, xx = 0, held = false; const stop = () => { clearTimeout(t); t = 0; }; const again = () => { held = true; if (f()) t = setTimeout(again, Math.max(45, 180 - n++ * 15)); else stop(); };
   const act = f; f = () => { const ok = act(); G.sound.play(ok ? 'buy' : 'no'); return ok; };
   b.addEventListener('pointerdown', e => { stop(); n = 0; held = false; xx = e.clientX; y = e.clientY; t = setTimeout(again, 420); }); b.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - xx, e.clientY - y) > 12) stop(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, stop); b.addEventListener('click', () => { if (!held) f(); held = false; }); }
 
@@ -2097,7 +2105,10 @@ const paidFor = P => P.moving ? !P.moving.free && P.moving.paid > 0 : !P.free &&
 // the turret in your hand: follows the mouse, or sits above your finger once you slide, so you can see where it goes
 function aimAt(e, first) {
   const P = R.placing, q = toStage(e); if (first) { P.finger = e.pointerId; P.from = q; P.slid = false; } if (e.pointerType !== 'mouse' && P.finger === e.pointerId && !P.slid && Math.hypot(q[0] - P.from[0], q[1] - P.from[1]) > 7) P.slid = true;
-  const [x, y] = R.toMap(q[0], q[1] - (P.slid ? 46 : 0)), a = app.sim.settle(x, y, P.moving); P.at = { c: a[0], r: a[1], ok: a[2], wave: a[2] ? app.sim.breaks(a[0], a[1]) : 0 };
+  aim(...R.toMap(q[0], q[1] - (P.slid ? 46 : 0)));
+}
+function aim(x, y) {
+  const P = R.placing, a = app.sim.settle(x, y, P.moving); P.at = { c: a[0], r: a[1], ok: a[2], wave: a[2] ? app.sim.breaks(a[0], a[1]) : 0 };
   const w = P.at.wave; if (w !== P.told) { if (w) { P.was ??= $('say').textContent; say(breaking(w, paidFor(P)), 999); } else if (P.was) say(P.was, 999); P.told = w; }
 }
 function putDown() {
@@ -2231,21 +2242,30 @@ function loop(now) {
   G.sound.scene((live || app.waiting || (app.playing && app.sim.S.over)) && !app.peeking ? 'run' : 'menu'); R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
   if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
 }
-stage.addEventListener('pointerdown', e => {
-  if (!($('autoP').hidden && $('speedP').hidden) && !e.target.closest?.('#autoP,#autoB,#speedP,#pace')) autoPanel(false); if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e)), s = app.sim;
-  if (R.placing) return aimAt(e, true);
+// what pressing a spot on the map does, with a finger, a mouse, a key or a controller
+const press = (x, y) => {
+  const s = app.sim;
   if ($('bomb').classList.contains('armed')) { s.bomb(x, y); return arm(false); }
-  const far = t => Math.hypot(t.c + .5 - x, t.r + .5 - y), t = s.S.towers.filter(t => far(t) < .6).sort((a, b) => far(a) - far(b))[0]; if (t) return choose(chosen === t ? null : t); if (chosen) choose(null); if (app.arranging) return app.tipAt(e); if (s.fed.has('hands')) return say('You fed your hands to the Queen, so tapping does nothing in this run.', 3); s.tap(x, y); held = { id: e.pointerId, p: [x, y], at: s.S.t }; // holding does nothing until auto-tap is earned
+  const far = t => Math.hypot(t.c + .5 - x, t.r + .5 - y), t = s.S.towers.filter(t => far(t) < .6).sort((a, b) => far(a) - far(b))[0]; if (t) return choose(chosen === t ? null : t); if (chosen) choose(null); if (app.arranging) return tipOn(x, y); if (s.fed.has('hands')) return say('You fed your hands to the Queen, so tapping does nothing in this run.', 3); s.tap(x, y); return true;
+};
+stage.addEventListener('pointerdown', e => {
+  if (!($('autoP').hidden && $('speedP').hidden) && !e.target.closest?.('#autoP,#autoB,#speedP,#pace')) autoPanel(false); if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return; const [x, y] = R.toMap(...toStage(e));
+  if (R.placing) return aimAt(e, true);
+  if (press(x, y) === true) held = { id: e.pointerId, p: [x, y], at: app.sim.S.t }; // holding does nothing until auto-tap is earned
 });
 stage.addEventListener('pointermove', e => { const p = R.toMap(...toStage(e)); if (R.placing && (R.placing.finger === e.pointerId || (e.pointerType === 'mouse' && R.placing.finger == null))) { if (e.pointerType === 'mouse' && e.target !== $('cv')) R.placing.at = null; else aimAt(e); } if (R.aim) R.aim = p; if (held?.id === e.pointerId) held.p = p; });
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { const P = R.placing; if (P && P.finger === e.pointerId) { if (k === 'pointerup' && P.at && !app.paused && !app.sim.S.over) putDown(); else { P.finger = P.at = null; P.slid = false; } } if (held?.id === e.pointerId) held = null; });
+
+// what src/keys.js needs to play with the keyboard or a controller
+app.keys = { aim, putDown, once, tier: d => miles(tierAt + d), panels: () => autoPanel(false), press: (x, y) => { if (press(x, y) === true) held = { id: 'key', p: [x, y], at: app.sim.S.t }; }, slide: p => { if (held?.id === 'key') held.p = [...p]; }, letGo: () => { if (held?.id === 'key') held = null; },
+  drop: () => { if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) { cancel(); if (app.arranging) again(); } else if (chosen) choose(null); else return false; return true; } };
 
 // ---- what the shortcut lines mean: rest the mouse there, or tap there while setting up
 let tipT = 0; const onCut = (x, y) => { const s = app.sim; return (app.playing || app.arranging) && !app.paused && !s.S.open && !!s.F.rock && s.F.rock(x, y) > 0 && s.F.wall(x, y) < 0; };
 const tip = at => { clearTimeout(tipT); tipT = 0; $('tip').hidden = !at; if (!at) return; const L = app.sim.map.lanes, t = $('tip'); t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. At wave ${L.wave} this rock breaks open and about half the ${app.sim.map.many || 'ants'} come through. Towers on it go, and you get back half of what you paid.`; t.style.left = Math.max(8, Math.min(app.w - 278, at[0] + 16)) + 'px'; t.style.top = Math.max(8, Math.min(app.h - t.offsetHeight - 8, at[1] + 18)) + 'px'; };
 let mouse = null; stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse = toStage(e); if (e.target !== $('cv') || !onCut(...R.toMap(...mouse))) return tip(null); if (!tipT && $('tip').hidden) tipT = setTimeout(() => { tipT = 0; if (onCut(...R.toMap(...mouse))) tip(mouse); }, 400); });
 stage.addEventListener('pointerleave', e => e.pointerType === 'mouse' && tip(null)); stage.addEventListener('pointerdown', () => tip(null), true);
-app.tipAt = e => { const p = toStage(e); if (!onCut(...R.toMap(...p))) return; tip(p); tipT = setTimeout(() => tip(null), 6000); };
+const tipOn = (x, y) => { if (!onCut(x, y)) return; tip([R.X + x * R.T, R.Y + y * R.T]); tipT = setTimeout(() => tip(null), 6000); };
 
 // ---- pause, settings, copying the save
 app.pause = on => { if (!app.playing || app.sim.S.over) return; autoPanel(false); app.paused = on; held = null; hush(); $('pause').hidden = !on; $('pauseText').textContent = `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.` + (app.sim.S.fed.length ? ` The Queen ate: ${app.sim.S.fed.map(k => G.queen.name(k).replace(/^(All|Your) /, '').toLowerCase()).join(', ')}.` : ''); $('endRun').textContent = 'End this run and keep the coins'; if (on) app.persist(); };
@@ -2265,9 +2285,7 @@ app.light('');
 // ---- everything else
 // a small sound for every button; the ones that buy or collect make their own
 addEventListener('click', e => { G.sound.wake(); const b = e.target.closest?.('button'); if (b && !b.matches('.buy,.can,.claimall,[data-up],[data-vol] *,[data-mute]')) G.sound.play('tick'); }, true);
-addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || /^(BUTTON|TEXTAREA|INPUT)$/.test(e.target.nodeName) || !$('settings').hidden || !$('goals').hidden || !$('miles').hidden || !$('looks').hidden || !$('presets').hidden || !$('queen').hidden || !$('music').hidden || !$('backs').hidden || !$('labs').hidden || !$('missions').hidden) return; if (!$('welcome').hidden) return $('welcome').querySelector('.go').click(); const b = app.arranging ? $('begin') : app.screen() === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); }); // Enter presses the big button
 addEventListener('contextmenu', e => { if (!/TEXTAREA|INPUT/.test(e.target.nodeName)) e.preventDefault(); }); addEventListener('selectstart', e => { if (!(e.target.closest?.('textarea,input,pre') || e.target.parentElement?.closest('pre'))) e.preventDefault(); }); document.addEventListener('gesturestart', e => e.preventDefault());
-addEventListener('keydown', e => { if (/TEXTAREA|INPUT/.test(e.target.nodeName) || !app.playing) return; if (app.peeking) { if (e.key === 'Escape' && $('settings').hidden && $('goals').hidden && $('looks').hidden && $('miles').hidden) unpeek(); return; } if (e.key === 'Escape' || e.key === 'p') { if (!$('autoP').hidden || !$('speedP').hidden) autoPanel(false); else if ($('bomb').classList.contains('armed')) arm(false); else if (R.placing && !R.placing.free) cancel(); else if (chosen) choose(null); else app.pause(!app.paused); } else if (e.key === 'b' && !$('bomb').hidden && !app.paused) $('bomb').click(); });
 for (const b of document.querySelectorAll('[data-tip]')) b.onclick = () => say(words(b.dataset.tip), 4);
 $('play').onclick = () => app.start(); $('again').onclick = () => { if (app.peeking) return unpeek(); if (performance.now() - overAt > 1100) app.arrange(true); };
 if (G.host.full.can()) { $('full').hidden = false; $('full').onclick = () => { G.host.full.set(!G.host.full.on()).catch(() => say('Full screen is not available here.', 3)); }; } else $('pauseB').classList.add('end');
@@ -2353,6 +2371,92 @@ app.missionTick = () => {
   if (t) { G.sound.play('gift'); if (app.playing) app.say(t, 6); else if (sheet.hidden) app.hint(t); } if (!sheet.hidden) paint(); else app.prices();
 };
 setInterval(app.missionTick, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// Playing without a finger or a mouse: the keyboard and a controller. Both do the same two things, move a highlight between the buttons and move a pointer over the map.
+// Nothing here knows any screen by name except for its shortcuts: whatever buttons are on top can be reached, so new menus work by themselves.
+(() => {
+const G = globalThis.G, app = G.app, R = app.view, $ = i => document.getElementById(i), stage = $('stage'), K = app.keys;
+let mode = 'mouse', onMap = true, el = null, from = '', at = null; const last = {}, C = [0, 0]; // from: the screen the highlight is on. at: where it was, in case its button is drawn anew. C: the pointer, in map squares
+
+// ---- which buttons can be reached
+const seen = b => { const q = b.getBoundingClientRect(); return q.width > 0 && q.height > 0 && getComputedStyle(b).visibility !== 'hidden'; };
+const top = () => { let best = null, z = -1; for (const c of stage.querySelectorAll('.cover')) if (!c.hidden && seen(c)) { const n = +getComputedStyle(c).zIndex || 0; if (n >= z) { best = c; z = n; } } return best || ['autoP', 'speedP'].map($).find(p => !p.hidden) || ($('hud').hidden ? null : $('hud')); };
+const field = l => l === $('hud') && (app.playing || app.arranging) && !app.paused && !app.sim.S.over, busy = () => R.placing || $('bomb').classList.contains('armed');
+const flat = b => { const q = b.getBoundingClientRect(), a = app.toStage({ clientX: q.left, clientY: q.top }), z = app.toStage({ clientX: q.right, clientY: q.bottom }); return { l: Math.min(a[0], z[0]), r: Math.max(a[0], z[0]), t: Math.min(a[1], z[1]), b: Math.max(a[1], z[1]) }; };
+const slides = n => { const s = getComputedStyle(n); return (/auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) || (/auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth + 2); };
+const listOf = n => { while ((n = n.parentElement) && n !== stage) if (slides(n)) return n; };
+function reach(b) { // on top at its middle, or only out of sight because its list has to scroll
+  if (b.disabled || !seen(b)) return false; const q = b.getBoundingClientRect(), x = (q.left + q.right) / 2, y = (q.top + q.bottom) / 2; for (let n = b.parentElement; n && n !== stage; n = n.parentElement) if (slides(n)) { const c = n.getBoundingClientRect(); if (x < c.left || x > c.right || y < c.top || y > c.bottom) return true; } const hit = document.elementFromPoint(x, y); return !!hit && (b === hit || b.contains(hit));
+}
+const all = l => l ? [...l.querySelectorAll('button'), ...(l.id === 'autoP' || l.id === 'speedP' ? [] : ['full', 'mute', 'badge'].map($))].filter(reach) : [];
+
+// ---- the highlight
+const mid = q => [(q.l + q.r) / 2, (q.t + q.b) / 2];
+function light(b) { if (el !== b) el?.classList.remove('hl'); el = b; if (!b) return; b.classList.add('hl'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); stage.scrollTop = stage.scrollLeft = document.documentElement.scrollTop = 0; last[from] = at = mid(flat(b)); }
+const near = (list, p) => list.map(b => { const c = mid(flat(b)); return [Math.hypot(c[0] - p[0], c[1] - p[1]), b]; }).sort((a, b) => a[0] - b[0])[0]?.[1];
+function begin(l) { const list = all(l), p = last[l.id]; light(p ? near(list, p) : list.find(b => b.matches('.go')) || (l === $('hud') ? list.find(b => b.closest('#deck')) : list.find(b => !b.closest('header') && l.contains(b))) || list[0] || null); }
+const scroller = l => [l, ...l.querySelectorAll('*')].filter(n => n.scrollHeight > n.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(n).overflowY)).sort((a, b) => b.scrollHeight - b.clientHeight - a.scrollHeight + a.clientHeight)[0];
+function step(dx, dy) { // to the nearest button that way. Up and down stay in a list until its end
+  const l = top(); if (!l) return; if (l.id === 'miles' && dx) return K.tier(dx); if (field(l) && onMap) { onMap = false; R.cursor = null; from = l.id; return begin(l); } if (!el || from !== l.id || !el.isConnected) { from = l.id; return begin(l); }
+  const q = flat(el), m = mid(q), S = listOf(el); let best = null, score = 1e9; for (const b of all(l)) { if (b === el) continue; const o = flat(b), c = mid(o), ahead = dx ? (c[0] - m[0]) * dx : (c[1] - m[1]) * dy; if (ahead < 4) continue; const gap = dx ? Math.max(0, dx > 0 ? o.l - q.r : q.l - o.r) : Math.max(0, dy > 0 ? o.t - q.b : q.t - o.b), side = dx ? Math.max(0, o.t - q.b, q.t - o.b) : Math.max(0, o.l - q.r, q.l - o.r), off = Math.abs(dx ? c[1] - m[1] : c[0] - m[0]); if (dx && side > 60) continue; const s = gap + side * 3 + off * .3 + (gap || side ? 0 : ahead * .5) + (gap || (dx ? dx > 0 ? o.l >= q.r - 6 : o.r <= q.l + 6 : dy > 0 ? o.t >= q.b - 6 : o.b <= q.t + 6) ? 0 : 120) + (dy && S && !S.contains(b) ? 1e5 : 0); if (s < score) { score = s; best = b; } }
+  if (best) light(best); else if (dy) scroller(l)?.scrollBy(0, dy * 90);
+}
+// after anything changed: a button that was drawn anew, a screen that opened or closed
+function mend() {
+  const l = top(); if (!l) return light(null); if (from !== l.id) { from = l.id; light(null); at = null; if (field(l)) onMap = true; }
+  if (field(l) && busy()) onMap = true; if (field(l) && onMap) { light(null); if (!R.cursor) { const P = R.placing?.moving; if (P) { C[0] = P.c + .5; C[1] = P.r + .5; } else if (!C[0]) { C[0] = app.sim.F.C / 2; C[1] = app.sim.F.R / 2; } R.cursor = C; go(0, 0); } return; }
+  R.cursor = null; if (el?.isConnected && seen(el) && !el.disabled) return; const list = all(l), n = at && near(list, at); if (n) light(n); else begin(l);
+}
+
+// ---- the pointer on the map
+function go(x, y) { const F = app.sim.F; C[0] = Math.max(.1, Math.min(F.C - .1, C[0] + x)); C[1] = Math.max(.1, Math.min(F.R - .1, C[1] + y)); R.cursor = C; if (R.placing) K.aim(...C); if (R.aim) R.aim = [...C]; K.slide(C); }
+const press = () => { const l = top(); if (field(l) && onMap) { if (!R.cursor) mend(); if (R.placing) { K.aim(...C); K.putDown(); } else K.press(...C); return; } if (el && from === l?.id && el.isConnected) { el.click(); mend(); } else mend(); };
+
+// ---- shortcuts
+function back() { // also for Android's back button. Says whether there was anything to go back from
+  const l = top(); if (!l) return false; const x = l.id === 'settings' ? $('setX') : l.id === 'pause' ? $('resume') : l.id === 'welcome' ? l.querySelector('.go') : l.matches('.sheet') ? l.querySelector('header .mid') : null; if (x) { x.click(); return true; }
+  if (l.id === 'title') return false; if (l.id === 'base') { if (app.peeking) { $('again').click(); return true; } app.toTitle(); return true; } if (l.id === 'autoP' || l.id === 'speedP') { K.panels(); return true; }
+  if (l !== $('hud')) return false; if (K.drop()) return true; if (app.arranging) { app.toTitle(); return true; } if (app.playing) app.pause(true); return true;
+}
+app.back = back; K.light = light; // the test uses light
+const tab = d => { const l = top(); if (l?.id === 'miles') return K.tier(d); const list = [...stage.querySelectorAll(l?.id === 'base' ? '#maps [data-map]' : '#tabs [data-tab]')].filter(seen), i = list.findIndex(b => b.classList.contains('on')); if (list.length > 1 && (l?.id === 'base' || field(l))) { list[(i + d + list.length) % list.length].click(); at &&= null; } };
+const bomb = () => { if (!field(top()) || $('bomb').hidden) return; if ($('bomb').classList.contains('armed') && mode !== 'mouse') { if (!R.cursor) mend(); return K.press(...C); } $('bomb').click(); };
+const start = () => { const l = top(), b = l?.id === 'pause' ? $('resume') : l?.id === 'title' ? $('play') : l?.id === 'base' ? $('again') : app.arranging ? $('begin') : null; if (b) { if (!b.hidden) b.click(); } else if (field(l)) app.pause(true); };
+function use(m) { if (mode === m) return; const was = mode; mode = m; if (m === 'mouse') { light(null); from = ''; R.cursor = null; onMap = true; return; } if (was === 'mouse') { from = ''; mend(); } lines(); }
+addEventListener('pointerdown', () => use('mouse'), true); addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && Math.hypot(e.movementX, e.movementY) > 2) use('mouse'); }, true);
+
+// ---- the keyboard
+const ARROW = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, WASD = { KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] }, down = {};
+addEventListener('keydown', e => {
+  if (/TEXTAREA|INPUT/.test(e.target.nodeName)) { if (e.key === 'Escape') e.target.blur(); return; } if (e.ctrlKey || e.metaKey || e.altKey) return; const a = ARROW[e.code], w = WASD[e.code], fresh = mode === 'mouse', l = top();
+  if (a || w) { e.preventDefault(); if (l?.id === 'miles' && fresh && (a || w)[0]) return K.tier((a || w)[0]); const plain = fresh && !field(l); use('keys'); if (field(l) && (w || busy())) { onMap = true; mend(); down[e.code] = a || w; hello(); return; } if (!plain) step(...(a || w)); if (field(l)) hello(); return; } // the first press in a menu only shows where you are
+  if (e.key === 'Enter' || e.key === ' ') { if (fresh || (field(l) && onMap && !R.cursor)) { if (e.target.nodeName === 'BUTTON' || e.repeat || e.key === ' ' || top()?.matches('.sheet,#settings')) return; const b = l?.id === 'welcome' ? l.querySelector('.go') : app.arranging ? $('begin') : l?.id === 'base' ? $('again') : null; if (b && !b.hidden) b.click(); return; } e.preventDefault(); if (e.repeat && !(el?.hold && !onMap)) return; return press(); } // before the highlight is in use, Enter presses the big button
+  if (e.repeat) return; if (e.key === 'Escape') back(); else if (e.code === 'KeyP') { if (l?.id === 'pause') app.pause(false); else if (field(l)) app.pause(true); } else if (e.code === 'KeyB') bomb(); else if (e.code === 'KeyQ') tab(-1); else if (e.code === 'KeyE') tab(1);
+});
+addEventListener('keyup', e => { delete down[e.code]; if (e.key === 'Enter' || e.key === ' ') { if (mode === 'keys') { e.preventDefault(); K.letGo(); } } }); addEventListener('blur', () => { for (const k in down) delete down[k]; K.letGo(); });
+
+// ---- a controller, by the standard button numbers
+let pad = null, was = [], wait = {}, live = 0; const names = () => /sony|054c|dualsense|dualshock|playstation/i.test(pad?.id || '') ? ['Cross', 'Circle', 'Square', 'L1 and R1', 'Options'] : ['A', 'B', 'X', 'LB and RB', 'Menu'];
+const find = () => { try { return [...navigator.getGamepads()].find(p => p?.connected && p.buttons.length > 9) || null; } catch { return null; } }; // some pages don't allow controllers
+addEventListener('gamepadconnected', () => { live = 1; }); addEventListener('gamepaddisconnected', () => { if (find()) return; live = 0; pad = null; was = []; wait = {}; K.letGo(); if (mode === 'pad' && app.playing && !app.paused) { app.pause(true); app.say('The controller disconnected, so the game is paused.', 6); } });
+const curve = v => { const a = Math.abs(v); return a < .18 ? 0 : Math.sign(v) * ((a - .18) / .82) ** 1.6; };
+function read(dt) {
+  pad = find(); if (!pad || document.hidden) return; const on = i => !!pad.buttons[i]?.pressed, ax = pad.axes.map(curve), hit = i => on(i) && !was[i]; if (mode !== 'pad') { if (!pad.buttons.some(b => b.pressed) && !ax.slice(0, 4).some(v => Math.abs(v) > .3)) { was = []; return; } const first = mode === 'mouse'; use('pad'); hello(); if (first && !field(top())) { was = pad.buttons.map(b => b.pressed); for (const i of [12, 13, 14, 15]) wait[i] = 380; return; } }
+  const often = (k, yes, f, slow = 380, fast = 120) => { if (!yes) return void (wait[k] = 0); if (!wait[k]) { wait[k] = slow; f(); } else if ((wait[k] -= dt * 1000) <= 0) { wait[k] = fast; f(); } };
+  const l = top(), map = field(l), big = Math.abs(ax[0]) > Math.abs(ax[1]) ? [Math.sign(ax[0]), 0] : [0, Math.sign(ax[1])], stick = i => !map && Math.max(Math.abs(ax[0]), Math.abs(ax[1])) > .3 && big[0] === i[0] && big[1] === i[1];
+  if (map && (ax[0] || ax[1])) { onMap = true; mend(); go(ax[0] * 11 * dt, ax[1] * 11 * dt); }
+  for (const [i, d] of [[12, [0, -1]], [13, [0, 1]], [14, [-1, 0]], [15, [1, 0]]]) { if (map && busy()) { if (on(i)) { onMap = true; go(d[0] * 5 * dt, d[1] * 5 * dt); } } else often(i, on(i) || stick(d), () => step(...d)); }
+  if (hit(0)) press(); else if (on(0) && el?.hold && !onMap) often('a', true, () => wait.a !== 380 && press(), 380, 90); if (!on(0)) { wait.a = 0; if (was[0]) K.letGo(); }
+  if (hit(1)) back(); if (hit(2)) bomb(); if (hit(4)) tab(-1); if (hit(5)) tab(1); if (hit(9)) start(); if (ax[3] && l && !map) scroller(l)?.scrollBy(0, ax[3] * 900 * dt); was = pad.buttons.map(b => b.pressed);
+}
+
+// ---- telling the player
+function hello() { if (!app.save || R.placing || !field(top())) return; const [a, b, x] = names(); K.once(mode === 'pad' ? 'pad' : 'keys', () => app.say(mode === 'pad' ? `The left stick moves the pointer and the D-pad moves between buttons. ${a} presses, ${b} goes back${$('bomb').hidden ? '' : `, ${x} is the Bomb`}.` : 'WASD moves the pointer and the arrow keys move between buttons. Enter presses, Esc goes back.', 9)); }
+function lines() { const [a, b, x, t, m] = names(); $('keysT').textContent = `Keyboard: arrow keys move between buttons, WASD moves the pointer on the map. Enter presses, Esc goes back, B is the Bomb, P pauses, Q and E switch tabs.\nController: the D-pad moves between buttons, the left stick moves the pointer on the map. ${a} presses, ${b} goes back, ${x} is the Bomb, ${m} pauses, ${t} switch tabs.`; $('keysT').hidden = $('keysH').hidden = mode === 'mouse' && !matchMedia('(any-hover:hover)').matches; }
+lines();
+let then = performance.now(), n = 0; const tick = now => { requestAnimationFrame(tick); const dt = Math.min(.05, (now - then) / 1000); then = now; if (live) read(dt); if (mode === 'mouse') return; if (++n % 5 === 0) mend(); const v = Object.values(down); if (v.length && field(top())) { onMap = true; go(v.reduce((a, d) => a + d[0], 0) * 8 * dt, v.reduce((a, d) => a + d[1], 0) * 8 * dt); } }; requestAnimationFrame(tick);
 })();
 });</script>
 <script>G.later(() => {
