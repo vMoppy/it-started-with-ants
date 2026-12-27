@@ -333,7 +333,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="right"><div id="purse"><b></b><b id="rare" hidden></b><button id="lotS" class="panel" aria-label="How many levels to buy at once" hidden></button><p id="hint"></p></div><div id="shop"></div></div>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
-<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row"><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3 id="keysH" hidden>Keyboard and controller</h3><p id="keysT" hidden></p><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
+<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row"><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Effects</h3><div class="row" id="fxs"></div><h3 id="keysH" hidden>Keyboard and controller</h3><p id="keysT" hidden></p><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -353,7 +353,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0024","v":"0.6.28","notes":"The game now grows with your screen, up to 4K, and can be played with a keyboard or a controller."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0031","v":"0.6.29","notes":"Smoother drawing with a full map, and switches for sparks, glow and shaking in Settings."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -483,7 +483,7 @@ G.data = {
       stats: [{ id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true }, { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' }, { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' }, { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true }] },
   },
   ultsReady: true,
-  ult: { cash: 250, costs: [5, 50, 150, 300, 800, 1250, 1750, 2500], offer: 3, levels: 15, secondSlot: 400,
+  ult: { cash: 250, costs: [5, 50, 150, 300, 800, 1250, 1750, 2500], offer: 3, levels: 15, secondSlot: 400, thirdSlot: 'map6', /* one more on every map once this map is open */
     ballSpeed: 1.8, pullSpeed: 2.9, pullMost: 1.4, pullAgain: 5, pullWeak: 0.5, tankPull: 0.5, flight: 0.4, touch: 0.9, ballHits: 15,
     goldTime: 10, goldTough: 1.25, goldWide: 1.5, giantSpeed: 1.1, giantReach: 1.1, giantHits: 6, giantEvery: 0.4, giantSize: 0.55 },
   // Two forms per tower, sharing one level. Players pick one between runs and can swap freely.
@@ -782,35 +782,40 @@ for (const k in D.stats) if (D.stats[k].turret) { const e = D.turret.stats[k.spl
 const G = globalThis.G ??= {};
 const SUB = 4, PAD = 4;
 G.PAD = PAD;
+// Where the horde comes in: a road whose first point lies outside the map has its entrance there, on any side. The field reaches a bit past every side with an entrance (always past the left)
+const pads = map => { const C = map.grid[0].length, R = map.grid.length, a = (map.roads || []).map(q => q.p[0]); return { r: a.some(p => p[0] > C + 1) ? PAD : 0, t: a.some(p => p[1] < -1) ? PAD : 0, b: a.some(p => p[1] > R + 1) ? PAD : 0 }; };
+// the entrance of one route: x, y where its road crosses the edge, ux, uy the way in, w how wide
+const door = (map, route) => { const C = map.grid[0].length, R = map.grid.length, q = map.roads[route[0]], P = q.p; let i = 0; const out = p => p[0] < 0 || p[0] > C || p[1] < 0 || p[1] > R; while (i < P.length - 2 && out(P[i + 1])) i++; const [a, b] = [P[i], P[i + 1]], ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey), t = Math.max(a[0] < 0 ? -a[0] / ex : a[0] > C ? (C - a[0]) / ex : 0, a[1] < 0 ? -a[1] / ey : a[1] > R ? (R - a[1]) / ey : 0); return { x: a[0] + ex * t, y: a[1] + ey * t, ux: ex / l, uy: ey / l, w: a[2] ?? q.w }; };
 // The map as it is now: closed, or with its last lane open
 G.field = (id, isOpen) => G.data.maps[id].lanes ? laneField(id, isOpen) : (G.fields ??= {})[id] ??= G.buildField(G.data.maps[id]);
 // A map with lanes: every enemy keeps to its own lane, and the last lane is rock until it opens. Each lane gets its own flow, all of them share the walls.
 // used: the roads that are open now. rock: how far inside the closed lane a point is
 const oneLane = (id, i) => { const map = G.data.maps[id]; return (G.fields ??= {})[id + '/' + i] ??= someRoads(map, dug(map), [...map.routes[i], ...always(map)], [map.routes[i]]); };
-const always = map => map.roads.map((_, n) => n).filter(n => !map.routes.flat().includes(n)), dug = map => map.grid.map(r => r.replace(/s/g, '+')), someRoads = (map, grid, use, routes) => G.buildField({ ...map, grid, roads: use.map(n => map.roads[n]), routes: routes.map(q => q.map(n => use.indexOf(n))) });
+const always = map => map.roads.map((_, n) => n).filter(n => !map.routes.flat().includes(n)), dug = map => map.grid.map(r => r.replace(/s/g, '+')), someRoads = (map, grid, use, routes) => G.buildField({ ...map, pads: pads(map), grid, roads: use.map(n => map.roads[n]), routes: routes.map(q => q.map(n => use.indexOf(n))) });
 const laneField = (id, isOpen) => {
   const all = G.fields ??= {}, key = id + (isOpen ? '+' : ''); if (all[key]) return all[key];
   const map = G.data.maps[id], N = map.lanes, ways = map.routes.slice(0, (isOpen ? N.open : N.shut).length), used = [...new Set(ways.flat()), ...always(map)], shut = map.roads.filter((_, n) => !used.includes(n));
-  return all[key] = { ...someRoads(map, isOpen ? dug(map) : map.grid, used, ways), isOpen: !!isOpen, lanes: ways.map((_, i) => oneLane(id, i)), used, rock: shut.length ? roads({ roads: shut }) : null };
+  return all[key] = { ...someRoads(map, isOpen ? dug(map) : map.grid, used, ways), isOpen: !!isOpen, lanes: ways.map((_, i) => oneLane(id, i)), used, rock: shut.length ? roads({ roads: shut }) : null, doors: map.lanes.apart ? ways.map(q => door(map, q)) : null };
 };
 // Everything a map needs, in small steps, so it can be worked out ahead without a stutter
 G.warm = id => { const map = G.data.maps[id]; return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes ? [() => G.field(id, true)] : [])]; };
 // how far inside a map drawn with roads a point is, with the corners between roads rounded off a little
 const roads = map => { const segs = []; for (const q of map.roads) segs.push(q.p.slice(1).map((b, i) => { const a = q.p[i], w = a[2] ?? q.w; return [a[0], a[1], b[0] - a[0], b[1] - a[1], w / 2, ((b[2] ?? q.w) - w) / 2]; })); return (x, y) => { let best = -99; map.roads.forEach((q, n) => { let v = -99; for (const [ax, ay, ex, ey, wa, we] of segs[n]) { const t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey))), d = wa + we * t - Math.hypot(x - ax - ex * t, y - ay - ey * t); if (d > v) v = d; } const h = Math.max(0, 0.3 - Math.abs(v - best)) / 0.3; best = Math.max(best, v) + h * h * 0.075; }); return best; }; };
+G.roadShape = roads;
 G.buildField = map => {
   const g = map.grid, R = g.length, C = g[0].length;
   const open = (c, r) => { if (r < 0 || r >= R || c >= C) return false; const ch = g[r][Math.max(0, c)]; return ch === '.' || ch === 'O' || ch === '+'; };
   let ox = 0, oy = 0; const inlet = [];
   for (let r = 0; r < R; r++) { if (open(0, r)) inlet.push(r); const c = g[r].indexOf('O'); if (c >= 0) { ox = c + 0.5; oy = r + 0.5; } }
-  if (map.inlet) inlet.splice(0, 9, ...map.inlet); const W = (C + PAD) * SUB, H = R * SUB, N = W * H;
-  const X = i => (i + 0.5) / SUB - PAD, Y = j => (j + 0.5) / SUB;
+  if (map.inlet) inlet.splice(0, 9, ...map.inlet); const E = map.pads || { r: 0, t: 0, b: 0 }, W = (C + PAD + E.r) * SUB, H = (R + E.t + E.b) * SUB, N = W * H;
+  const X = i => (i + 0.5) / SUB - PAD, Y = j => (j + 0.5) / SUB - E.t;
   const shape = map.roads && roads(map), free = new Uint8Array(N), depth = shape && new Float64Array(N), phi = new Float64Array(N), fixed = new Uint8Array(N);
   const or = G.data.orb.size;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i, x = X(i), y = Y(j);
     const c = Math.floor(x), r = Math.floor(y); free[k] = shape ? (depth[k] = shape(x, y)) > 0 ? 1 : 0 : open(c, r) ? 1 : 0;
     if (!free[k]) continue;
-    if (i === 0) { phi[k] = 1; fixed[k] = 1; } else if (Math.hypot(x - ox, y - oy) < or) { fixed[k] = 1; } else phi[k] = 1 - i / W;
+    if (i === 0 || (E.r && i === W - 1) || (E.t && j === 0) || (E.b && j === H - 1)) { phi[k] = 1; fixed[k] = 1; } else if (Math.hypot(x - ox, y - oy) < or) { fixed[k] = 1; } else phi[k] = 1 - i / W;
   }
   const cells = []; for (let k = 0; k < N; k++) if (free[k] && !fixed[k]) cells.push(k);
   const nb = k => { const i = k % W, o = []; if (i > 0 && free[k - 1]) o.push(k - 1); if (i < W - 1 && free[k + 1]) o.push(k + 1); if (k >= W && free[k - W]) o.push(k - W); if (k < N - W && free[k + W]) o.push(k + W); return o; };
@@ -842,12 +847,12 @@ G.buildField = map => {
     for (const [c, r] of open(Math.floor(x), Math.floor(y)) ? solid : clear) { const dx = Math.max(c - x, 0, x - c - 1), dy = Math.max(r - y, 0, y - r - 1), d = dx * dx + dy * dy; if (d < m) m = d; if (m === 0) break; }
     dist[k] = (open(Math.floor(x), Math.floor(y)) ? 1 : -1) * Math.sqrt(m);
   }
-  const mix = (A, x, y) => { let u = (x + PAD) * SUB - 0.5, v = y * SUB - 0.5; u = u < 0 ? 0 : u > W - 1.001 ? W - 1.001 : u; v = v < 0 ? 0 : v > H - 1.001 ? H - 1.001 : v; const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * W + i; return (A[k] * (1 - a) + A[k + 1] * a) * (1 - b) + (A[k + W] * (1 - a) + A[k + W + 1] * a) * b; };
+  const mix = (A, x, y) => { let u = (x + PAD) * SUB - 0.5, v = (y + E.t) * SUB - 0.5; u = u < 0 ? 0 : u > W - 1.001 ? W - 1.001 : u; v = v < 0 ? 0 : v > H - 1.001 ? H - 1.001 : v; const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * W + i; return (A[k] * (1 - a) + A[k + 1] * a) * (1 - b) + (A[k + W] * (1 - a) + A[k + W + 1] * a) * b; };
   // the middle of the path as points a quarter tile apart, from the entrance to the orb
-  const lines = map.routes ? map.routes.map(q => { const o = [], P = q.flatMap(n => map.roads[n].p); let left = 0; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let t = left; for (; t < l; t += 0.25) { const x = a[0] + (b[0] - a[0]) * t / l, y = a[1] + (b[1] - a[1]) * t / l; if (x > -0.6 && Math.hypot(x - ox, y - oy) > or + 0.4 && (x < ox || map.last)) o.push([x, y]); } left = t - l; } return o; }) : [[]], line = lines[0]; if (!map.routes) { let x = -0.5, y = inlet[0] + inlet.length / 2; for (let i = 0; i < 900 && Math.hypot(x - ox, y - oy) > or + 0.4; i++) { line.push([x, y]); const dx = mix(fx, x, y), dy = mix(fy, x, y), l = Math.hypot(dx, dy) || 1; x += dx / l * 0.25; y += dy / l * 0.25; const w = mix(dist, x, y); if (w < 1.1) { const h = 0.15, gx = mix(dist, x + h, y) - mix(dist, x - h, y), gy = mix(dist, x, y + h) - mix(dist, x, y - h), g = Math.hypot(gx, gy); if (g > 1e-3) { x += gx / g * 0.05; y += gy / g * 0.05; } } } }
-  return { R, C, line, lines, last: map.last ? mix(phi, ...map.last) : 0, ox, oy, inlet, open, ground: (c, r) => r >= 0 && r < R && c >= 0 && c < C && !open(c, r),
+  const lines = map.routes ? map.routes.map(q => { const o = [], P = q.flatMap(n => map.roads[n].p); let left = 0; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let t = left; for (; t < l; t += 0.25) { const x = a[0] + (b[0] - a[0]) * t / l, y = a[1] + (b[1] - a[1]) * t / l; if (x > -0.6 && x < C + 0.6 && y > -0.6 && y < R + 0.6 && Math.hypot(x - ox, y - oy) > or + 0.4 && (x < ox || map.last || map.lanes)) o.push([x, y]); } left = t - l; } return o; }) : [[]], line = lines[0]; if (!map.routes) { let x = -0.5, y = inlet[0] + inlet.length / 2; for (let i = 0; i < 900 && Math.hypot(x - ox, y - oy) > or + 0.4; i++) { line.push([x, y]); const dx = mix(fx, x, y), dy = mix(fy, x, y), l = Math.hypot(dx, dy) || 1; x += dx / l * 0.25; y += dy / l * 0.25; const w = mix(dist, x, y); if (w < 1.1) { const h = 0.15, gx = mix(dist, x + h, y) - mix(dist, x - h, y), gy = mix(dist, x, y + h) - mix(dist, x, y - h), g = Math.hypot(gx, gy); if (g > 1e-3) { x += gx / g * 0.05; y += gy / g * 0.05; } } } }
+  return { R, C, pads: E, line, lines, last: map.last ? mix(phi, ...map.last) : 0, ox, oy, inlet, open, ground: (c, r) => r >= 0 && r < R && c >= 0 && c < C && !open(c, r),
     dx: (x, y) => mix(fx, x, y), dy: (x, y) => mix(fy, x, y), wall: (x, y) => mix(dist, x, y), far: (x, y) => mix(phi, x, y),
-    cells: cells.map(k => [X(k % W), Y((k / W) | 0)]).filter(p => p[0] > 0) };
+    cells: cells.map(k => [X(k % W), Y((k / W) | 0)]).filter(p => p[0] > 0 && p[0] < C && p[1] > 0 && p[1] < R) };
 };
 })();
 </script>
@@ -870,14 +875,15 @@ G.Sim = class {
     this.map = D.maps[this.S.map]; this.F = G.field(this.S.map, this.S.open);
     Z.ults ??= {}; Z.ultSlots ??= 1; Z.balls ??= []; Z.gold ??= []; Z.giants ??= []; Z.craters ??= []; Z.forms ??= {}; this.fm = {}; for (const k in D.forms) { const l = this.lv('form.' + k); if (l) this.fm[Z.forms[k] || D.forms[k][0].id] = l; } // form in use -> its level
     this.mods = { dmg: 1, taken: 1 }; this.tws = {}; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
-    this.HW = (this.F.C + G.PAD) * 2 + 2; this.HH = this.F.R * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
+    const E = this.F.pads; this.HT = E.t; this.HW = (this.F.C + G.PAD + E.r) * 2 + 2; this.HH = (this.F.R + E.t + E.b) * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
     if (o.state) this.settleIn();
   }
   // a run saved before its map changed: turrets and enemies that would be inside the rock step out of it
   settleIn() {
     const S = this.S, F = this.F; S.towers = this.fit(S.towers); let lost = null;
-    for (const e of S.enemies) if (e.x > 0 && F.wall(e.x, e.y) < -.45) { lost ??= F.cells.filter(p => F.wall(p[0], p[1]) > .2); let b = null, m = 1e9; for (const p of lost) { const d = (p[0] - e.x) ** 2 + (p[1] - e.y) ** 2; if (d < m) { m = d; b = p; } } if (b) { e.x = e.px = b[0]; e.y = e.py = b[1]; } }
+    for (const e of S.enemies) if (!this.out(e) && F.wall(e.x, e.y) < -.45) { lost ??= F.cells.filter(p => F.wall(p[0], p[1]) > .2); let b = null, m = 1e9; for (const p of lost) { const d = (p[0] - e.x) ** 2 + (p[1] - e.y) ** 2; if (d < m) { m = d; b = p; } } if (b) { e.x = e.px = b[0]; e.y = e.py = b[1]; } }
   }
+  out(e) { const F = this.F; return e.x < 0 || e.x > F.C || e.y < 0 || e.y > F.R; } // still on its way in
   rnd() { let a = this.S.seed = (this.S.seed + 0x6D2B79F5) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; }
   lv(k) { return this.S.perm[k] || 0; }
   // a stat's level in this run: the permanent one plus what cash and Head start added, never above the top
@@ -937,7 +943,7 @@ G.Sim = class {
     let best = null, bd = f.pull; for (let a = 0; a < 16; a++) for (const d of [.2, .4, .6]) { const p = [n(raw[0] + Math.cos(a * Math.PI / 8) * d), n(raw[1] + Math.sin(a * Math.PI / 8) * d)]; if (d < bd && ok(p)) { best = p; bd = d; } } return best ? [...best, true] : [...raw, false];
   }
   // The wave when the ground here breaks open, or 0 if it never does
-  breaks(c, r) { const M = this.map, x = c + .5, y = r + .5, W = M.lanes; if (!W || this.S.open) return 0; if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0; return this.F.rock(x, y) > -D.foot.deep ? W.wave : 0; }
+  breaks(c, r) { const M = this.map, x = c + .5, y = r + .5, W = M.lanes; if (!W || !this.F.rock) return 0; if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0; return this.F.rock(x, y) > -D.foot.deep ? W.wave : 0; }
   // Turrets from a layout or a run, on the map as it is now. One that would stand on the path, because the map has changed since, goes to the nearest free spot that never breaks open
   fit(list) {
     const clash = (a, l) => l.some(b => (a.c - b.c) ** 2 + (a.r - b.r) ** 2 < 1 - 1e-6), good = []; for (const t of list) if (this.canStand(t.c, t.r) && !clash(t, good)) good.push(t); if (good.length === list.length) return list;
@@ -962,9 +968,9 @@ G.Sim = class {
   }
   hurt(e, d, by) { if (e.hp <= 0) return; if (e.sh > this.S.t) d *= 1 - D.enemies.shielder.shield; if (e.frz > this.S.t) d *= D.form.freezeHurt; if (e.bt > this.S.t) d *= D.towers.fire.hurt; if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle); this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp)); e.hp -= d; if (by !== 'fire') e.flash = 0.1; if (e.hp <= 0) { const S = this.S; if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]); const T = D.enemies[e.type], au = e.au || 1, pay = U.cash(e.w) * T.pay * au * this.stat('cash') * this.lab('cash'), coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay; if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1; if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au); if (S.ults.turncoat) this.fallen(e); if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: e.cell }); S.coins += coins; S.cash += pay; S.earned += pay; S.kills++; (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1; this.byId.delete(e.id); this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins }); } }
   sweep() { const E = this.S.enemies; let n = 0; for (const e of E) if (e.hp > 0) E[n++] = e; E.length = n; }
-  spawn(w, x, y, type = 'basic') {
+  spawn(w, x, y, type = 'basic', lane) {
     const S = this.S, T = D.enemies[type], hp = U.enemyHp(w, this.map) * T.hp * this.tough;
-    const e = { id: S.uid++, type, w, x, y, px: x, py: y, vx: this.map.walk, vy: 0, a: 0, hp, mhp: hp, inc: 0, spd: this.map.walk * T.speed * (0.92 + this.rnd() * 0.16), ph: this.rnd() * 6.28, tint: Math.floor(this.rnd() * T.colors.length), cd: -1, flash: 0 }; if (this.F.lanes) e.lane = this.lane(); else if (S.open) e.cut = this.rnd() < 0.5;
+    const e = { id: S.uid++, type, w, x, y, px: x, py: y, vx: this.map.walk, vy: 0, a: 0, hp, mhp: hp, inc: 0, spd: this.map.walk * T.speed * (0.92 + this.rnd() * 0.16), ph: this.rnd() * 6.28, tint: Math.floor(this.rnd() * T.colors.length), cd: -1, flash: 0 }; if (this.F.lanes) e.lane = lane ?? this.lane(); else if (S.open) e.cut = this.rnd() < 0.5;
     S.enemies.push(e); this.byId.set(e.id, e); return e;
   }
   kind(w) { if (this.rnd() >= U.special(w)) return 'basic'; const pool = []; for (const k in D.enemies) if (k !== 'basic' && w >= D.enemies[k].from) pool.push(k); return pool[Math.floor(this.rnd() * pool.length)] || 'basic'; }
@@ -993,6 +999,10 @@ G.Sim = class {
     const L = this.F.inlet;
     while (S.rel >= 1 && q0() && S.enemies.length < D.waves.cap) {
       S.rel--; let done = false;
+      if (this.F.doors) { // completely separate lanes: each has its own way in
+        const n = this.lane(), d = this.F.doors[n]; for (let k = 0; k < 4 && !done; k++) { const u = 0.6 + this.rnd() * 1.2, v = (this.rnd() - 0.5) * (d.w - 0.6), x = d.x - d.ux * u - d.uy * v, y = d.y - d.uy * u + d.ux * v; if (S.enemies.some(e => (e.x - x) ** 2 + (e.y - y) ** 2 < 0.05)) continue; const e = this.spawn(q0().w, x, y, this.kind(q0().w), n); if (S.lamp) { S.lamp = 0; e.cell = S.cells; } q0().n--; done = true; }
+        if (!done) break; continue;
+      }
       for (let k = 0; k < 4 && !done; k++) { const x = -0.6 - this.rnd() * 1.2, y = L[0] + 0.3 + this.rnd() * (L.length - 0.6); let ok = true; for (const e of S.enemies) if (e.x < 0.2 && (e.x - x) ** 2 + (e.y - y) ** 2 < 0.05) { ok = false; break; } if (ok) { this.spawn(q0().w, x, y, this.kind(q0().w)); if (S.lamp) { S.lamp = 0; S.enemies[S.enemies.length - 1].cell = S.cells; } q0().n--; done = true; } }
       if (!done) break;
     }
@@ -1020,7 +1030,7 @@ G.Sim = class {
     if (link.length < n) this.link = new Int32Array(n * 2);
     for (let pass = 0; pass < 3; pass++) {
       head.fill(-1); const lk = this.link;
-      for (let i = 0; i < n; i++) { const e = E[i]; let c = ((e.x + G.PAD) * 2) | 0, r = (e.y * 2) | 0; c = c < 0 ? 0 : c > W - 2 ? W - 2 : c; r = r < 0 ? 0 : r > this.HH - 2 ? this.HH - 2 : r; e.c = c; e.r = r; const k = r * W + c; lk[i] = head[k]; head[k] = i; }
+      for (let i = 0; i < n; i++) { const e = E[i]; let c = ((e.x + G.PAD) * 2) | 0, r = ((e.y + this.HT) * 2) | 0; c = c < 0 ? 0 : c > W - 2 ? W - 2 : c; r = r < 0 ? 0 : r > this.HH - 2 ? this.HH - 2 : r; e.c = c; e.r = r; const k = r * W + c; lk[i] = head[k]; head[k] = i; }
       for (let i = 0; i < n; i++) {
         const a = E[i], ra = D.enemies[a.type].r, ma = D.enemies[a.type].mass * (a.frz > S.t || a.hu > S.t ? 8 : 1);
         for (let q = 0; q < 5; q++) { // this cell and half its neighbours, so each pair is met once
@@ -1053,11 +1063,11 @@ G.Sim = class {
     if (this.fm.clap && (t.n = (t.n || 0) + 1) % D.form.clapEvery === 0) { const R = D.form.clapRadius; for (const o of this.S.enemies) if (o.hp > 0 && (o.x - first.x) ** 2 + (o.y - first.y) ** 2 < R * R) this.hurt(o, d * U.form.clap(this.fm.clap), t.type); this.ev.push({ k: 'clap', x: first.x, y: first.y }); } }
   // arrows: a Hunter looks for special ants first, a Volley picks several
   arrows(t, x, y, T) {
-    const L = this.fm, d = T.dmg * this.dmg, near = []; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0) continue; const q = (e.x - x) ** 2 + (e.y - y) ** 2; if (q < T.range * T.range) near.push([q - (L.hunter && e.type !== 'basic' ? 1e6 : 0), e]); } if (!near.length) return null;
+    const L = this.fm, d = T.dmg * this.dmg, near = []; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || this.out(e)) continue; const q = (e.x - x) ** 2 + (e.y - y) ** 2; if (q < T.range * T.range) near.push([q - (L.hunter && e.type !== 'basic' ? 1e6 : 0), e]); } if (!near.length) return null;
     near.sort((a, b) => a[0] - b[0]); const E = near.slice(0, L.volley ? U.form.volley(L.volley) : 1).map(n => n[1]); t.a = Math.atan2(E[0].y - y, E[0].x - x);
     for (const e of E) this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, d * (L.volley ? D.form.volleyDmg : L.hunter ? U.form[e.type === 'basic' ? 'hunterAll' : 'hunter'](L.hunter) : 1), T.speed); return E[0];
   }
-  nearest(x, y, range) { let b = null, m = range * range; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
+  nearest(x, y, range) { let b = null, m = range * range; for (const e of this.S.enemies) { if (e.hp - e.inc <= 1e-9 || this.out(e)) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
   shoot(kind, x, y, e, d, v) { e.inc += d; this.S.shots.push({ kind, x, y, px: x, py: y, to: e.id, tx: e.x, ty: e.y, d, v }); this.ev.push({ k: 'fire', kind, x, y }); }
   guns() {
     const S = this.S, F = this.F, O = D.orb, fast = this.stat('speed');
@@ -1065,7 +1075,7 @@ G.Sim = class {
     for (const t of S.towers) { const T = this.tw(t.type); if (T.ult) { this.ultimate(t); continue; } t.cd -= DT; if (T.crew) { this.crew(t, T, fast); continue; } if (T.plant) { this.garden(t, T, fast); continue; } if (t.cd > 0) continue; const x = t.c + .5, y = t.r + .5, multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley), e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range); if (!e) { t.cd = 0; continue; } t.cd += 1 / T.rate / fast; if (t.cd < 0) t.cd = 1 / T.rate / fast; if (multi) continue; t.a = Math.atan2(e.y - y, e.x - x); if (T.jump) this.arc(t, x, y, e, T); else if (T.burn) { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, 0, T.speed); e.lit = S.t + 0.6; } else { this.shoot(t.type, x + Math.cos(t.a) * .35, y + Math.sin(t.a) * .35, e, T.dmg * this.dmg, T.speed); if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] }); } }
   }
   // ---- fire
-  unlit(x, y, range) { const S = this.S; let b = null, m = range * range; for (const e of S.enemies) { if (e.hp - e.inc <= 1e-9 || e.x < 0 || (e.bt > S.t && (e.blue || !this.fm.blue)) || e.lit > S.t) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
+  unlit(x, y, range) { const S = this.S; let b = null, m = range * range; for (const e of S.enemies) { if (e.hp - e.inc <= 1e-9 || this.out(e) || (e.bt > S.t && (e.blue || !this.fm.blue)) || e.lit > S.t) continue; const d = (e.x - x) ** 2 + (e.y - y) ** 2; if (d < m) { m = d; b = e; } } return b; }
   light(e, pass) { const S = this.S; if (e.hp <= 0 || e.bt > S.t) return; e.bt = S.t + D.towers.fire.burn; e.bn = pass; e.blue = 0; S.hot = e.bt; }
   burn(secs) { const S = this.S, d = this.tw('fire').dmg * this.dmg * secs, hot = this.fm.blue ? U.form.blue(this.fm.blue) : 1;
     if (S.wild?.length) { const W = S.wild, k = d / secs * U.form.wild(this.fm.wild); S.wild = []; for (const [x, y] of W) { for (const o of S.enemies) if (o.hp > 0 && (o.x - x) ** 2 + (o.y - y) ** 2 < D.form.wildRadius ** 2) this.hurt(o, k, 'fire'); this.ev.push({ k: 'wild', x, y }); } } // what these beat bursts next time
@@ -1077,7 +1087,7 @@ G.Sim = class {
     const far = e => (e.x - x) ** 2 + (e.y - y) ** 2;
     t.crew.forEach((m, i) => {
       m.px = m.x; m.py = m.y; if (t.cd > 0) m.to = 0; let e = this.byId.get(m.to); if (e && (e.hp <= 0 || far(e) > (T.range + 0.6) ** 2)) e = null;
-      if (!e) { m.to = 0; m.on = false; if ((m.cd -= DT) <= 0 && t.cd <= 0) { m.cd = 0.2; let b = null, q = T.range * T.range; for (const o of S.enemies) { if (o.hp <= 0 || o.x < 0 || (o.by && this.byId.has(o.id) && o.bu > S.t)) continue; const d = far(o); if (d < q) { q = d; b = o; } } if (b) { m.to = b.id; m.cd = 0; e = b; } } }
+      if (!e) { m.to = 0; m.on = false; if ((m.cd -= DT) <= 0 && t.cd <= 0) { m.cd = 0.2; let b = null, q = T.range * T.range; for (const o of S.enemies) { if (o.hp <= 0 || this.out(o) || (o.by && this.byId.has(o.id) && o.bu > S.t)) continue; const d = far(o); if (d < q) { q = d; b = o; } } if (b) { m.to = b.id; m.cd = 0; e = b; } } }
       const gx = e ? e.x : x + Math.cos(i * 6.28 / T.crew + .8) * .3, gy = e ? e.y : y + Math.sin(i * 6.28 / T.crew + .8) * .3, dx = gx - m.x, dy = gy - m.y, d = Math.hypot(dx, dy), stop = e ? D.enemies[e.type].r + 0.1 : 0.02, v = T.run * DT; if (e) { e.by = 1; e.bu = S.t + 0.3; }
       if (d > stop) { const g = Math.min(v, d - stop); m.x += dx / d * g; m.y += dy / d * g; } if (d > 0.02) m.a = Math.atan2(dy, dx); m.mv = d > stop + 0.02 ? 1 : 0;
       if (!e || d > stop + v * 2) return; if (!m.on) { m.on = true; m.cd = 0; if (!(e.hw > S.t)) { e.hu = S.t + T.hold * (e.type === 'tank' ? 0.5 : 1); e.hw = e.hu + T.free; } }
@@ -1100,11 +1110,11 @@ G.Sim = class {
   ultimate(t) {
     const S = this.S, x = t.c + .5, y = t.r + .5; if ((t.cd -= DT) > 0) return; t.cd = 0;
     if (t.type === 'ballista') { // aims at the thickest crowd in reach
-      const R = D.ults.ballista.range, near = S.enemies.filter(e => e.x > 0 && (e.x - x) ** 2 + (e.y - y) ** 2 < R * R); if (near.length < 3) return; let b = null, m = 0; for (let i = 0; i < near.length; i += Math.ceil(near.length / 24)) { let n = 0; for (const e of near) if ((e.x - near[i].x) ** 2 + (e.y - near[i].y) ** 2 < 2.25) n++; if (n > m) { m = n; b = near[i]; } }
+      const R = D.ults.ballista.range, near = S.enemies.filter(e => !this.out(e) && (e.x - x) ** 2 + (e.y - y) ** 2 < R * R); if (near.length < 3) return; let b = null, m = 0; for (let i = 0; i < near.length; i += Math.ceil(near.length / 24)) { let n = 0; for (const e of near) if ((e.x - near[i].x) ** 2 + (e.y - near[i].y) ** 2 < 2.25) n++; if (n > m) { m = n; b = near[i]; } }
       const [L, i] = this.onLine(b.x, b.y); t.a = Math.atan2(b.y - y, b.x - x); t.cd = this.ult('ballista', 0); S.balls.push({ id: S.uid++, x: b.x, y: b.y, fx: x, fy: y, most: this.about(this.tool('ballHits')), wait: D.ult.flight, L, i, left: this.ult('ballista', 2) }); this.ev.push({ k: 'bolt', x, y });
     } else if (t.type === 'midas') { // paints the busiest stretch in reach
       const R = this.ult('midas', 0), n = Math.round(this.ult('midas', 2) * 4), wide = D.ult.goldWide ** 2; let best = null, m = 0;
-      for (const L of this.lines()) { const w = L.map(() => 0); for (const e of S.enemies) { if (e.x < 0) continue; let q = -1, d = wide; for (let i = 0; i < L.length; i += 2) { const k = (e.x - L[i][0]) ** 2 + (e.y - L[i][1]) ** 2; if (k < d) { d = k; q = i; } } if (q >= 0) w[q]++; }
+      for (const L of this.lines()) { const w = L.map(() => 0); for (const e of S.enemies) { if (this.out(e)) continue; let q = -1, d = wide; for (let i = 0; i < L.length; i += 2) { const k = (e.x - L[i][0]) ** 2 + (e.y - L[i][1]) ** 2; if (k < d) { d = k; q = i; } } if (q >= 0) w[q]++; }
         for (let i = 0; i < L.length; i += 2) { if ((L[i][0] - x) ** 2 + (L[i][1] - y) ** 2 > R * R) continue; let j = i, c = 0; while (j < L.length && j - i < n && (L[j][0] - x) ** 2 + (L[j][1] - y) ** 2 <= R * R) c += w[j++]; if (c > m) { m = c; best = L.slice(i, j).filter((p, k) => k % 2 === 0); } } }
       if (!best) return; t.cd = this.ult('midas', 3); S.gold.push({ pts: best, t: this.tool('goldTime'), all: this.tool('goldTime') }); this.ev.push({ k: 'gold', x, y });
     } else if (t.type === 'turncoat' && (t.k || 0) >= this.ult('turncoat', 0) && S.giants.length < this.ult('turncoat', 3)) {
@@ -1159,7 +1169,7 @@ G.Sim = class {
 (() => {
 const G = globalThis.G ??= {};
 const VERSION = 2, RUN = 2;
-const fresh = () => ({ v: VERSION, path: 2, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, quiet: false, music: 2, sounds: 2, run: 2, mute: {}, off: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, count: {}, recent: [], week: { id: 0, n: 0, took: [] }, quests: { day: 0, list: [] }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
+const fresh = () => ({ v: VERSION, path: 2, born: Date.now(), seen: Date.now(), coins: 0, ever: 0, spent: 0, runs: 0, rate: 0, stats: {}, got: {}, told: {}, forms: {}, set: { cash: true, coins: true, quiet: false, music: 2, sounds: 2, run: 2, mute: {}, off: {}, noFx: {}, shuffle: false, repeat: false }, ach: {}, pins: [], wear: {}, pace: 1, auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} }, presets: [], lots: { shop: 1, run: 1 }, most: 0, rare: 0, rareEver: 0, ults: {}, offer: [], swaps: 0, labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 }, count: {}, recent: [], week: { id: 0, n: 0, took: [] }, quests: { day: 0, list: [] }, backEver: 0, back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} }, map: 'map1', maps: { map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 }, map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 } }, totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 }, run: null });
 // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
 const steps = { 1: oneTrack };
 // 1 to 2: each stat got one level track shared by coins and cash, with many more and smaller levels. Every level becomes the lowest new one that is
@@ -1437,6 +1447,14 @@ function gnomeSheet(px, color, look) {
     g.restore();
   } return { c, s };
 }
+// All of a horde's drawings packed close together in one picture: no empty edges to draw over and over, and a graphics card can draw the whole crowd in one go.
+// Gives each sheet its place: k (the picture), x, y (first step), w, h (one step) and ox, oy (from its corner to its middle)
+function pack(list) {
+  const cut = list.map(A => { const { c, s } = A, W = c.width, d = c.getContext('2d').getImageData(0, 0, W, s * 2).data; let l = s, r = 0, t = s, b = 0; for (let y = 0; y < s * 2; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 3) { const u = x % s, v = y % s; if (u < l) l = u; if (u > r) r = u; if (v < t) t = v; if (v > b) b = v; } return r < l ? [0, 0, 1, 1] : [Math.max(0, l - 1), Math.max(0, t - 1), Math.min(s, r + 2), Math.min(s, b + 2)]; });
+  let y = 0, wide = 1; const at = cut.map(([l, t, r, b]) => { const o = y; y += (b - t + 1) * 2; wide = Math.max(wide, (r - l + 1) * FR); return o; }), k = mk(wide, y), g = k.getContext('2d');
+  list.forEach((A, i) => { const [l, t, r, b] = cut[i], w = r - l, h = b - t; for (let row = 0; row < 2; row++) for (let f = 0; f < FR; f++) g.drawImage(A.c, f * A.s + l, row * A.s + t, w, h, f * (w + 1), at[i] + row * (h + 1), w, h); Object.assign(A, { k, y: at[i], w, h, ox: A.s / 2 - l, oy: A.s / 2 - t, c: null }); });
+}
+const stamp = (g, A, f, hit) => g.drawImage(A.k, f * (A.w + 1), A.y + (hit ? A.h + 1 : 0), A.w, A.h, -A.ox, -A.oy, A.w, A.h);
 function glow(r, stops) { const c = mk(r * 2, r * 2), g = c.getContext('2d'), a = g.createRadialGradient(r, r, 0, r, r, r); for (const [o, k] of stops) a.addColorStop(o, k); g.fillStyle = a; g.fillRect(0, 0, r * 2, r * 2); return c; }
 
 // How each thing looks, one entry each, so new art can replace them one at a time. An entry can use pictures (G.pic) or draw with code.
@@ -1461,8 +1479,10 @@ G.towerArt = {
 };
 // the rows this map's path uses, plus one of ground on each side
 const usedRows = m => { let a = 99, b = 0; m.grid.forEach((row, r) => { if (/[.sO]/.test(row)) { a = Math.min(a, r); b = Math.max(b, r); } }); return [Math.max(0, a - 1), Math.min(m.grid.length, b + 2)]; };
+// Effects a player can switch off in Settings: what the switch says. Only paint, never anything you need to see to play. New art adds its own here and asks this.fx.NAME
+G.fx = { sparks: 'Sparks', glow: 'Glow', shake: 'Shaking and flashes' };
 G.Renderer = class {
-  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.pops = []; this.show = {}; this.bits = []; this.rings = []; this.zaps = []; this.flyers = []; this.drops = []; this.aim = null; this.flash = 0; this.quality = 2; this.shake = 0; this.orbKick = 0; this.boom = 0; this.time = 0; this.placing = null; this.wear = {}; this.slow = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  constructor(canvas) { this.cv = canvas; this.g = canvas.getContext('2d', { alpha: false }); this.pops = []; this.show = {}; this.fx = Object.fromEntries(Object.keys(G.fx).map(k => [k, true])); this.thin = false; this.bits = []; this.rings = []; this.zaps = []; this.flyers = []; this.drops = []; this.aim = null; this.flash = 0; this.quality = 2; this.shake = 0; this.orbKick = 0; this.boom = 0; this.time = 0; this.placing = null; this.wear = {}; this.slow = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; }
   resize(w, h, sim, k = 1) {
     this.w = w; this.h = h; this.sim = sim; this.on = sim.map; const full = Math.min(window.devicePixelRatio || 1, 2) * k, dpr = this.dpr = Math.min(full, Math.max(Math.min(full, 1), full * this.quality / 2)); // k: how much bigger the page draws everything
     this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
@@ -1476,7 +1496,7 @@ G.Renderer = class {
   }
   dress() { // the horde's looks for this map, drawn once
     const w = this.wear.orb || ''; this.orbSkin = w && D.maps[w].skin; const [a, b, z] = this.orbSkin?.light || ['170,240,255', '90,215,255', '50,150,230']; this.gOrb = this.orbs[w] ??= glow(Math.ceil(this.T * this.dpr) * 3, [[0, `rgba(${a},.95)`], [.22, `rgba(${b},.6)`], [.5, `rgba(${z},.2)`], [1, `rgba(${z},0)`]]);
-    const who = this.wear.horde || this.sim.map.look || 'ant', px = this.T * this.dpr * .62, Z = this.sheets[who] ??= {}; if (!Z.ants) { const kind = G.looks.enemy[who] || antSheet; Z.ants = {}; for (const k in D.enemies) Z.ants[k] = D.enemies[k].colors.map(c => kind(px * D.enemies[k].r / .15 * (k === 'fast' ? 1.12 : 1), c, D.enemies[k].look, who)); Z.giant = kind(px * D.ult.giantSize / .15, '#4be8a4', 'tank', who); } this.ants = Z.ants; this.giantArt = Z.giant; this.crewArt ??= {}; if (this.crewArt.px !== px) this.crewArt = { px, a: antSheet(px * .95, '#fff0d8', 'ant') };
+    const who = this.wear.horde || this.sim.map.look || 'ant', px = this.T * this.dpr * .62, Z = this.sheets[who] ??= {}; if (!Z.ants) { const kind = G.looks.enemy[who] || antSheet; Z.ants = {}; for (const k in D.enemies) Z.ants[k] = D.enemies[k].colors.map(c => kind(px * D.enemies[k].r / .15 * (k === 'fast' ? 1.12 : 1), c, D.enemies[k].look, who)); Z.giant = kind(px * D.ult.giantSize / .15, '#4be8a4', 'tank', who); pack([...Object.values(Z.ants).flat(), Z.giant]); } this.ants = Z.ants; this.giantArt = Z.giant; this.crewArt ??= {}; if (this.crewArt.px !== px) { this.crewArt = { px, a: antSheet(px * .95, '#fff0d8', 'ant') }; pack([this.crewArt.a]); }
   }
   toMap(x, y) { return [(x - this.X) / this.T, (y - this.Y) / this.T]; }
   paintGround() {
@@ -1488,7 +1508,7 @@ G.Renderer = class {
     const x0 = Math.floor(-X / T) - 1, x1 = Math.ceil((w - X) / T) + 1, y0 = Math.floor(-Y / T) - 1, y1 = Math.ceil((h - Y) / T) + 1;
     let q = 7; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < 260; i++) { g.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.01)' : 'rgba(0,0,0,.025)'; g.beginPath(); g.ellipse(x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0), .2 + rnd() * 1.1, .15 + rnd() * .6, rnd() * 3, 0, TAU); g.fill(); }
-    const lay = (roads, more, col, g = c.getContext('2d')) => { g.strokeStyle = col; for (const q of roads) q.p.forEach((b, i) => { if (!i) return; const a = q.p[i - 1]; g.lineWidth = Math.max(.01, ((a[2] ?? q.w) + (b[2] ?? q.w)) / 2 + more); g.beginPath(); g.moveTo(Math.min(a[0], a[0] < 0 ? x0 - 2 : a[0]), a[1]); g.lineTo(b[0], b[1]); g.stroke(); }); };
+    const lay = (roads, more, col, g = c.getContext('2d')) => { g.strokeStyle = col; for (const q of roads) q.p.forEach((b, i) => { if (!i) return; const a = q.p[i - 1]; g.lineWidth = Math.max(.01, ((a[2] ?? q.w) + (b[2] ?? q.w)) / 2 + more); g.beginPath(); if (a[0] < 0) g.moveTo(Math.min(a[0], x0 - 2), a[1]); else if (a[1] < 0) g.moveTo(a[0], Math.min(a[1], y0 - 2)); else if (a[1] > F.R) g.moveTo(a[0], Math.max(a[1], y1 + 2)); else if (a[0] > F.C) g.moveTo(Math.max(a[0], x1 + 2), a[1]); else g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }); };
     const blend = (from, to, a) => { const h = (c, i) => parseInt(c.slice(i, i + 2), 16); return `rgb(${[1, 3, 5].map(i => Math.round(h(from, i) + (h(to, i) - h(from, i)) * a)).join(',')})`; };
     // ground that breaks open later: warning stripes and cracks, only as wide as the road that will be there
     const weak = draw => { const m = mk(c.width, c.height), p = m.getContext('2d'); p.setTransform(g.getTransform()); draw(p); p.globalCompositeOperation = 'source-atop'; p.lineCap = 'butt'; p.strokeStyle = 'rgba(255,176,64,.2)'; p.lineWidth = .3; p.beginPath(); for (let v = x0 - (y1 - y0); v < x1; v += .95) { p.moveTo(v, y1); p.lineTo(v + y1 - y0, y0); } p.stroke();
@@ -1503,7 +1523,7 @@ G.Renderer = class {
       for (let i = 0; i < 420; i++) { const x = x0 + rnd() * (x1 - x0), y = rnd() * F.R; if (F.wall(x, y) < .1) continue; g.fillStyle = `rgba(${K.speck},${.05 + rnd() * .09})`; g.beginPath(); g.ellipse(x, y, .03 + rnd() * .05, .02 + rnd() * .04, 0, 0, TAU); g.fill(); } return orbLight();
     }
   }
-  burst(x, y, col, n, v, size = .07) { if (this.bits.length > 260) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); this.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: .25 + Math.random() * .3, col, size: size * (.6 + Math.random() * .8) }); } }
+  burst(x, y, col, n, v, size = .07) { if (!this.fx.sparks || this.bits.length > (this.thin ? 90 : 260)) return; if (this.thin) n = Math.ceil(n / 2); for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); this.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: .25 + Math.random() * .3, col, size: size * (.6 + Math.random() * .8) }); } }
   ring(x, y, r, col, life = .3, w = .08) { if (this.rings.length < 40) this.rings.push({ x, y, r, col, t: 0, life, w }); }
   events(ev) {
     let thrown = 0; const boom = ev.find(e => e.k === 'boom');
@@ -1525,7 +1545,7 @@ G.Renderer = class {
       if (e.k === 'sold') this.burst(e.x, e.y, '#b9c4e6', 14, 3, .08);
       if (e.k === 'die' && e.by === 'bomb' && boom && thrown++ < 45) { const a = Math.atan2(e.y - boom.y, e.x - boom.x) + (Math.random() - .5) * .5, v = 4 + Math.random() * 6; this.flyers.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: e.a, spin: (Math.random() - .5) * 22, t: 0, life: .5 + Math.random() * .35, type: e.type, tint: thrown % 3 }); }
       else if (e.k === 'drop') this.drops.push({ x: e.x, y: e.y, t: 0 });
-      else if (e.k === 'boom') { const big = D.bomb.radius; this.flash = this.calm ? 0 : 1; this.shake = 2.2; this.drops.length = 0; this.ring(e.x, e.y, big, '255,235,190', .45, .5); this.ring(e.x, e.y, big * .75, '255,150,70', .6, .35); this.ring(e.x, e.y, big * 1.35, '140,215,255', .5, .1); this.rings.push({ x: e.x, y: e.y, r: big, fill: 1, t: 0, life: .38 }); for (let i = 0; i < 3; i++) this.burst(e.x, e.y, ['#fff1c9', '#ffb35c', '#ff7a35'][i], 16, 8 - i * 1.5, .15); }
+      else if (e.k === 'boom') { const big = D.bomb.radius; this.flash = this.calm || !this.fx.shake ? 0 : 1; this.shake = 2.2; this.drops.length = 0; this.ring(e.x, e.y, big, '255,235,190', .45, .5); this.ring(e.x, e.y, big * .75, '255,150,70', .6, .35); this.ring(e.x, e.y, big * 1.35, '140,215,255', .5, .1); this.rings.push({ x: e.x, y: e.y, r: big, fill: 1, t: 0, life: .38 }); for (let i = 0; i < 3; i++) this.burst(e.x, e.y, ['#fff1c9', '#ffb35c', '#ff7a35'][i], 16, 8 - i * 1.5, .15); }
       else if (e.k === 'die') { this.burst(e.x, e.y, D.enemies[e.type].colors[0], 7, 2.6); this.ring(e.x, e.y, .4, '255,190,120', .22, .06); }
       else if (e.k === 'fire') { if (e.kind === 'orb') this.orbKick = 1; }
       else if (e.k === 'hit' && e.kind === 'cannon') { this.ring(e.x, e.y, D.towers.cannon.splash, '255,205,110', .28, .22); this.burst(e.x, e.y, '#ffd98a', 9, 4, .09); }
@@ -1544,7 +1564,7 @@ G.Renderer = class {
   draw(al, dt) {
     const { g, dpr, T, sim } = this, S = sim.S, F = sim.F; this.time += dt; const time = this.time;
     this.shake = Math.max(0, this.shake - dt * 5); this.orbKick = Math.max(0, this.orbKick - dt * 7); if (this.boom) this.boom += dt;
-    const sh = this.calm ? 0 : this.shake * T * .06, sx = Math.sin(time * 71) * sh, sy = Math.cos(time * 83) * sh;
+    const sh = this.calm || !this.fx.shake ? 0 : this.shake * T * .06, sx = Math.sin(time * 71) * sh, sy = Math.cos(time * 83) * sh;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (this.drawn !== F) { if (this.on !== this.sim.map) this.resize(this.w, this.h, this.sim); else this.paintGround(); } g.drawImage(this.bg, 0, 0);
     const k = T * dpr, bx = (this.X + sx) * dpr, by = (this.Y + sy) * dpr, base = () => g.setTransform(k, 0, 0, k, bx, by);
     const hp = Math.min(1, S.hp / sim.maxHp), power = this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg'))) / 3);
@@ -1568,14 +1588,14 @@ G.Renderer = class {
     // the horde
     for (const e of S.enemies) {
       const A = this.ants[e.type][e.tint], x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, c = Math.cos(e.a), s = Math.sin(e.a), f = ((time * (3 + (e.mv || 0) * 9) + e.ph * 3) | 0) % FR;
-      g.setTransform(c, s, -s, c, bx + x * k, by + y * k); g.drawImage(A.c, f * A.s, e.flash > 0 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s);
+      g.setTransform(c, s, -s, c, bx + x * k, by + y * k); stamp(g, A, f, e.flash > 0);
     }
     // your own ants from the Ant Tower
-    for (const t of S.towers) if (t.crew) for (const m of t.crew) { const A = this.crewArt.a, x = m.px + (m.x - m.px) * al, y = m.py + (m.y - m.py) * al, c = Math.cos(m.a), s = Math.sin(m.a); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(255,214,150,.3)'; g.beginPath(); g.arc(bx + x * k, by + y * k, k * .24, 0, TAU); g.fill(); g.setTransform(c, s, -s, c, bx + x * k, by + y * k); g.drawImage(A.c, (m.mv || m.on ? (time * 12 | 0) % FR : 0) * A.s, 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s); }
+    for (const t of S.towers) if (t.crew) for (const m of t.crew) { const A = this.crewArt.a, x = m.px + (m.x - m.px) * al, y = m.py + (m.y - m.py) * al, c = Math.cos(m.a), s = Math.sin(m.a); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(255,214,150,.3)'; g.beginPath(); g.arc(bx + x * k, by + y * k, k * .24, 0, TAU); g.fill(); g.setTransform(c, s, -s, c, bx + x * k, by + y * k); stamp(g, A, m.mv || m.on ? (time * 12 | 0) % FR : 0); }
     // flames
     if (S.hot > S.t) { const Z = this.flames, n = Z.width / 4; base(); g.globalCompositeOperation = 'lighter'; for (const e of S.enemies) if (e.bt > S.t) { const x = e.px + (e.x - e.px) * al, y = e.py + (e.y - e.py) * al, r = D.enemies[e.type].r * 1.5, f = ((time * 11 + e.ph * 3) | 0) % 4; g.drawImage(e.blue ? this.blueFlames : Z, f * n, 0, n, n, x - r * 1.5, y - r * 2.4, r * 3, r * 3); } g.globalCompositeOperation = 'source-over'; }
-    let fn = 0; for (const f of this.flyers) { if ((f.t += dt) > f.life) continue; this.flyers[fn++] = f; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.a += f.spin * dt; const A = this.ants[f.type][f.tint % this.ants[f.type].length], q = f.t / f.life, z = 1 + Math.sin(q * Math.PI) * .7, c = Math.cos(f.a) * z, s = Math.sin(f.a) * z; g.globalAlpha = 1 - q * q; g.setTransform(c, s, -s, c, bx + f.x * k, by + f.y * k); g.drawImage(A.c, 0, q < .2 ? A.s : 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s); } this.flyers.length = fn; g.globalAlpha = 1;
-    for (const o of S.giants) { const A = this.giantArt, z = 1 + .06 * Math.sin(time * 9), c = Math.cos(o.a) * z, q = Math.sin(o.a) * z; base(); g.globalAlpha = .35; g.fillStyle = '#4be8a4'; g.beginPath(); g.arc(o.x, o.y, .85, 0, TAU); g.fill(); g.globalAlpha = Math.min(1, o.t); g.setTransform(c, q, -q, c, bx + o.x * k, by + o.y * k); g.drawImage(A.c, ((time * 7 | 0) % FR) * A.s, 0, A.s, A.s, -A.s / 2, -A.s / 2, A.s, A.s); base(); g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(o.x - .6, o.y - .95, 1.2, .12); g.fillStyle = '#5ff0b0'; g.fillRect(o.x - .6, o.y - .95, 1.2 * Math.max(0, o.t / o.life), .12); }
+    let fn = 0; for (const f of this.flyers) { if ((f.t += dt) > f.life) continue; this.flyers[fn++] = f; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.a += f.spin * dt; const A = this.ants[f.type][f.tint % this.ants[f.type].length], q = f.t / f.life, z = 1 + Math.sin(q * Math.PI) * .7, c = Math.cos(f.a) * z, s = Math.sin(f.a) * z; g.globalAlpha = 1 - q * q; g.setTransform(c, s, -s, c, bx + f.x * k, by + f.y * k); stamp(g, A, 0, q < .2); } this.flyers.length = fn; g.globalAlpha = 1;
+    for (const o of S.giants) { const A = this.giantArt, z = 1 + .06 * Math.sin(time * 9), c = Math.cos(o.a) * z, q = Math.sin(o.a) * z; base(); g.globalAlpha = .35; g.fillStyle = '#4be8a4'; g.beginPath(); g.arc(o.x, o.y, .85, 0, TAU); g.fill(); g.globalAlpha = Math.min(1, o.t); g.setTransform(c, q, -q, c, bx + o.x * k, by + o.y * k); stamp(g, A, (time * 7 | 0) % FR); base(); g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(o.x - .6, o.y - .95, 1.2, .12); g.fillStyle = '#5ff0b0'; g.fillRect(o.x - .6, o.y - .95, 1.2 * Math.max(0, o.t / o.life), .12); }
     base(); for (const b of S.balls) { if (b.wait > 0) { const q = 1 - b.wait / D.ult.flight, x = b.fx + (b.x - b.fx) * q, y = b.fy + (b.y - b.fy) * q - Math.sin(q * Math.PI) * .9; g.fillStyle = '#cfc2ff'; g.beginPath(); g.arc(x, y, .2, 0, TAU); g.fill(); continue; }
       const R2 = sim.ult('ballista', 1), q = Math.min(1, b.left * 2); g.globalAlpha = q; g.fillStyle = 'rgba(110,80,230,.13)'; g.beginPath(); g.arc(b.x, b.y, R2, 0, TAU); g.fill(); g.strokeStyle = 'rgba(180,160,255,.5)'; g.lineWidth = .06; for (let i = 0; i < 3; i++) { const z = 1 - ((time * 1.2 + i / 3) % 1); g.globalAlpha = q * (1 - z) * .9; g.beginPath(); g.arc(b.x, b.y, .4 + (R2 - .4) * z, 0, TAU); g.stroke(); }
       g.globalAlpha = q; g.fillStyle = '#120a30'; g.beginPath(); g.arc(b.x, b.y, .46, 0, TAU); g.fill(); g.strokeStyle = '#b9a6ff'; g.lineWidth = .1; g.stroke(); g.lineWidth = .06; for (let i = 0; i < 3; i++) { const a = -time * 7 + i * TAU / 3; g.beginPath(); g.arc(b.x, b.y, .26, a, a + 1.3); g.stroke(); } g.globalAlpha = 1; }
@@ -1588,8 +1608,8 @@ G.Renderer = class {
     g.globalCompositeOperation = 'lighter';
     // the orb
     if (!this.boom) {
-      const rays = Math.floor(power * 10); if (rays) { g.globalAlpha = .22; g.strokeStyle = '#8fe6ff'; g.lineWidth = .09; g.beginPath(); for (let i = 0; i < rays; i++) { const a = i / rays * TAU - time * .25, r2 = 1.7 + power * 1.1 + .15 * Math.sin(time * 3 + i); g.moveTo(F.ox + Math.cos(a) * 1.05, F.oy + Math.sin(a) * 1.05); g.lineTo(F.ox + Math.cos(a) * r2, F.oy + Math.sin(a) * r2); } g.stroke(); }
-      const beat = 1 + .035 * Math.sin(time * 2.4) + this.orbKick * .07, R = D.orb.size, dim = .35 + .65 * hp, hr = 2.5 * beat * (1 + power * .3); g.globalAlpha = dim; g.drawImage(this.gOrb, F.ox - hr, F.oy - hr, hr * 2, hr * 2);
+      const rays = this.fx.glow ? Math.floor(power * 10) : 0; if (rays) { g.globalAlpha = .22; g.strokeStyle = '#8fe6ff'; g.lineWidth = .09; g.beginPath(); for (let i = 0; i < rays; i++) { const a = i / rays * TAU - time * .25, r2 = 1.7 + power * 1.1 + .15 * Math.sin(time * 3 + i); g.moveTo(F.ox + Math.cos(a) * 1.05, F.oy + Math.sin(a) * 1.05); g.lineTo(F.ox + Math.cos(a) * r2, F.oy + Math.sin(a) * r2); } g.stroke(); }
+      const beat = 1 + .035 * Math.sin(time * 2.4) + this.orbKick * .07, R = D.orb.size, dim = .35 + .65 * hp, hr = 2.5 * beat * (1 + power * .3); g.globalAlpha = dim; if (this.fx.glow) g.drawImage(this.gOrb, F.ox - hr, F.oy - hr, hr * 2, hr * 2);
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       const B = this.orbSkin?.body, tone = (k, add) => `rgb(${B.map(v => Math.min(255, v * (k + (1 - k) * hp) + add * hp) | 0).join(',')})`; g.fillStyle = B ? tone(.5, 0) : `rgb(${70 + 45 * hp | 0},${120 + 105 * hp | 0},${165 + 90 * hp | 0})`; g.beginPath(); g.arc(F.ox, F.oy, R * .88 * beat, 0, TAU); g.fill();
       g.fillStyle = B ? tone(.7, 45) : `rgb(${130 + 110 * hp | 0},${180 + 72 * hp | 0},${205 + 50 * hp | 0})`; g.beginPath(); g.arc(F.ox, F.oy, R * .64 * beat, 0, TAU); g.fill();
@@ -1599,12 +1619,12 @@ G.Renderer = class {
     }
     // shots
     for (const s of S.shots) { const x = s.px + (s.x - s.px) * al, y = s.py + (s.y - s.py) * al;
-      if (s.kind === 'orb') { const r = .3 + power * .16; g.globalAlpha = .45; g.drawImage(this.gShot, x - (s.x - s.px) * .7 - r * .8, y - (s.y - s.py) * .7 - r * .8, r * 1.6, r * 1.6); g.globalAlpha = 1; g.drawImage(this.gShot, x - r, y - r, r * 2, r * 2); }
+      if (s.kind === 'orb') { const r = .3 + power * .16; if (!this.fx.glow) { g.fillStyle = '#c4f3ff'; g.beginPath(); g.arc(x, y, r * .45, 0, TAU); g.fill(); continue; } g.globalAlpha = .45; g.drawImage(this.gShot, x - (s.x - s.px) * .7 - r * .8, y - (s.y - s.py) * .7 - r * .8, r * 1.6, r * 1.6); g.globalAlpha = 1; g.drawImage(this.gShot, x - r, y - r, r * 2, r * 2); }
       else if (s.kind === 'arrow') { const l = Math.hypot(s.x - s.px, s.y - s.py) || 1, dx = (s.x - s.px) / l, dy = (s.y - s.py) / l; g.strokeStyle = power > .4 ? '#d6f6ff' : '#8fe0ff'; g.lineWidth = .07 + power * .07; g.beginPath(); g.moveTo(x - dx * .4, y - dy * .4); g.lineTo(x, y); g.stroke(); }
       else if (s.kind === 'frost') { const r = .13 + power * .05; g.fillStyle = '#d8e8ff'; g.beginPath(); g.moveTo(x, y - r * 1.4); g.lineTo(x + r, y); g.lineTo(x, y + r * 1.4); g.lineTo(x - r, y); g.fill(); }
-      else if (s.kind === 'fire') { const r = .2 + power * .06; g.drawImage(this.gHot, x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4); g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(x, y, r * .55, 0, TAU); g.fill(); }
+      else if (s.kind === 'fire') { const r = .2 + power * .06; if (this.fx.glow) g.drawImage(this.gHot, x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4); g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(x, y, r * .55, 0, TAU); g.fill(); }
       else if (s.kind === 'squirrel') { const r = .13 + power * .05; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#d99a5b'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.fillStyle = '#7a4a20'; g.beginPath(); g.arc(x, y - r * .35, r * .8, Math.PI, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; }
-      else if (s.kind === 'cannon') { const r = .16 + power * .06; g.drawImage(this.gHot, x - r * 2, y - r * 2, r * 4, r * 4); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffe3a0'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; }
+      else if (s.kind === 'cannon') { const r = .16 + power * .06; if (this.fx.glow) g.drawImage(this.gHot, x - r * 2, y - r * 2, r * 4, r * 4); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#ffe3a0'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; }
       else { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#dde4fb'; g.beginPath(); g.arc(x, y, .09 + power * .09, 0, TAU); g.fill(); g.globalCompositeOperation = 'lighter'; } }
     let n = 0; for (const z of this.zaps) { if ((z.t += dt) > .14) continue; this.zaps[n++] = z; g.globalAlpha = 1 - z.t / .14; g.strokeStyle = z.ray ? '#c08bff' : z.bolt ? '#e2b8ff' : '#cfe9ff'; g.lineWidth = z.ray ? .05 : z.bolt ? .07 + power * .06 : .06; g.beginPath(); g.moveTo(z.x, z.y); if (z.ray) { g.lineTo(z.tx, z.ty); g.stroke(); continue; } const mx = (z.x + z.tx) / 2 + .1, my = (z.y + z.ty) / 2 - .08; g.lineTo(mx, my); g.lineTo(mx - .14, my + .08); g.lineTo(z.tx, z.ty); g.stroke(); } this.zaps.length = n;
     n = 0; for (const r of this.rings) { if ((r.t += dt) > r.life) continue; this.rings[n++] = r; if (r.fill) { const q = r.t / r.life; g.globalAlpha = .75 * (1 - q); g.fillStyle = q < .3 ? '#fff3d6' : '#ff9a4d'; g.beginPath(); g.arc(r.x, r.y, r.r * (.35 + .65 * Math.sqrt(q)), 0, TAU); g.fill(); continue; } const q = r.t / r.life, e = 1 - (1 - q) * (1 - q); g.globalAlpha = 1 - q; g.strokeStyle = `rgb(${r.col})`; g.lineWidth = r.w * (1 - q * .7); g.beginPath(); g.arc(r.x, r.y, r.r * e, 0, TAU); g.stroke(); } this.rings.length = n;
@@ -1640,7 +1660,8 @@ G.Renderer = class {
     const F = sim.F, rows = []; for (let r = 0; r < F.R; r++) if (F.open(0, r)) rows.push(r); const on = .5 + .5 * Math.sin(this.time * 2.5);
     g.strokeStyle = 'rgba(190,215,255,.2)'; g.fillStyle = 'rgba(150,195,255,.05)'; g.lineWidth = .04; for (const t of sim.S.towers) if (!D.towers[t.type].ult) { g.beginPath(); g.arc(t.c + .5, t.r + .5, sim.tw(t.type).range, 0, TAU); g.fill(); g.stroke(); }
     const label = (text, x, y, c, align) => { g.font = '700 .5px Ants Text, system-ui, sans-serif'; g.textAlign = align; g.textBaseline = 'middle'; g.lineWidth = .16; g.lineJoin = 'round'; g.strokeStyle = 'rgba(11,13,24,.85)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); };
-    let i = 0; while (i < rows.length) { let j = i; while (rows[j + 1] === rows[j] + 1) j++; const y = (rows[i] + rows[j] + 1) / 2; g.strokeStyle = `rgba(255,140,90,${.55 + .45 * on})`; g.lineWidth = .11; g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { const x = .35 + k * .35 + on * .12; g.beginPath(); g.moveTo(x, y - .3); g.lineTo(x + .28, y); g.lineTo(x, y + .3); g.stroke(); } label('Enemies come in here', 1.45, y, '#ffb48f', 'left'); i = j + 1; }
+    if (F.doors) F.doors.forEach((d, n) => { g.strokeStyle = `rgba(255,140,90,${.55 + .45 * on})`; g.lineWidth = .11; g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { const u = .35 + k * .35 + on * .12, x = d.x + d.ux * u, y = d.y + d.uy * u; g.beginPath(); g.moveTo(x - d.uy * .3, y + d.ux * .3); g.lineTo(x + d.ux * .28, y + d.uy * .28); g.lineTo(x + d.uy * .3, y - d.ux * .3); g.stroke(); } if (!n) label('Enemies come in here', d.x + d.ux * 1.45, d.y + d.uy * 1.45, '#ffb48f', d.ux > .5 ? 'left' : d.ux < -.5 ? 'right' : 'center'); }); // one label is enough, every entrance has its arrows
+    let i = F.doors ? 99 : 0; while (i < rows.length) { let j = i; while (rows[j + 1] === rows[j] + 1) j++; const y = (rows[i] + rows[j] + 1) / 2; g.strokeStyle = `rgba(255,140,90,${.55 + .45 * on})`; g.lineWidth = .11; g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { const x = .35 + k * .35 + on * .12; g.beginPath(); g.moveTo(x, y - .3); g.lineTo(x + .28, y); g.lineTo(x, y + .3); g.stroke(); } label('Enemies come in here', 1.45, y, '#ffb48f', 'left'); i = j + 1; }
     label('Protect the orb', F.ox, F.oy - 1.15, '#c9f3ff', 'center');
   }
   tower(g, t) { const own = G.looks.turret[t.type]; if (own) own(g, t, this, () => this.turret(g, t)); else this.turret(g, t); }
@@ -1820,8 +1841,9 @@ const say = app.say = (text, secs = 5) => { $('say').textContent = text; $('say'
 const once = (k, f) => { if (!app.save.told[k]) { app.save.told[k] = 1; f(); return true; } };
 const map = () => app.save.maps[app.save.map], here = () => app.playing || app.arranging ? app.sim.map : D.maps[app.save.map];
 const words = t => { const o = app.save?.wear.horde, m = o ? D.maps[Object.keys(D.maps).find(k => D.maps[k].skin.look === o)] : here(); return m.many ? t.replace(/\ban ant\b/g, 'a ' + m.one).replace(/\bants\b/g, m.many).replace(/\bant\b/g, m.one) : t; }; // the same sentence on every map
+for (const k in G.fx) { const b = document.createElement('button'); b.className = 'switch'; b.dataset.fx = k; b.setAttribute('role', 'switch'); b.append(document.createElement('i'), G.fx[k]); b.onclick = () => { const o = app.save.set.noFx; if (o[k]) delete o[k]; else o[k] = 1; show2(); app.persist(); }; $('fxs').append(b); }
 // the switches in Settings
-const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; const hush = app.save.set.quiet, still = hush || !app.save.set.music; G.sound.volume({ ...app.save.set, music: hush ? 0 : app.save.set.music }); mix(); $('mute').classList.toggle('off', still); $('mute').setAttribute('aria-checked', !still); for (const b of document.querySelectorAll('[data-vol] button')) { const k = b.parentNode.dataset.vol, on = (k === 'music' && hush ? 0 : app.save.set[k]) === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
+const show2 = () => { R.show.cash = app.save.set.cash; R.show.coins = app.save.set.coins && app.save.runs > 0; for (const k in G.fx) R.fx[k] = !app.save.set.noFx[k]; for (const b of $('fxs').children) { b.classList.toggle('on', R.fx[b.dataset.fx]); b.setAttribute('aria-checked', R.fx[b.dataset.fx]); } const hush = app.save.set.quiet, still = hush || !app.save.set.music; G.sound.volume({ ...app.save.set, music: hush ? 0 : app.save.set.music }); mix(); $('mute').classList.toggle('off', still); $('mute').setAttribute('aria-checked', !still); for (const b of document.querySelectorAll('[data-vol] button')) { const k = b.parentNode.dataset.vol, on = (k === 'music' && hush ? 0 : app.save.set[k]) === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } for (const b of document.querySelectorAll('.switch[data-set]')) { const on = !!app.save.set[b.dataset.set]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); } };
 function fit() {
   const W = innerWidth, H = innerHeight; app.turned = H > W && matchMedia('(pointer:coarse)').matches; // a phone held upright plays the game turned on its side
   const real = app.turned ? [H, W] : [W, H], k = app.scale = Math.max(Math.min(1, real[0] / 600, real[1] / 320), Math.min(real[0] / 1280, real[1] / 720)); // everything is laid out for a screen between a small phone and 1280 x 720, then drawn bigger or smaller to fill the real one
@@ -2059,7 +2081,7 @@ const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret); for (const k of
 const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
 // ---- ultimates, bought with Orb Shards (◆)
 const RARE = '◆', RNAME = 'Orb Shards', icon = (k, px = 60) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = px; g.translate(px / 2, px / 2); g.scale(px * 1.05, px * 1.05); g.fillStyle = D.towers[k].color; G.towerArt[k](g, 0, 0); return c; };
-const owned = () => Object.keys(app.save.ults).filter(k => D.ults[k]), slotsHere = () => map().best >= D.ult.secondSlot ? 2 : 1;
+const owned = () => Object.keys(app.save.ults).filter(k => D.ults[k]), slotsHere = () => 1 + (map().best >= D.ult.secondSlot) + !!app.save.got[D.ult.thirdSlot];
 const ultVal = (id, k, l) => { const s = D.ults[id].stats[k], v = U.ultStat(id, k, l); return s.whole ? String(v) : s.to < 3 ? v.toFixed(2) : v >= 20 ? v.toFixed(0) : v.toFixed(v % 1 ? 1 : 0); };
 let picking = null;
 function ultShop(box) {
@@ -2219,7 +2241,7 @@ function events() {
   const s = app.sim, ev = s.ev, left = s.S.hp / s.maxHp; if (left < .25 && !danger && !s.S.over) { danger = true; hear('low'); } else if (left > .5) danger = false; if (topped !== s && map().best >= 10 && s.S.wave > map().best) { topped = s; hear('best'); }
   if (!ev.length) return; for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]); R.events(ev); let dead = false;
   for (const e of ev) {
-    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r))) say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
+    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r))) say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && (a.x > 2 || s.F.doors) && !s.out(a))) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
     else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say(`The ${s.map.lanes.name} is open! About half the ${s.map.many || 'ants'} go that way now.` + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
     else if (e.k === 'cell') { app.save.labs.cells += e.n; once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8)); }
     else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); autoB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
@@ -2240,7 +2262,7 @@ function loop(now) {
   const t1 = performance.now(); if (app.demo) { R.events(app.sim.ev); app.sim.ev.length = 0; } else if (app.playing) { events(); } if (app.playing) hud(dt); else if (sayT > 0 && (sayT -= dt) <= 0) hush();
   if (live && (saveT += dt) > 5) { saveT = 0; app.persist(); }
   G.sound.scene((live || app.waiting || (app.playing && app.sim.S.over)) && !app.peeking ? 'run' : 'menu'); R.prep = app.arranging; if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt); const t2 = performance.now(); app.onFrame?.(raw, t1 - t0, t2 - t1);
-  if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } } // struggling: draw at a lower resolution, never fewer ants
+  if (raw < 200 && live) { R.slow = raw > 24 ? R.slow + 1 : Math.max(0, R.slow - .5); if (R.slow > 90 && R.quality > 1) { R.quality -= .5; R.slow = 0; fit(); } else if (R.slow > 90) R.thin = true; } // struggling: draw at a lower resolution, then with fewer sparks, never fewer ants
 }
 // what pressing a spot on the map does, with a finger, a mouse, a key or a controller
 const press = (x, y) => {
