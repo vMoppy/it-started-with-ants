@@ -71,7 +71,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #badge{position:absolute;left:8px;bottom:2px;z-index:5;display:flex;align-items:center;gap:6px;padding:7px 8px;border:0;background:none;color:#8794c4;font-size:12px;font-weight:500;line-height:1}#badge i{width:8px;height:8px;border-radius:50%;background:#6d7590}
 #badge.ok i{background:#4fd98a}#badge.old{color:#ffc4cb}#badge.old i{background:#ff4f62;box-shadow:0 0 8px #ff4f62}
 #stage:has(#hud:not([hidden])) #badge{left:auto;bottom:auto;right:8px;top:52px}
-.stat:has(.pickform){flex-wrap:wrap}.pickform{display:flex;width:100%;gap:1px;border-top:1px solid #0b0d18}.pickform button{flex:1;height:44px;font-size:14px;font-weight:600;color:#aebcf0;background:#171d38}.pickform button.on{background:#79dcff;color:#0a1420}
 #purse #rare{color:#c9a8ff;margin-left:14px}#ulDeck{position:absolute;left:12px;bottom:80px;z-index:2;display:flex;gap:8px}#ulDeck button{position:static;height:48px;padding:0 12px;font-size:15px;border-color:#a98bff;display:flex;align-items:center;gap:8px}#ulDeck canvas{position:static;width:28px;height:28px}#ulDeck span{color:#ffd35c}#ulDeck button.no{opacity:.55}#ulDeck button.on{background:#33406f;border-color:#fff}
 #hud.arr #ulDeck{display:none}#stage:has(#tower:not([hidden])) #ulDeck{visibility:hidden}#stage:has(#ulDeck button:not([hidden])) #say{bottom:134px}
 #shop .ult{grid-column:1/-1;background:#241c46;border-radius:12px;padding:10px 12px}.ult>b{font-size:17px;display:flex;align-items:center;gap:8px}.ult canvas{position:static;width:30px;height:30px}.ult>p{font-size:14px;font-weight:500;color:#c9c0ee;line-height:1.3;margin:4px 0 8px}
@@ -101,7 +100,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 }
 @container (min-width:960px) and (min-height:560px){#left #maps{max-width:440px;margin-top:6px}}
 /* a long group takes two columns and moves below the short ones, so no card is left mostly empty */
-@container (min-width:960px) and (min-height:560px){.group:not(.ults):has(section>.stat:nth-child(6)){flex:2 1 692px;order:1}.group:not(.ults):has(section>.stat:nth-child(6)) section{grid-template-columns:1fr 1fr!important}.group:has(.pickform){order:2}.group:has(.stat:nth-child(2) .pickform){flex-basis:100%}.group:has(.pickform) section{grid-template-columns:1fr 1fr!important}#shop #soon{order:3}}
+@container (min-width:960px) and (min-height:560px){.group:not(.ults):has(section>.stat:nth-child(6)){flex:2 1 692px;order:1}.group:not(.ults):has(section>.stat:nth-child(6)) section{grid-template-columns:1fr 1fr!important}.group:has(.tform){order:2}.group:has(.tform) section{grid-template-columns:1fr 1fr!important}#shop #soon{order:3}}
 @container (min-width:960px) and (min-height:560px){.group.ults:not(:has(.buy,[data-offer])){order:3}}
 
 /* Moving between upgrades, setup and the run: the map stays put, screens fade off it and the controls slide in and out. Browsers without these features switch at once, as before. */
@@ -176,13 +175,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* Tower forms: both forms side by side, with what each does, its numbers and which is in use */
 .gnote{font-size:14px;font-weight:500;color:#aebcf0;line-height:1.35;margin:0 0 8px;max-width:76ch}
-.group:has(.pickform){flex:1 1 100%!important}.group:has(.pickform) section{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))!important}
-.stat:has(.pickform)>canvas{position:static;width:34px;height:34px;align-self:center;margin-left:10px;flex:none}.stat:has(.pickform) .nm{flex:1;width:auto}
-.stat:has(.pickform){align-content:flex-start;background:#171d38}
-.pickform{gap:8px;padding:8px;border-top:0;background:#171d38}
-.pickform button{height:auto;min-width:0;padding:10px 12px;border-radius:10px;background:#222b52;color:#d5defc;text-align:left;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-content:start;box-shadow:inset 0 0 0 2px transparent}
-.pickform button>*{grid-column:1/3;font-style:normal;font-size:14px;font-weight:500;line-height:1.3}.pickform button b{grid-column:1;font-size:17px;font-weight:800;color:#fff}.pickform button em{grid-column:2;grid-row:1;align-self:center;font-size:13px;font-weight:700;color:#aebcf0;white-space:nowrap}.pickform button span+span{color:#ffd35c}.pickform button strong{font-size:15px;font-weight:700;color:#fff;margin-top:4px}.pickform button small{color:#aebcf0}
-.pickform button.on{background:#1d4a63;color:#d5f2ff;box-shadow:inset 0 0 0 2px #79dcff}.pickform button.on em{color:#0a1420;background:#79dcff;border-radius:6px;padding:1px 8px}
+.group:has(.tform){flex:1 1 100%!important}.group:has(.tform) section{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))!important}
+.tform{display:grid;grid-template-rows:auto 1fr;grid-template-columns:repeat(2,1fr);gap:8px;background:#171d38;border-radius:12px;padding:8px}.tform>b{grid-column:1/3;display:flex;align-items:center;gap:8px;font-size:16px}.tform>b canvas{position:static;width:34px;height:34px}
+.tform .form{display:flex;flex-direction:column;gap:6px;min-width:0}.form .buy{flex:0 0 40px;border-radius:10px;background:#ffa94d;color:#2b1500;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;touch-action:pan-x pan-y}.form .buy.no{background:#2b3357;color:#8b99cf}
+.form [data-form]{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#222b52;color:#d5defc;text-align:left;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-content:start;box-shadow:inset 0 0 0 2px transparent}
+.form [data-form]>*{grid-column:1/3;font-style:normal;font-size:14px;font-weight:500;line-height:1.3}.form [data-form] b{grid-column:1;font-size:17px;font-weight:800;color:#fff}.form [data-form] em{grid-column:2;grid-row:1;align-self:center;font-size:13px;font-weight:700;color:#aebcf0;white-space:nowrap}.form [data-form] span+span{color:#ffd35c}.form [data-form] strong{font-size:15px;font-weight:700;color:#fff;margin-top:4px}.form [data-form] small{color:#aebcf0}
+.form [data-form].on{background:#1d4a63;color:#d5f2ff;box-shadow:inset 0 0 0 2px #79dcff}.form [data-form].on em{color:#0a1420;background:#79dcff;border-radius:6px;padding:1px 8px}
 /* buying several levels at once, and up to five upgrades side by side */
 #lotS{position:static;align-self:center;height:36px;min-width:86px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:700;color:#cfe0ff;flex:none}
 .stat .buy[data-n]:not([data-n='']):after{content:attr(data-n);display:block;font-size:12px;font-weight:700;opacity:.75;line-height:1.1}
@@ -214,9 +212,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage:has(#hud.arr) #tower{left:0;right:auto;bottom:0;width:calc(100% - var(--acts,392px));height:calc(var(--dock) - 2px);min-height:0;border:0;background:none;padding:0 0 0 12px}
 #stage:has(#hud.arr) #tower p{flex:0 1 auto}
 #stage:has(#hud.arr:not([hidden])) #say{left:0;bottom:0;transform:none;width:calc(100% - var(--acts,392px));max-width:none;height:calc(var(--dock) - 2px);display:flex;align-items:center;border:0;background:none;padding:0 0 0 14px;text-align:left;font-size:15px;font-weight:600;line-height:1.25}
+#kinds{position:absolute;left:14px;bottom:6px;width:calc(100% - var(--acts,392px) - 20px);height:calc(var(--dock) - 14px);display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}#kinds[hidden]{display:none}#kinds>b{flex:none;font-size:15px;margin-right:4px;white-space:nowrap}#kinds>b.full{color:#ffd35c}
+#kinds button{position:static;flex:none;height:44px;padding:0 10px;display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;white-space:nowrap}#kinds canvas{position:static;width:28px;height:28px}#kinds i{font-style:normal;font-weight:600;color:#aebcf0;font-variant-numeric:tabular-nums}#kinds button.no canvas,#kinds button.no span{opacity:.5}#kinds button.on{background:#33406f;border-color:#fff}#kinds span{color:inherit!important}#kinds.many span{display:none}#kinds.many button{padding:0 7px;gap:5px}
+#stage:has(#hud.arr) #tower{z-index:3}#stage:has(#hud.arr):has(#tower:not([hidden])) #kinds{visibility:hidden}
+@container (max-width:959.9px) or (max-height:559.9px){#stage:has(#hud.arr.pal:not([hidden])) #say{left:8px;bottom:calc(var(--dock) + 6px);width:auto;max-width:70%;height:auto;padding:5px 10px;background:rgba(13,16,31,.85);border-radius:9px;font-size:13px}#kinds span{display:none}}
 @container (max-width:959.9px) or (max-height:559.9px){#hud.arr #setup{gap:14px}#hud.arr #setup .go{min-width:128px;height:46px;padding:0 14px;font-size:18px}#stage:has(#hud.arr) #tower .mid{padding:0 12px}#prep{padding-right:60px}#prep span{overflow:hidden;text-overflow:ellipsis;font-size:14px}}
-@container (max-width:760px){#hud.arr #setup .quiet{font-size:13px}#tower,#say{--acts:334px}#stage:has(#hud.arr:not([hidden])) #say{font-size:13.5px}#hud.arr #setup{gap:10px}#hud.arr #setup .go{min-width:112px;font-size:17px}#stage:has(#hud.arr) #tower span{display:none}}
-@container (min-width:960px) and (min-height:560px){#hud.arr #setup,#stage:has(#hud.arr) #tower,#stage:has(#hud.arr:not([hidden])) #say{--dock:116px}#hud.arr #setup{padding:0 24px;gap:26px}#hud.arr #setup .go{height:68px;min-width:210px;font-size:24px}#hud.arr #setup .quiet{font-size:17px}#stage:has(#hud.arr:not([hidden])) #say{font-size:19px;padding-left:24px}#stage:has(#hud.arr) #tower{padding-left:24px;gap:12px}#stage:has(#hud.arr) #tower b{font-size:20px}#stage:has(#hud.arr) #tower p{font-size:16px;margin-right:12px}#tower,#say{--acts:520px}}
+@container (max-width:760px){#hud.arr #setup .quiet{font-size:13px}#tower,#say,#kinds{--acts:334px}#stage:has(#hud.arr:not([hidden])) #say{font-size:13.5px}#hud.arr #setup{gap:10px}#hud.arr #setup .go{min-width:112px;font-size:17px}#stage:has(#hud.arr) #tower span{display:none}}
+@container (min-width:960px) and (min-height:560px){#hud.arr #setup,#stage:has(#hud.arr) #tower,#stage:has(#hud.arr:not([hidden])) #say{--dock:116px}#hud.arr #setup{padding:0 24px;gap:26px}#hud.arr #setup .go{height:68px;min-width:210px;font-size:24px}#hud.arr #setup .quiet{font-size:17px}#stage:has(#hud.arr:not([hidden])) #say{font-size:19px;padding-left:24px}#stage:has(#hud.arr) #tower{padding-left:24px;gap:12px}#stage:has(#hud.arr) #tower b{font-size:20px}#stage:has(#hud.arr) #tower p{font-size:16px;margin-right:12px}#tower,#say,#kinds{--acts:520px}#kinds{left:24px;bottom:9px;height:54px;width:calc(100% - 550px)}#kinds>b{font-size:19px;margin-right:8px}#kinds button{height:50px}#kinds.crowd{gap:5px}#kinds.crowd button{padding:0 9px;gap:0;font-size:13px;line-height:1.2;flex-direction:column;justify-content:center}#kinds.crowd canvas{width:25px;height:25px}#stage:has(#hud.arr.pal:not([hidden])) #say{bottom:auto;top:calc(100% - 110px);height:44px;font-size:16px}}
 
 /* buying game speeds, and saving up for them */
 .tick{width:100%;margin-top:4px}.ticks.rest{opacity:.4}#speedP{width:min(400px,calc(100% - 20px))}#speedP .ticks{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));margin:8px 0}#speedP .ticks button{justify-content:center;padding:0 6px;font-size:17px}#speedP .ticks button:before{display:none}
@@ -336,7 +338,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
-<div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
+<div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
@@ -371,7 +373,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0559","v":"0.8.0","notes":"New look for every map, enemy, turret and the orb. Map 1 is smaller, map 3 is bigger. Your turrets moved with them. New switches in Settings: moving light, rippling grid."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0634","v":"0.1.9.0","notes":"Place towers before a run, with a button for each kind. Wider roads on every map. Upgrades come in smaller steps. Every tower form has its own 30 levels, and swapping costs coins after the first try. Research lab at wave 25. Buy x10 and x100 are research now. New drawings for the ultimates."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -512,7 +514,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       gapMore: 6,
       gapFade: 20,
       soft: 0.8,
-      softFade: 12,
+      softFade: 120,
       deep: 400,
       deepMost: 3,
       cross: 25,
@@ -539,7 +541,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       forms: {
         name: 'Tower forms',
         intro: 'New: Tower forms. Pick one of two ways for each kind of tower to fight.',
-        note: 'Pick how each kind of tower fights. All towers of that kind use the form you pick. One level makes both forms stronger, and swapping is free between runs.',
+        note: 'Pick how each kind of tower fights. All towers of that kind use the form you pick. Every form has its own level. Trying a form for the first time is free. After that, swapping costs a quarter of what its last level cost.',
       },
       pace: {
         name: 'Game speed',
@@ -555,11 +557,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         name: 'Damage',
         short: 'Damage',
         blurb: 'Everything you own hits harder: the orb, your towers, taps and Bombs.',
-        cost: 5,
-        ease: 18,
+        cost: 9,
+        ease: 15,
         up: 1.005,
         max: 6000,
-        run: [10, 1.005],
+        run: [6, 1.005],
         always: true,
       },
       speed: {
@@ -578,10 +580,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         short: 'Health',
         blurb: 'The orb can take more hits.',
         cost: 5,
-        ease: 18,
+        ease: 15,
         up: 1.005,
         max: 6000,
-        run: [10, 1.005],
+        run: [6, 1.005],
         always: true,
         after: 10,
       },
@@ -757,78 +759,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         up: 8,
         max: 9,
         got: 'goblin',
-      },
-      'form.arrow': {
-        group: 'forms',
-        name: 'Arrow forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'arrow',
-      },
-      'form.cannon': {
-        group: 'forms',
-        name: 'Cannon forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'cannon',
-      },
-      'form.frost': {
-        group: 'forms',
-        name: 'Frost forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'frost',
-      },
-      'form.storm': {
-        group: 'forms',
-        name: 'Storm forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'storm',
-      },
-      'form.fire': {
-        group: 'forms',
-        name: 'Fire forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'fire',
-      },
-      'form.ants': {
-        group: 'forms',
-        name: 'Ant forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'ants',
-      },
-      'form.squirrel': {
-        group: 'forms',
-        name: 'Squirrel forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'squirrel',
-      },
-      'form.gnome': {
-        group: 'forms',
-        name: 'Gnome forms',
-        blurb: 'Makes the form you picked stronger. Swapping is free.',
-        cost: 1000,
-        up: 6,
-        max: 10,
-        form: 'gnome',
       },
       tap: {
         group: 'hands',
@@ -1132,7 +1062,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       giantEvery: 0.4,
       giantSize: 0.55,
     },
-    // Two forms per tower, sharing one level. Players pick one between runs and can swap freely.
+    // Two forms per tower, each with its own level (the stats form.<id>, priced by D.form). Players pick one between runs. The first time is free, later swaps cost `swap` of the coins its last level cost.
     forms: {
       arrow: [
         {
@@ -1141,7 +1071,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           blurb: 'Aims at special enemies first and hits them much harder. Hits all others a bit harder too.',
           best: 'Special means fast, tank, shooting and shield enemies',
         },
-        { id: 'volley', name: 'Volley', blurb: 'Shoots several enemies at once, each for 70% damage.', best: 'Best against big crowds' },
+        { id: 'volley', name: 'Volley', blurb: 'Shoots several enemies at once, with weaker arrows.', best: 'Best against big crowds' },
       ],
       cannon: [
         { id: 'packed', name: 'Packed Shot', blurb: 'Hits harder when it catches 3 or more enemies at once.', best: 'Best where the horde bunches up' },
@@ -1193,7 +1123,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     form: {
       needs: 3,
-      volleyDmg: 0.7,
+      cost: 300,
+      up: 1.82,
+      max: 30,
+      swap: 0.25,
       packedAt: 3,
       craterTime: 4,
       wildRadius: 1,
@@ -1211,7 +1144,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     slowAll: 0.6,
     autoTap: 1 / 3,
     foot: { deep: 0.42, edge: 0.5, pull: 0.7, near: 0.22 }, // turrets: how far inside solid ground the middle must be, how far in it lines up along an edge, how far a tap is pulled to a spot that fits, and how close to an edge or a neighbour it clicks into place
-    openBack: 0.5,
+    openBack: 1, // how much of its price comes back when the game removes a turret
     moveWait: 4,
     moveFee: 0.25,
     movePebble: 3,
@@ -1246,11 +1179,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         },
       },
     },
-    // Research labs. Everything opens with the number of maps a player has. open: the maps that bring a lab, at their wave `wave` (the unlocks with lab: true); cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
+    // Research labs. Everything opens with the number of maps a player has. open: the maps that bring a lab (the unlocks with lab: true), after the first one at their wave `wave`; cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
     labs: {
       cell: 'Cell',
       cells: 'Cells',
-      open: [3, 5, 7, 9, 12],
+      open: [1, 5, 7, 9, 12],
       wave: 10,
       auto: 6,
       drops: [
@@ -1271,7 +1204,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       long: { 100: { cost: 2e7, up: 1.13, time: 1 }, 50: { cost: 4e7, up: 1.28, time: 2 }, 25: { cost: 8e7, up: 1.63, time: 4 } },
       // research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level. It shows once a player owns that ultimate and has `ultRooms` labs. To add one, add a line. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
       ultRooms: 2,
+      // once: a single level that opens something, with its own price and minutes, gone from the list when done. after: the research that has to be done first
       list: {
+        x10: { once: true, name: 'Buy x10', max: 1, cost: 500, minutes: 10, text: 'Buy 10 levels with one press' },
+        x100: {
+          once: true,
+          after: 'x10',
+          name: 'Buy x100 and Max',
+          max: 1,
+          cost: 1e5,
+          minutes: 120,
+          text: 'Buy 100 levels with one press, or all you can pay for',
+        },
         dmg: { name: 'Damage', per: 0.01, max: 100, text: '# damage' },
         hp: { name: 'Orb health', per: 0.01, max: 100, text: '# orb health' },
         regen: { name: 'Health regrowth', per: 0.01, max: 100, text: '# regrowth' },
@@ -1332,6 +1276,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
       { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
       { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
+      { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', news: 'New: a research lab! Between runs, open Research labs and start with Buy x10.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', news: 'New: game speeds! Buy a faster one with coins between runs, and keep it for good.' },
       { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
       { id: 'again.map1', wave: 50, goal: 'automatic runs', news: 'New: automatic runs! Press Auto at the top, and the next run starts by itself.' },
@@ -1367,14 +1312,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower', news: 'New: the Fire Tower! Its fire spreads through a packed crowd.' },
       { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the squirrel forest too!' },
       { id: 'map3', map: 'map2', wave: 250, goal: 'the third map', news: 'New map: the gnome garden! Pick it between runs.' },
-      {
-        id: 'lab1',
-        map: 'map3',
-        wave: 10,
-        lab: true,
-        goal: 'research labs',
-        news: 'New: your first research lab! Between runs, start research that goes on even while the game is closed.',
-      },
       { id: 'again.map3', map: 'map3', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the gnome garden too!' },
       { id: 'queen.map3', map: 'map3', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
       {
@@ -1483,7 +1420,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     maps: {
       map1: {
         // feat: the ground Prime Real Estate asks for, the triangle between the two ways
-        feat: (c, r) => c >= 8 && c <= 13 && r >= 4 && r <= 8 && r - c >= -5,
+        feat: (c, r) => c >= 9 && c <= 14 && r >= 4 && r <= 9 && r - c >= -5,
         skin: {
           map: 'Desert nest',
           orb: 'Amber orb',
@@ -1496,236 +1433,237 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         },
         name: 'The ant nest',
         short: 'Ants',
-        enemyHp: 1,
+        enemyHp: 0.8,
         enemyDmg: 1,
         crowd: 0.85,
-        walk: 1.31,
+        walk: 1.4,
         grid: [
-          '############################',
-          '+++++++#########++#+++######',
-          '........ss#####+......+#####',
-          '++++++...ss###+.+++++..+####',
-          '######+.+sss##+.+####+.++###',
-          '######+.+#sss#+.+####+....+#',
-          '######+.+##sss+.+####+.....+',
-          '######+.+###ss..+####+..O..+',
-          '######+..++++...+####+.....+',
-          '#######++.++++++######+...+#',
-          '########################+###',
-          '############################',
-          '############################',
+          '##############################',
+          '++++++++########++++++++######',
+          '.........ss####+........+#####',
+          '..........ss###+.........+####',
+          '+++++++..+sss#+..++++++..+####',
+          '######+..+ssss+..+####+..+++##',
+          '######+..+#ssss..+####+.....+#',
+          '######+..+##sss...+####......+',
+          '######+...+++.....#####+..O..+',
+          '#######..........+#####+.....+',
+          '#######++..++..++#######+...+#',
+          '##########+##############+++##',
+          '##############################',
+          '##############################',
         ],
-        sign: [10.94, 4.81], // where "Breaks at wave" is written
+        sign: [11.721, 5.154], // where "Breaks at wave" is written
         // the second lane is the shortcut: rock (s) until its wave. See map 3 for what the numbers mean
-        lanes: { name: 'shortcut', wave: 100, shut: [1], open: [0.5, 0.5], wobble: 0, pick: [7.875, 4.506] },
-        inlet: [1, 2, 3],
-        gate: [1.85, 1.7], // where they come in: from this height, this much room. Without it the whole inlet
-        last: [15.22, 7.92],
+        lanes: { name: 'shortcut', wave: 100, shut: [1], open: [0.5, 0.5], wobble: 0, pick: [8.438, 4.828] },
+        inlet: [1, 2, 3, 4],
+        gate: [1.62, 2.56], // where they come in: from this height, this much room. Without it the whole inlet
+        last: [16.307, 8.486],
         // a road point is [x, y, width]. The last road is the room around the orb
         roads: [
           {
             w: 2.63,
             p: [
-              [-6, 2.71, 2],
-              [-6, 2.71, 2],
-              [-4.06, 2.7, 2],
-              [-3.24, 2.7, 2],
-              [-2.38, 2.7, 2],
-              [-1.57, 2.7, 2],
-              [-0.88, 2.71, 2],
-              [-0.32, 2.74, 2.01],
-              [0.18, 2.77, 2.02],
-              [0.65, 2.82, 2.03],
-              [1.08, 2.86, 2.03],
-              [1.5, 2.89, 2.03],
-              [1.93, 2.89, 2.03],
-              [2.35, 2.86, 2.02],
-              [2.77, 2.8, 2],
-              [3.19, 2.73, 1.98],
-              [3.59, 2.66, 1.96],
-              [3.98, 2.61, 1.94],
-              [4.38, 2.58, 1.93],
-              [4.79, 2.6, 1.93],
-              [5.23, 2.63, 1.95],
-              [5.66, 2.7, 1.96],
-              [6.06, 2.76, 1.98],
-              [6.41, 2.81, 1.99],
-              [6.65, 2.84, 2],
+              [-6, 2.9, 2.92],
+              [-6, 2.9, 2.92],
+              [-4.35, 2.89, 2.92],
+              [-3.47, 2.89, 2.92],
+              [-2.55, 2.89, 2.92],
+              [-1.68, 2.89, 2.92],
+              [-0.94, 2.9, 2.92],
+              [-0.34, 2.94, 2.93],
+              [0.19, 2.97, 2.95],
+              [0.7, 3.02, 2.96],
+              [1.16, 3.06, 2.96],
+              [1.61, 3.1, 2.96],
+              [2.07, 3.1, 2.96],
+              [2.52, 3.06, 2.95],
+              [2.97, 3, 2.92],
+              [3.42, 2.92, 2.89],
+              [3.85, 2.85, 2.86],
+              [4.26, 2.8, 2.83],
+              [4.69, 2.76, 2.82],
+              [5.13, 2.79, 2.82],
+              [5.6, 2.82, 2.85],
+              [6.06, 2.89, 2.86],
+              [6.49, 2.96, 2.89],
+              [6.87, 3.01, 2.91],
+              [7.13, 3.04, 2.92],
             ],
           },
           {
             w: 2.63,
             p: [
-              [6.65, 2.84, 2],
-              [6.77, 2.98, 1.99],
-              [6.95, 3.18, 1.97],
-              [7.16, 3.4, 1.94],
-              [7.36, 3.65, 1.92],
-              [7.52, 3.91, 1.89],
-              [7.61, 4.16, 1.87],
-              [7.61, 4.4, 1.86],
-              [7.54, 4.66, 1.85],
-              [7.44, 4.94, 1.84],
-              [7.32, 5.21, 1.84],
-              [7.23, 5.47, 1.83],
-              [7.17, 5.73, 1.84],
-              [7.17, 5.99, 1.85],
-              [7.2, 6.24, 1.86],
-              [7.24, 6.48, 1.88],
-              [7.3, 6.73, 1.9],
-              [7.37, 6.97, 1.92],
-              [7.44, 7.22, 1.93],
-              [7.52, 7.47, 1.96],
-              [7.59, 7.73, 2],
-              [7.68, 7.98, 2.04],
-              [7.79, 8.22, 2.07],
-              [7.91, 8.44, 2.09],
-              [8.05, 8.62, 2.07],
-              [8.22, 8.76, 2.03],
-              [8.41, 8.86, 1.97],
-              [8.61, 8.93, 1.88],
-              [8.83, 9, 1.79],
-              [9.06, 9.03, 1.68],
-              [9.28, 9.06, 1.57],
-              [9.5, 9.06, 2],
-              [9.73, 9.04, 1.79],
-              [9.97, 9, 1.57],
-              [10.2, 8.95, 1.55],
-              [10.44, 8.91, 1.55],
-              [10.67, 8.88, 1.2],
-              [10.91, 8.87, 1.2],
-              [11.15, 8.86, 1.2],
-              [11.38, 8.86, 1.2],
-              [11.61, 8.86, 1.2],
-              [11.85, 8.87, 1.2],
-              [12.08, 8.88, 1.2],
-              [12.29, 8.9, 1.55],
-              [12.51, 8.93, 1.55],
-              [12.73, 8.97, 1.55],
-              [12.95, 9, 1.73],
-              [13.17, 9.02, 1.92],
-              [13.39, 9.01, 1.51],
-              [13.63, 8.98, 1.61],
-              [13.9, 8.92, 1.71],
-              [14.17, 8.85, 1.81],
-              [14.42, 8.77, 1.88],
-              [14.63, 8.71, 1.95],
-              [14.79, 8.66, 2],
+              [7.13, 3.04, 2.92],
+              [7.25, 3.19, 2.91],
+              [7.45, 3.41, 2.88],
+              [7.67, 3.64, 2.83],
+              [7.89, 3.91, 2.8],
+              [8.06, 4.19, 2.76],
+              [8.15, 4.46, 2.73],
+              [8.15, 4.71, 2.72],
+              [8.08, 4.99, 2.7],
+              [7.97, 5.29, 2.7],
+              [7.84, 5.58, 2.7],
+              [7.75, 5.86, 2.7],
+              [7.68, 6.14, 2.7],
+              [7.68, 6.42, 2.7],
+              [7.71, 6.69, 2.72],
+              [7.76, 6.94, 2.74],
+              [7.82, 7.21, 2.77],
+              [7.9, 7.47, 2.8],
+              [7.97, 7.74, 2.82],
+              [8.06, 8, 2.86],
+              [8.13, 8.28, 2.92],
+              [8.23, 8.55, 2.98],
+              [8.35, 8.81, 3.02],
+              [8.47, 9.04, 3.05],
+              [8.63, 9.24, 3.02],
+              [8.81, 9.39, 2.96],
+              [9.01, 9.49, 2.88],
+              [9.22, 9.57, 2.74],
+              [9.46, 9.64, 2.7],
+              [9.71, 9.67, 2.7],
+              [9.94, 9.71, 2.7],
+              [10.18, 9.71, 2.92],
+              [10.43, 9.69, 2.7],
+              [10.68, 9.64, 2.7],
+              [10.93, 9.59, 2.7],
+              [11.19, 9.55, 2.7],
+              [11.43, 9.51, 2.7],
+              [11.69, 9.5, 2.7],
+              [11.95, 9.49, 2.7],
+              [12.19, 9.49, 2.7],
+              [12.44, 9.49, 2.7],
+              [12.7, 9.5, 2.7],
+              [12.94, 9.51, 2.7],
+              [13.17, 9.54, 2.7],
+              [13.4, 9.57, 2.7],
+              [13.64, 9.61, 2.7],
+              [13.87, 9.64, 2.7],
+              [14.11, 9.66, 2.8],
+              [14.35, 9.65, 2.7],
+              [14.6, 9.62, 2.7],
+              [14.89, 9.56, 2.7],
+              [15.18, 9.48, 2.7],
+              [15.45, 9.4, 2.74],
+              [15.68, 9.33, 2.85],
+              [15.85, 9.28, 2.92],
             ],
           },
           {
             w: 2.63,
             p: [
-              [6.65, 2.84, 1.89],
-              [6.88, 2.84, 1.84],
-              [7.18, 2.83, 1.77],
-              [7.56, 2.83, 1.69],
-              [7.95, 2.83, 1.6],
-              [8.33, 2.86, 1.52],
-              [8.66, 2.93, 2],
-              [8.95, 3.04, 1.92],
-              [9.22, 3.19, 1.85],
-              [9.48, 3.36, 1.79],
-              [9.74, 3.55, 1.74],
-              [9.99, 3.76, 1.69],
-              [10.24, 3.98, 1.65],
-              [10.48, 4.23, 1.63],
-              [10.72, 4.5, 1.61],
-              [10.95, 4.79, 1.61],
-              [11.17, 5.08, 1.61],
-              [11.41, 5.37, 1.61],
-              [11.64, 5.64, 1.61],
-              [11.87, 5.89, 1.6],
-              [12.09, 6.13, 1.58],
-              [12.32, 6.34, 1.57],
-              [12.55, 6.57, 1.57],
-              [12.78, 6.8, 1.59],
-              [13.04, 7.04, 1.65],
-              [13.33, 7.32, 1.77],
-              [13.66, 7.63, 1.94],
-              [14, 7.95, 1.54],
-              [14.32, 8.23, 1.69],
-              [14.59, 8.49, 1.81],
-              [14.79, 8.66, 1.89],
+              [7.13, 3.04, 2.27],
+              [7.37, 3.04, 2.21],
+              [7.69, 3.03, 2.12],
+              [8.1, 3.03, 2.03],
+              [8.52, 3.03, 1.92],
+              [8.92, 3.06, 1.82],
+              [9.28, 3.14, 2.4],
+              [9.59, 3.26, 2.3],
+              [9.88, 3.42, 2.22],
+              [10.16, 3.6, 2.15],
+              [10.44, 3.8, 2.09],
+              [10.7, 4.03, 2.03],
+              [10.97, 4.26, 1.98],
+              [11.23, 4.53, 1.96],
+              [11.49, 4.82, 1.93],
+              [11.73, 5.13, 1.93],
+              [11.97, 5.44, 1.93],
+              [12.22, 5.75, 1.93],
+              [12.47, 6.04, 1.93],
+              [12.72, 6.31, 1.92],
+              [12.95, 6.57, 1.9],
+              [13.2, 6.79, 1.88],
+              [13.45, 7.04, 1.88],
+              [13.69, 7.29, 1.91],
+              [13.97, 7.54, 1.98],
+              [14.28, 7.84, 2.12],
+              [14.64, 8.17, 2.33],
+              [15, 8.52, 1.85],
+              [15.34, 8.82, 2.03],
+              [15.63, 9.1, 2.17],
+              [15.85, 9.28, 2.27],
             ],
           },
           {
             w: 2.63,
             p: [
-              [14.79, 8.66, 2],
-              [14.9, 8.51, 2],
-              [15.07, 8.29, 1.98],
-              [15.26, 8.04, 1.97],
-              [15.44, 7.77, 1.96],
-              [15.58, 7.49, 1.95],
-              [15.66, 7.22, 1.93],
-              [15.64, 6.96, 1.92],
-              [15.57, 6.68, 1.91],
-              [15.44, 6.4, 1.9],
-              [15.31, 6.12, 1.88],
-              [15.2, 5.83, 1.87],
-              [15.14, 5.56, 1.87],
-              [15.11, 5.29, 1.87],
-              [15.1, 5.01, 1.88],
-              [15.12, 4.74, 1.9],
-              [15.15, 4.48, 1.91],
-              [15.22, 4.23, 1.92],
-              [15.31, 3.98, 1.93],
-              [15.44, 3.74, 1.95],
-              [15.61, 3.49, 1.97],
-              [15.8, 3.26, 1.98],
-              [16.02, 3.04, 2],
-              [16.27, 2.87, 2],
-              [16.54, 2.76, 2],
-              [16.83, 2.71, 1.99],
-              [17.18, 2.75, 1.97],
-              [17.54, 2.82, 1.94],
-              [17.91, 2.9, 1.91],
-              [18.28, 2.96, 1.88],
-              [18.64, 2.98, 1.87],
-              [18.99, 2.93, 1.87],
-              [19.34, 2.84, 1.88],
-              [19.68, 2.74, 1.89],
-              [20.02, 2.65, 1.9],
-              [20.34, 2.58, 1.92],
-              [20.65, 2.58, 1.93],
-              [20.94, 2.63, 1.95],
-              [21.23, 2.73, 1.97],
-              [21.5, 2.85, 1.98],
-              [21.74, 3, 2],
-              [21.96, 3.18, 2],
-              [22.14, 3.37, 2],
-              [22.26, 3.59, 1.99],
-              [22.35, 3.84, 1.97],
-              [22.39, 4.12, 1.93],
-              [22.43, 4.4, 1.9],
-              [22.45, 4.68, 1.88],
-              [22.49, 4.94, 1.87],
-              [22.51, 5.2, 1.88],
-              [22.52, 5.44, 1.9],
-              [22.52, 5.69, 1.92],
-              [22.54, 5.92, 1.95],
-              [22.58, 6.14, 1.98],
-              [22.66, 6.34, 2],
-              [22.79, 6.53, 2.02],
-              [22.98, 6.69, 2.03],
-              [23.18, 6.85, 2.04],
-              [23.39, 6.98, 2.05],
-              [23.61, 7.1, 2.06],
-              [23.8, 7.18, 2.07],
-              [23.99, 7.22, 2.09],
-              [24.19, 7.23, 2.1],
-              [24.39, 7.2, 2.11],
-              [24.58, 7.18, 2.12],
-              [24.74, 7.15, 2.13],
-              [24.85, 7.13, 2.14],
+              [15.85, 9.28, 2.92],
+              [15.96, 9.12, 2.92],
+              [16.15, 8.88, 2.89],
+              [16.35, 8.61, 2.88],
+              [16.54, 8.32, 2.86],
+              [16.69, 8.03, 2.85],
+              [16.78, 7.74, 2.82],
+              [16.76, 7.46, 2.8],
+              [16.68, 7.16, 2.79],
+              [16.54, 6.86, 2.77],
+              [16.4, 6.56, 2.74],
+              [16.29, 6.25, 2.73],
+              [16.22, 5.96, 2.73],
+              [16.19, 5.67, 2.73],
+              [16.18, 5.37, 2.74],
+              [16.2, 5.08, 2.77],
+              [16.23, 4.8, 2.79],
+              [16.31, 4.53, 2.8],
+              [16.4, 4.26, 2.82],
+              [16.54, 4.01, 2.85],
+              [16.72, 3.74, 2.88],
+              [16.93, 3.49, 2.89],
+              [17.16, 3.26, 2.92],
+              [17.43, 3.08, 2.92],
+              [17.72, 2.96, 2.92],
+              [18.03, 2.9, 2.91],
+              [18.41, 2.95, 2.88],
+              [18.79, 3.02, 2.83],
+              [19.19, 3.11, 2.79],
+              [19.59, 3.17, 2.74],
+              [19.97, 3.19, 2.73],
+              [20.35, 3.14, 2.73],
+              [20.72, 3.04, 2.74],
+              [21.09, 2.94, 2.76],
+              [21.45, 2.84, 2.77],
+              [21.79, 2.76, 2.8],
+              [22.12, 2.76, 2.82],
+              [22.44, 2.82, 2.85],
+              [22.75, 2.92, 2.88],
+              [23.04, 3.05, 2.89],
+              [23.29, 3.21, 2.92],
+              [23.53, 3.41, 2.92],
+              [23.72, 3.61, 2.92],
+              [23.85, 3.85, 2.91],
+              [23.95, 4.11, 2.88],
+              [23.99, 4.41, 2.82],
+              [24.03, 4.71, 2.77],
+              [24.05, 5.01, 2.74],
+              [24.1, 5.29, 2.73],
+              [24.12, 5.57, 2.74],
+              [24.13, 5.83, 2.77],
+              [24.13, 6.1, 2.8],
+              [24.15, 6.34, 2.85],
+              [24.19, 6.58, 2.89],
+              [24.28, 6.79, 2.92],
+              [24.42, 7, 2.95],
+              [24.62, 7.17, 2.96],
+              [24.84, 7.34, 2.98],
+              [25.06, 7.48, 2.99],
+              [25.3, 7.61, 3.01],
+              [25.5, 7.69, 3.02],
+              [25.7, 7.74, 3.05],
+              [25.92, 7.75, 3.07],
+              [26.13, 7.71, 3.08],
+              [26.34, 7.69, 3.1],
+              [26.51, 7.66, 3.11],
+              [26.63, 7.64, 3.12],
             ],
           },
           {
             w: 2.63,
             p: [
-              [24.4, 7.5, 5.4],
-              [24.6, 7.5, 5.4],
+              [26.4, 8.5, 6.2],
+              [26.6, 8.5, 6.2],
             ],
           },
         ],
@@ -1773,19 +1711,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         // '+' is ground partly cut by the curved path: no towers there
         grid: [
           '################################',
-          '########+++++###################',
-          '######++.....++#################',
-          '#####+.........+###++...++######',
-          '####+...+++++...+#+.......++++##',
-          '####+..+#####+..++...+++......+#',
-          '++++..+#######..++..+###++.....+',
-          '......+#######+.....#####+..O..+',
-          '++++..+#######..++..#####+.....+',
-          '####+..+#####+..++..+####+....+#',
-          '####+...+++++...++...+##+..+++##',
+          '#######+++++++##################',
+          '######+.......+######+++########',
+          '#####+.........+###++....++#####',
+          '####+...+++++...+#+........+++##',
+          '++++...+#####+..++....+.......+#',
+          '.......######+......++##+......+',
+          '......+######+......+####+..O..+',
+          '.......######+......+####+.....+',
+          '++++...+#####+..++..+###+.....+#',
+          '####+...+++++...++...++++..+++##',
           '#####+.........+##+........+####',
-          '######++.....++####+......+#####',
-          '########+++++#######++++++######',
+          '######+.......+###++......+#####',
+          '#######+++++++######++..++######',
           '################################',
         ],
         // the real shape: roads of a certain width. routes: which roads make each way from the entrance to the orb
@@ -1793,26 +1731,238 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           {
             w: 2.7,
             p: [
-              [-6, 7.5],
-              [5.2, 7.5],
+              [-6, 7.5, 3.16],
+              [5.2, 7.5, 3.16],
             ],
           },
-          { w: 2.7, p: arc(10.4, 5.2, 7.5, -4.7) },
-          { w: 2.7, p: arc(10.4, 5.2, 7.5, 4.7) },
-          {
-            w: 1.5,
-            p: [
-              [15.6, 7.5],
-              [18.6, 7.5],
-            ],
-          },
-          { w: 2.7, p: arc(22.8, 4.2, 7.5, -3.2) },
-          { w: 2.7, p: arc(22.8, 4.2, 7.5, 5) },
           {
             w: 2.7,
             p: [
-              [27, 7.5],
-              [30, 7.5],
+              [5.2, 7.5, 3.16],
+              [5.21, 7.19, 3.16],
+              [5.24, 6.89, 3.16],
+              [5.3, 6.58, 3.16],
+              [5.38, 6.28, 3.16],
+              [5.48, 5.99, 3.16],
+              [5.6, 5.7, 3.16],
+              [5.74, 5.42, 3.16],
+              [5.9, 5.15, 3.16],
+              [6.08, 4.89, 3.16],
+              [6.27, 4.64, 3.16],
+              [6.49, 4.4, 3.16],
+              [6.72, 4.18, 3.16],
+              [6.97, 3.97, 3.16],
+              [7.23, 3.77, 3.16],
+              [7.51, 3.59, 3.16],
+              [7.8, 3.43, 3.16],
+              [8.1, 3.28, 3.16],
+              [8.41, 3.16, 3.16],
+              [8.73, 3.05, 3.16],
+              [9.05, 2.96, 3.16],
+              [9.39, 2.89, 3.16],
+              [9.72, 2.84, 3.16],
+              [10.06, 2.81, 3.16],
+              [10.4, 2.8, 3.16],
+              [10.74, 2.81, 3.16],
+              [11.08, 2.84, 3.16],
+              [11.41, 2.89, 3.16],
+              [11.75, 2.96, 3.16],
+              [12.07, 3.05, 3.16],
+              [12.39, 3.16, 3.16],
+              [12.7, 3.28, 3.16],
+              [13, 3.43, 3.16],
+              [13.29, 3.59, 3.16],
+              [13.57, 3.77, 3.16],
+              [13.83, 3.97, 3.16],
+              [14.08, 4.18, 3.16],
+              [14.31, 4.4, 3.16],
+              [14.53, 4.64, 3.16],
+              [14.72, 4.89, 3.16],
+              [14.9, 5.15, 3.16],
+              [15.06, 5.42, 3.16],
+              [15.2, 5.7, 3.16],
+              [15.32, 5.99, 3.16],
+              [15.42, 6.28, 3.16],
+              [15.5, 6.58, 3.16],
+              [15.56, 6.89, 3.16],
+              [15.59, 7.19, 3.16],
+              [15.6, 7.5, 3.16],
+            ],
+          },
+          {
+            w: 2.7,
+            p: [
+              [5.2, 7.5, 3.16],
+              [5.21, 7.81, 3.16],
+              [5.24, 8.11, 3.16],
+              [5.3, 8.42, 3.16],
+              [5.38, 8.72, 3.16],
+              [5.48, 9.01, 3.16],
+              [5.6, 9.3, 3.16],
+              [5.74, 9.58, 3.16],
+              [5.9, 9.85, 3.16],
+              [6.08, 10.11, 3.16],
+              [6.27, 10.36, 3.16],
+              [6.49, 10.6, 3.16],
+              [6.72, 10.82, 3.16],
+              [6.97, 11.03, 3.16],
+              [7.23, 11.23, 3.16],
+              [7.51, 11.41, 3.16],
+              [7.8, 11.57, 3.16],
+              [8.1, 11.72, 3.16],
+              [8.41, 11.84, 3.16],
+              [8.73, 11.95, 3.16],
+              [9.05, 12.04, 3.16],
+              [9.39, 12.11, 3.16],
+              [9.72, 12.16, 3.16],
+              [10.06, 12.19, 3.16],
+              [10.4, 12.2, 3.16],
+              [10.74, 12.19, 3.16],
+              [11.08, 12.16, 3.16],
+              [11.41, 12.11, 3.16],
+              [11.75, 12.04, 3.16],
+              [12.07, 11.95, 3.16],
+              [12.39, 11.84, 3.16],
+              [12.7, 11.72, 3.16],
+              [13, 11.57, 3.16],
+              [13.29, 11.41, 3.16],
+              [13.57, 11.23, 3.16],
+              [13.83, 11.03, 3.16],
+              [14.08, 10.82, 3.16],
+              [14.31, 10.6, 3.16],
+              [14.53, 10.36, 3.16],
+              [14.72, 10.11, 3.16],
+              [14.9, 9.85, 3.16],
+              [15.06, 9.58, 3.16],
+              [15.2, 9.3, 3.16],
+              [15.32, 9.01, 3.16],
+              [15.42, 8.72, 3.16],
+              [15.5, 8.42, 3.16],
+              [15.56, 8.11, 3.16],
+              [15.59, 7.81, 3.16],
+              [15.6, 7.5, 3.16],
+            ],
+          },
+          {
+            w: 1.5,
+            p: [
+              [15.6, 7.5, 1.75],
+              [18.6, 7.5, 1.75],
+            ],
+          },
+          {
+            w: 2.7,
+            p: [
+              [18.6, 7.5, 3.16],
+              [18.61, 7.29, 3.16],
+              [18.64, 7.08, 3.16],
+              [18.68, 6.88, 3.16],
+              [18.74, 6.67, 3.16],
+              [18.82, 6.47, 3.16],
+              [18.92, 6.28, 3.16],
+              [19.03, 6.08, 3.16],
+              [19.16, 5.9, 3.16],
+              [19.31, 5.72, 3.16],
+              [19.47, 5.55, 3.16],
+              [19.64, 5.39, 3.16],
+              [19.83, 5.24, 3.16],
+              [20.03, 5.09, 3.16],
+              [20.24, 4.96, 3.16],
+              [20.47, 4.84, 3.16],
+              [20.7, 4.73, 3.16],
+              [20.94, 4.63, 3.16],
+              [21.19, 4.54, 3.16],
+              [21.45, 4.47, 3.16],
+              [21.71, 4.41, 3.16],
+              [21.98, 4.36, 3.16],
+              [22.25, 4.33, 3.16],
+              [22.53, 4.31, 3.16],
+              [22.8, 4.3, 3.16],
+              [23.07, 4.31, 3.16],
+              [23.35, 4.33, 3.16],
+              [23.62, 4.36, 3.16],
+              [23.89, 4.41, 3.16],
+              [24.15, 4.47, 3.16],
+              [24.41, 4.54, 3.16],
+              [24.66, 4.63, 3.16],
+              [24.9, 4.73, 3.16],
+              [25.13, 4.84, 3.16],
+              [25.36, 4.96, 3.16],
+              [25.57, 5.09, 3.16],
+              [25.77, 5.24, 3.16],
+              [25.96, 5.39, 3.16],
+              [26.13, 5.55, 3.16],
+              [26.29, 5.72, 3.16],
+              [26.44, 5.9, 3.16],
+              [26.57, 6.08, 3.16],
+              [26.68, 6.28, 3.16],
+              [26.78, 6.47, 3.16],
+              [26.86, 6.67, 3.16],
+              [26.92, 6.88, 3.16],
+              [26.96, 7.08, 3.16],
+              [26.99, 7.29, 3.16],
+              [27, 7.5, 3.16],
+            ],
+          },
+          {
+            w: 2.7,
+            p: [
+              [18.6, 7.5, 3.16],
+              [18.61, 7.83, 3.16],
+              [18.64, 8.15, 3.16],
+              [18.68, 8.48, 3.16],
+              [18.74, 8.79, 3.16],
+              [18.82, 9.11, 3.16],
+              [18.92, 9.41, 3.16],
+              [19.03, 9.71, 3.16],
+              [19.16, 10, 3.16],
+              [19.31, 10.28, 3.16],
+              [19.47, 10.54, 3.16],
+              [19.64, 10.8, 3.16],
+              [19.83, 11.04, 3.16],
+              [20.03, 11.26, 3.16],
+              [20.24, 11.47, 3.16],
+              [20.47, 11.66, 3.16],
+              [20.7, 11.83, 3.16],
+              [20.94, 11.98, 3.16],
+              [21.19, 12.12, 3.16],
+              [21.45, 12.23, 3.16],
+              [21.71, 12.33, 3.16],
+              [21.98, 12.4, 3.16],
+              [22.25, 12.46, 3.16],
+              [22.53, 12.49, 3.16],
+              [22.8, 12.5, 3.16],
+              [23.07, 12.49, 3.16],
+              [23.35, 12.46, 3.16],
+              [23.62, 12.4, 3.16],
+              [23.89, 12.33, 3.16],
+              [24.15, 12.23, 3.16],
+              [24.41, 12.12, 3.16],
+              [24.66, 11.98, 3.16],
+              [24.9, 11.83, 3.16],
+              [25.13, 11.66, 3.16],
+              [25.36, 11.47, 3.16],
+              [25.57, 11.26, 3.16],
+              [25.77, 11.04, 3.16],
+              [25.96, 10.8, 3.16],
+              [26.13, 10.54, 3.16],
+              [26.29, 10.28, 3.16],
+              [26.44, 10, 3.16],
+              [26.57, 9.71, 3.16],
+              [26.68, 9.41, 3.16],
+              [26.78, 9.11, 3.16],
+              [26.86, 8.79, 3.16],
+              [26.92, 8.48, 3.16],
+              [26.96, 8.15, 3.16],
+              [26.99, 7.83, 3.16],
+              [27, 7.5, 3.16],
+            ],
+          },
+          {
+            w: 2.7,
+            p: [
+              [27, 7.5, 3.16],
+              [30, 7.5, 3.16],
             ],
           },
           {
@@ -1854,306 +2004,306 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         walk: 2.93,
         hello: 'Tiny gnomes! They say they dug the orb up first. Finders keepers.',
         grid: [
-          '+++++++++++++++++++++++++ssssss#####',
+          '++++++++++++++++++++++++++sssss#####',
           '...........................ssssss###',
           '............................ssssss##',
-          '++++++++++++++++++..........+ssssss#',
-          '####################+..+++...+#ssss#',
-          '###############+++###+..+#+..+##ssss',
-          '#############++...+##+..+##...##ssss',
-          '#####++...+........+#+..+##+..##ssss',
-          '####+...........O..+#+..+##..+##ssss',
-          '###+...++..+++.....+#+.+###..+##ssss',
-          '###+..+#######+...+##+.+##+..+##ssss',
-          '###+..#########+++###+..##+..+##ssss',
-          '###+..++############++..#+...+##ssss',
-          '###+....+++++++++............sssssss',
+          '+....++++....++++............ssssss#',
+          '#################++++...++...+ssssss',
+          '###############+++###+..+#+..+#sssss',
+          '#######++++++++...+##+..+#+...+#ssss',
+          '####++.............+#+..+#+...+#ssss',
+          '###+............O..+#...+#+...##ssss',
+          '###+...............++...##+..+##ssss',
+          '###...+##+++#++...+##...##+..+##ssss',
+          '##+...+########+++###+..+#+..+##ssss',
+          '###+..++#######++++++...++...+#sssss',
+          '###+......+++................+ssssss',
           '####+........................ssssss#',
-          '#####+++...................sssssss##',
-          '########+++++++++++++++++sssssss####',
+          '#####++.....................ssssss##',
+          '#######+++++++++++++++++++sssssss###',
         ],
         // third lane: rock (s) until its wave. shut and open: the share of enemies in each lane. wobble: how much the shares shift from wave to wave. pick: enemies still left of and above this choose again when it opens
         sign: [32.96, 8.49],
         lanes: { name: 'third lane', wave: 150, shut: [0.4, 0.6], open: [0.2, 0.3, 0.5], wobble: 0.05, pick: [18, 4.556] },
         inlet: [0, 1, 2, 3],
-        gate: [1.1, 2.3],
+        gate: [0.84, 2.83],
         last: [10.13, 8.55],
         // a road point is [x, y, width]
         roads: [
           {
             w: 2.25,
             p: [
-              [-6, 2.25, 2.76],
-              [-6, 2.25, 2.76],
-              [-5.25, 2.25, 2.76],
-              [-4.22, 2.24, 2.75],
-              [-3.13, 2.24, 2.75],
-              [-2.06, 2.24, 2.75],
-              [-1.13, 2.25, 2.76],
-              [-0.3, 2.26, 2.77],
-              [0.48, 2.29, 2.8],
-              [1.23, 2.32, 2.84],
-              [1.96, 2.35, 2.87],
-              [2.67, 2.36, 2.88],
-              [3.38, 2.36, 2.9],
-              [4.06, 2.34, 2.88],
-              [4.73, 2.29, 2.86],
-              [5.38, 2.24, 2.83],
-              [6.02, 2.19, 2.8],
-              [6.66, 2.15, 2.77],
-              [7.31, 2.14, 2.76],
-              [7.96, 2.15, 2.77],
-              [8.63, 2.19, 2.8],
-              [9.28, 2.25, 2.83],
-              [9.93, 2.31, 2.86],
-              [10.6, 2.35, 2.88],
-              [11.25, 2.36, 2.9],
-              [11.91, 2.35, 2.88],
-              [12.6, 2.31, 2.86],
-              [13.29, 2.26, 2.82],
-              [13.96, 2.21, 2.77],
-              [14.59, 2.16, 2.76],
-              [15.19, 2.14, 2.76],
-              [15.75, 2.14, 2.8],
-              [16.31, 2.15, 2.87],
-              [16.84, 2.18, 2.95],
-              [17.31, 2.21, 3.05],
-              [17.71, 2.24, 3.12],
-              [18, 2.25, 3.17],
+              [-6, 2.25, 3.17],
+              [-6, 2.25, 3.17],
+              [-6, 2.25, 3.17],
+              [-4.22, 2.24, 3.16],
+              [-3.13, 2.24, 3.16],
+              [-2.06, 2.24, 3.16],
+              [-1.13, 2.25, 3.17],
+              [-0.3, 2.26, 3.19],
+              [0.48, 2.29, 3.22],
+              [1.23, 2.32, 3.27],
+              [1.96, 2.35, 3.3],
+              [2.67, 2.36, 3.31],
+              [3.38, 2.36, 3.33],
+              [4.06, 2.34, 3.31],
+              [4.73, 2.29, 3.29],
+              [5.38, 2.24, 3.25],
+              [6.02, 2.19, 3.22],
+              [6.66, 2.15, 3.19],
+              [7.31, 2.14, 3.17],
+              [7.96, 2.15, 3.19],
+              [8.63, 2.19, 3.22],
+              [9.28, 2.25, 3.25],
+              [9.93, 2.31, 3.29],
+              [10.6, 2.35, 3.31],
+              [11.25, 2.36, 3.33],
+              [11.91, 2.35, 3.31],
+              [12.6, 2.31, 3.29],
+              [13.29, 2.26, 3.24],
+              [13.96, 2.21, 3.19],
+              [14.59, 2.16, 3.17],
+              [15.19, 2.14, 3.17],
+              [15.75, 2.14, 3.22],
+              [16.31, 2.15, 3.3],
+              [16.84, 2.18, 3.39],
+              [17.31, 2.21, 3.51],
+              [17.71, 2.24, 3.59],
+              [18, 2.25, 3.65],
             ],
           },
           {
             w: 2.25,
             p: [
-              [18, 2.25, 3.17],
-              [18.34, 2.31, 3.15],
-              [18.8, 2.36, 3.1],
-              [19.36, 2.44, 3.05],
-              [19.93, 2.54, 2.99],
-              [20.47, 2.69, 2.95],
-              [20.93, 2.87, 2.9],
-              [21.3, 3.1, 2.84],
-              [21.63, 3.39, 2.79],
-              [21.94, 3.69, 2.73],
-              [22.21, 4.04, 2.68],
-              [22.43, 4.4, 2.64],
-              [22.61, 4.78, 2.62],
-              [22.75, 5.19, 2.64],
-              [22.83, 5.64, 2.69],
-              [22.86, 6.1, 2.76],
-              [22.87, 6.57, 2.83],
-              [22.86, 7.03, 2.88],
-              [22.84, 7.48, 2.9],
-              [22.79, 7.91, 2.88],
-              [22.71, 8.32, 2.83],
-              [22.6, 8.74, 2.77],
-              [22.5, 9.15, 2.7],
-              [22.42, 9.55, 2.65],
-              [22.39, 9.96, 2.62],
-              [22.42, 10.36, 2.62],
-              [22.51, 10.78, 2.64],
-              [22.62, 11.18, 2.66],
-              [22.72, 11.58, 2.7],
-              [22.77, 11.96, 2.73],
-              [22.72, 12.32, 2.76],
-              [22.59, 12.67, 2.79],
-              [22.4, 13.01, 2.8],
-              [22.15, 13.33, 2.82],
-              [21.86, 13.62, 2.84],
-              [21.52, 13.89, 2.87],
-              [21.15, 14.12, 2.9],
-              [20.68, 14.3, 2.94],
-              [20.1, 14.43, 2.99],
-              [19.47, 14.55, 3.05],
-              [18.88, 14.63, 3.09],
-              [18.36, 14.68, 3.15],
-              [18, 14.74, 3.17],
+              [18, 2.25, 3.65],
+              [18.34, 2.31, 3.62],
+              [18.8, 2.36, 3.56],
+              [19.36, 2.44, 3.51],
+              [19.93, 2.54, 3.44],
+              [20.47, 2.69, 3.39],
+              [20.93, 2.87, 3.33],
+              [21.3, 3.1, 3.27],
+              [21.63, 3.39, 3.21],
+              [21.94, 3.69, 3.14],
+              [22.21, 4.04, 3.08],
+              [22.43, 4.4, 3.04],
+              [22.61, 4.78, 3.01],
+              [22.75, 5.19, 3.04],
+              [22.83, 5.64, 3.09],
+              [22.86, 6.1, 3.17],
+              [22.87, 6.57, 3.25],
+              [22.86, 7.03, 3.31],
+              [22.84, 7.48, 3.33],
+              [22.79, 7.91, 3.31],
+              [22.71, 8.32, 3.25],
+              [22.6, 8.74, 3.19],
+              [22.5, 9.15, 3.1],
+              [22.42, 9.55, 3.05],
+              [22.39, 9.96, 3.01],
+              [22.42, 10.36, 3.01],
+              [22.51, 10.78, 3.04],
+              [22.62, 11.18, 3.06],
+              [22.72, 11.58, 3.1],
+              [22.77, 11.96, 3.14],
+              [22.72, 12.32, 3.17],
+              [22.59, 12.67, 3.21],
+              [22.4, 13.01, 3.22],
+              [22.15, 13.33, 3.24],
+              [21.86, 13.62, 3.27],
+              [21.52, 13.89, 3.3],
+              [21.15, 14.12, 3.33],
+              [20.68, 14.3, 3.38],
+              [20.1, 14.43, 3.44],
+              [19.47, 14.55, 3.51],
+              [18.88, 14.63, 3.55],
+              [18.36, 14.68, 3.62],
+              [18, 14.74, 3.65],
             ],
           },
           {
             w: 2.25,
             p: [
-              [18, 2.25, 3.17],
-              [18.42, 2.23, 3.13],
-              [18.99, 2.18, 3.08],
-              [19.66, 2.14, 3.02],
-              [20.39, 2.1, 2.95],
-              [21.09, 2.08, 2.91],
-              [21.71, 2.08, 2.9],
-              [22.3, 2.12, 2.91],
-              [22.88, 2.18, 2.95],
-              [23.47, 2.27, 3.02],
-              [23.98, 2.35, 3.08],
-              [24.42, 2.43, 3.13],
-              [24.75, 2.47, 3.17],
+              [18, 2.25, 3.65],
+              [18.42, 2.23, 3.6],
+              [18.99, 2.18, 3.54],
+              [19.66, 2.14, 3.47],
+              [20.39, 2.1, 3.39],
+              [21.09, 2.08, 3.35],
+              [21.71, 2.08, 3.33],
+              [22.3, 2.12, 3.35],
+              [22.88, 2.18, 3.39],
+              [23.47, 2.27, 3.47],
+              [23.98, 2.35, 3.54],
+              [24.42, 2.43, 3.6],
+              [24.75, 2.47, 3.65],
             ],
           },
           {
             w: 2.25,
             p: [
-              [24.75, 2.47, 3.17],
-              [25.07, 2.68, 3.12],
-              [25.5, 2.96, 3.05],
-              [26.03, 3.3, 2.95],
-              [26.56, 3.67, 2.87],
-              [27.06, 4.06, 2.8],
-              [27.45, 4.44, 2.76],
-              [27.74, 4.84, 2.76],
-              [28, 5.25, 2.77],
-              [28.2, 5.69, 2.82],
-              [28.36, 6.14, 2.86],
-              [28.48, 6.58, 2.9],
-              [28.57, 7.03, 2.9],
-              [28.6, 7.48, 2.87],
-              [28.56, 7.93, 2.82],
-              [28.48, 8.39, 2.75],
-              [28.39, 8.84, 2.69],
-              [28.3, 9.29, 2.64],
-              [28.24, 9.73, 2.62],
-              [28.21, 10.16, 2.64],
-              [28.24, 10.59, 2.68],
-              [28.25, 10.99, 2.73],
-              [28.24, 11.41, 2.8],
-              [28.17, 11.81, 2.86],
-              [28.01, 12.21, 2.9],
-              [27.72, 12.62, 2.93],
-              [27.29, 13.06, 2.95],
-              [26.82, 13.49, 2.98],
-              [26.34, 13.88, 3.01],
-              [25.93, 14.21, 3.02],
-              [25.65, 14.46, 3.04],
+              [24.75, 2.47, 3.65],
+              [25.07, 2.68, 3.59],
+              [25.5, 2.96, 3.51],
+              [26.03, 3.3, 3.39],
+              [26.56, 3.67, 3.3],
+              [27.06, 4.06, 3.22],
+              [27.45, 4.44, 3.17],
+              [27.74, 4.84, 3.17],
+              [28, 5.25, 3.19],
+              [28.2, 5.69, 3.24],
+              [28.36, 6.14, 3.29],
+              [28.48, 6.58, 3.33],
+              [28.57, 7.03, 3.33],
+              [28.6, 7.48, 3.3],
+              [28.56, 7.93, 3.24],
+              [28.48, 8.39, 3.16],
+              [28.39, 8.84, 3.09],
+              [28.3, 9.29, 3.04],
+              [28.24, 9.73, 3.01],
+              [28.21, 10.16, 3.04],
+              [28.24, 10.59, 3.08],
+              [28.25, 10.99, 3.14],
+              [28.24, 11.41, 3.22],
+              [28.17, 11.81, 3.29],
+              [28.01, 12.21, 3.33],
+              [27.72, 12.62, 3.37],
+              [27.29, 13.06, 3.39],
+              [26.82, 13.49, 3.43],
+              [26.34, 13.88, 3.46],
+              [25.93, 14.21, 3.47],
+              [25.65, 14.46, 3.5],
             ],
           },
           {
             w: 2.25,
             p: [
-              [25.65, 14.46, 3.04],
-              [25.27, 14.5, 3.02],
-              [24.74, 14.58, 2.98],
-              [24.11, 14.66, 2.95],
-              [23.41, 14.74, 2.91],
-              [22.71, 14.8, 2.9],
-              [22.05, 14.85, 2.9],
-              [21.35, 14.86, 2.93],
-              [20.59, 14.85, 2.97],
-              [19.8, 14.82, 3.02],
-              [19.07, 14.78, 3.09],
-              [18.45, 14.76, 3.13],
-              [18, 14.74, 3.17],
+              [25.65, 14.46, 3.5],
+              [25.27, 14.5, 3.47],
+              [24.74, 14.58, 3.43],
+              [24.11, 14.66, 3.39],
+              [23.41, 14.74, 3.35],
+              [22.71, 14.8, 3.33],
+              [22.05, 14.85, 3.33],
+              [21.35, 14.86, 3.37],
+              [20.59, 14.85, 3.42],
+              [19.8, 14.82, 3.47],
+              [19.07, 14.78, 3.55],
+              [18.45, 14.76, 3.6],
+              [18, 14.74, 3.65],
             ],
           },
           {
             w: 2.25,
             p: [
-              [24.75, 2.47, 3.17],
-              [25.17, 2.41, 3.15],
-              [25.76, 2.31, 3.09],
-              [26.45, 2.18, 3.04],
-              [27.19, 2.08, 2.98],
-              [27.92, 2.01, 2.93],
-              [28.57, 2.02, 2.9],
-              [29.18, 2.09, 2.88],
-              [29.78, 2.21, 2.88],
-              [30.36, 2.35, 2.88],
-              [30.94, 2.54, 2.9],
-              [31.47, 2.79, 2.9],
-              [31.95, 3.09, 2.9],
-              [32.4, 3.46, 2.88],
-              [32.84, 3.92, 2.84],
-              [33.24, 4.42, 2.82],
-              [33.59, 4.95, 2.77],
-              [33.88, 5.49, 2.76],
-              [34.09, 6.02, 2.76],
-              [34.18, 6.55, 2.79],
-              [34.17, 7.1, 2.84],
-              [34.09, 7.65, 2.91],
-              [33.99, 8.2, 2.97],
-              [33.9, 8.75, 3.02],
-              [33.86, 9.28, 3.04],
-              [33.92, 9.8, 3.02],
-              [34.03, 10.3, 2.97],
-              [34.16, 10.8, 2.91],
-              [34.26, 11.28, 2.84],
-              [34.29, 11.76, 2.79],
-              [34.2, 12.21, 2.76],
-              [33.99, 12.66, 2.76],
-              [33.67, 13.11, 2.79],
-              [33.29, 13.55, 2.82],
-              [32.86, 13.94, 2.86],
-              [32.41, 14.29, 2.88],
-              [31.95, 14.57, 2.9],
-              [31.48, 14.77, 2.88],
-              [30.97, 14.89, 2.86],
-              [30.43, 14.97, 2.82],
-              [29.88, 15.02, 2.79],
-              [29.34, 15.03, 2.76],
-              [28.8, 15.02, 2.76],
-              [28.24, 14.97, 2.79],
-              [27.63, 14.88, 2.83],
-              [27.03, 14.77, 2.88],
-              [26.47, 14.64, 2.95],
-              [25.99, 14.52, 2.99],
-              [25.65, 14.46, 3.04],
+              [24.75, 2.47, 3.65],
+              [25.17, 2.41, 3.62],
+              [25.76, 2.31, 3.55],
+              [26.45, 2.18, 3.5],
+              [27.19, 2.08, 3.43],
+              [27.92, 2.01, 3.37],
+              [28.57, 2.02, 3.33],
+              [29.18, 2.09, 3.31],
+              [29.78, 2.21, 3.31],
+              [30.36, 2.35, 3.31],
+              [30.94, 2.54, 3.33],
+              [31.47, 2.79, 3.33],
+              [31.95, 3.09, 3.33],
+              [32.4, 3.46, 3.31],
+              [32.84, 3.92, 3.27],
+              [33.24, 4.42, 3.24],
+              [33.59, 4.95, 3.19],
+              [33.88, 5.49, 3.17],
+              [34.09, 6.02, 3.17],
+              [34.18, 6.55, 3.21],
+              [34.17, 7.1, 3.27],
+              [34.09, 7.65, 3.35],
+              [33.99, 8.2, 3.42],
+              [33.9, 8.75, 3.47],
+              [33.86, 9.28, 3.5],
+              [33.92, 9.8, 3.47],
+              [34.03, 10.3, 3.42],
+              [34.16, 10.8, 3.35],
+              [34.26, 11.28, 3.27],
+              [34.29, 11.76, 3.21],
+              [34.2, 12.21, 3.17],
+              [33.99, 12.66, 3.17],
+              [33.67, 13.11, 3.21],
+              [33.29, 13.55, 3.24],
+              [32.86, 13.94, 3.29],
+              [32.41, 14.29, 3.31],
+              [31.95, 14.57, 3.33],
+              [31.48, 14.77, 3.31],
+              [30.97, 14.89, 3.29],
+              [30.43, 14.97, 3.24],
+              [29.88, 15.02, 3.21],
+              [29.34, 15.03, 3.17],
+              [28.8, 15.02, 3.17],
+              [28.24, 14.97, 3.21],
+              [27.63, 14.88, 3.25],
+              [27.03, 14.77, 3.31],
+              [26.47, 14.64, 3.39],
+              [25.99, 14.52, 3.44],
+              [25.65, 14.46, 3.5],
             ],
           },
           {
             w: 2.25,
             p: [
-              [18, 14.74, 3.17],
-              [17.64, 14.73, 3.15],
-              [17.14, 14.69, 3.09],
-              [16.55, 14.67, 3.04],
-              [15.91, 14.64, 2.98],
-              [15.26, 14.63, 2.93],
-              [14.63, 14.63, 2.9],
-              [14.02, 14.65, 2.88],
-              [13.39, 14.7, 2.88],
-              [12.75, 14.77, 2.88],
-              [12.09, 14.83, 2.88],
-              [11.44, 14.86, 2.9],
-              [10.8, 14.85, 2.9],
-              [10.15, 14.82, 2.9],
-              [9.46, 14.75, 2.9],
-              [8.79, 14.67, 2.91],
-              [8.13, 14.57, 2.91],
-              [7.53, 14.42, 2.91],
-              [6.98, 14.23, 2.9],
-              [6.48, 14, 2.88],
-              [6.02, 13.7, 2.86],
-              [5.6, 13.39, 2.82],
-              [5.24, 13.04, 2.79],
-              [4.95, 12.68, 2.77],
-              [4.73, 12.32, 2.76],
-              [4.58, 11.94, 2.77],
-              [4.51, 11.53, 2.8],
-              [4.5, 11.12, 2.83],
-              [4.56, 10.7, 2.86],
-              [4.67, 10.3, 2.88],
-              [4.84, 9.96, 2.9],
-              [5.08, 9.63, 2.88],
-              [5.4, 9.33, 2.86],
-              [5.78, 9.05, 2.83],
-              [6.2, 8.79, 2.8],
-              [6.64, 8.58, 2.77],
-              [7.09, 8.44, 2.76],
-              [7.55, 8.37, 2.77],
-              [8.04, 8.37, 2.8],
-              [8.56, 8.4, 2.83],
-              [9.09, 8.47, 2.86],
-              [9.62, 8.53, 2.88],
-              [10.13, 8.55, 2.9],
-              [10.62, 8.54, 2.88],
-              [11.1, 8.5, 2.86],
-              [11.59, 8.46, 2.83],
-              [12.07, 8.43, 2.8],
-              [12.55, 8.39, 2.77],
-              [13.05, 8.38, 2.76],
-              [13.59, 8.38, 2.77],
-              [14.16, 8.4, 2.79],
-              [14.75, 8.43, 2.82],
-              [15.3, 8.45, 2.86],
-              [15.76, 8.48, 2.88],
-              [16.09, 8.49, 2.9],
+              [18, 14.74, 3.65],
+              [17.64, 14.73, 3.62],
+              [17.14, 14.69, 3.55],
+              [16.55, 14.67, 3.5],
+              [15.91, 14.64, 3.43],
+              [15.26, 14.63, 3.37],
+              [14.63, 14.63, 3.33],
+              [14.02, 14.65, 3.31],
+              [13.39, 14.7, 3.31],
+              [12.75, 14.77, 3.31],
+              [12.09, 14.83, 3.31],
+              [11.44, 14.86, 3.33],
+              [10.8, 14.85, 3.33],
+              [10.15, 14.82, 3.33],
+              [9.46, 14.75, 3.33],
+              [8.79, 14.67, 3.35],
+              [8.13, 14.57, 3.35],
+              [7.53, 14.42, 3.35],
+              [6.98, 14.23, 3.33],
+              [6.48, 14, 3.31],
+              [6.02, 13.7, 3.29],
+              [5.6, 13.39, 3.24],
+              [5.24, 13.04, 3.21],
+              [4.95, 12.68, 3.19],
+              [4.73, 12.32, 3.17],
+              [4.58, 11.94, 3.19],
+              [4.51, 11.53, 3.22],
+              [4.5, 11.12, 3.25],
+              [4.56, 10.7, 3.29],
+              [4.67, 10.3, 3.31],
+              [4.84, 9.96, 3.33],
+              [5.08, 9.63, 3.31],
+              [5.4, 9.33, 3.29],
+              [5.78, 9.05, 3.25],
+              [6.2, 8.79, 3.22],
+              [6.64, 8.58, 3.19],
+              [7.09, 8.44, 3.17],
+              [7.55, 8.37, 3.19],
+              [8.04, 8.37, 3.22],
+              [8.56, 8.4, 3.25],
+              [9.09, 8.47, 3.29],
+              [9.62, 8.53, 3.31],
+              [10.13, 8.55, 3.33],
+              [10.62, 8.54, 3.31],
+              [11.1, 8.5, 3.29],
+              [11.59, 8.46, 3.25],
+              [12.07, 8.43, 3.22],
+              [12.55, 8.39, 3.19],
+              [13.05, 8.38, 3.17],
+              [13.59, 8.38, 3.19],
+              [14.16, 8.4, 3.21],
+              [14.75, 8.43, 3.24],
+              [15.3, 8.45, 3.29],
+              [15.76, 8.48, 3.31],
+              [16.09, 8.49, 3.33],
             ],
           },
           {
@@ -2197,309 +2347,309 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         walk: 1.5,
         hello: "Goblins! They robbed the gnomes. Don't trust them: the big crowd keeps changing roads.",
         grid: [
-          '########################################',
-          '######++++...++++++++......++++##+++++##',
-          '#####+..........................+.....+#',
-          '###++.................................+#',
-          '###+...+++..++++++++++++++++++.....O..+#',
-          '##+...+###..+#################+.......+#',
-          '##+..+####+.+#+++...+++#####++........+#',
-          '#+...+####+.++.........+++++.....++...##',
-          '#+...##++.......++++++.........++#+...##',
-          '#+..+++.........++++++.......++###+...##',
-          '#+.........++++..........+.++#####+..+##',
-          '+.......++#####+++++++++#+.+#####+...+##',
-          '.......+#################+.+###++....+##',
-          '......++++++++++++++++++++..+++.....+###',
+          '#########++++########++++++#############',
+          '######++......++++++........++++#+++++##',
+          '####++................................+#',
+          '###+..................................+#',
+          '##+.....++..+++....++++++++++......O..+#',
+          '##+...++#+..+####+++#########++.......+#',
+          '#+...+####..+#++.....++####++.........+#',
+          '#+...+###+..............+++......++...+#',
+          '#+...+#++.......+++++..........++#+...+#',
+          '#+...++..........+++++.......++###+...+#',
+          '#+..........++..............+#####+...##',
+          '+........++####+++...+++++..#####+...+##',
+          '.......++################+..###++....+##',
+          '.......+++++++++++++++++++..++......+###',
           '...................................+####',
-          '++++.............................+######',
-          '####+++++++++++++++++....+++++++########',
-          '########################################',
+          '+++..............................++#####',
+          '####+++.......+++++.........+++++#######',
+          '##########+++########+++++##############',
         ],
         lanes: { shut: [0.6, 0.2, 0.2], open: [0.6, 0.2, 0.2], wobble: 0.03, turn: 25, post: [0.98, 8.5], say: ['high', 'middle', 'low'], pick: [2.6, 4] },
-        inlet: [12, 13, 14, 15],
-        gate: [12.1, 3.2],
+        inlet: [11, 12, 13, 14, 15],
+        gate: [11.62, 3.92],
         roads: [
           {
             w: 3.2,
             p: [
-              [-6, 13.6, 3.8],
-              [-5.44, 13.6, 3.8],
-              [-4.65, 13.61, 3.79],
-              [-3.73, 13.61, 3.79],
-              [-2.75, 13.61, 3.79],
-              [-1.81, 13.61, 3.79],
-              [-1, 13.6, 3.8],
-              [-0.28, 13.58, 3.82],
-              [0.44, 13.54, 3.86],
-              [1.11, 13.5, 3.9],
-              [1.72, 13.46, 3.94],
-              [2.22, 13.42, 3.98],
-              [2.6, 13.4, 4],
+              [-6, 13.6, 4.26],
+              [-6, 13.6, 4.26],
+              [-4.65, 13.61, 4.24],
+              [-3.73, 13.61, 4.24],
+              [-2.75, 13.61, 4.24],
+              [-1.81, 13.61, 4.24],
+              [-1, 13.6, 4.26],
+              [-0.28, 13.58, 4.28],
+              [0.44, 13.54, 4.32],
+              [1.11, 13.5, 4.37],
+              [1.72, 13.46, 4.41],
+              [2.22, 13.42, 4.46],
+              [2.6, 13.4, 4.48],
             ],
           },
           {
             w: 3.2,
             p: [
-              [2.6, 13.4, 3.8],
-              [2.65, 13.01, 3.73],
-              [2.71, 12.48, 3.62],
-              [2.79, 11.84, 3.5],
-              [2.88, 11.16, 3.38],
-              [2.98, 10.46, 3.27],
-              [3.1, 9.8, 3.2],
-              [3.21, 9.15, 3.17],
-              [3.31, 8.48, 3.16],
-              [3.43, 7.79, 3.16],
-              [3.59, 7.12, 3.18],
-              [3.8, 6.48, 3.19],
-              [4.1, 5.9, 3.2],
-              [4.49, 5.36, 3.2],
-              [4.95, 4.83, 3.2],
-              [5.47, 4.34, 3.2],
-              [6.04, 3.9, 3.2],
-              [6.65, 3.51, 3.2],
-              [7.3, 3.2, 3.2],
-              [7.99, 2.96, 3.2],
-              [8.74, 2.8, 3.2],
-              [9.54, 2.69, 3.2],
-              [10.36, 2.63, 3.2],
-              [11.18, 2.6, 3.2],
-              [12, 2.6, 3.2],
-              [12.82, 2.66, 3.2],
-              [13.64, 2.79, 3.2],
-              [14.48, 2.96, 3.2],
-              [15.32, 3.12, 3.2],
-              [16.16, 3.25, 3.2],
-              [17, 3.3, 3.2],
-              [17.83, 3.26, 3.2],
-              [18.67, 3.14, 3.2],
-              [19.5, 2.99, 3.2],
-              [20.33, 2.83, 3.2],
-              [21.17, 2.69, 3.2],
-              [22, 2.6, 3.2],
-              [22.84, 2.56, 3.2],
-              [23.68, 2.54, 3.2],
-              [24.53, 2.55, 3.2],
-              [25.36, 2.58, 3.2],
-              [26.19, 2.63, 3.2],
-              [27, 2.7, 3.2],
-              [27.8, 2.8, 3.2],
-              [28.59, 2.94, 3.2],
-              [29.37, 3.09, 3.2],
-              [30.14, 3.26, 3.2],
-              [30.88, 3.43, 3.2],
-              [31.6, 3.6, 3.2],
-              [32.32, 3.77, 3.2],
-              [33.07, 3.96, 3.2],
-              [33.79, 4.16, 3.2],
-              [34.44, 4.34, 3.2],
-              [35, 4.49, 3.2],
-              [35.4, 4.6, 3.2],
+              [2.6, 13.4, 4.26],
+              [2.65, 13.01, 4.18],
+              [2.71, 12.48, 4.05],
+              [2.79, 11.84, 3.92],
+              [2.88, 11.16, 3.79],
+              [2.98, 10.46, 3.66],
+              [3.1, 9.8, 3.58],
+              [3.21, 9.15, 3.55],
+              [3.31, 8.48, 3.54],
+              [3.43, 7.79, 3.54],
+              [3.59, 7.12, 3.56],
+              [3.8, 6.48, 3.57],
+              [4.1, 5.9, 3.58],
+              [4.49, 5.36, 3.58],
+              [4.95, 4.83, 3.58],
+              [5.47, 4.34, 3.58],
+              [6.04, 3.9, 3.58],
+              [6.65, 3.51, 3.58],
+              [7.3, 3.2, 3.58],
+              [7.99, 2.96, 3.58],
+              [8.74, 2.8, 3.58],
+              [9.54, 2.69, 3.58],
+              [10.36, 2.63, 3.58],
+              [11.18, 2.6, 3.58],
+              [12, 2.6, 3.58],
+              [12.82, 2.66, 3.58],
+              [13.64, 2.79, 3.58],
+              [14.48, 2.96, 3.58],
+              [15.32, 3.12, 3.58],
+              [16.16, 3.25, 3.58],
+              [17, 3.3, 3.58],
+              [17.83, 3.26, 3.58],
+              [18.67, 3.14, 3.58],
+              [19.5, 2.99, 3.58],
+              [20.33, 2.83, 3.58],
+              [21.17, 2.69, 3.58],
+              [22, 2.6, 3.58],
+              [22.84, 2.56, 3.58],
+              [23.68, 2.54, 3.58],
+              [24.53, 2.55, 3.58],
+              [25.36, 2.58, 3.58],
+              [26.19, 2.63, 3.58],
+              [27, 2.7, 3.58],
+              [27.8, 2.8, 3.58],
+              [28.59, 2.94, 3.58],
+              [29.37, 3.09, 3.58],
+              [30.14, 3.26, 3.58],
+              [30.88, 3.43, 3.58],
+              [31.6, 3.6, 3.58],
+              [32.32, 3.77, 3.58],
+              [33.07, 3.96, 3.58],
+              [33.79, 4.16, 3.58],
+              [34.44, 4.34, 3.58],
+              [35, 4.49, 3.58],
+              [35.4, 4.6, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [2.6, 13.4, 3.8],
-              [3.01, 13.17, 3.73],
-              [3.59, 12.85, 3.62],
-              [4.26, 12.47, 3.5],
-              [4.99, 12.06, 3.38],
-              [5.72, 11.66, 3.27],
-              [6.4, 11.3, 3.2],
-              [7.03, 10.96, 3.17],
-              [7.67, 10.6, 3.16],
-              [8.3, 10.26, 3.16],
-              [8.93, 9.93, 3.18],
-              [9.57, 9.64, 3.19],
-              [10.2, 9.4, 3.2],
-              [10.88, 9.22, 3.2],
-              [11.61, 9.08, 3.2],
-              [12.34, 8.98, 3.2],
-              [13.01, 8.91, 3.2],
-              [13.59, 8.85, 3.2],
-              [14, 8.8, 3.2],
+              [2.6, 13.4, 4.26],
+              [3.01, 13.17, 4.18],
+              [3.59, 12.85, 4.05],
+              [4.26, 12.47, 3.92],
+              [4.99, 12.06, 3.79],
+              [5.72, 11.66, 3.66],
+              [6.4, 11.3, 3.58],
+              [7.03, 10.96, 3.55],
+              [7.67, 10.6, 3.54],
+              [8.3, 10.26, 3.54],
+              [8.93, 9.93, 3.56],
+              [9.57, 9.64, 3.57],
+              [10.2, 9.4, 3.58],
+              [10.88, 9.22, 3.58],
+              [11.61, 9.08, 3.58],
+              [12.34, 8.98, 3.58],
+              [13.01, 8.91, 3.58],
+              [13.59, 8.85, 3.58],
+              [14, 8.8, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [14, 8.8, 3.2],
-              [14.23, 8.63, 3.09],
-              [14.53, 8.4, 2.93],
-              [14.89, 8.12, 2.75],
-              [15.3, 7.84, 2.57],
-              [15.74, 7.59, 2.41],
-              [16.2, 7.4, 2.3],
-              [16.7, 7.27, 2.25],
-              [17.27, 7.17, 2.23],
-              [17.86, 7.11, 2.24],
-              [18.47, 7.07, 2.27],
-              [19.05, 7.07, 2.29],
-              [19.6, 7.1, 2.3],
-              [20.11, 7.18, 2.29],
-              [20.61, 7.3, 2.27],
-              [21.09, 7.46, 2.24],
-              [21.55, 7.63, 2.23],
-              [21.99, 7.82, 2.25],
-              [22.4, 8, 2.3],
-              [22.8, 8.2, 2.41],
-              [23.2, 8.42, 2.57],
-              [23.57, 8.66, 2.75],
-              [23.91, 8.88, 2.93],
-              [24.19, 9.07, 3.09],
-              [24.4, 9.2, 3.2],
+              [14, 8.8, 3.58],
+              [14.23, 8.63, 3.46],
+              [14.53, 8.4, 3.28],
+              [14.89, 8.12, 3.08],
+              [15.3, 7.84, 2.5],
+              [15.74, 7.59, 2.5],
+              [16.2, 7.4, 2.5],
+              [16.7, 7.27, 2.5],
+              [17.27, 7.17, 2.5],
+              [17.86, 7.11, 2.5],
+              [18.47, 7.07, 2.5],
+              [19.05, 7.07, 2.5],
+              [19.6, 7.1, 2.5],
+              [20.11, 7.18, 2.5],
+              [20.61, 7.3, 2.5],
+              [21.09, 7.46, 2.5],
+              [21.55, 7.63, 2.5],
+              [21.99, 7.82, 2.5],
+              [22.4, 8, 2.5],
+              [22.8, 8.2, 2.5],
+              [23.2, 8.42, 2.5],
+              [23.57, 8.66, 3.08],
+              [23.91, 8.88, 3.28],
+              [24.19, 9.07, 3.46],
+              [24.4, 9.2, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [14, 8.8, 3.2],
-              [14.23, 8.97, 3.09],
-              [14.53, 9.23, 2.93],
-              [14.89, 9.52, 2.75],
-              [15.3, 9.82, 2.57],
-              [15.74, 10.09, 2.41],
-              [16.2, 10.3, 2.3],
-              [16.7, 10.45, 2.25],
-              [17.27, 10.58, 2.23],
-              [17.86, 10.68, 2.24],
-              [18.47, 10.74, 2.27],
-              [19.05, 10.79, 2.29],
-              [19.6, 10.8, 2.3],
-              [20.11, 10.78, 2.29],
-              [20.61, 10.73, 2.27],
-              [21.09, 10.65, 2.24],
-              [21.55, 10.55, 2.23],
-              [21.99, 10.43, 2.25],
-              [22.4, 10.3, 2.3],
-              [22.8, 10.14, 2.41],
-              [23.2, 9.94, 2.57],
-              [23.57, 9.72, 2.75],
-              [23.91, 9.51, 2.93],
-              [24.19, 9.33, 3.09],
-              [24.4, 9.2, 3.2],
+              [14, 8.8, 3.58],
+              [14.23, 8.97, 3.46],
+              [14.53, 9.23, 3.28],
+              [14.89, 9.52, 3.08],
+              [15.3, 9.82, 2.5],
+              [15.74, 10.09, 2.5],
+              [16.2, 10.3, 2.5],
+              [16.7, 10.45, 2.5],
+              [17.27, 10.58, 2.5],
+              [17.86, 10.68, 2.5],
+              [18.47, 10.74, 2.5],
+              [19.05, 10.79, 2.5],
+              [19.6, 10.8, 2.5],
+              [20.11, 10.78, 2.5],
+              [20.61, 10.73, 2.5],
+              [21.09, 10.65, 2.5],
+              [21.55, 10.55, 2.5],
+              [21.99, 10.43, 2.5],
+              [22.4, 10.3, 2.5],
+              [22.8, 10.14, 2.5],
+              [23.2, 9.94, 2.5],
+              [23.57, 9.72, 3.08],
+              [23.91, 9.51, 3.28],
+              [24.19, 9.33, 3.46],
+              [24.4, 9.2, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [24.4, 9.2, 3.2],
-              [24.79, 9.15, 3.2],
-              [25.33, 9.1, 3.2],
-              [25.96, 9.02, 3.2],
-              [26.65, 8.93, 3.2],
-              [27.35, 8.79, 3.2],
-              [28, 8.6, 3.2],
-              [28.62, 8.35, 3.2],
-              [29.26, 8.04, 3.2],
-              [29.9, 7.69, 3.2],
-              [30.54, 7.32, 3.2],
-              [31.18, 6.95, 3.2],
-              [31.8, 6.6, 3.2],
-              [32.45, 6.24, 3.2],
-              [33.15, 5.86, 3.2],
-              [33.84, 5.47, 3.2],
-              [34.47, 5.12, 3.2],
-              [35.01, 4.82, 3.2],
-              [35.4, 4.6, 3.2],
+              [24.4, 9.2, 3.58],
+              [24.79, 9.15, 3.58],
+              [25.33, 9.1, 3.58],
+              [25.96, 9.02, 3.58],
+              [26.65, 8.93, 3.58],
+              [27.35, 8.79, 3.58],
+              [28, 8.6, 3.58],
+              [28.62, 8.35, 3.58],
+              [29.26, 8.04, 3.58],
+              [29.9, 7.69, 3.58],
+              [30.54, 7.32, 3.58],
+              [31.18, 6.95, 3.58],
+              [31.8, 6.6, 3.58],
+              [32.45, 6.24, 3.58],
+              [33.15, 5.86, 3.58],
+              [33.84, 5.47, 3.58],
+              [34.47, 5.12, 3.58],
+              [35.01, 4.82, 3.58],
+              [35.4, 4.6, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [2.6, 13.4, 3.8],
-              [3.02, 13.59, 3.73],
-              [3.59, 13.86, 3.62],
-              [4.26, 14.18, 3.5],
-              [5.01, 14.5, 3.38],
-              [5.81, 14.79, 3.27],
-              [6.6, 15, 3.2],
-              [7.42, 15.13, 3.17],
-              [8.31, 15.22, 3.16],
-              [9.24, 15.27, 3.16],
-              [10.18, 15.3, 3.18],
-              [11.11, 15.31, 3.19],
-              [12, 15.3, 3.2],
-              [12.86, 15.26, 3.2],
-              [13.7, 15.19, 3.2],
-              [14.53, 15.09, 3.2],
-              [15.35, 14.99, 3.2],
-              [16.17, 14.92, 3.2],
-              [17, 14.9, 3.2],
-              [17.83, 14.94, 3.2],
-              [18.67, 15.03, 3.2],
-              [19.5, 15.14, 3.2],
-              [20.33, 15.25, 3.2],
-              [21.17, 15.35, 3.2],
-              [22, 15.4, 3.2],
-              [22.84, 15.41, 3.2],
-              [23.68, 15.4, 3.2],
-              [24.53, 15.37, 3.2],
-              [25.36, 15.32, 3.2],
-              [26.19, 15.26, 3.2],
-              [27, 15.2, 3.2],
-              [27.8, 15.14, 3.2],
-              [28.59, 15.1, 3.2],
-              [29.37, 15.04, 3.2],
-              [30.14, 14.95, 3.2],
-              [30.88, 14.81, 3.2],
-              [31.6, 14.6, 3.2],
-              [32.31, 14.32, 3.2],
-              [33.03, 13.99, 3.2],
-              [33.73, 13.6, 3.2],
-              [34.37, 13.17, 3.2],
-              [34.94, 12.7, 3.2],
-              [35.4, 12.2, 3.2],
-              [35.75, 11.65, 3.2],
-              [36.01, 11.04, 3.2],
-              [36.19, 10.39, 3.2],
-              [36.31, 9.72, 3.2],
-              [36.38, 9.05, 3.2],
-              [36.4, 8.4, 3.2],
-              [36.35, 7.72, 3.2],
-              [36.21, 6.99, 3.2],
-              [36.01, 6.26, 3.2],
-              [35.8, 5.59, 3.2],
-              [35.62, 5.01, 3.2],
-              [35.5, 4.6, 3.2],
+              [2.6, 13.4, 4.26],
+              [3.02, 13.59, 4.18],
+              [3.59, 13.86, 4.05],
+              [4.26, 14.18, 3.92],
+              [5.01, 14.5, 3.79],
+              [5.81, 14.79, 3.66],
+              [6.6, 15, 3.58],
+              [7.42, 15.13, 3.55],
+              [8.31, 15.22, 3.54],
+              [9.24, 15.27, 3.54],
+              [10.18, 15.3, 3.56],
+              [11.11, 15.31, 3.57],
+              [12, 15.3, 3.58],
+              [12.86, 15.26, 3.58],
+              [13.7, 15.19, 3.58],
+              [14.53, 15.09, 3.58],
+              [15.35, 14.99, 3.58],
+              [16.17, 14.92, 3.58],
+              [17, 14.9, 3.58],
+              [17.83, 14.94, 3.58],
+              [18.67, 15.03, 3.58],
+              [19.5, 15.14, 3.58],
+              [20.33, 15.25, 3.58],
+              [21.17, 15.35, 3.58],
+              [22, 15.4, 3.58],
+              [22.84, 15.41, 3.58],
+              [23.68, 15.4, 3.58],
+              [24.53, 15.37, 3.58],
+              [25.36, 15.32, 3.58],
+              [26.19, 15.26, 3.58],
+              [27, 15.2, 3.58],
+              [27.8, 15.14, 3.58],
+              [28.59, 15.1, 3.58],
+              [29.37, 15.04, 3.58],
+              [30.14, 14.95, 3.58],
+              [30.88, 14.81, 3.58],
+              [31.6, 14.6, 3.58],
+              [32.31, 14.32, 3.58],
+              [33.03, 13.99, 3.58],
+              [33.73, 13.6, 3.58],
+              [34.37, 13.17, 3.58],
+              [34.94, 12.7, 3.58],
+              [35.4, 12.2, 3.58],
+              [35.75, 11.65, 3.58],
+              [36.01, 11.04, 3.58],
+              [36.19, 10.39, 3.58],
+              [36.31, 9.72, 3.58],
+              [36.38, 9.05, 3.58],
+              [36.4, 8.4, 3.58],
+              [36.35, 7.72, 3.58],
+              [36.21, 6.99, 3.58],
+              [36.01, 6.26, 3.58],
+              [35.8, 5.59, 3.58],
+              [35.62, 5.01, 3.58],
+              [35.5, 4.6, 3.58],
             ],
           },
           {
             w: 3.2,
             p: [
-              [10.6, 3, 2.2],
-              [10.67, 3.32, 2.2],
-              [10.76, 3.77, 2.2],
-              [10.87, 4.3, 2.2],
-              [10.99, 4.87, 2.2],
-              [11.1, 5.45, 2.2],
-              [11.2, 6, 2.2],
-              [11.28, 6.56, 2.2],
-              [11.36, 7.17, 2.2],
-              [11.44, 7.79, 2.2],
-              [11.5, 8.36, 2.2],
-              [11.56, 8.85, 2.2],
-              [11.6, 9.2, 2.2],
+              [10.6, 3, 2.5],
+              [10.67, 3.32, 2.5],
+              [10.76, 3.77, 2.5],
+              [10.87, 4.3, 2.5],
+              [10.99, 4.87, 2.5],
+              [11.1, 5.45, 2.5],
+              [11.2, 6, 2.5],
+              [11.28, 6.56, 2.5],
+              [11.36, 7.17, 2.5],
+              [11.44, 7.79, 2.5],
+              [11.5, 8.36, 2.5],
+              [11.56, 8.85, 2.5],
+              [11.6, 9.2, 2.5],
             ],
           },
           {
             w: 3.2,
             p: [
-              [26.4, 9, 2.2],
-              [26.45, 9.32, 2.2],
-              [26.53, 9.77, 2.2],
-              [26.61, 10.3, 2.2],
-              [26.7, 10.87, 2.2],
-              [26.76, 11.45, 2.2],
-              [26.8, 12, 2.2],
-              [26.8, 12.56, 2.2],
-              [26.77, 13.17, 2.2],
-              [26.73, 13.79, 2.2],
-              [26.67, 14.36, 2.2],
-              [26.63, 14.85, 2.2],
-              [26.6, 15.2, 2.2],
+              [26.4, 9, 2.5],
+              [26.45, 9.32, 2.5],
+              [26.53, 9.77, 2.5],
+              [26.61, 10.3, 2.5],
+              [26.7, 10.87, 2.5],
+              [26.76, 11.45, 2.5],
+              [26.8, 12, 2.5],
+              [26.8, 12.56, 2.5],
+              [26.77, 13.17, 2.5],
+              [26.73, 13.79, 2.5],
+              [26.67, 14.36, 2.5],
+              [26.63, 14.85, 2.5],
+              [26.6, 15.2, 2.5],
             ],
           },
           {
@@ -2526,9 +2676,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     after: 25,
     kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000 },
     stats: {
-      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.058, max: 40, cost: 3, up: 1.6, run: [20, 1.27] },
+      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 80, cost: 3, up: 1.265, run: [10, 1.127] },
       speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 6, up: 2.6, run: [10, 1.65] },
-      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.033, max: 20, cost: 6, up: 2.6, run: [15, 1.61] },
+      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.0165, max: 40, cost: 3, up: 1.612, run: [8, 1.27] },
     },
   };
   for (const k in D.turret.kinds)
@@ -2546,6 +2696,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         after: D.turret.after,
         got: k,
       };
+    }
+  for (const k in D.forms)
+    for (const f of D.forms[k]) {
+      const { cost, up, max } = D.form;
+      D.stats['form.' + f.id] = { group: 'forms', name: f.name, blurb: f.blurb, cost, up, max, form: k, is: f.id };
     }
   for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
   // Formulas from Appendix A of the overview
@@ -2604,24 +2759,25 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     count: l => 1 + l,
     // what a form does at level l
     form: {
-      hunter: l => 1 + 0.25 * l,
-      hunterAll: l => 1 + 0.15 * l,
-      volley: l => 2 + Math.floor((l - 1) / 3),
-      packed: l => 1 + 0.08 * l,
-      crater: l => 0.06 * l,
-      brittle: l => 1 + 0.025 * l,
-      freeze: l => 0.02 * l,
-      chain: l => 1 + 0.04 * l,
-      chainHits: l => Math.floor(l / 5),
-      clap: l => 0.1 * l,
-      wild: l => 0.3 * l,
-      blue: l => 1.5 + 0.5 * l,
-      swarm: l => 5 + Math.ceil(0.4 * l),
-      soldier: l => 1 + 0.04 * l,
-      soldierHold: l => 0.15 * l,
-      hard: l => 1 + 0.02 * l,
-      acorn: l => 0.1 * l,
-      spores: l => 0.05 * l, // wild: seconds of burning, all at once
+      hunter: l => 1.15 + 0.08 * (l - 1),
+      hunterAll: l => 1 + 0.05 * l,
+      volley: l => 2 + Math.floor((l - 1) / 9),
+      volleyDmg: l => 0.53 + (0.17 * (l - 1)) / 29,
+      packed: l => 1 + 0.027 * l,
+      crater: l => 0.02 * l,
+      brittle: l => 1 + 0.0085 * l,
+      freeze: l => 0.0067 * l,
+      chain: l => 1 + 0.0133 * l,
+      chainHits: l => Math.floor(l / 15),
+      clap: l => 0.1 + 0.03 * (l - 1),
+      wild: l => 0.3 + 0.093 * (l - 1), // seconds of burning, all at once
+      blue: l => 1.1 * 1.063 ** (l - 1),
+      swarm: l => 5 + Math.ceil((0.4 * l) / 3),
+      soldier: l => 1 + 0.0133 * l,
+      soldierHold: l => 0.05 * l,
+      hard: l => 1 + 0.0067 * l,
+      acorn: l => 0.1 + 0.03 * (l - 1),
+      spores: l => 0.05 + 0.0155 * (l - 1),
     },
     // Orb Shards at wave w on map number t, what the next ultimate costs, and what its next stat level costs
     shards: (w, t) => D.shards.extra[t]?.[w] || Math.round(((D.shards.at[w] || 0) * (1 + D.shards.more * (t - 1))) / 5) * 5,
@@ -2639,10 +2795,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     // what each permanent upgrade does at level l
     stat: {
-      dmg: l => Math.pow(1 + l / 8, 1.2) * Math.pow(1.00147, l),
+      dmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
       speed: l => 1 + 0.012 * l,
-      hp: l => Math.pow(1 + l / 7, 1.2) * Math.pow(1.00147, l),
-      regen: l => 0.4 * l * Math.pow(1.0015, l),
+      hp: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
+      regen: l => 0.2 * l * Math.sqrt(1 + l / 500) * Math.pow(1.0015, l),
       armour: l => 1 - 0.006 * l,
       coin: l => 1 + 0.02 * l,
       cash: l => 1 + 0.03 * l,
@@ -3103,8 +3259,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       Z.forms ??= {};
       this.fm = {};
       for (const k in D.forms) {
-        const l = this.lv('form.' + k);
-        if (l) this.fm[Z.forms[k] || D.forms[k][0].id] = l;
+        const id = Z.forms[k] || D.forms[k][0].id,
+          l = this.lv('form.' + id);
+        if (l) this.fm[id] = l;
       } // form in use -> its level
       this.mods = { dmg: 1, taken: 1 };
       this.tws = {};
@@ -4015,7 +4172,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           x + Math.cos(t.a) * 0.35,
           y + Math.sin(t.a) * 0.35,
           e,
-          d * (L.volley ? D.form.volleyDmg : L.hunter ? U.form[e.type === 'basic' ? 'hunterAll' : 'hunter'](L.hunter) : 1),
+          d * (L.volley ? U.form.volleyDmg(L.volley) : L.hunter ? U.form[e.type === 'basic' ? 'hunterAll' : 'hunter'](L.hunter) : 1),
           T.speed,
         );
       return E[0];
@@ -4764,7 +4921,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 3,
+  const VERSION = 4,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -4780,6 +4937,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     got: {},
     told: {},
     forms: {},
+    tried: {},
     set: { cash: true, coins: true, quiet: false, music: 2, sounds: 2, run: 2, mute: {}, off: {}, noFx: {}, shuffle: false, repeat: false },
     ach: {},
     pins: [],
@@ -4812,11 +4970,91 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps };
+  // 3 to 4 (v0.9.0): map 1 got wider roads on a slightly bigger map, and smaller upgrade steps. Damage, health and regrowth move to the lowest new level that is at least as strong as the old one,
+  // turret damage and range have twice the levels, and each tower form has three times the levels and a level of its own.
+  function smallSteps(d) {
+    moved(d, { map1: [15 / 14, 0] });
+    const P = Math.pow,
+      was = { dmg: l => P(1 + l / 8, 1.2) * P(1.00147, l), hp: l => P(1 + l / 7, 1.2) * P(1.00147, l), regen: l => 0.4 * l * P(1.0015, l) },
+      now = {
+        dmg: l => P(1 + l / 30, 1.5) * P(1.00147, l),
+        hp: l => P(1 + l / 30, 1.5) * P(1.00147, l),
+        regen: l => 0.2 * l * P(1 + l / 500, 0.5) * P(1.0015, l),
+      },
+      kinds = {
+        arrow: ['hunter', 'volley'],
+        cannon: ['packed', 'crater'],
+        frost: ['brittle', 'freeze'],
+        storm: ['chain', 'clap'],
+        fire: ['wild', 'blue'],
+        ants: ['swarm', 'soldier'],
+        squirrel: ['hard', 'acorn'],
+        gnome: ['spores'],
+      };
+    const level = (k, l) => {
+      if (!(l > 0)) return 0;
+      const goal = was[k](Math.min(l, 6000)) * (1 - 1e-9);
+      let a = 0,
+        b = 6000;
+      while (a < b) {
+        const m = (a + b) >> 1;
+        if (now[k](m) < goal) a = m + 1;
+        else b = m;
+      }
+      return a;
+    };
+    const twice = (o, k) => /^up\..+\.(dmg|range)$/.test(k) && o[k] > 0 && (o[k] *= 2);
+    // permanent levels
+    const stats = s => {
+      const o = { ...s };
+      for (const k in o) if (was[k]) o[k] = level(k, o[k]);
+      for (const k in o) twice(o, k);
+      for (const t in kinds) {
+        const l = o['form.' + t];
+        delete o['form.' + t];
+        if (l > 0) for (const f of kinds[t]) o['form.' + f] = 3 * l;
+      }
+      return o;
+    };
+    // levels on top of them, from cash or a Head start. s: the permanent levels as they were
+    const extra = (s, up) => {
+      const o = { ...up };
+      for (const k in o) if (was[k] && o[k] > 0) o[k] = level(k, (s[k] || 0) + o[k]) - level(k, s[k] || 0);
+      for (const k in o) twice(o, k);
+      return o;
+    };
+    const old = isObj(d.stats) ? d.stats : {},
+      M = isObj(d.maps) ? d.maps : {};
+    d.stats = stats(old);
+    for (const m in M) if (isObj(M[m]) && isObj(M[m].topUp)) M[m].topUp = extra(old, M[m].topUp);
+    const r = d.run;
+    if (isObj(r) && r.v === 2) {
+      const p = isObj(r.perm) ? r.perm : {},
+        hp = was.hp((p.hp || 0) + (r.up?.hp || 0));
+      r.perm = stats(p);
+      r.up = extra(p, isObj(r.up) ? r.up : {});
+      r.hp *= now.hp((r.perm.hp || 0) + (r.up.hp || 0)) / hp;
+    }
+    d.tried = {};
+    if (!isObj(d.forms)) d.forms = {};
+    for (const t in kinds)
+      if (old['form.' + t] > 0) {
+        d.forms[t] ??= kinds[t][0];
+        for (const f of kinds[t]) d.tried[f] = 1;
+      }
+    // Buy x10, x100 and Max became research. Whoever played before keeps them
+    if (!isObj(d.labs)) d.labs = {};
+    d.labs.lv = { ...(isObj(d.labs.lv) ? d.labs.lv : {}), x10: 1, x100: 1 };
+    return d;
+  }
   // 2 to 3 (v0.8.0): map 1 got smaller and map 3 bigger, drawn at another scale. Every saved turret and enemy keeps its place in the picture.
   function newSizes(d) {
-    const Z = { map1: [0.875, -0.35], map3: [1.125, 0.05] },
-      R = v => Math.round(v * 1000) / 1000,
+    return moved(d, { map1: [0.875, -0.35], map3: [1.125, 0.05] });
+  }
+  // Z: for each map, how much bigger it got, and how far it moved down before that
+  function moved(d, Z) {
+    const R = v => Math.round(v * 1000) / 1000,
       list = (m, l) =>
         Array.isArray(l) && Z[m]
           ? l.map(t =>
@@ -5193,7 +5431,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     towers: (d, S) => Math.max(d.most || 0, S ? S.towers.length : 0),
     bombs: (d, S) => T(d, S, 'bombKills', 'bombKills'),
     tanks: (d, S) => T(d, S, 'tanks', 'tanks'),
-    shapes: d => Object.keys(D.forms).filter(k => d.stats['form.' + k] > 0).length,
+    shapes: d => Object.keys(D.forms).filter(k => D.forms[k].some(f => d.stats['form.' + f.id] > 0)).length,
     passive: d => d.backEver || 0,
     royal: d => Object.values(d.maps).reduce((n, m) => n + Object.keys(m.queen || {}).length, 0),
     civil: (d, S) => way(S, 'map1', l => l.most && l.kinds.every(k => k === 'ants')),
@@ -5443,12 +5681,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       of: (d, k) => labs.per(k) * labs.lv(d, k),
       per: k => {
         const q = N.list[k];
-        return q.knob ? (q.to - D.ult[q.knob]) / q.max : q.per;
+        return q.knob ? (q.to - D.ult[q.knob]) / q.max : q.per || 0;
       },
-      shown: (d, k) => !N.list[k].off && (!N.list[k].ult || labs.lv(d, k) > 0 || (!!d.ults[N.list[k].ult] && labs.rooms(d) >= N.ultRooms)),
-      secs: (k, l) => N.minutes * 60 * N.long[N.list[k].max].time * l ** N.grow,
+      shown(d, k) {
+        const q = N.list[k];
+        if (q.off || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
+        return !q.ult || labs.lv(d, k) > 0 || (!!d.ults[q.ult] && labs.rooms(d) >= N.ultRooms);
+      },
+      secs: (k, l) => 60 * (N.list[k].minutes || N.minutes * N.long[N.list[k].max].time) * l ** N.grow,
       cost: (d, k, l) => {
-        const q = N.long[N.list[k].max];
+        const q = N.list[k].once ? { cost: N.list[k].cost, up: 1 } : N.long[N.list[k].max];
         return Math.round(q.cost * q.up ** (l - 1) * (1 - labs.of(d, 'cheaper')));
       },
       boost: d =>
@@ -5615,6 +5857,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
 //   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
 //   ART.turret(g, type, level, t, aim) level 1..3 | t: seconds | aim: angle
+//   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom
 //   ART.orb(g, level, t, health)       level 1..5 | health 0..1
 //   ART.coin(g, tier, t)               tier 0..7, one for every 1,000x
 //   ART.vault(g, stage, fill, tier, t) stage 0..3 (cup, jar, chest, treasure room) | fill 0..1
@@ -5687,6 +5930,58 @@ A.turret = (g, type, level = 1, t = 0, aim = 0) => {
   g.lineWidth = .028; g.setLineDash([.2, .12]); dot(g, 0, 0, .6); g.lineDashOffset = -t * .3; g.stroke(); g.setLineDash([]);
   pen(g, col, .06); if (AIMS[type]) g.rotate(aim); GUN[type](g, level, t); g.restore();
 };
+
+// ---------- the ultimates: eight-sided and bigger than any turret. how: ballista = how far it is wound up, turncoat = how close the next giant is, both 0..1 ----------
+A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4' };
+const mirror = (g, f) => { for (const s of [1, -1]) { g.save(); g.scale(1, s); f(s); g.restore(); } };
+const ULT = {
+  // a crossbow that holds a small black hole
+  ballista(g, l, t, how) {
+    const pull = .34 * how; g.lineWidth = .045; g.strokeStyle = '#d9d0ff'; line(g, [-.1, -.74], [-.3 - pull, 0], [-.1, .74]); g.strokeStyle = A.ULT.ballista; g.lineWidth = .075;
+    g.beginPath(); g.moveTo(-.62, -.1); g.lineTo(.34, -.07); g.lineTo(.34, .07); g.lineTo(-.62, .1); g.closePath(); both(g);
+    mirror(g, () => { g.beginPath(); g.moveTo(.3, .1); g.lineTo(.36, .34); g.lineTo(.18, .62); g.lineTo(-.12, .8); g.lineTo(.06, .52); g.lineTo(.12, .3); g.lineTo(.08, .1); g.closePath(); both(g); if (l > 1) { g.save(); g.lineWidth = .04; line(g, [.21, .2], [.24, .34], [.13, .55]); g.restore(); } });
+    const x = .42 - (.3 + pull) * how * .5; g.fillStyle = '#04020c'; dot(g, x, 0, .2); both(g); g.strokeStyle = '#efeaff'; g.lineWidth = .045; for (let i = 0; i < 1 + l; i++) { const a = t * 4 + i * TAU / (1 + l); g.beginPath(); g.arc(x, 0, .11, a, a + 2.6 / (1 + l)); g.stroke(); }
+    if (l > 2) { g.lineWidth = .03; g.save(); g.translate(x, 0); g.rotate(-t); oval(g, 0, 0, .34, .1); g.stroke(); g.restore(); }
+  },
+  // a crown of straight lines with coins going round it
+  midas(g, l, t) {
+    g.beginPath(); for (const [x, y] of [[-.44, .32], [-.56, -.2], [-.28, .02], [0, -.46], [.28, .02], [.56, -.2], [.44, .32]]) g.lineTo(x, y); g.closePath(); both(g);
+    g.lineWidth = .04; line(g, [-.46, .17], [.46, .17]); if (l > 1) line(g, [-.28, .02], [-.14, .17], [0, -.12], [.14, .17], [.28, .02]);
+    g.fillStyle = '#fff6cf'; for (const [x, y] of [[-.56, -.22], [0, -.5], [.56, -.22]]) { dot(g, x, y, .065); g.fill(); }
+    g.lineWidth = .045; g.fillStyle = DARK; for (let i = 0; i < 2 + l; i++) { const a = t * .7 + i * TAU / (2 + l); g.save(); g.translate(C(a) * .78, S(a) * .78); g.scale(.25 + .75 * Math.abs(C(t * 2 + i)), 1); dot(g, 0, 0, .11); both(g); g.restore(); }
+  },
+  // an ant's head that is changing sides: one half still the horde's red
+  turncoat(g, l, t) {
+    for (const s of [-1, 1]) { g.save(); g.scale(s, 1); g.strokeStyle = s < 0 ? A.KIND.tank : A.ULT.turncoat;
+      g.beginPath(); g.moveTo(.13, -.38); g.lineTo(.22, -.55); g.lineTo(.4, -.58 + S(t * 3) * .03); g.stroke();
+      g.beginPath(); g.moveTo(.05, .34); g.lineTo(.2, .36); g.lineTo(.27, .48); g.lineTo(.1, .58); g.stroke();
+      g.beginPath(); g.moveTo(.035, -.36); g.lineTo(.26, -.32); g.lineTo(.46, -.06); g.lineTo(.32, .28); g.lineTo(.035, .38); g.closePath(); both(g);
+      g.lineWidth = .045; g.beginPath(); g.moveTo(.15, -.08); g.lineTo(.33, -.14); g.lineTo(.27, .06); g.closePath(); if (s > 0) { g.fillStyle = '#eafff5'; g.fill(); } g.stroke(); if (l > 1) line(g, [.12, .2], [.24, .16]); g.restore(); }
+    if (l > 2) { g.strokeStyle = '#eafff5'; g.lineWidth = .04; line(g, [0, -.46], [.05, -.2], [-.05, .02], [.04, .24], [0, .46]); }
+  },
+};
+A.ultimate = (g, id, level = 1, t = 0, aim = 0, how = 0) => {
+  const col = A.ULT[id], R = 1.02; g.save(); pen(g, col, .085);
+  poly(g, 8, R, TAU / 16); both(g); g.lineWidth = .03; poly(g, 8, R - .11, TAU / 16); g.stroke();
+  g.fillStyle = col; for (let i = 0; i < 8; i++) { const a = TAU / 16 + i * TAU / 8; dot(g, C(a) * R, S(a) * R, .05 + .02 * S(t * 3 + i * TAU / 4)); g.fill(); }
+  g.lineWidth = .05; g.save(); g.rotate(t * .3); for (let i = 0; i < 4; i++) { g.rotate(TAU / 4); g.beginPath(); g.moveTo(R + .13, -.16); g.lineTo(R + .2, 0); g.lineTo(R + .13, .16); g.stroke(); if (level > 1) { g.rotate(TAU / 8); line(g, [R + .13, 0], [R + .13 + level * .04, 0]); g.rotate(-TAU / 8); } } g.restore();
+  if (id === 'turncoat') { g.strokeStyle = '#eafff5'; g.lineWidth = .07; g.beginPath(); g.arc(0, 0, .8, -TAU / 4, -TAU / 4 + TAU * Math.min(1, how)); if (how > 0) g.stroke(); }
+  pen(g, col, .09, DARK); if (id === 'ballista') g.rotate(aim); ULT[id](g, level, t, how); g.restore();
+};
+// what the ultimates put on the map. These draw in tiles, so don't shrink them like a turret
+A.hole = (g, r, t = 0, calm) => { // the Ballista's gravity ball. r: how far it pulls
+  g.save(); const G = g.createRadialGradient(0, 0, .3, 0, 0, r); G.addColorStop(0, 'rgba(110,80,240,.17)'); G.addColorStop(1, 'rgba(90,60,230,0)'); g.fillStyle = G; dot(g, 0, 0, r); g.fill(); pen(g, '#8f7bff', .05, '#04020c'); g.lineCap = 'butt';
+  for (let i = 0; i < 3; i++) { const z = 1 - (((calm ? 0 : t * .9) + i / 3) % 1), q = .5 + (r - .5) * z; g.globalAlpha = (1 - z) * .85; g.save(); g.rotate(-t * .8 + z * 2 + i); for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(0, 0, q, j * TAU / 3, j * TAU / 3 + 1.5); g.stroke(); } g.restore(); }
+  g.globalAlpha = 1; g.lineWidth = .1; dot(g, 0, 0, .44); both(g); g.lineCap = 'round'; g.strokeStyle = '#efeaff'; g.lineWidth = .055; for (let i = 0; i < 3; i++) { const a = -t * 7 + i * TAU / 3; g.beginPath(); g.arc(0, 0, .25, a, a + 1.2); g.stroke(); } g.restore(); };
+A.bolt = (g, t = 0) => { g.save(); pen(g, '#c9bdff', .06, '#04020c'); dot(g, 0, 0, .19); both(g); g.rotate(-t * 9); oval(g, 0, 0, .32, .09); g.stroke(); g.restore(); };
+A.goldring = (g, r, t = 0) => { // Midas's circle: always there, so it stays quiet
+  g.save(); pen(g, 'rgba(255,214,90,.42)', .05, 'rgba(255,205,70,.05)'); dot(g, 0, 0, r); both(g); g.lineWidth = .035; const n = Math.round(r * 6); g.save(); g.rotate(t * .06); for (let i = 0; i < n; i++) { g.rotate(TAU / n); line(g, i % 3 ? [r - .16, 0] : [r - .3, 0], [r - .08, 0]); } g.restore(); g.restore(); };
+A.traitor = (g, left = 1, t = 0) => { // under a giant: its time left is the bright part of the ring
+  g.save(); g.fillStyle = 'rgba(75,232,164,.14)'; dot(g, 0, 0, .78); g.fill(); g.lineWidth = .07; g.strokeStyle = 'rgba(75,232,164,.3)'; dot(g, 0, 0, .78); g.stroke(); g.strokeStyle = '#c9ffe6'; g.beginPath(); g.arc(0, 0, .78, -TAU / 4, -TAU / 4 + TAU * left); g.stroke(); g.restore(); };
+A.roadshroom = (g, up = 1, t = 0) => { // what the Gnome Tower grows on the road. up: 0..1 while it comes out; its spots light up once it is ready
+  const col = A.TOWER.gnome, z = .3 + .7 * up, ready = up >= 1; g.save(); g.globalAlpha *= ready ? 1 : .6; g.scale(z, z * (ready ? 1 + .04 * S(t * 3) : 1)); g.strokeStyle = 'rgba(255,143,208,.35)'; g.lineWidth = .03; oval(g, 0, .17, .3, .11); g.stroke(); pen(g, col, .055, '#12061a');
+  g.beginPath(); g.moveTo(-.07, -.02); g.lineTo(-.1, .17); g.lineTo(.1, .17); g.lineTo(.07, -.02); g.closePath(); both(g); g.beginPath(); g.moveTo(-.3, 0); g.lineTo(-.21, -.2); g.lineTo(0, -.31); g.lineTo(.21, -.2); g.lineTo(.3, 0); g.closePath(); both(g);
+  g.fillStyle = ready ? '#fff' : col; for (const [x, y, r] of [[-.12, -.1, .04], [.02, -.19, .045], [.13, -.08, .035]]) { dot(g, x, y, r); g.fill(); } g.restore(); };
 
 // ---------- the orb: you ----------
 A.orb = (g, level = 1, t = 0, health = 1) => {
@@ -6488,7 +6783,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       h.shadowBlur = px * z * b * 2;
       for (let f = 0; f < 6; f++) h.drawImage(c, s * f, 0, s, s, q * (f - 6) + pad * z, pad * z, s * z, s * z);
     }
-    return Object.assign(A, { halo, q, hw });
+    // cut off the empty rows above and below: an ant's glow is long and narrow, and the cut-off part costs as much to paint as the rest
+    const seen = h.getImageData(0, 0, q * 6, q).data;
+    let cut = 0;
+    for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut); ) cut++;
+    return Object.assign(A, { halo, q, hw, cut, hh: (hw * (q - cut * 2)) / q });
   };
   N.shades = (px, who, kind, dpr) => SHADES.map((s, i) => N.sheet(px, who, kind, tone(ART.KIND[kind], s), dpr, !i));
 
@@ -6869,100 +7168,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   G.looks = { ground: {}, turret: {} };
   // a turret as it looks everywhere: on the map, in your hand and on buttons. One tile wide, around 0,0
   G.drawTower = (g, type, level = 1, t = 0, aim = 0) => {
-    if (D.towers[type].ult) {
-      g.fillStyle = D.towers[type].color;
-      return G.towerArt[type](g, 0, t);
-    }
+    const ult = D.towers[type].ult,
+      z = ult ? 0.5 : 0.66;
     g.save();
-    g.scale(0.66, 0.66);
-    ART.turret(g, type, level, t, aim);
+    g.scale(z, z);
+    if (ult) ART.ultimate(g, type, level, t, aim, 0.6);
+    else ART.turret(g, type, level, t, aim);
     g.restore();
-  };
-  G.towerArt = {
-    // not a turret: what the Gnome Tower grows on the road
-    mushroom(g) {
-      const c = '#ff8fd0';
-      g.fillStyle = '#f6ead8';
-      g.beginPath();
-      g.roundRect(-0.1, -0.02, 0.2, 0.34, 0.08);
-      g.fill();
-      g.fillStyle = c;
-      g.beginPath();
-      g.moveTo(-0.34, 0.06);
-      g.quadraticCurveTo(-0.3, -0.34, 0, -0.34);
-      g.quadraticCurveTo(0.3, -0.34, 0.34, 0.06);
-      g.quadraticCurveTo(0, 0.16, -0.34, 0.06);
-      g.fill();
-      g.fillStyle = '#fff';
-      for (const [x, y, r] of [
-        [-0.15, -0.1, 0.055],
-        [0.05, -0.2, 0.06],
-        [0.18, -0.04, 0.045],
-      ]) {
-        g.beginPath();
-        g.arc(x, y, r, 0, TAU);
-        g.fill();
-      }
-    },
-    ballista(g, b, t = 0) {
-      g.lineCap = 'round';
-      g.strokeStyle = g.fillStyle;
-      g.lineWidth = 0.1;
-      g.beginPath();
-      g.arc(-0.3, 0, 0.42, -1, 1);
-      g.stroke();
-      g.fillStyle = '#e9e2ff';
-      g.fillRect(-0.36 - b, -0.045, 0.7, 0.09);
-      g.fillStyle = '#1a0f3d';
-      g.beginPath();
-      g.arc(0.16, 0, 0.19, 0, TAU);
-      g.fill();
-      g.strokeStyle = '#cfc2ff';
-      g.lineWidth = 0.05;
-      g.beginPath();
-      g.arc(0.16, 0, 0.13, t * 4, t * 4 + 4);
-      g.stroke();
-    },
-    midas(g, b, t = 0) {
-      g.beginPath();
-      g.moveTo(-0.34, 0.24);
-      g.lineTo(-0.38, -0.18);
-      g.lineTo(-0.17, 0.02);
-      g.lineTo(0, -0.32);
-      g.lineTo(0.17, 0.02);
-      g.lineTo(0.38, -0.18);
-      g.lineTo(0.34, 0.24);
-      g.fill();
-      g.fillStyle = '#fff6cf';
-      for (const x of [-0.18, 0, 0.18]) {
-        g.beginPath();
-        g.arc(x, 0.12, 0.045, 0, TAU);
-        g.fill();
-      }
-    },
-    turncoat(g, b, t = 0) {
-      g.beginPath();
-      g.moveTo(-0.3, -0.3);
-      g.lineTo(0.3, -0.3);
-      g.lineTo(0.3, 0.02);
-      g.quadraticCurveTo(0.26, 0.26, 0, 0.38);
-      g.quadraticCurveTo(-0.26, 0.26, -0.3, 0.02);
-      g.fill();
-      g.fillStyle = '#0c3324';
-      g.beginPath();
-      g.ellipse(0, -0.12, 0.08, 0.08, 0, 0, TAU);
-      g.ellipse(0, 0.1, 0.1, 0.14, 0, 0, TAU);
-      g.fill();
-      g.strokeStyle = '#0c3324';
-      g.lineWidth = 0.035;
-      g.beginPath();
-      for (const q of [-1, 1])
-        for (const y of [-0.02, 0.08, 0.18]) {
-          g.moveTo(0, y);
-          g.lineTo(q * 0.2, y - 0.05);
-        }
-      g.stroke();
-    },
   };
   const usedRows = m => {
     let a = 99,
@@ -7120,7 +7332,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (!Z.ants) {
         Z.ants = {};
         for (const k in D.enemies) Z.ants[k] = N.shades(unit * D.enemies[k].r, who, k, this.dpr);
-        Z.giant = N.sheet(unit * D.ult.giantSize, who, 'tank', '#4be8a4', this.dpr);
+        Z.giant = N.sheet(unit * 0.38, who, 'tank', '#4be8a4', this.dpr, true);
         pack([...Object.values(Z.ants).flat(), Z.giant]);
       }
       this.ants = Z.ants;
@@ -7175,13 +7387,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     // Midas's golden circle: softer than the golden road, because it is always there
     halo(g, x, y, r) {
-      g.fillStyle = 'rgba(255,205,70,.07)';
-      g.strokeStyle = 'rgba(255,214,90,.38)';
-      g.lineWidth = 0.05;
-      g.beginPath();
-      g.arc(x, y, r, 0, TAU);
-      g.fill();
-      g.stroke();
+      g.save();
+      g.translate(x, y);
+      ART.goldring(g, r, this.calm ? 0 : this.time);
+      g.restore();
     }
     burst(x, y, col, n, v, size = 0.07) {
       if (!this.fx.sparks || this.bits.length > (this.thin ? 90 : 260)) return;
@@ -7640,7 +7849,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           if (!seen(x, y)) continue;
           const A = this.ants[e.type][0];
           pose(e, x, y, big);
-          g.drawImage(A.halo, step(e) * A.q, 0, A.q, A.q, -A.hw / 2, -A.hw / 2, A.hw, A.hw);
+          g.drawImage(A.halo, step(e) * A.q, A.cut, A.q, A.q - A.cut * 2, -A.hw / 2, -A.hh / 2, A.hw, A.hh);
         }
       }
       for (const e of S.enemies) {
@@ -7705,20 +7914,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         const A = this.giantArt,
           z = (1 + 0.06 * Math.sin(time * 9)) * big;
         base();
-        g.globalAlpha = 0.35;
-        g.fillStyle = '#4be8a4';
-        g.beginPath();
-        g.arc(o.x, o.y, 0.85, 0, TAU);
-        g.fill();
+        g.save();
+        g.translate(o.x, o.y);
+        ART.traitor(g, Math.max(0, o.t / o.life), time);
+        g.restore();
         g.globalAlpha = Math.min(1, o.t);
         pose(o, o.x, o.y, z);
-        stamp(g, A, ((time * 7) | 0) % FR);
+        const f = ((time * 7) | 0) % FR;
+        if (this.glows()) g.drawImage(A.halo, f * A.q, A.cut, A.q, A.q - A.cut * 2, -A.hw / 2, -A.hh / 2, A.hw, A.hh);
+        stamp(g, A, f);
         base();
         g.globalAlpha = 1;
-        g.fillStyle = 'rgba(0,0,0,.6)';
-        g.fillRect(o.x - 0.6, o.y - 0.95, 1.2, 0.12);
-        g.fillStyle = '#5ff0b0';
-        g.fillRect(o.x - 0.6, o.y - 0.95, 1.2 * Math.max(0, o.t / o.life), 0.12);
       }
       base();
       for (const b of S.balls) {
@@ -7726,44 +7932,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           const q = 1 - b.wait / D.ult.flight,
             x = b.fx + (b.x - b.fx) * q,
             y = b.fy + (b.y - b.fy) * q - Math.sin(q * Math.PI) * 0.9;
-          g.fillStyle = '#cfc2ff';
-          g.beginPath();
-          g.arc(x, y, 0.2, 0, TAU);
-          g.fill();
+          g.save();
+          g.translate(x, y);
+          ART.bolt(g, time);
+          g.restore();
           continue;
         }
-        const R2 = sim.ult('ballista', 1),
-          q = Math.min(1, b.left * 2);
-        g.globalAlpha = q;
-        g.fillStyle = 'rgba(110,80,230,.13)';
-        g.beginPath();
-        g.arc(b.x, b.y, R2, 0, TAU);
-        g.fill();
-        g.strokeStyle = 'rgba(180,160,255,.5)';
-        g.lineWidth = 0.06;
-        for (let i = 0; i < 3; i++) {
-          const z = 1 - ((time * 1.2 + i / 3) % 1);
-          g.globalAlpha = q * (1 - z) * 0.9;
-          g.beginPath();
-          g.arc(b.x, b.y, 0.4 + (R2 - 0.4) * z, 0, TAU);
-          g.stroke();
-        }
-        g.globalAlpha = q;
-        g.fillStyle = '#120a30';
-        g.beginPath();
-        g.arc(b.x, b.y, 0.46, 0, TAU);
-        g.fill();
-        g.strokeStyle = '#b9a6ff';
-        g.lineWidth = 0.1;
-        g.stroke();
-        g.lineWidth = 0.06;
-        for (let i = 0; i < 3; i++) {
-          const a = -time * 7 + (i * TAU) / 3;
-          g.beginPath();
-          g.arc(b.x, b.y, 0.26, a, a + 1.3);
-          g.stroke();
-        }
-        g.globalAlpha = 1;
+        g.save();
+        g.translate(b.x, b.y);
+        g.globalAlpha = Math.min(1, b.left * 2);
+        ART.hole(g, sim.ult('ballista', 1), time, this.calm);
+        g.restore();
       }
       base();
       if (sim.fm.spores) {
@@ -8203,17 +8382,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     // it pops up out of the ground, then waits with a slow breath
     mushroom(g, m, now) {
-      const up = Math.min(1, 1 - (m.at - now) / D.towers.gnome.ripe),
-        z = 0.5 * (0.3 + 0.7 * up) * (1 + 0.04 * Math.sin(this.time * 3 + m.x * 9));
       g.save();
       g.translate(m.x, m.y);
-      g.globalAlpha = up < 1 ? 0.6 : 1;
-      g.fillStyle = 'rgba(0,0,0,.4)';
-      g.beginPath();
-      g.ellipse(0, 0.13 * z * 2, 0.24 * z * 2, 0.1 * z * 2, 0, 0, TAU);
-      g.fill();
-      g.scale(z, z);
-      G.towerArt.mushroom(g);
+      ART.roadshroom(g, Math.min(1, 1 - (m.at - now) / D.towers.gnome.ripe), this.time + m.x * 3);
       g.restore();
     }
     // setting up: where enemies come in, what to protect, and how far each tower reaches
@@ -8292,37 +8463,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const sel = this.placing?.moving === t || this.picked === t;
       if (D.towers[t.type].ult) {
         const id = t.type,
-          c = D.towers[id].color,
-          tm = this.time;
-        g.save();
-        g.globalCompositeOperation = 'lighter';
-        g.globalAlpha = 0.22 + 0.1 * Math.sin(tm * 3);
-        g.fillStyle = c;
-        g.beginPath();
-        g.arc(x, y, 0.95, 0, TAU);
-        g.fill();
-        g.restore();
-        g.fillStyle = '#161030';
-        g.strokeStyle = sel ? '#fff' : c;
-        g.lineWidth = 0.08;
-        g.beginPath();
-        for (let i = 0; i < 8; i++) g.lineTo(x + Math.cos((i * TAU) / 8 + TAU / 16) * 0.6, y + Math.sin((i * TAU) / 8 + TAU / 16) * 0.6);
-        g.closePath();
-        g.fill();
-        g.stroke();
+          sum = (this.sim.S.ults[id] || []).reduce((n, v) => n + v, 0),
+          how = id === 'ballista' ? 1 - (t.cd || 0) / this.sim.ult(id, 0) : id === 'turncoat' ? (t.k || 0) / this.sim.ult(id, 0) : 0;
         g.save();
         g.translate(x, y);
-        if (id === 'ballista') g.rotate(t.a);
-        g.fillStyle = c;
-        G.towerArt[id](g, 0, tm);
+        g.scale(0.62, 0.62);
+        ART.ultimate(g, id, 1 + Math.min(2, Math.floor(sum / 15)), this.time, t.a || 0, Math.max(0, Math.min(1, how)));
         g.restore();
-        if (id === 'turncoat') {
-          g.strokeStyle = '#dcfff0';
-          g.lineWidth = 0.1;
-          g.beginPath();
-          g.arc(x, y, 0.72, -TAU / 4, -TAU / 4 + TAU * Math.min(1, (t.k || 0) / this.sim.ult(id, 0)));
-          g.stroke();
-        }
         if (sel) {
           g.strokeStyle = 'rgba(190,215,255,.5)';
           g.lineWidth = 0.05;
@@ -11123,7 +11270,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     formText = {
       spores: l => pct(U.form.spores(l)) + ' chance to fall asleep',
       hunter: l => x(U.form.hunter(l)) + ' to special, ' + x(U.form.hunterAll(l)) + ' to others',
-      volley: l => U.form.volley(l) + ' enemies at once',
+      volley: l => U.form.volley(l) + ' enemies at once, ' + pct(U.form.volleyDmg(l)) + ' damage each',
       packed: l => '+' + pct(U.form.packed(l) - 1) + ' damage',
       crater: l => pct(U.form.crater(l)) + ' slower in the crater',
       brittle: l => '+' + pct(U.form.brittle(l) - 1) + ' damage to slowed enemies',
@@ -11140,6 +11287,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret);
   for (const k of TUP)
     show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
+  const formLv = id => app.save.stats['form.' + id] || 0,
+    // coins to put a form in use: nothing the first time
+    swapCost = id => (app.save.tried[id] && formLv(id) ? Math.ceil(G.labs.haggle(app.save, U.statCost('form.' + id, formLv(id) - 1)) * D.form.swap) : 0),
+    useForm = (kind, id) => {
+      app.save.forms[kind] = id;
+      app.save.tried[id] = 1;
+    };
   const formOf = k => D.forms[k].find(f => f.id === app.save.forms[k]) || D.forms[k][0];
   // ---- ultimates, bought with Orb Shards (◆)
   const RARE = '◆',
@@ -11266,17 +11420,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   }
   // what a stat does at level l, and after `by` more levels
   const effect = (k, l, max, by = 1) => {
-    const fk = D.stats[k].form;
-    if (fk) {
-      const one = D.forms[fk].length === 1;
-      return max
-        ? one
-          ? 'At full strength'
-          : 'Both forms are at full strength'
-        : l
-          ? 'Next level makes ' + (one ? 'it' : 'both') + ' stronger'
-          : 'Level 1 opens ' + (one ? 'its first form' : 'both forms');
-    }
     const [f, end = ''] = show[k],
       n = max ? l : l + by;
     return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end);
@@ -11330,6 +11473,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         }, 50);
       });
       for (const k of list) {
+        if (D.stats[k].form) {
+          formCard(sec, k);
+          continue;
+        }
         const c = document.createElement('div');
         c.className = 'stat';
         c.dataset.k = k;
@@ -11351,39 +11498,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             sec.append(w);
           }
           w.append(c);
-        }
-        const fk = D.stats[k].form;
-        if (fk) {
-          const p = document.createElement('div');
-          p.className = 'pickform';
-          for (const f of D.forms[fk]) {
-            const b = document.createElement('button');
-            for (const [t, w] of [
-              ['b', f.name],
-              ['em', ''],
-              ['span', f.blurb],
-              ['span', f.best],
-              ['strong', ''],
-              ['small', ''],
-            ]) {
-              const e = document.createElement(t);
-              e.textContent = w;
-              b.append(e);
-            }
-            b.dataset.form = f.id;
-            b.onclick = () => {
-              if (!s.stats[k]) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`);
-              if (formOf(fk).id !== f.id) s.swaps++;
-              s.forms[fk] = f.id;
-              check();
-              hint(`${f.name}: ${f.blurb}`);
-              price();
-              app.persist();
-            };
-            p.append(b);
-          }
-          c.prepend(icon(fk, 64));
-          c.append(p);
         }
       }
     }
@@ -11408,7 +11522,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     $('purse').firstElementChild.textContent = 'Coins ' + G.num(s.coins);
     $('lotS').hidden = !lotsOpen();
-    $('lotS').textContent = lotText(s.lots.shop);
+    $('lotS').textContent = lotText(lotNow('shop'));
     $('rare').hidden = !D.ultsReady || !s.rareEver;
     $('rare').textContent = `${RARE} ${s.rare}`;
     $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`);
@@ -11432,37 +11546,108 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       c.querySelector('.nm span').dataset.lv = l ? 'Lv ' + G.num(l) : '';
       c.querySelector('small').textContent = effect(k, l, max, n);
       b.dataset.n = n > 1 ? '+' + G.num(n) : '';
-      for (const q of c.querySelectorAll('[data-form]')) {
-        const on = l > 0 && formOf(D.stats[k].form).id === q.dataset.form,
-          say = formText[q.dataset.form],
-          top = D.stats[k].max;
-        let n = l + 1;
-        while (l && n < top && say(n) === say(l)) n++;
-        q.classList.toggle('on', on);
-        q.setAttribute('aria-pressed', on);
-        q.querySelector('em').textContent = on ? 'In use' : l ? 'Use this' : 'Locked';
-        q.querySelector('strong').textContent = say(l || 1);
-        q.querySelector('small').textContent = l ? (n <= top && say(n) !== say(l) ? `Level ${n}: ${say(n)}` : 'Full strength') : `Level ${top}: ${say(top)}`;
-      }
       b.textContent = max ? 'Max' : G.num(Math.ceil(cost));
       b.classList.toggle('no', max || s.coins < cost);
       b.setAttribute('aria-label', max ? D.stats[k].name + ', full' : `Buy ${D.stats[k].name} for ${G.num(Math.ceil(cost))} coins`);
     }
+    for (const c of $('shop').querySelectorAll('.form[data-k]')) {
+      const k = c.dataset.k,
+        t = D.stats[k],
+        l = s.stats[k] || 0,
+        max = l >= t.max,
+        { cost } = shopLot(k),
+        q = c.querySelector('[data-form]'),
+        b = c.querySelector('.buy'),
+        on = l > 0 && formOf(t.form).id === t.is,
+        fee = swapCost(t.is),
+        say = formText[t.is];
+      let n = l + 1;
+      while (l && n < t.max && say(n) === say(l)) n++;
+      q.classList.toggle('on', on);
+      q.setAttribute('aria-pressed', on);
+      q.querySelector('em').textContent = on ? 'In use' : !l ? 'Locked' : fee ? `Swap for ${G.num(fee)}` : 'Use for free';
+      q.querySelector('strong').textContent = say(l || 1);
+      q.querySelector('small').textContent = l
+        ? n <= t.max && say(n) !== say(l)
+          ? `Level ${n}: ${say(n)}`
+          : 'Full strength'
+        : `Level ${t.max}: ${say(t.max)}`;
+      b.textContent = max ? `Level ${l}, full` : `Level ${l + 1} for ${G.num(Math.ceil(cost))}`;
+      b.classList.toggle('no', max || s.coins < cost);
+      b.setAttribute('aria-label', max ? t.name + ', full' : `Buy ${t.name} level ${l + 1} for ${G.num(Math.ceil(cost))} coins`);
+    }
+  }
+  // both forms of one kind of tower, side by side. Each can be put in use and has its own level
+  function formCard(sec, k) {
+    const s = app.save,
+      { form: kind, is } = D.stats[k],
+      f = D.forms[kind].find(q => q.id === is),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x !== undefined) e.textContent = x;
+        return e;
+      };
+    let card = sec.querySelector(`[data-forms=${kind}]`);
+    if (!card) {
+      card = el('div', 'tform');
+      card.dataset.forms = kind;
+      const b = el('b');
+      b.append(icon(kind), D.towers[kind].name);
+      card.append(b);
+      sec.append(card);
+    }
+    const c = el('div', 'form'),
+      q = el('button'),
+      buyB = el('button', 'buy');
+    c.dataset.k = k;
+    q.dataset.form = is;
+    q.append(el('b', '', f.name), el('em'), el('span', '', f.blurb), el('span', '', f.best), el('strong'), el('small'));
+    q.onclick = () => {
+      if (!formLv(is)) return hint(`${f.name}: ${f.blurb} Buy the first level to use it.`);
+      if (formOf(kind).id !== is) {
+        const fee = swapCost(is);
+        if (s.coins < fee) return hint(`You need ${G.num(Math.ceil(fee - s.coins))} more coins to swap to ${f.name}.`);
+        s.coins -= fee;
+        s.spent += fee;
+        s.swaps++;
+        useForm(kind, is);
+        G.sound.play('big');
+      }
+      check();
+      hint(`${f.name}: ${f.blurb}`);
+      price();
+      app.persist();
+    };
+    hold(buyB, () => {
+      const first = !formLv(is),
+        ok = buy(k, c);
+      if (first && formLv(is) && (formOf(kind).id === is || !formLv(formOf(kind).id))) {
+        useForm(kind, is); // the first one a tower gets goes straight into use
+        price();
+        app.persist();
+      }
+      return ok;
+    });
+    c.append(q, buyB);
+    card.append(c);
   }
   // 1, 10, 100 or as many as you can pay for. Tower spots and forms are always bought one at a time
   const LOTS = [1, 10, 100, 'max'],
     lotText = w => 'Buy ' + (w === 'max' ? 'max' : 'x' + w),
-    lotsOpen = () => bought() >= 10;
+    lots = () => LOTS.slice(0, G.labs.lv(app.save, 'x100') ? 4 : G.labs.lv(app.save, 'x10') ? 2 : 1), // x10, x100 and max are research
+    lotsOpen = () => lots().length > 1,
+    lotNow = where => (lots().includes(app.save.lots[where]) ? app.save.lots[where] : 1);
   const nextLot = where => {
     const L = app.save.lots;
-    L[where] = LOTS[(LOTS.indexOf(L[where]) + 1) % LOTS.length];
+    L[where] = lots()[(lots().indexOf(lotNow(where)) + 1) % lots().length];
     app.persist();
   };
   const shopLot = k => {
     const s = app.save,
       t = D.stats[k],
       l = s.stats[k] || 0;
-    return U.lot(q => G.labs.haggle(s, U.statCost(k, q)), l, (t.max || 1e9) - l, t.run && lotsOpen() ? s.lots.shop : 1, s.coins);
+    return U.lot(q => G.labs.haggle(s, U.statCost(k, q)), l, (t.max || 1e9) - l, t.run ? lotNow('shop') : 1, s.coins);
   };
   $('lotS').onclick = () => {
     nextLot('shop');
@@ -11546,7 +11731,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       moving
         ? 'Tap its new spot, or hold and slide to line it up.' + (app.arranging ? '' : ' It needs a few seconds to set up.')
         : !free
-          ? 'Tap the ground beside the path, or hold and slide to line it up.'
+          ? (app.arranging ? `${D.towers[type].name}. ${D.towers[type].blurb} ` : '') + 'Tap the ground beside the path, or hold and slide to line it up.'
           : type === 'pebble'
             ? 'You have one small turret. Tap the glowing ground beside the path to place it.'
             : 'Your first Arrow Tower is free. Tap the glowing ground beside the path.',
@@ -11556,7 +11741,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   }
   // what happens to a turret on ground that breaks open later
   const breaking = (wave, paid) =>
-    `This breaks at wave ${wave}. ` + (paid ? 'You get half back' + (app.sim.S.got.stay ? ', and it returns next run.' : '.') : 'It returns next run.');
+    `This breaks at wave ${wave}. ` + (paid ? 'You get your cash back' + (app.sim.S.got.stay ? ', and it returns next run.' : '.') : 'It returns next run.');
   const paidFor = P => (P.moving ? !P.moving.free && P.moving.paid > 0 : !P.free && !app.arranging);
   // the turret in your hand: follows the mouse, or sits above your finger once you slide, so you can see where it goes
   function aimAt(e, first) {
@@ -11592,7 +11777,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       paid = paidFor(P);
     P.finger = null;
     if (P.slid) P.slid = false;
-    const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
+    const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free || app.arranging ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
     if (ok) {
       keep();
       cancel();
@@ -11685,7 +11870,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   const setupSay = () =>
     say(
       !needsOne()
-        ? "Tap a tower to move it. It's free until the run starts." + (app.save.runs ? ' Buy more with cash during the run.' : '')
+        ? app.save.got.stay
+          ? 'Pick a tower below and place it, or tap one on the map to move it. Free until the run starts.'
+          : "Tap a tower to move it. It's free until the run starts." + (app.save.runs ? ' Buy more with cash during the run.' : '')
         : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.',
       999,
     );
@@ -11729,8 +11916,65 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     $('queenB').classList.toggle('on', fed > 0);
     $('upsB').hidden = !app.save.runs;
     $('presetB').hidden = !app.save.got.stay;
+    kinds();
     if (!needsOne()) setupSay();
   };
+  // once towers stay for good, each kind has a button here: how many stand, how many there can be, and one more for free
+  function kinds() {
+    const s = app.sim,
+      box = $('kinds'),
+      used = s.S.towers.length - s.ultCount;
+    box.textContent = '';
+    box.hidden = !app.save.got.stay || needsOne();
+    $('hud').classList.toggle('pal', !box.hidden);
+    if (box.hidden) return;
+    const top = document.createElement('b');
+    top.textContent = `${used} of ${s.slots}`;
+    top.classList.toggle('full', used >= s.slots);
+    top.setAttribute('aria-label', `${used} of ${s.slots} tower spots used`);
+    box.append(top);
+    const list = Object.keys(D.towers).filter(k => (D.towers[k].cost || D.towers[k].ult) && s.why(k) !== 'locked');
+    box.classList.toggle('many', list.length > 5);
+    box.classList.toggle('crowd', list.length > 8);
+    for (const k of list) {
+      const b = document.createElement('button'),
+        n = document.createElement('span'),
+        i = document.createElement('i'),
+        T = D.towers[k],
+        most = T.ult ? 1 : s.limit(k),
+        why = s.why(k),
+        full = why === 'slots' || why === 'kind';
+      n.textContent = T.ult ? D.ults[k].short : T.name.replace(/ Tower$/, '');
+      i.textContent = `${s.countOf(k)}/${most}`;
+      b.dataset.kind = k;
+      b.className = 'panel' + (full ? ' no' : '');
+      b.title = T.name;
+      b.setAttribute('aria-label', `${T.name}, ${s.countOf(k)} of ${most} placed`);
+      b.append(icon(k, 60), n, i);
+      b.onclick = () => {
+        if (R.placing?.type === k && !R.placing.moving) {
+          cancel();
+          return again();
+        }
+        if (full) {
+          cancel();
+          choose(null);
+          return say(
+            s.countOf(k) >= most
+              ? `You have ${most === 1 ? 'your only' : `all ${most} of your`} ${T.name}${most === 1 ? '' : 's'}.` +
+                  (T.ult ? '' : ' Raise how many you can have under Upgrades, Towers.')
+              : T.ult
+                ? 'Your ultimate slot is taken. Remove that one first.'
+                : `All ${s.slots} tower spots are used. Raise Total towers under Upgrades, or remove one here.`,
+            999,
+          );
+        }
+        pick(null, k);
+        for (const q of box.querySelectorAll('button')) q.classList.toggle('on', q === b);
+      };
+      box.append(b);
+    }
+  }
   // ---- presets: a tower layout for each map, the tower forms and the Auto settings, saved together. A part that a preset doesn't have is left as it is, so more can be added later
   const PRESETS = ['Farming', 'Pushing', 'Preset 3', 'Preset 4'],
     copy = x => JSON.parse(JSON.stringify(x));
@@ -11755,6 +11999,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r }));
   };
+  // the kinds of tower whose form this preset changes, and what those swaps cost
+  const swapped = p => Object.keys(p.forms || {}).filter(k => D.forms[k]?.some(f => f.id === p.forms[k]) && formLv(p.forms[k]) && formOf(k).id !== p.forms[k]),
+    presetFee = p => swapped(p).reduce((n, k) => n + swapCost(p.forms[k]), 0);
   function usePreset(p) {
     const s = app.save,
       t = p.towers?.[s.map];
@@ -11763,10 +12010,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         a = allowed(t.filter(q => !isFed(fed, q)));
       if (a.length) setLay(a);
     }
-    if (p.forms) s.forms = { ...s.forms, ...copy(p.forms) };
+    const fee = presetFee(p),
+      short = s.coins < fee;
+    if (!short) {
+      s.coins -= fee;
+      s.spent += fee;
+      for (const k of swapped(p)) useForm(k, p.forms[k]);
+    }
     if (p.auto) Object.assign(s.auto, copy(p.auto));
     app.persist();
     app.arrange(true);
+    return short ? 'Your towers are set. The tower forms stay as they were, because you need ' + G.num(fee - s.coins) + ' more coins to swap them.' : '';
   }
   const sameAs = p => {
     const now = snap(''),
@@ -11846,12 +12100,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       };
       if (p) {
         const on = sameAs(p),
-          use = el('button', 'mid use', on ? 'In use' : 'Use');
+          use = el('button', 'mid use', on ? 'In use' : 'Use' + (presetFee(p) ? ` for ${G.num(presetFee(p))} coins` : ''));
         use.disabled = on;
         use.onclick = () => {
           before = { ...snap(''), map: s.map };
-          usePreset(p);
+          const t = usePreset(p);
           presets();
+          if (t) $('presets').querySelector('p').textContent = t;
         };
         row.append(use);
       }
@@ -11861,7 +12116,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     });
     for (let i = 0; i < PRESETS.length; i++) s.presets[i] ??= null;
     if (before?.map === s.map) {
-      const b = el('button', 'quiet', 'Put back what I had before');
+      const b = el('button', 'quiet', 'Put back what I had before' + (presetFee(before) ? `, for ${G.num(presetFee(before))} coins` : ''));
       b.onclick = () => {
         const p = before;
         before = null;
@@ -12020,7 +12275,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const k = (b.dataset.up = `up.${t.type}.${b.dataset.u}`),
         l = s.lvl(k),
         full = l >= D.stats[k].max,
-        { n, cost } = s.lot(k, lotsOpen() ? app.save.lots.run : 1);
+        { n, cost } = s.lot(k, lotNow('run'));
       b.children[1].textContent = (app.w < 760 ? '' : 'Lv ') + `${l}/${D.stats[k].max}`;
       b.children[2].textContent = effect(k, l, full, n);
       b.children[3].textContent = full ? 'Max' : G.num(cost);
@@ -12037,7 +12292,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   for (const b of $('tUps').children)
     hold(b, () => {
       const k = b.dataset.up,
-        ok = app.playing && app.sim.buy(k, lotsOpen() ? app.save.lots.run : 1);
+        ok = app.playing && app.sim.buy(k, lotNow('run'));
       if (!ok) poor(b);
       tUps();
       return ok;
@@ -12190,7 +12445,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   for (const b of $('ups').children) {
     const k = b.dataset.up;
     hold(b, () => {
-      const ok = app.playing && app.sim.buy(k, lotsOpen() ? app.save.lots.run : 1);
+      const ok = app.playing && app.sim.buy(k, lotNow('run'));
       if (!ok) {
         const l = app.sim.lvl(k);
         poor(b);
@@ -12222,14 +12477,14 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     c.toggle('solo', !!solo);
     c.toggle('slim', !!slim);
     const tight = slim && !app.roomy && at.length > 3 && now === 'attack',
-      many2 = tight && app.save.lots.run !== 1 && lots;
+      many2 = tight && lotNow('run') !== 1 && lots;
     c.toggle('nowho', !!many2);
     $('deck').dataset.tab = now;
     const towersNow = solo && now === 'towers',
       narrow = app.w < 760;
     $('tabs').hidden = !tabbed && !lots;
     $('lotR').hidden = !lots || !!towersNow;
-    $('lotR').textContent = lotText(app.save.lots.run);
+    $('lotR').textContent = lotText(lotNow('run'));
     for (const b of tabBs) {
       const g = b.dataset.tab,
         mine = few ? (g === 'attack' ? have : []) : have.filter(u => u.dataset.g === g);
@@ -12258,7 +12513,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (b.hidden) continue;
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
-        { n, cost } = s.lot(k, lots ? app.save.lots.run : 1);
+        { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
       b.children[0].textContent = slim ? D.stats[k].short : D.stats[k].name;
       const lv = `${G.num(l)}/${app.w < 760 && slim ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
       b.children[1].textContent = slim ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
@@ -12324,14 +12579,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     box.textContent = '';
     for (const k in L) {
       const q = L[k];
-      if (
-        q.ult
-          ? !s.ults[q.ult]
-          : q.form
-            ? !Object.keys(D.forms).some(t => s.stats['form.' + t] && D.forms[t].some(f => f.id === q.form))
-            : (k === 'bomb' && !s.got.bomb) || (k === 'cell' && !G.labs.drops(s))
-      )
-        continue;
+      if (q.ult ? !s.ults[q.ult] : q.form ? !(s.stats['form.' + q.form] > 0) : (k === 'bomb' && !s.got.bomb) || (k === 'cell' && !G.labs.drops(s))) continue;
       const b = document.createElement('button'),
         on = !s.set.mute[k];
       b.className = 'switch' + (on ? ' on' : '');
@@ -12392,10 +12640,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           ),
         );
       else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
-        say(
-          `The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`,
-          9,
-        );
+        say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, and you get their cash back.`, 9);
       else if (e.k === 'wave') {
         for (const k in D.enemies)
           if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && (a.x > 2 || s.F.doors) && !s.out(a)))
@@ -12750,7 +12995,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     if (!at) return;
     const L = app.sim.map.lanes,
       t = $('tip');
-    t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. It opens for the ${app.sim.map.many || 'ants'} at wave ${L.wave}. Towers on it are removed, and you get half their cost back.`;
+    t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. It opens for the ${app.sim.map.many || 'ants'} at wave ${L.wave}. Towers on it are removed, and you get their cash back.`;
     t.style.left = Math.max(8, Math.min(app.w - 278, at[0] + 16)) + 'px';
     t.style.top = Math.max(8, Math.min(app.h - t.offsetHeight - 8, at[1] + 18)) + 'px';
   };
@@ -13079,7 +13324,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         left = el('span'),
         bar = el('div', 'bar'),
         fill = el('i');
-      head.append(el('b', '', `${N.list[j.k].name}, level ${l}`), left);
+      head.append(el('b', '', N.list[j.k].name + (N.list[j.k].once ? '' : `, level ${l}`)), left);
       bar.append(fill);
       c.append(head, bar);
       rows.push(() => {
@@ -13142,7 +13387,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       c.dataset.res = k;
       t.append(
         el('b', '', q.name),
-        el('em', '', `Lv ${l}/${q.max}`),
+        el('em', '', q.once ? '' : `Lv ${l}/${q.max}`),
         el(
           'p',
           '',
@@ -13202,7 +13447,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const t =
         'Research done: ' +
         Object.keys(last)
-          .map(k => `${N.list[k].name} level ${last[k]}`)
+          .map(k => N.list[k].name + (N.list[k].once ? '' : ` level ${last[k]}`))
           .join(', ') +
         '.';
       if (app.playing) app.say(t, 6);
