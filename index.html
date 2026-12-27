@@ -17,11 +17,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #hpbox{display:flex;align-items:center;gap:8px}
 #hpbar{width:clamp(70px,calc(var(--vw)*14),170px);height:12px;border-radius:6px;background:#2a3152;overflow:hidden;display:block}
 #hpfill{display:block;height:100%;width:100%;background:#79dcff;transform-origin:0 50%}
-#cash{color:#ffd35c}
+#cash{color:#5dff8f}
 #full{right:12px;top:8px;width:44px;height:40px;display:grid;place-items:center}
 #deck{position:absolute;left:12px;bottom:10px;display:flex;gap:8px}#deck>div{display:flex;gap:8px}#deck>div:empty{display:none}
 #deck button{position:relative;height:60px;padding:0 6px;font-size:15px;line-height:1.25;transition:opacity .15s;white-space:nowrap}
-#deck button b{display:block;font-weight:700}#deck button span{color:#ffd35c;font-variant-numeric:tabular-nums}
+#deck button b{display:block;font-weight:700}#deck button span{color:#5dff8f;font-variant-numeric:tabular-nums}
 #ups button{width:104px}#ups i{position:absolute;right:8px;top:3px;font-style:normal;font-size:13px;color:#9fb0e6}
 #ups .dmg{border-color:#ff9a63}#ups .hp{border-color:#74e0a4}
 #tows button{min-width:98px;display:flex;align-items:center;gap:6px;text-align:left;border-color:#5f73b8}#tows canvas{position:static;width:30px;height:30px;flex:none}#tows i{font-style:normal;font-size:13px;color:#aebcf0}
@@ -98,9 +98,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage{--top:40px;--dock:62px}
 #bar,#prep{left:0;right:0;top:0;height:var(--top);border-width:0 0 2px;border-radius:0;border-color:#2f3a66;background:rgba(13,16,31,.94)}
 #bar{gap:22px;padding:0 170px 0 14px}#bar button{display:flex;align-items:center;gap:7px;text-align:left}#bar small{font-size:13px;font-weight:600;color:#9fb0e6}#bar b{font-size:20px;font-weight:800;line-height:1}
-#wave{position:relative}#wave b{color:#fff}#wave i{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:#79dcff;transform:scaleX(var(--p,0));transform-origin:0 50%}
+#wave{position:relative}#wave b{color:#fff}#wave::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;border-radius:3px;background:#262e55}#wave i{position:absolute;z-index:1;left:0;right:0;bottom:-4px;height:5px;border-radius:3px;background:#ff9a3d;transform:scaleX(var(--p,0));transform-origin:0 50%}
 #hpbox{flex:0 1 300px;min-width:120px}#hpbox small{display:none}#hpbar{position:relative;flex:1;width:auto;height:22px;border-radius:7px}#hpnum{position:absolute;inset:0;display:grid;place-items:center;font-size:13px!important;font-weight:700!important;text-shadow:0 0 3px #0b0d18,0 0 3px #0b0d18,0 1px 2px #0b0d18}
-#cash b{color:#ffd35c}#coins b{color:#ffa94d}
+#wave.calm i{background:#79dcff}#cash b{color:#5dff8f}#coins b{color:#ffa94d}
 #pauseB,#full,#pace{top:0;height:calc(var(--top) - 2px);border-color:transparent;background:none}
 #pace.on{border-color:transparent}#toast{top:calc(var(--top) + 8px)}@container (max-width:760px){#bar{gap:14px;padding:0 170px 0 10px}#bar small{display:none}#wave small{display:block}#hpbar{width:auto}#hpbox{min-width:80px}#deck{padding-left:6px}#tabs button{padding:0 7px;font-size:13px}}
 #stage:has(#title:not([hidden])) #full{top:8px;height:40px;border-color:#4d5d99}
@@ -305,7 +305,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #again{right:calc(28*var(--u));bottom:calc(34*var(--u));width:calc(212*var(--u));height:calc(98*var(--u));--c:#6fdcff;font-size:calc(40*var(--u));font-weight:900;grid-auto-flow:column;gap:calc(12*var(--u));justify-content:center;background:color-mix(in srgb,#6fdcff 20%,#080a18);text-shadow:0 0 calc(14*var(--u)) #6fdcff}#again:hover{background:color-mix(in srgb,#6fdcff 34%,#080a18)}#again svg{fill:currentColor}
 #homeB{left:calc(24*var(--u));top:calc(22*var(--u));width:calc(82*var(--u));height:calc(66*var(--u));font-size:calc(36*var(--u));--c:#a9c8ff}
 #tops{position:absolute;z-index:4;right:max(118px,calc(136*var(--u)));top:calc(16*var(--u));display:flex;gap:calc(14*var(--u))}#tops .pl{position:relative;width:calc(104*var(--u));height:calc(78*var(--u));gap:calc(3*var(--u));font-size:max(11px,calc(15*var(--u)))}#tops svg{font-size:calc(31*var(--u));color:#a9baff;filter:drop-shadow(0 0 calc(5*var(--u)) #6f8dff)}#tops .gifts,#tops .wait{--c:#7dff9e}#milesB.gifts::after{content:attr(data-n);position:absolute;right:-6px;top:-8px;min-width:22px;height:22px;padding:0 5px;line-height:22px;border-radius:11px;background:#7dff9e;color:#04240f;font-size:13px;text-align:center}
-#purse{position:absolute;left:0;top:0;z-index:5;pointer-events:none;font-size:max(15px,calc(27*var(--u)));font-weight:900;text-shadow:0 0 8px #04050d,0 0 8px #04050d,0 2px 3px #04050d;white-space:nowrap;display:flex;gap:.7em;align-items:baseline}#rare{color:#d5b8ff}
+#purse{position:absolute;left:0;top:0;z-index:5;pointer-events:none;font-size:max(15px,calc(27*var(--u)));font-weight:900;text-shadow:0 0 8px #04050d,0 0 8px #04050d,0 2px 3px #04050d;white-space:nowrap;display:flex;gap:.7em;align-items:center;line-height:1.2}#rare{color:#d5b8ff}
 #aims{position:absolute;z-index:3;left:calc(20*var(--u));top:calc(20*var(--u));width:calc(178*var(--u));display:grid;gap:calc(8*var(--u));font-size:max(12px,calc(14.5*var(--u)));text-shadow:0 0 5px #04050d,0 0 5px #04050d}#aims button{position:static;text-align:left;padding:calc(6*var(--u)) calc(9*var(--u));border-radius:calc(11*var(--u));background:#080a18c4;border:1.5px solid #3b4a8c;color:#eaf1ff;min-height:0}#aims span{display:block;height:calc(7*var(--u));border-radius:9px;background:#232b4d;overflow:hidden;margin-top:calc(5*var(--u))}#aims i{display:block;height:100%;background:#ffb03b;border-radius:9px}#aims .pins{display:grid;gap:calc(6*var(--u))}#aims .pin b{font-size:1em}#aims .pin small{font-size:max(11px,calc(12.5*var(--u)));color:#b9c6ee}#soon{color:#b9c6ee}
 #over{position:absolute;z-index:6;left:67%;top:calc(112*var(--u));transform:translate(-50%,-10px);width:max-content;max-width:calc(600*var(--u));text-align:center;opacity:0;visibility:hidden;transition:.25s;pointer-events:none;text-shadow:0 0 12px #04050d,0 0 8px #04050d,0 0 4px #04050d,0 0 4px #04050d}#over.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#over h2{font-size:calc(34*var(--u));font-weight:900;line-height:1.15}#over p{margin-top:calc(3*var(--u))}#over .best,#over .new{color:#ffd98a}
 #hint{position:absolute;z-index:9;font-weight:800;left:50%;bottom:calc(196*var(--u));transform:translateX(-50%);max-width:calc(640*var(--u));padding:calc(9*var(--u)) calc(18*var(--u));border-radius:calc(14*var(--u));background:#080a18ec;border:max(1.5px,calc(2*var(--u))) solid #6fdcff;text-align:center;font-size:max(13px,calc(17*var(--u)));opacity:0;transition:opacity .25s;pointer-events:none}#hint.on:not(:empty){opacity:1}#base[hidden]~#hint{display:none}#base.in~#hint{bottom:max(78px,calc(112*var(--u)))}
@@ -383,12 +383,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #tPot canvas{position:static}#stage #tower:has(#tPot:not([hidden])) p{max-width:210px}
 @container (min-width:960px) and (min-height:560px){#stage:has(#hud.arr) #tower:has(#tPot:not([hidden])) p{position:absolute;left:24px;bottom:calc(100% + 2px);max-width:none;display:flex;gap:10px;align-items:baseline;white-space:nowrap;margin:0}}
 @container (max-width:959.9px) or (max-height:559.9px){#tPot{gap:4px}#stage #tower #tPot .in{min-width:44px;height:50px;font-size:10.5px;padding:0 2px;border-radius:10px;transform:none;box-shadow:none}#stage #tower #tPot .in canvas{width:24px;height:24px}#tPot .book{grid-template-columns:repeat(3,24px);gap:4px}#stage #tower #tPot .rec{width:24px;height:24px!important;border-radius:7px;font-size:13px}#stage #tower #tPot .rec svg{width:16px;height:16px}#stage #tower:has(#tPot:not([hidden])) p{display:none}#stage:has(#hud.arr) #tower:has(#tPot:not([hidden])){gap:6px;padding-left:8px}#stage:has(#hud.arr) #tower:has(#tPot:not([hidden]))>.mid{min-width:0;padding:0 8px;font-size:13px}}
+#shop .pl>small{order:2;font-size:max(10px,calc(12.5*var(--u)));line-height:1.1;font-weight:700;color:#9fb0e6;font-variant-numeric:tabular-nums}#shop .pl>small:empty{display:none}#shop .pl>.cost{order:3}#shop .pl>span:not(.cost){white-space:normal;text-align:center;line-height:1.05}
+.wb.tab{font-size:calc(15*var(--u))}.wb.tab.here{background:color-mix(in srgb,var(--c) 26%,#080a18);box-shadow:0 0 calc(14*var(--u)) color-mix(in srgb,var(--c) 60%,transparent)}.wb.tab.off{opacity:.7}
+#stage #deck.plates #ups button{gap:1px}#stage #deck.plates #ups button :is(em,.none){all:unset;display:block!important;order:2;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}#stage #deck.plates #ups button i{font-size:10.5px}#stage #deck.plates #ups button b{font-size:13.5px;letter-spacing:-.2px}#stage #deck.plates.thin #ups button b{font-size:10.5px}#stage #deck.plates:is(.tight,.thin) #ups button :is(em,.none){font-size:11px}#stage #deck.plates #ups .ic{width:22px;height:22px}
+#coinsNow,#rare:not([hidden]){display:flex;align-items:center;line-height:1.2}#shop .pl>svg{font-size:calc(33*var(--u))}#shop .pl{gap:calc(2*var(--u))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
 <div id="hud" hidden>
-<div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
+<div id="bar" class="panel"><button id="wave" data-tip="The orange bar fills while a wave comes in. Then the blue bar fills until the next wave."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><div id="tPot" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
@@ -439,7 +443,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1129","v":"0.1.15.0","notes":"New ultimate: Melting Pot. Drop turrets on it to melt them into one giant turret. Some mixes are recipes."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1945","v":"0.1.16.0","notes":"Smoother main menu. Waves come in slower, with a longer break and a two-part bar. Turrets have sounds, each can be switched off. Clearer upgrade names, values and levels. A tab for each map's milestones."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -576,7 +580,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     Array.from({ length: n + 1 }, (_, k) => [cx + rx * Math.sin((Math.PI * k) / n), (y0 + y1) / 2 - ((y1 - y0) / 2) * Math.cos((Math.PI * k) / n)]); // a tunnel that turns back, from y0 to y1
   G.data = {
     waves: {
-      every: 7.5,
+      every: 9.5, // seconds from one wave to the next
+      flow: 7.5, // how many seconds of horde one wave brings
       gapMore: 6,
       gapFade: 20,
       soft: 0.8,
@@ -587,7 +592,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       cap: 420,
       flatAt: 600,
       sparse: 0.6,
-      spawnOver: 6,
+      spawnOver: 5.2, // seconds a wave takes to come in, evenly. The rest is calm
     }, // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
     orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, bounce: 1.6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
     spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 }, // dmg is a share of the orb's damage; wait is the shortest time between taps that count
@@ -772,8 +777,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       },
       slots: {
         group: 'towers',
-        name: 'Total towers',
-        blurb: 'How many towers you can have at once, of any kind.',
+        name: 'Max turrets in total',
+        blurb: 'How many turrets you can have at once, of any kind.',
         prices: [15, 40, 100, 1e3, 8e3, 6e4, 5e5, 4e6, 25e6, 125e6, 5e8, 2e9, 6e9, 18e9, 5e10, 14e10, 4e11, 1e12, 2.5e12],
         up: 2.5,
         max: 29,
@@ -2874,6 +2879,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.0165, max: 40, cost: 3, up: 1.612, run: [8, 1.27] },
     },
   };
+  for (const k in D.turret.kinds) if (D.stats['kind.' + k]) D.stats['kind.' + k].name = `Max ${D.towers[k].short.replace(/s$/, '')} turrets`;
   for (const k in D.turret.kinds)
     for (const u in D.turret.stats) {
       const { word, blurb, each, ...t } = D.turret.stats[u],
@@ -2902,7 +2908,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   G.rules = {
     // a bigger crowd (crowd on a map) is no stronger one: each enemy has less health, hits softer and pays less by the same share
     waveSize: (w, m) =>
-      (many(m) * D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.every) / D.waves.cross,
+      (many(m) * D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.flow) / D.waves.cross,
     waveGap: w => D.waves.every + D.waves.gapMore * Math.exp(-w / D.waves.gapFade), // seconds from this wave to the next
     enemyHp: (w, m) =>
       (6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep)) /
@@ -3673,6 +3679,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return U.ultStat(id, k, this.S.ults[id]?.[k] || 0);
     }
     // ---- the Melting Pot. What's melted stays in the list of towers, with `pot` set and the pot's place, so limits, spots, layouts and saves count it as always
+    // the wave's bar: how far the wave is in, then how far the calm after it is
+    get waveBar() {
+      const S = this.S;
+      if (!S.wave) return [0, 0];
+      if (S.calm) return [1, Math.max(0, Math.min(1, 1 - S.next / S.calm))];
+      return [0, Math.max(0, Math.min(1, 1 - S.queue.reduce((a, q) => a + q.n, 0) / (S.come || 1)))];
+    }
     get inPot() {
       return this.S.towers.filter(t => t.pot);
     }
@@ -4141,6 +4154,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       S.carry = f - n;
       if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
       S.queue.push({ w: S.wave, n });
+      S.calm = 0;
       const lost = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n;
       let extra = lost;
       for (const q of S.queue) {
@@ -4149,6 +4163,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         q.n -= cut;
         extra -= cut;
       } // at most one wave waits behind the new one
+      S.come = S.queue.reduce((a, q) => a + q.n, 0);
       if (lost > 5 && S.enemies.length >= this.cap - 5)
         for (const e of S.enemies
           .filter(e => e.hp > 0 && e.w < S.wave)
@@ -4169,19 +4184,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         };
       if (!q0()) {
         S.rel = Math.min(S.rel, 1);
+        S.calm ||= S.next; // everyone is in: how long it stays calm
         return;
       }
-      S.rel = Math.min(
-        6,
-        S.rel +
-          (DT *
-            Math.max(
-              1,
-              S.queue.reduce((a, q) => a + q.n, 0),
-            )) /
-            D.waves.spawnOver +
-          (DT * U.waveSize(S.wave, this.map)) / D.waves.spawnOver,
-      );
+      const waits = S.queue.reduce((a, q) => a + q.n, 0);
+      S.rel = Math.min(6, S.rel + (DT * Math.max(1, waits, U.waveSize(S.wave, this.map))) / D.waves.spawnOver); // faster when an older wave still waits too
       const L = this.F.inlet,
         [from, room] = this.map.gate || [L[0] + 0.3, L.length - 0.6];
       while (S.rel >= 1 && q0() && S.enemies.length < this.cap) {
@@ -4729,6 +4736,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if ((m.cd -= DT) <= 0) {
           m.cd += T.bite;
           this.hurt(e, T.dmg * T.bite * T.hz * fast * this.dmg, 'ants');
+          this.ev.push({ k: 'bite' });
         }
       });
     }
@@ -5777,12 +5785,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   // path starts above each map's best wave, because the old one already paid more. Never change this step. It counts with waves the size they were then (every 8 seconds)
   function oldGifts(d) {
     const W = G.data.waves,
-      now = W.every;
-    W.every = 8;
+      now = W.flow;
+    W.flow = 8;
     try {
       oldGiftsThen(d);
     } finally {
-      W.every = now;
+      W.flow = now;
     }
   }
   function oldGiftsThen(d) {
@@ -7406,7 +7414,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       o = walls.getContext('2d');
     o.drawImage(lines, 0, 0);
     N.bloom(o, lines, [0.55, 0.5, 0.5], [2, 4, 8, 20].map(n => mk(W / n, H / n))); // prettier-ignore
-    return { bg, walls, P, A, faces };
+    return { bg, walls, P, A, faces, k, x: R.X * R.dpr, y: R.Y * R.dpr };
+  };
+  // the ground with the road cut out of it. Laid over the grid, it keeps the grid on the road: far cheaper than clipping every frame
+  N.rest = Z => {
+    const c = mk(Z.bg.width, Z.bg.height),
+      g = c.getContext('2d');
+    g.drawImage(Z.bg, 0, 0);
+    g.setTransform(Z.k, 0, 0, Z.k, Z.x, Z.y);
+    g.globalCompositeOperation = 'destination-out';
+    g.fill(Z.P.floor);
+    return c;
   };
   // soft light: the picture shrunk a few times, the small ones added up, and laid back on top once
   N.bloom = (to, src, amt, small) => {
@@ -7563,14 +7581,28 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         px[k] = i * GAP + x[k];
         py[k] = j * GAP + y[k];
       }
-    const long = (k, d, n) => {
-      g.moveTo(px[k], py[k]);
-      for (let i = 1; i < n - 1; i++) {
-        k += d;
-        g.quadraticCurveTo(px[k], py[k], (px[k + d] + px[k]) / 2, (py[k + d] + py[k]) / 2);
-      }
-      g.lineTo(px[k + d], py[k + d]);
-    };
+    // only on the road and close to it, and in one straight stroke where nothing moves
+    if (m.road !== m.F.wall) {
+      m.road = m.F.wall;
+      m.on = Uint8Array.from(px, (_, k) => m.F.wall((k % c) * GAP, Math.floor(k / c) * GAP) > -0.9);
+    }
+    const on = m.on,
+      flat = k => Math.abs(x[k]) + Math.abs(y[k]) < 0.004,
+      long = (k, d, n) => {
+        let pen = false;
+        for (let i = 0; i < n - 1; i++, k += d) {
+          if (!on[k] && !on[k + d]) {
+            pen = false;
+            continue;
+          }
+          if (!pen) g.moveTo(px[k], py[k]);
+          pen = true;
+          const last = i === n - 2 || (!on[k + d] && !on[k + 2 * d]);
+          if (last) g.lineTo(px[k + d], py[k + d]);
+          else if (!flat(k) || !flat(k + d) || !flat(k + 2 * d))
+            g.quadraticCurveTo(px[k + d], py[k + d], (px[k + d] + px[k + 2 * d]) / 2, (py[k + d] + py[k + 2 * d]) / 2);
+        }
+      };
     for (const [every, w, a] of [
       [false, 0.024, 0.34],
       [true, 0.042, 0.5],
@@ -7616,6 +7648,20 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       step = E * GAP,
       right = (c - 1) * GAP,
       low = (r - 1) * GAP;
+    if (m.ground !== m.F.wall) {
+      m.ground = m.F.wall;
+      m.off = Uint8Array.from(x, (_, k) => m.F.wall((k % c) * GAP, Math.floor(k / c) * GAP) < 0.1);
+    }
+    const off = m.off;
+    // the parts of one line that lie on turret ground
+    const line = (k, d, n) => {
+      let pen = true;
+      for (let i = 0; i < n; i++, k += d) {
+        if (off[k]) pen ? g.lineTo(X(k), Y(k)) : g.moveTo(X(k), Y(k));
+        pen = !!off[k];
+      }
+      return pen;
+    };
     g.strokeStyle = rgb(wall, 0.07, 0.35);
     g.lineWidth = Math.max(0.045, 1.2 / T);
     g.beginPath();
@@ -7625,16 +7671,22 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         v = j * GAP;
       if (v > low + M) break;
       g.moveTo(-M, v);
-      if (at(j, r)) for (let i = 0; i < c; i++) g.lineTo(X(j * c + i), Y(j * c + i));
-      g.lineTo(right + M, v);
+      if (!at(j, r) || line(j * c, 1, c)) g.lineTo(right + M, v);
+      else {
+        g.moveTo(right, v);
+        g.lineTo(right + M, v);
+      }
     }
     for (let n = -Math.ceil(M / step); ; n++) {
       const i = E - 1 + n * E,
         v = i * GAP;
       if (v > right + M) break;
       g.moveTo(v, -M);
-      if (at(i, c)) for (let j = 0; j < r; j++) g.lineTo(X(j * c + i), Y(j * c + i));
-      g.lineTo(v, low + M);
+      if (!at(i, c) || line(i, c, r)) g.lineTo(v, low + M);
+      else {
+        g.moveTo(v, low);
+        g.lineTo(v, low + M);
+      }
     }
     g.stroke();
   };
@@ -8169,6 +8221,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.drawImage(this.bg, 0, 0);
         g.restore();
         this.bg = this.land.bg = c;
+        this.land.rest = null;
       });
     }
     ground() {
@@ -8355,6 +8408,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.burst(e.x, e.y, '#8fe6ff', 2, 1.5, 0.05);
         } else if (e.k === 'spark') {
           this.ring(e.x, e.y, e.r || D.spark.radius, '190,225,255', 0.22, 0.05);
+          if (!e.to.length) this.push(e.x, e.y, 1.5, 0.16); // a miss only sends a ripple through the grid
           for (const t of e.to) {
             this.zaps.push({ x: e.x, y: e.y - 0.25, tx: t[0], ty: t[1], t: 0 });
             this.burst(t[0], t[1], '#e8f4ff', 3, 1.5, 0.045);
@@ -8415,6 +8469,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         Z = near || (sharp ? this.land : this.all),
         lay = (c, dx = 0, dy = 0) => {
           g.setTransform(1, 0, 0, 1, 0, 0);
+          if (still) return g.drawImage(still[c], 0, 0);
+          c = Z[c];
           if (near) {
             const q = k / near.t;
             if (Math.abs(q - 1) < 1e-3) return g.drawImage(c, Math.round(bx - near.pad * k) + dx, Math.round(by - near.pad * k) + dy); // whole pixels are much faster
@@ -8426,8 +8482,27 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.drawImage(c, (this.X - B.X * q) * this.dpr + dx, (this.Y - B.Y * q) * this.dpr + dy, c.width * q, c.height * q);
         },
         base = () => g.setTransform(k, 0, 0, k, bx, by);
+      let still = null;
+      Z.rest ??= N.rest(Z);
+      if (near) {
+        // while the camera rests, the part of the big picture on the screen is kept at the right size
+        const key = [this.homeKey, k, bx, by, W, H].join(),
+          same = this.stillKey === key;
+        this.stillKey = key;
+        if (!same) this.still = null;
+        else if (!this.still) {
+          const now = {};
+          for (const n of ['bg', 'rest', 'walls']) {
+            const c = (now[n] = mk(W, H));
+            c.getContext('2d').drawImage(Z[n], bx - near.pad * k, by - near.pad * k, (Z[n].width * k) / near.t, (Z[n].height * k) / near.t);
+          }
+          this.still = now;
+        }
+        still = this.still;
+      }
       if (this.net?.F.C !== F.C || this.net.F.R !== F.R) this.net = N.net(F);
       const m = this.net;
+      m.F = F; // the short way may have opened
       if (fx.grid && !this.calm) {
         m.left = Math.min(0.1, m.left + dt);
         for (; m.left > 1 / 30; m.left -= 1 / 30) {
@@ -8441,7 +8516,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.fillStyle = Z.A.rock;
         g.fillRect(0, 0, W, H);
       }
-      lay(Z.bg);
+      lay('bg');
       const lamps = [];
       if (lit) {
         if (!this.boom) lamps.push({ x: F.ox, y: F.oy, r: 6, p: 0.3 + 0.6 * this.orbKick, col: this.orbCol() });
@@ -8453,20 +8528,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         for (const z of this.zaps) if (z.bolt) lamps.push({ x: z.tx, y: z.ty, r: 2.6, p: 0.5 * (1 - z.t / 0.14), col: ART.TOWER.storm });
       }
       const L = N.lamps(lamps, see);
-      if (dimmed) return lay(Z.walls);
+      if (dimmed) return lay('walls');
       base();
-      g.save();
-      g.clip(Z.P.rest, 'evenodd');
+      N.drawNet(g, m, Z.A.wall, see);
+      lay('rest');
+      base();
       N.wideNet(g, m, Z.A.wall, k, Z.P.M);
       if (lit) N.shine(g, F, Z, L);
-      g.restore();
       if (lit) N.spill(g, this.small[2], L, k, bx, by);
-      base();
-      g.save();
-      g.clip(Z.P.floor);
-      N.drawNet(g, m, Z.A.wall, see);
-      g.restore();
-      lay(Z.walls);
+      lay('walls');
       base();
       if (lit) N.edges(g, Z.P.edge, L);
     }
@@ -9035,7 +9105,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.font = `700 ${8 + big * 6}px Ants Text, system-ui, sans-serif`;
           g.lineWidth = 2.2;
           g.strokeStyle = 'rgba(8,10,24,.85)';
-          g.fillStyle = p.kind === 'cell' ? '#a6ff7a' : p.kind === 'cash' ? '#ffe27a' : '#ffa94d';
+          g.fillStyle = p.kind === 'cell' ? '#8ff7ff' : p.kind === 'cash' ? '#5dff8f' : '#ffa94d';
           const t = '+' + G.num(Math.max(1, p.n)) + (p.kind === 'coins' ? ' c' : '');
           g.strokeText(t, 0, 0);
           g.fillText(t, 0, 0);
@@ -9233,28 +9303,32 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     signs(g, sim) {
       if (sim.S.open) return;
+      const setup = this.prep || this.placing;
       for (const t of sim.S.towers) {
         const w = !t.pot && sim.breaks(t.c, t.r);
         if (!w) continue;
-        const left = Math.max(1, w - sim.S.wave),
-          n = String(left),
-          x = t.c + 0.5,
-          y = t.r - 0.1,
-          wide = 0.56 + n.length * 0.21,
-          hot = left <= 10 && Math.sin(this.time * 6) > 0;
-        g.fillStyle = 'rgba(24,16,10,.92)';
+        const left = Math.max(1, w - sim.S.wave);
+        if (!setup && left > 15 && this.picked !== t) continue;
+        const n = setup || left > 15 ? `Breaks at wave ${w}` : left === 1 ? 'Breaks next wave' : `Breaks in ${left} waves`,
+          hot = !setup && left <= 5 && Math.sin(this.time * 6) > 0;
+        g.save();
+        g.translate(t.c + 0.5, t.r - 0.28);
+        g.scale(0.05, 0.05);
+        g.font = '700 7px Ants Text, system-ui, sans-serif';
+        const wide = g.measureText(n).width + 17;
+        g.fillStyle = 'rgba(24,16,10,.94)';
         g.strokeStyle = hot ? '#ff6a4a' : '#ffb040';
-        g.lineWidth = 0.05;
+        g.lineWidth = 1;
         g.beginPath();
-        g.roundRect(x - wide / 2, y - 0.23, wide, 0.46, 0.12);
+        g.roundRect(-wide / 2, -5.5, wide, 11, 3);
         g.fill();
         g.stroke();
-        crack(g, x - wide / 2 + 0.23, y, 0.9);
-        g.font = '700 .36px Ants Text, system-ui, sans-serif';
+        crack(g, -wide / 2 + 6, 0, 20);
         g.textAlign = 'left';
         g.textBaseline = 'middle';
         g.fillStyle = '#ffd9a0';
-        g.fillText(n, x - wide / 2 + 0.4, y + 0.02);
+        g.fillText(n, -wide / 2 + 12, 0.4);
+        g.restore();
       }
     }
     // it pops up out of the ground, then waits with a slow breath
@@ -10446,6 +10520,89 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         o.hiss([400, 1600], 0, 0.2, 0.1, 'bandpass');
       },
     },
+    // the turrets, each with its own quiet sound
+    arrow: {
+      name: 'Arrow Tower',
+      gap: 0.16,
+      kind: 'arrow',
+      play: o => {
+        o.tone('triangle', [88, 76, 0.05], 0, 0.04, 0.09, 0.04);
+        o.hiss([5200, 2600], 0, 0.04, 0.05, 'bandpass');
+      },
+    },
+    cannon: {
+      name: 'Cannon',
+      gap: 0.3,
+      kind: 'cannon',
+      play: o => {
+        o.tone('sine', [50, 33, 0.12], 0, 0.1, 0.3, 0.1);
+        o.hiss([900, 220], 0, 0.09, 0.14);
+      },
+    },
+    frost: {
+      name: 'Frost Tower',
+      gap: 0.35,
+      kind: 'frost',
+      play: o => {
+        o.tone('sine', [91, 96, 0.08], 0, 0.06, 0.08, 0.14);
+        o.tone('sine', 103, 0.03, 0.04, 0.03, 0.16);
+      },
+    },
+    storm: {
+      name: 'Storm Spire',
+      gap: 0.3,
+      kind: 'storm',
+      play: o => {
+        o.hiss([6500, 1400], 0, 0.08, 0.26, 'bandpass');
+        o.tone('sawtooth', [83, 59, 0.07], 0, 0.05, 0.05, 0.04);
+      },
+    },
+    fire: {
+      name: 'Fire Tower',
+      gap: 0.4,
+      kind: 'fire',
+      play: o => {
+        o.hiss([700, 1700], 0, 0.2, 0.26, 'bandpass');
+        o.hiss([260, 160], 0, 0.16, 0.2);
+      },
+    },
+    ants: {
+      name: 'Ant Tower',
+      gap: 0.45,
+      kind: 'ants',
+      play: o => {
+        o.tone('square', 74, 0, 0.012, 0.06, 0.015);
+        o.tone('square', 79, 0.045, 0.012, 0.06, 0.015);
+        o.tone('square', 76, 0.09, 0.012, 0.025, 0.015);
+      },
+    },
+    squirrel: {
+      name: 'Squirrel Tower',
+      gap: 0.35,
+      kind: 'squirrel',
+      play: o => {
+        o.tone('triangle', [69, 81, 0.05], 0, 0.04, 0.14, 0.04);
+        o.tone('triangle', [64, 57, 0.04], 0.09, 0.03, 0.1, 0.04);
+      },
+    },
+    gnome: {
+      name: 'Gnome Tower',
+      gap: 0.4,
+      kind: 'gnome',
+      play: o => {
+        o.tone('sine', [57, 72, 0.08], 0, 0.06, 0.16, 0.06);
+        o.hiss([1500, 600], 0.03, 0.14, 0.06, 'bandpass');
+      },
+    },
+    goblin: {
+      name: 'Goblin Tower',
+      gap: 0.4,
+      kind: 'goblin',
+      play: o => {
+        o.tone('triangle', 93, 0, 0.02, 0.07, 0.08);
+        o.tone('triangle', 98, 0.05, 0.02, 0.07, 0.12);
+      },
+    },
     melt: {
       name: 'Melting Pot',
       gap: 0.2,
@@ -10758,10 +10915,10 @@ G.home = M => {
     },
     WORD = {
       orbDmg: 'Damage',
-      dmg: 'All turrets',
+      dmg: 'Damage',
       awayTime: 'Away time',
       awaySpeed: 'Away pay',
-      slots: 'Limit',
+      slots: 'Max turrets',
       tap: 'Taps',
       bombPower: 'Power',
       bombWait: 'Recharge',
@@ -10786,7 +10943,7 @@ G.home = M => {
               : q === 'orbDmg'
                 ? 'dmg'
                 : q,
-    word = q => WORD[q] || (q.startsWith('kind.') ? 'How many' : q.startsWith('form.') ? 'Form' : D.stats[q].short || D.stats[q].name);
+    word = q => WORD[q] || (q.startsWith('kind.') ? D.stats[q].name : q.startsWith('form.') ? 'Form' : D.stats[q].short || D.stats[q].name);
   // the same picture, color and short name for an upgrade everywhere, also in a run
   const look = q => ({ pic: svg(icon(q)).replace('<svg', '<svg class="ic"'), col: COL[icon(q)] || '#a9c8ff', word: word(q) });
 
@@ -10905,7 +11062,7 @@ G.home = M => {
   // everything you can click, from what the save has opened
   function setObjs() {
     const s = app.save,
-      ups = q => ['dmg', `up.${q}.dmg`, `up.${q}.speed`, `up.${q}.range`, `kind.${q}`],
+      ups = q => [`up.${q}.dmg`, `up.${q}.speed`, `up.${q}.range`, `kind.${q}`],
       power = Math.min(1, Math.log10(Math.max(1, U.stat.orbDmg(lvl('orbDmg')))) / 3),
       list = [];
     objs = {
@@ -10956,7 +11113,7 @@ G.home = M => {
       objs.lab = { x: LAB[0], y: LAB[1], r: 0.7, name: 'Labs', col: '#5ff0b0', go: () => app.labs(), can: () => G.labs.free(s) >= 0, draw: drawLab };
     for (const q in D.turret.kinds) {
       const forms = only(Object.keys(D.stats).filter(f => D.stats[f].form === q));
-      if (!s.got[q] && !only(ups(q).slice(1)).length) continue;
+      if (!s.got[q] && !only(ups(q)).length) continue;
       list.push([
         q,
         {
@@ -10970,7 +11127,8 @@ G.home = M => {
         },
       ]);
     }
-    if (!list.length)
+    const objs0 = !list.length; // only the little turret from the very start
+    if (objs0)
       list.push([
         'pebble',
         {
@@ -10982,15 +11140,16 @@ G.home = M => {
           draw: (g, o) => G.drawTower(g, 'pebble', 1, R.time, o.t?.a || 0),
         },
       ]);
-    if (only(['slots']).length)
+    const every = only(objs0 ? ['slots'] : ['dmg', 'slots']);
+    if (every.length)
       list.push([
         'room',
         {
-          name: list.length > 7 ? 'Limit' : 'Turret limit',
-          full: 'Turret limit',
-          note: `${U.count(lvl('slots'))} at once`,
+          name: 'All turrets',
+          full: 'All turrets',
+          note: every.includes('slots') ? `max ${U.count(lvl('slots'))}` : '',
           col: '#7dff9e',
-          stats: ['slots'],
+          stats: every,
           draw: g => (g.scale(0.6, 0.6), plus(g, '#7dff9e')),
         },
       ]);
@@ -11331,7 +11490,12 @@ G.home = M => {
   }
 
   // ---- the layer above the world: tubes to the buttons, the pile, flying coins
+  let kept = ''; // what the layer shows, when nothing on it moves
   function paint(dt) {
+    const calm =
+      !at && k >= 1 && !fuse && !away && !fly.length && spot.s && pile.every(p => p >= 1) && [fx.width, app.w, pile.length, coins(), spot.x, spot.y].join();
+    if (calm && calm === kept) return;
+    kept = calm;
     const d = fx.width / app.w;
     fg.setTransform(1, 0, 0, 1, 0, 0);
     fg.clearRect(0, 0, fx.width, fx.height);
@@ -11390,7 +11554,7 @@ G.home = M => {
     spot.x += (tx - spot.x) * e;
     spot.y += (ty - spot.y) * e;
     spot.s += (ts - spot.s) * e;
-    $('purse').style.transform = `translate(${spot.x}px,${spot.y + spot.s * 1.1}px) translate(-50%,0)`;
+    $('purse').style.transform = `translate(${spot.x.toFixed(1)}px,${(spot.y + spot.s * 1.1).toFixed(1)}px) translate(-50%,0)`;
     if (fuse) drawFuse(dt);
     else
       pile.forEach((p, i) => {
@@ -11471,7 +11635,7 @@ G.home = M => {
         c.style.setProperty('--c', c.col);
         b.className = 'buy pl';
         b.dataset.key = i + 1;
-        b.innerHTML = `${svg(name)}<span></span><span class="cost"></span><i></i>`;
+        b.innerHTML = `${svg(name)}<span></span><span class="cost"></span><i></i><small></small>`;
         b.children[1].textContent = of
           ? D.ults[of].short || D.ults[of].name
           : q.startsWith('ult.')
@@ -11630,6 +11794,10 @@ G.home = M => {
       c.classList.toggle('full', !n);
       b.classList.toggle('no', poor);
       c.style.setProperty('--f', n ? clamp(have / v, 0, 1) : 1);
+      {
+        const [, id, i] = q.split('.');
+        b.lastChild.textContent = ult ? `${s.ults[id][+i]}/${D.ult.levels}` : `${G.num(lvl(q))}/${G.num(D.stats[q].max)}`;
+      }
       say(cost, !n ? 'Full' : ult ? '◆ ' + v : price(v));
       b.setAttribute('aria-label', n ? `Buy ${b.children[1].textContent} for ${G.num(Math.ceil(v))}` : b.children[1].textContent + ', full');
     }
@@ -11975,24 +12143,33 @@ G.makeWalls = M => {
           html: `${svg('coins')}<span>Collect all ${waiting}</span>`,
           go: () => take(),
         });
-      if (maps.length > 1) {
-        const there = maps.filter(m => m !== at).reduce((a, m) => a + G.waits(d, m).length, 0);
-        plate('next', 1010, 40, 230, 50, {
-          col: D.maps[at].colors.edge,
-          cls: 'wide',
-          name: D.maps[at].name,
-          icon: 'maps',
-          text: 'Click to see the road on the next map.' + (there ? ` ${there} ${there === 1 ? 'gift waits' : 'gifts wait'} on other maps.` : ''),
-          html: `${svg('maps')}<span>${D.maps[at].name}</span>${there ? `<q>${there}</q>` : ''}`,
-          go: () => turn(1),
+      // a tab for each map. The next one shows how to get there
+      const tabs = M.tiers(),
+        W = Math.min(230, 1200 / tabs.length - 12);
+      if (tabs.length > 1)
+        tabs.forEach((c, i) => {
+          const need = c.soon ? c.soon.wave : c.by?.wave,
+            where = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name,
+            how = need && where ? `Reach wave ${num(need)} in ${low(where)} to open it.` : c.soon?.after ? `Opens ${low(c.soon.after)}.` : 'Not open yet.',
+            gifts = c.open ? G.waits(d, c.m).length : 0,
+            name = c.open ? c.name : need && where ? `${i + 1}. Wave ${num(need)}` : `${i + 1}. Later`;
+          plate('tab.' + (c.m || i), 640 + (i - (tabs.length - 1) / 2) * (W + 12), 82, W, 38, {
+            col: c.open ? D.maps[c.m].colors.edge : GREY,
+            cls: 'wide tab' + (c.m === at ? ' here' : c.open ? '' : ' off'),
+            name: c.open ? c.name : `Map ${i + 1}`,
+            icon: c.open ? 'maps' : 'lock',
+            data: c.open ? { tab: c.m } : {},
+            text: c.open ? (c.m === at ? 'You are looking at its milestones.' : 'Click to see its milestones.') : `This map has its own milestones. ${how}`,
+            html: `${svg(c.open ? 'maps' : 'lock')}<span>${name}</span>${gifts ? `<q>${gifts}</q>` : ''}`,
+            go: c.open && c.m !== at && (() => ((at = c.m), G.sound.play('tick'), build())),
+          });
         });
-      }
-      const first = road(at, 134);
+      const first = road(at, 156);
       if (M.goalsOpen())
         [
-          ['Milestone', 262, 82, 88, '#ffc861'],
-          ['Feat', 380, 72, 76, '#5ef2ff'],
-          ['Secret', 496, 72, 88, '#c79bff'],
+          ['Milestone', 274, 80, 88, '#ffc861'],
+          ['Feat', 386, 72, 76, '#5ef2ff'],
+          ['Secret', 498, 72, 88, '#c79bff'],
         ].forEach(([kind, y, s, gap, col]) => {
           const list = Object.keys(D.goals).filter(k => D.goals[k].kind === kind),
             step = Math.min(gap, 1190 / list.length);
@@ -12590,7 +12767,7 @@ G.makeWalls = M => {
           l = app.save.ults[id][+i];
         return {
           name: t.name,
-          level: `level ${l}`,
+          level: `level ${l} of ${D.ult.levels}`,
           now: ultVal(id, +i, l) + t.unit,
           next: l < D.ult.levels ? ultVal(id, +i, l + 1) + t.unit : '',
           why: D.ults[id].blurb,
@@ -12608,7 +12785,7 @@ G.makeWalls = M => {
         short = Math.ceil(cost - app.save.coins);
       return {
         name: t.turret ? `${D.towers[t.turret].name}: ${t.short.toLowerCase()}` : t.name,
-        level: `level ${G.num(l)}`,
+        level: `level ${G.num(l)} of ${G.num(t.max)}`,
         now: effect(q, l, true),
         next: n ? effect(q, l + n, true) : '',
         why: n && short > 0 ? `${G.num(short)} more coins needed` : t.blurb,
@@ -14845,10 +15022,10 @@ G.makeWalls = M => {
           return say(
             s.countOf(k) >= most
               ? `You have ${most === 1 ? 'your only' : `all ${most} of your`} ${T.name}${most === 1 ? '' : 's'}.` +
-                  (T.ult ? '' : ' Raise how many you can have under Upgrades, Towers.')
+                  (T.ult ? '' : ' Raise how many you can have under Upgrades: click that turret.')
               : T.ult
                 ? 'Your ultimate slot is taken. Remove that one first.'
-                : `All ${s.slots} tower spots are used. Raise Total towers under Upgrades, or remove one here.`,
+                : `All ${s.slots} tower spots are used. Raise Max turrets under Upgrades, All turrets, or remove one here.`,
             999,
           );
         }
@@ -15347,7 +15524,9 @@ G.makeWalls = M => {
   // ---- run screen
   // One level per stat: a run starts at the permanent level and cash carries on from there
   const upText = (k, l, max, by) =>
-    k === 'hp' ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q => G.num(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all))) : effect(k, l, max, by);
+    k === 'hp'
+      ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q => G.num(Math.ceil(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all))))
+      : effect(k, l, max, by);
   // With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
   // what each upgrade makes stronger, as small pictures and in words
   const WHO = {
@@ -15483,11 +15662,16 @@ G.makeWalls = M => {
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
-      b.children[0].textContent = app.roomy ? (k === 'bombPower' ? 'Bomb' : H.look(k).word) : slim ? D.stats[k].short : D.stats[k].name;
+      b.children[0].textContent = app.roomy ? { bombPower: 'Bomb', orbDmg: 'Orb damage' }[k] || H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
       const lv = `${G.num(l)}/${app.w < 760 && slim ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
       b.children[1].textContent = slim || app.roomy ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
       b.classList.toggle('long', slim && !app.roomy && lv.length > (tight || app.w < 760 ? 5 : 7));
-      b.children[2].textContent = upText(k, l, full, n);
+      b.children[2].textContent = app.roomy
+        ? upText(k, l, true)
+            .replace(/,\s.*$/, '')
+            .replace(/ sec.*$/, ' s')
+        : upText(k, l, full, n);
+      b.title = `${D.stats[k].name}: ${upText(k, l, full, n)}. ${D.stats[k].blurb}`;
       b.children[3].textContent = full ? 'Max' : G.num(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
       b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`);
@@ -15500,7 +15684,9 @@ G.makeWalls = M => {
     const s = app.sim,
       S = s.S;
     $('wave').children[1].textContent = S.wave;
-    $('wave').style.setProperty('--p', S.wave ? Math.max(0, Math.min(1, 1 - S.next / U.waveGap(S.wave))) : 0);
+    const [calm, part] = s.waveBar;
+    $('wave').style.setProperty('--p', part.toFixed(3));
+    $('wave').classList.toggle('calm', !!calm);
     $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`;
     const h = Math.max(0, S.hp / s.maxHp);
     $('hpfill').style.transform = `scaleX(${h})`;
@@ -15523,6 +15709,10 @@ G.makeWalls = M => {
   // which sound goes with what happens in a run
   const HEAR = {
       boom: 'bomb',
+      arc: 'storm',
+      puff: 'gnome',
+      rob: 'goblin',
+      bite: 'ants',
       over: 'fall',
       place: 'place',
       sold: 'place',
@@ -15550,9 +15740,38 @@ G.makeWalls = M => {
       box = $('mutes'),
       L = G.sound.RUN;
     box.textContent = '';
+    const mine = Object.keys(L).filter(k => L[k].kind && s.got[L[k].kind]);
+    if (mine.length > 1) {
+      // every turret at once
+      const b = document.createElement('button'),
+        on = mine.some(k => !s.set.mute[k]);
+      b.className = 'switch' + (on ? ' on' : '');
+      b.dataset.mute = 'turrets';
+      b.setAttribute('role', 'switch');
+      b.setAttribute('aria-checked', on);
+      b.append(document.createElement('i'), 'All turret sounds');
+      b.onclick = () => {
+        for (const k of mine)
+          if (on) s.set.mute[k] = 1;
+          else delete s.set.mute[k];
+        show2();
+        mutes();
+        app.persist();
+      };
+      box.append(b);
+    }
     for (const k in L) {
       const q = L[k];
-      if (q.ult ? !s.ults[q.ult] : q.form ? !(s.stats['form.' + q.form] > 0) : (k === 'bomb' && !s.got.bomb) || (k === 'cell' && !G.labs.drops(s))) continue;
+      if (
+        q.kind
+          ? !s.got[q.kind]
+          : q.ult
+            ? !s.ults[q.ult]
+            : q.form
+              ? !(s.stats['form.' + q.form] > 0)
+              : (k === 'bomb' && !s.got.bomb) || (k === 'cell' && !G.labs.drops(s))
+      )
+        continue;
       const b = document.createElement('button'),
         on = !s.set.mute[k];
       b.className = 'switch' + (on ? ' on' : '');
@@ -15596,7 +15815,10 @@ G.makeWalls = M => {
     }
     if (s.S.ults.lens && s.S.towers.some(t => t.beams?.[0].id && t.beams[0].heat > 1.5)) hear('burn');
     if (!ev.length) return;
-    for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]);
+    for (const e of ev) {
+      if (HEAR[e.k]) hear(HEAR[e.k]);
+      else if (e.k === 'fire' && G.sound.RUN[e.kind]) hear(e.kind);
+    }
     if (!dark && !H.live) R.events(ev);
     let dead = false;
     for (const e of ev) {
@@ -15825,8 +16047,8 @@ G.makeWalls = M => {
     if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt);
     const t2 = performance.now();
     app.onFrame?.(raw, t1 - t0, t2 - t1);
-    if (raw < 200 && live) {
-      R.slow = raw > 24 ? R.slow + raw / 24 : Math.max(0, R.slow - 0.5); // the slower, the sooner
+    if (raw < 200 && (live || (H.live && !document.hidden))) {
+      R.slow = raw > 21 ? R.slow + raw / 21 : Math.max(0, R.slow - 0.5); // the slower, the sooner
       if (R.slow > 90 && R.quality > 1 && Math.min(devicePixelRatio || 1, 2) * R.k > 1) {
         R.quality -= 0.5;
         R.slow = 0;
