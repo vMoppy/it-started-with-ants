@@ -373,7 +373,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0953","v":"0.1.11.0","notes":"New screen between runs: click the orb, turrets, vault, bomb and labs to upgrade them. Your coins are a pile you can watch grow. Coming back shows your coins around the orb. The camera pulls back when you press Play."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1003","v":"0.1.11.1","notes":"Fixed: the map was drawn wrong before a run."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -7648,6 +7648,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       return [(x - this.X) / this.T, (y - this.Y) / this.T];
     }
     paintGround(again) {
+      if (this.cam) {
+        // the camera is still pulling back from the orb: the picture is of where it ends
+        const C = this.cam;
+        this.cam = null;
+        this.look();
+        this.paintGround(again);
+        this.cam = C;
+        return void this.look();
+      }
       // zoomed in there are two pictures: the whole map, shown while the fingers move, and the part on the screen
       if (this.zoom && !again) {
         const Z = this.zoom;
@@ -7932,7 +7941,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           N.wave(m);
         }
       } else if (!m.still) Object.assign(m, N.net(F));
-      if (near) {
+      if (near || !sharp) {
         g.fillStyle = Z.A.rock;
         g.fillRect(0, 0, W, H);
       }
