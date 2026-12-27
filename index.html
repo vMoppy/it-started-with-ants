@@ -318,6 +318,31 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage:has(#base.in:not([hidden])) #badge{display:none}
 #formsP .list{display:block;width:100%;max-width:900px;margin:0 auto}#formsP .list section{display:block;background:none;padding:0}
 #stage:has(#formsP:not([hidden])) #hint{bottom:12px}
+/* ---- the run on a computer: the same glowing plates as at home, standing on the map in one row */
+.ic{display:none;width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--c))}
+@container (min-width:960px) and (min-height:560px){
+#stage #bar,#stage #prep{border:0;background:linear-gradient(rgba(4,5,13,.9),rgba(4,5,13,.62) 60%,transparent);text-shadow:0 0 8px #04050d}
+#stage #hpbar{height:24px;border-radius:12px;background:#080a18;border:2px solid #6fdcff;box-shadow:0 0 16px #6fdcff66,inset 0 0 10px #6fdcff44;overflow:hidden}
+#stage #deck,#stage #hud.arr #setup,#stage #tower{border:0;background:linear-gradient(transparent,rgba(4,5,13,.72) 45%,rgba(4,5,13,.94))}#stage:has(#hud.arr) #tower{background:none}
+#stage :is(#deck.plates #ups,#tUps,#tower) button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:94px;padding:0 4px;border-radius:15px;background:#080a18;border:2.5px solid var(--c,#a9c8ff);color:#eaf1ff;text-align:center;font-size:15px;line-height:1.1;overflow:hidden;box-shadow:0 6px 0 -1px color-mix(in srgb,var(--c,#a9c8ff) 34%,#05060f),0 0 16px color-mix(in srgb,var(--c,#a9c8ff) 38%,transparent),inset 0 0 14px color-mix(in srgb,var(--c,#a9c8ff) 24%,transparent);transition:transform .07s,box-shadow .07s,background .1s;transform:translateY(-4px)}
+#stage :is(#deck.plates #ups,#tUps,#tower) button[hidden]{display:none}
+#stage :is(#deck.plates #ups,#tUps,#tower) button:hover{background:color-mix(in srgb,var(--c,#a9c8ff) 16%,#080a18)}
+#stage :is(#deck.plates #ups,#tUps,#tower) button:active{transform:translateY(1px);box-shadow:0 1px 0 0 #05060f,0 0 26px var(--c,#a9c8ff),inset 0 0 18px color-mix(in srgb,var(--c,#a9c8ff) 50%,transparent)}
+#stage :is(#deck.plates #ups,#tUps) button.no{opacity:1;border-width:1.5px;border-color:color-mix(in srgb,var(--c) 50%,#1a2040);box-shadow:0 6px 0 -1px #10142b}#stage :is(#deck.plates #ups,#tUps) button.no .ic{opacity:.55}
+#stage :is(#deck.plates #ups,#tUps) button b{all:unset;order:1;font-weight:800;white-space:nowrap}#stage :is(#deck.plates #ups,#tUps) button i{all:unset;order:2;font-size:12px;font-weight:600;color:#9fb0e6;white-space:nowrap;font-variant-numeric:tabular-nums}
+#stage :is(#deck.plates #ups,#tUps) button span{all:unset;order:3;font-size:17px;font-weight:900;color:#7ef0c8!important;white-space:nowrap}#stage :is(#deck.plates #ups,#tUps) button.no span{color:#8b96bd!important}#stage :is(#deck.plates #ups,#tUps) button span::before{display:none}
+#stage #deck.plates #ups :is(em,.who){display:none!important}#stage :is(#deck.plates #ups,#tUps) .ic{display:block;flex:none}
+#stage #deck.plates{padding:0 142px 0 20px;gap:16px;overflow:visible}#stage #deck.plates #ups{flex:1 1 0;gap:8px;border:0;padding:12px 0;overflow:visible;justify-content:center;min-width:0}#stage #deck.plates #ups button{flex:1 1 0;min-width:0;max-width:112px}
+#stage #deck.plates.tight #ups{gap:6px}#stage #deck.plates.tight #ups button{font-size:13px;padding:0}#stage #deck.plates.tight #ups button i{font-size:11px}#stage #deck.plates.tight #ups button span{font-size:15px}
+#stage #deck.plates #tows{border:0;padding-left:0}#stage #deck.plates.bare #ups button b{display:none}#stage #deck.plates.thin{gap:10px}#stage #deck.plates.thin #ups{gap:4px}#stage #deck.plates.thin #ups button{font-size:10.5px;letter-spacing:-.2px}#stage #deck.plates.thin #ups button i{display:none}#stage #deck.plates.thin #ups button span{font-size:14px}#stage #deck.plates.thin #ups button::before{display:none}
+#stage #deck.plates #tabs{order:3;border:0;padding:0;flex:none}#stage #deck.plates #lotR{width:58px;height:94px;padding:0;border-radius:15px;background:#080a18;border:2.5px solid #6f8dff;font-size:17px;font-weight:800;color:#eaf1ff;box-shadow:0 6px 0 -1px #1b2558,0 0 16px #6f8dff55;transform:translateY(-4px)}
+#stage #tows button,#stage #kinds button,#stage #ulDeck button{background:#080a18;border:2px solid #3b4a8c;border-radius:13px;color:#eaf1ff}#stage :is(#tows,#kinds) .want:not(.on){border-color:#ffd35c;box-shadow:0 0 12px rgba(255,211,92,.4)}#stage #ulDeck button{border-color:#c79bff;box-shadow:0 0 12px #c79bff66}#stage :is(#tows,#kinds,#ulDeck) button.on{border-color:#fff;background:#1b2350}
+#stage #deck.plates #tows.crowd{display:grid;grid-template-rows:44px 44px;grid-auto-flow:column;gap:5px;overflow:visible}#stage #deck.plates #tows.crowd #spots{grid-row:1/3}#stage #deck.plates #tows.crowd button{height:44px;min-width:46px;padding:0 5px;flex-direction:row;gap:3px}#stage #deck.plates #tows.crowd button[hidden]{display:none}#stage #deck.plates #tows.crowd canvas{width:24px;height:24px}#stage #deck.plates #tows.crowd i{font-size:12px}
+#stage #tower.ups{gap:10px}#stage #tUps{gap:10px;max-width:620px;padding:12px 0}#stage #tUps button{flex:1 1 0;min-width:0}#stage #tower.ups #tUps button em{all:unset;order:2;font-size:12px;font-weight:600;color:#c9d6ff;white-space:nowrap}#stage #tower.ups #tUps button i{position:absolute;right:8px;top:6px}#stage :is(#deck.plates #ups,#tUps) button[data-key]::before{content:attr(data-key);position:absolute;left:7px;top:5px;font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--c) 60%,#7f8bb5)}#stage #deck.plates.tight #ups button[data-key]::before{left:4px;top:3px}#stage #deck.plates #lotR::before{content:'X';position:absolute;left:7px;top:5px;font-size:11.5px;color:#7f8bb5}
+#stage #tower .mid{--c:#6fdcff;font-size:16px;font-weight:800;padding:0 14px;min-width:86px}#stage #tower #tSell{--c:#ff9a63}
+#stage #bomb{--c:#ffb03b;width:108px;height:94px;right:18px;bottom:15px;border-radius:15px;border:2.5px solid #ffb03b;background:linear-gradient(0deg,rgba(255,176,59,.34) var(--p,100%),#080a18 0);font-size:16px;font-weight:800;color:#eaf1ff;box-shadow:0 6px 0 -1px #4a3414,0 0 14px #ffb03b44;gap:2px}#stage #bomb.ready{background:color-mix(in srgb,#ffb03b 20%,#080a18);box-shadow:0 6px 0 -1px #6b4a18,0 0 26px #ffb03b99,inset 0 0 16px #ffb03b55}#stage #bomb.armed{background:#ffb03b;color:#2b1000}#stage #bomb .ic{display:block;width:30px;height:30px;margin:0 auto}#stage #bomb.armed .ic{stroke:#2b1000;filter:none}#stage #bomb span{font-size:14px;color:#ffd98a}#stage #bomb.armed span{color:#2b1000}
+#stage #begin{height:76px;border-radius:16px;background:color-mix(in srgb,#6fdcff 20%,#080a18);border:3px solid #6fdcff;color:#eaf1ff;text-shadow:0 0 14px #6fdcff;box-shadow:0 7px 0 -1px #23506b,0 0 20px #6fdcff66,inset 0 0 16px #6fdcff44}#stage #begin:hover{background:color-mix(in srgb,#6fdcff 34%,#080a18)}#stage #begin:active{transform:translateY(5px)}
+}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -327,7 +352,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
-<button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
+<button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
@@ -373,7 +398,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1003","v":"0.1.11.1","notes":"Fixed: the map was drawn wrong before a run."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1010","v":"0.1.12.0","notes":"The bar during a run looks like the new menu: every upgrade in one row, no tabs. Click a turret for its own. Keys 1 to 9 buy."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -7641,6 +7666,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const f = this.fly;
       f.t = Math.min(1, f.t + dt / f.secs);
       this.cam = f.t < 1 ? G.between(f.from, f.to, f.t) : null;
+      if (this.cam) this.cam.x = Math.min(this.cam.x, (this.w - this.base.X) / this.base.T - this.w / this.cam.T / 2); // never past the right edge of the picture
       if (f.t >= 1) this.fly = null;
       this.look();
     }
@@ -10150,6 +10176,8 @@ G.home = M => {
                 ? 'dmg'
                 : q,
     word = q => WORD[q] || (q.startsWith('kind.') ? 'How many' : q.startsWith('form.') ? 'Form' : D.stats[q].short || D.stats[q].name);
+  // the same picture, color and short name for an upgrade everywhere, also in a run
+  const look = q => ({ pic: svg(icon(q)).replace('<svg', '<svg class="ic"'), col: COL[icon(q)] || '#a9c8ff', word: word(q) });
 
   // ---- where everything stands, in tiles
   const X0 = 18.8, // the left of the turret block
@@ -11094,6 +11122,7 @@ G.home = M => {
       R.look();
     },
     fit,
+    look,
     // before the map is drawn
     frame(dt) {
       if (!live) return;
@@ -13314,7 +13343,7 @@ G.home = M => {
     say(
       !needsOne()
         ? app.save.runs
-          ? 'Pick a tower below and place it, or tap one on the map to move it. Moving is free until the run starts.'
+          ? 'Pick a tower to place it, or click one on the map. Moving is free now.'
           : "Tap a tower to move it. It's free until the run starts."
         : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.',
       999,
@@ -13701,7 +13730,7 @@ G.home = M => {
   };
   // the tapped tower's own upgrades, for every tower of its kind
   $('tUps').innerHTML = ['all', ...Object.keys(D.turret.stats)]
-    .map(u => `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span></button>`)
+    .map(u => `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span>${H.look(u === 'all' ? 'dmg' : 'up.arrow.' + u).pic}</button>`)
     .join('');
   function tUps() {
     const s = app.sim,
@@ -13716,10 +13745,12 @@ G.home = M => {
     }
     if (app.playing) $('tMove').classList.toggle('no', s.S.cash < s.moveFee(t));
     if (!on) return;
+    let nth = 0;
     for (const b of $('tUps').children) {
       const k = (b.dataset.up = b.dataset.u === 'all' ? 'dmg' : `up.${t.type}.${b.dataset.u}`);
       b.hidden = !D.stats[k];
       if (b.hidden) continue;
+      b.dataset.key = ++nth;
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lotNow('run'));
@@ -13736,7 +13767,8 @@ G.home = M => {
     void b.offsetWidth;
     b.classList.add('poor');
   };
-  for (const b of $('tUps').children)
+  for (const b of $('tUps').children) {
+    b.style.setProperty('--c', H.look(b.dataset.u === 'all' ? 'dmg' : 'up.arrow.' + b.dataset.u).col);
     hold(b, () => {
       const k = b.dataset.up,
         ok = app.playing && app.sim.buy(k, lotNow('run'));
@@ -13744,6 +13776,7 @@ G.home = M => {
       tUps();
       return ok;
     });
+  }
   $('tMove').onclick = () => {
     if (!chosen) return;
     const fee = app.sim.moveFee(chosen);
@@ -13880,7 +13913,7 @@ G.home = M => {
   RUN.sort((a, b) => Object.keys(TABS).indexOf(tabOf(a)) - Object.keys(TABS).indexOf(tabOf(b)));
   // Turret damage is sold on the panel of a tapped turret, with that kind's own upgrades
   $('ups').innerHTML = RUN.filter(k => k !== 'dmg')
-    .map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}</button>`)
+    .map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}${H.look(k).pic}</button>`)
     .join('');
   $('tabs').innerHTML =
     Object.keys(TABS)
@@ -13899,6 +13932,7 @@ G.home = M => {
   };
   for (const b of $('ups').children) {
     const k = b.dataset.up;
+    b.style.setProperty('--c', H.look(k).col);
     hold(b, () => {
       const ok = app.playing && app.sim.buy(k, lotNow('run'));
       if (!ok) {
@@ -13913,22 +13947,28 @@ G.home = M => {
       return ok;
     });
   }
+  $('bombI').setAttribute('d', ART.ICONS.bomb);
   function ups() {
     const s = app.sim,
       told = app.save.told.ups,
       all = [...$('ups').children],
       have = all.filter(b => s.opened(b.dataset.up)),
       few = have.length <= 4,
-      many = $('deck').classList.contains('many'),
-      room = app.w - 180 - [...$('tows').children].filter(b => b.dataset.show).length * (app.roomy && $('tows').classList.contains('crowd') ? 58 : 102) - 62;
-    const solo = told && (app.roomy ? !few && room < 480 : many || have.length > 2),
-      tabbed = told && (!few || solo),
+      many = $('deck').classList.contains('many');
+    const solo = told && !app.roomy && (many || have.length > 2), // a big screen shows every upgrade at once, a small one sorts them into tabs
+      tabbed = told && !app.roomy && (!few || solo),
       now = tab === 'towers' && !solo ? 'attack' : tab,
       lots = told && lotsOpen(),
-      at = have.filter(b => few || b.dataset.g === now),
-      slim = tabbed && !few && (!app.roomy || (solo ? app.w - 180 : room) / Math.max(1, at.length) < 215);
+      at = have.filter(b => few || app.roomy || b.dataset.g === now),
+      slim = tabbed && !few;
     const c = $('deck').classList;
-    c.toggle('tabbed', !!(tabbed || (lots && app.roomy)));
+    c.toggle('tabbed', !!tabbed);
+    c.toggle('plates', !!app.roomy);
+    const shown = [...$('tows').children].filter(b => b.dataset.show).length,
+      each = (app.w - 194 - (shown ? 62 : 0) - ($('tows').classList.contains('crowd') ? Math.ceil(shown / 2) * 66 : shown * 110) - (lots ? 74 : 0)) / have.length; // the room for one plate
+    c.toggle('tight', !!app.roomy && each < 84);
+    c.toggle('thin', !!app.roomy && each < 67);
+    c.toggle('bare', !!app.roomy && each < 53);
     c.toggle('solo', !!solo);
     c.toggle('slim', !!slim);
     const tight = slim && !app.roomy && at.length > 3 && now === 'attack',
@@ -13939,7 +13979,7 @@ G.home = M => {
       narrow = app.w < 760;
     $('tabs').hidden = !tabbed && !lots;
     $('lotR').hidden = !lots || !!towersNow;
-    $('lotR').textContent = lotText(lotNow('run'));
+    $('lotR').textContent = app.roomy ? lotText(lotNow('run')).replace('Buy ', '') : lotText(lotNow('run'));
     for (const b of tabBs) {
       const g = b.dataset.tab,
         mine = few ? (g === 'attack' ? have : []) : have.filter(u => u.dataset.g === g);
@@ -13963,16 +14003,19 @@ G.home = M => {
       s.S.towers.some(t => TUP.some(k => D.stats[k].turret === t.type && s.opened(k) && s.lvl(k) < D.stats[k].max && s.S.cash >= s.cost(k)))
     )
       once('tapTower', () => say('Tap a tower on the map to upgrade only its kind.', 6));
+    let nth = 0;
     for (const b of all) {
       const k = b.dataset.up;
       b.hidden = !told || !at.includes(b) || (solo && now === 'towers');
       if (b.hidden) continue;
+      if (app.roomy && ++nth < 10) b.dataset.key = nth;
+      else delete b.dataset.key;
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
-      b.children[0].textContent = slim ? D.stats[k].short : D.stats[k].name;
+      b.children[0].textContent = app.roomy ? (k === 'bombPower' ? 'Bomb' : H.look(k).word) : slim ? D.stats[k].short : D.stats[k].name;
       const lv = `${G.num(l)}/${app.w < 760 && slim ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
-      b.children[1].textContent = slim ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
+      b.children[1].textContent = slim || app.roomy ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
       b.classList.toggle('long', slim && !app.roomy && lv.length > (tight || app.w < 760 ? 5 : 7));
       b.children[2].textContent = upText(k, l, full, n);
       b.children[3].textContent = full ? 'Max' : G.num(cost);
@@ -15391,6 +15434,8 @@ G.home = M => {
       else if (field(l)) app.pause(true);
     } else if (e.code === 'KeyB') bomb();
     else if (l?.id === 'base' && /^Digit[1-9]$/.test(e.code)) app.home.key(+e.code[5]);
+    else if (field(l) && !app.arranging && /^Digit[1-9]$/.test(e.code)) (stage.querySelector(`#tower:not([hidden]) #tUps:not([hidden]) [data-key="${e.code[5]}"]`) || ($('tower').hidden && stage.querySelector(`#ups [data-key="${e.code[5]}"]`)))?.click?.();
+    else if (field(l) && e.code === 'KeyX' && !$('lotR').hidden) $('lotR').click();
     else if (l?.id === 'base' && e.code === 'KeyX' && !$('lotS').hidden) $('lotS').click();
     else if (e.code === 'KeyQ') tab(-1);
     else if (e.code === 'KeyE') tab(1);
@@ -15527,7 +15572,7 @@ G.home = M => {
   function lines() {
     const [a, b, x, t, m] = names();
     $('keysT').textContent =
-      `Keyboard: arrow keys move between buttons, WASD moves the pointer on the map. Enter presses, Esc goes back, B is the Bomb, P pauses, Q and E switch tabs.\nController: the D-pad moves between buttons, the left stick moves the pointer on the map. ${a} presses, ${b} goes back, ${x} is the Bomb, ${m} pauses, ${t} switch tabs.`;
+      `Keyboard: arrow keys move between buttons, WASD moves the pointer on the map. Enter presses, Esc goes back, B is the Bomb, P pauses, 1 to 9 buy upgrades, X changes how many, Q and E switch tabs.\nController: the D-pad moves between buttons, the left stick moves the pointer on the map. ${a} presses, ${b} goes back, ${x} is the Bomb, ${m} pauses, ${t} switch tabs.`;
     $('keysT').hidden = $('keysH').hidden = mode === 'mouse' && !matchMedia('(any-hover:hover)').matches;
   }
   lines();

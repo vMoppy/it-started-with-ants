@@ -1,1 +1,1 @@
-{"id":"20261227.1003","v":"0.1.11.1","notes":"Fixed: the map was drawn wrong before a run."}
+{"id":"20261227.1010","v":"0.1.12.0","notes":"The bar during a run looks like the new menu: every upgrade in one row, no tabs. Click a turret for its own. Keys 1 to 9 buy."}
