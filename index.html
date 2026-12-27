@@ -343,6 +343,41 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage #bomb{--c:#ffb03b;width:108px;height:94px;right:18px;bottom:15px;border-radius:15px;border:2.5px solid #ffb03b;background:linear-gradient(0deg,rgba(255,176,59,.34) var(--p,100%),#080a18 0);font-size:16px;font-weight:800;color:#eaf1ff;box-shadow:0 6px 0 -1px #4a3414,0 0 14px #ffb03b44;gap:2px}#stage #bomb.ready{background:color-mix(in srgb,#ffb03b 20%,#080a18);box-shadow:0 6px 0 -1px #6b4a18,0 0 26px #ffb03b99,inset 0 0 16px #ffb03b55}#stage #bomb.armed{background:#ffb03b;color:#2b1000}#stage #bomb .ic{display:block;width:30px;height:30px;margin:0 auto}#stage #bomb.armed .ic{stroke:#2b1000;filter:none}#stage #bomb span{font-size:14px;color:#ffd98a}#stage #bomb.armed span{color:#2b1000}
 #stage #begin{height:76px;border-radius:16px;background:color-mix(in srgb,#6fdcff 20%,#080a18);border:3px solid #6fdcff;color:#eaf1ff;text-shadow:0 0 14px #6fdcff;box-shadow:0 7px 0 -1px #23506b,0 0 20px #6fdcff66,inset 0 0 16px #6fdcff44}#stage #begin:hover{background:color-mix(in srgb,#6fdcff 34%,#080a18)}#stage #begin:active{transform:translateY(5px)}
 }
+/* ---- walls: Milestones, Maps, Settings and Labs on a big screen (src/walls.js). Everything is placed from the middle, in the menu's own pixels */
+#wall{z-index:7;padding:0;display:block;background:rgba(5,6,16,.86);color:#eaf1ff;font-weight:800;font-size:max(12px,calc(17*var(--u)));line-height:1.2}#wall.cover[hidden]{display:none}
+#base.walled>:not(#homeFx){visibility:hidden!important}#base.walled #homeFx{opacity:0}#stage:has(#wall:not([hidden])) :is(#hint,#badge){display:none}
+#settings .off{display:none!important}#settings.part .row,#settings.part p{font-size:max(15px,calc(17*var(--u)))}
+.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;background:#ffd98a;border:.16em solid #a8742a;margin-right:.35em;vertical-align:-.12em}
+#wallX{left:calc(24*var(--u));top:calc(20*var(--u));width:calc(80*var(--u));height:calc(62*var(--u));--c:#a9c8ff}
+#wall svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}#wallX svg{font-size:calc(34*var(--u))}
+.wb{--c:#6f8dff;position:absolute;display:grid;place-items:center;align-content:center;gap:calc(4*var(--u));padding:0 calc(4*var(--u));color:#eaf1ff;font:inherit;line-height:1.1;text-align:center;border-radius:calc(16*var(--u));background:#080a18;border:max(2px,calc(3*var(--u))) solid var(--c);box-shadow:0 calc(7*var(--u)) 0 calc(-1*var(--u)) color-mix(in srgb,var(--c) 34%,#05060f),0 0 calc(18*var(--u)) color-mix(in srgb,var(--c) 38%,transparent),inset 0 0 calc(16*var(--u)) color-mix(in srgb,var(--c) 24%,transparent);transition:transform .07s,background .1s}
+#wall.new :is(.wb,.wt){animation:wallup .28s backwards cubic-bezier(.2,1.4,.4,1)}@keyframes wallup{from{opacity:0;translate:0 calc(26*var(--u))}}
+.wb:hover{background:color-mix(in srgb,var(--c) 14%,#080a18)}.wb:active{transform:translateY(calc(5*var(--u)))}.wb.sel{border-color:#fff}
+.wb>svg,.wb .g{font-size:calc(34*var(--u));color:var(--c);filter:drop-shadow(0 0 calc(5*var(--u)) var(--c))}#wall canvas{display:block;position:static}
+.wt{position:absolute;white-space:nowrap;text-shadow:0 0 6px #04050d;pointer-events:none}.wt.wm{transform:translateX(-50%);text-align:center}.wt small{display:block;color:#b9c6ee;font-size:max(12px,calc(15*var(--u)))}.wt.dimmed{color:#8b96bd}.wt.can{color:#7dff9e}
+.wt.head{font-size:calc(34*var(--u));font-weight:900;transform:translate(-50%,-50%)}.wt.head em{font-style:normal;font-size:max(13px,.52em);font-weight:800;color:#b9c6ee;margin-left:.8em;vertical-align:.12em}
+.tube{position:absolute;border-radius:9px;background:#39436f}.tube i{position:relative;display:block;height:100%;border-radius:9px;background:color-mix(in srgb,#fff 35%,var(--c));box-shadow:0 0 calc(14*var(--u)) var(--c)}.tube .end::after{content:"";position:absolute;right:calc(-7*var(--u));top:50%;width:calc(14*var(--u));height:calc(14*var(--u));transform:translateY(-50%);border-radius:50%;background:#fff;box-shadow:0 0 calc(16*var(--u)) var(--c)}
+.wb.bead{border-radius:50%;padding:0;box-shadow:0 0 calc(16*var(--u)) color-mix(in srgb,var(--c) 45%,transparent)}.bead .g{font-size:calc(30*var(--u))}.bead:not(.have,.can) :is(canvas,.g){opacity:.75}.wb.bead.small{scale:.76}.wb.can{animation:wallcan 1.6s ease-in-out infinite;background:color-mix(in srgb,#7dff9e 18%,#080a18)}@keyframes wallcan{50%{box-shadow:0 0 calc(34*var(--u)) #7dff9e}}
+.wb.arrow{font-size:calc(38*var(--u));font-weight:900;padding:0 0 calc(6*var(--u));border-radius:calc(12*var(--u))}
+.wb.medal{border:0;background:none;box-shadow:none;padding:0;transition:transform .12s}.wb.medal:hover,.wb.medal.sel{transform:scale(1.18)}.wb.medal.sel{filter:drop-shadow(0 0 calc(9*var(--u)) var(--c))}.wb.pinned::after{content:"";position:absolute;right:4%;top:4%;width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;background:#7dff9e;box-shadow:0 0 calc(10*var(--u)) #7dff9e}
+.wb.mapcard{padding:0;overflow:hidden;opacity:.82}.wb.mapcard.here{opacity:1;border-width:max(3px,calc(5*var(--u)));box-shadow:0 0 calc(44*var(--u)) var(--c)}
+.wb.off :is(svg,span){color:#7a86b4;filter:none}
+.wb.vol{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:calc(14*var(--u));padding:0 calc(18*var(--u))}.vol>svg{grid-row:1/3}.wb u{display:flex;gap:calc(8*var(--u));text-decoration:none}.vol s{width:calc(62*var(--u));height:calc(22*var(--u));border-radius:calc(6*var(--u));border:max(1.5px,calc(2*var(--u))) solid color-mix(in srgb,var(--c) 60%,#1a2040)}.vol s.on{background:var(--c);box-shadow:0 0 calc(10*var(--u)) var(--c)}
+.flip:not(.on)>span{color:#8b96bd}.flip:not(.on)>svg{filter:none;color:#5a679c}.wb.flip.on{background:color-mix(in srgb,var(--c) 14%,#080a18)}
+:is(.wb.wide,.wb.room){grid-auto-flow:column;justify-content:start;justify-items:start;text-align:left;gap:calc(14*var(--u));padding:0 calc(18*var(--u))}.wb.wide span{white-space:nowrap}.wb.wide q{quotes:none;min-width:1.5em;line-height:1.5em;border-radius:.75em;background:#7dff9e;color:#04240f;text-align:center}.room small{display:block;color:#b9c6ee;font-size:max(12px,calc(15*var(--u)));margin-top:.2em}.wb.empty{border-style:dashed}
+.wbar{display:block;height:calc(7*var(--u));border-radius:9px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f,0)),#26305c 0)}.room .wbar{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(9*var(--u))}
+.room.fast u{position:absolute;right:calc(10*var(--u));top:calc(8*var(--u));gap:calc(4*var(--u))}.room.fast s{text-decoration:none;padding:.15em .4em;border-radius:.4em;border:1.5px solid #3b6b58;font-size:max(12px,calc(14*var(--u)))}.room.fast s.on{background:var(--c);color:#04240f}
+.wb.res{overflow:hidden}.wb.res .cost{font-size:1.05em;font-weight:900}.wb.poor{border-width:max(1.5px,calc(2*var(--u)));border-color:color-mix(in srgb,var(--c) 55%,#1a2040);box-shadow:0 calc(7*var(--u)) 0 calc(-1*var(--u)) #10142b}.wb.poor.sel{border-color:#fff}.wb.poor .cost{color:#8b96bd}.wb.poor>svg{opacity:.6}.wb.done{opacity:.6}
+#winfo{--c:#fff;position:absolute;left:50%;bottom:calc(50% - 344*var(--u));transform:translateX(-50%);width:calc(800*var(--u));height:calc(98*var(--u));display:flex;gap:calc(18*var(--u));align-items:center;text-align:left;font-weight:700;color:#b9c6ee}#winfo>span svg{font-size:calc(46*var(--u));color:var(--c);filter:drop-shadow(0 0 calc(7*var(--u)) var(--c))}#winfo>div{flex:1}#winfo canvas{flex:none}#winfo p{margin:0}#winfo b{color:#fff;font-size:1.2em;font-weight:900}#winfo small{font-size:.95em;margin-left:.6em}#winfo .now{font-size:1.1em;color:#fff}#winfo .why{font-size:max(12px,calc(15*var(--u)))}#winfo .wbar{margin:calc(5*var(--u)) 0;width:70%}
+#stage:has(#wall:not([hidden])) #toast{left:auto!important;right:12px;transform:none}
+/* the lists behind a wall wear the same clothes */
+@container (min-width:960px) and (min-height:560px){
+#stage :is(.sheet,#settings,#pause){background:#070917}
+#stage :is(.sheet,#settings) .mid:not(.quiet){--c:#6fdcff;background:color-mix(in srgb,var(--c) 12%,#080a18);border:2.5px solid var(--c);border-radius:14px;color:#eaf1ff;box-shadow:0 5px 0 -1px color-mix(in srgb,var(--c) 34%,#05060f),0 0 14px color-mix(in srgb,var(--c) 34%,transparent)}
+#stage :is(.sheet,#settings) .mid:not(.quiet):hover{background:color-mix(in srgb,var(--c) 26%,#080a18)}#stage :is(.sheet,#settings) .mid:active{transform:translateY(3px)}
+#stage :is(.sheet,#settings) .mid:is(.no,:disabled){--c:#46507c;color:#8b96bd}
+#stage .sheet :is(.pin,.preset,.food,.boffer){background:#0c1024;border:2px solid #2c3873}#stage .sheet .pin.on,#stage .sheet .food.on{border-color:#ffd35c;box-shadow:0 0 14px #ffd35c55}
+}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -377,7 +412,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="awayT"></div><button class="pl" id="collect">Collect</button>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
-<section id="settings" class="cover" hidden><h2>Settings</h2><h3>Sound</h3><div class="row vols"><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row"><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" hidden></div><h3>On the map</h3><div class="row"><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3>Effects</h3><div class="row" id="fxs"></div><h3 id="keysH" hidden>Keyboard and controller</h3><p id="keysT" hidden></p><h3>Your save</h3><p class="testing"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p>The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p id="ver"></p></section>
+<section id="wall" class="cover" hidden></section>
+<section id="settings" class="cover" hidden><h2>Settings</h2><h3 data-p="">Sound</h3><div class="row vols" data-p=""><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row" data-p=""><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" data-p="mutes" hidden></div><h3 data-p="">On the map</h3><div class="row" data-p=""><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3 data-p="">Effects</h3><div class="row" data-p="" id="fxs"></div><h3 id="keysH" data-p="keys" hidden>Keyboard and controller</h3><p id="keysT" data-p="keys" hidden></p><h3 data-p="save">Your save</h3><p class="testing" data-p="save"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p data-p="save">The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row" data-p="save"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea data-p="save" id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p data-p="save" id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p data-p="save" id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -398,7 +434,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1024","v":"0.1.13.0","notes":"New ultimate: Magnifying Glass, burns the toughest enemy. New ultimate: Moon, slows enemies near the orb and washes them back."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1049","v":"0.1.14.0","notes":"New Milestones, Maps, Settings and Labs screens, on big screens."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -11285,6 +11321,12 @@ G.home = M => {
     },
     fit,
     look,
+    svg,
+    get unit() {
+      return u;
+    },
+    // a wall opens in front (src/walls.js): the camera pulls back
+    wall: on => live && goTo(on ? WHOLE() : HOME()),
     // before the map is drawn
     frame(dt) {
       if (!live) return;
@@ -11313,7 +11355,7 @@ G.home = M => {
     fx.height = Math.round(app.h * d);
     if (!live) return;
     spot.s = 0;
-    goTo(at ? AIM(objs[at]) : HOME(), 0);
+    goTo(at ? AIM(objs[at]) : app.wall?.now ? WHOLE() : HOME(), 0);
     R.paintHome();
     if (at) ring();
     lay();
@@ -11330,6 +11372,739 @@ G.home = M => {
     else leave();
   });
   return H;
+};
+});</script>
+<script>G.later(() => {
+// Milestones, Maps, Settings and Labs on a big screen: the camera pulls back, the world goes dark, and big plates and medals light up in front of it.
+// Everything on a wall is a button, and the line at the bottom says what it is. Nothing scrolls. Small screens keep the lists in main.js and labs.js.
+G.makeWalls = M => {
+  const { app, $, D, U } = M,
+    ART = globalThis.ART,
+    H = app.home,
+    L = G.labs,
+    box = $('wall'),
+    el = (t, c, x) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    },
+    svg = H.svg,
+    num = G.num,
+    low = n => n.replace(/^The /, 'the '),
+    price = v => `<i class="coin"></i>${num(v)}`,
+    px = v => `calc(${Math.round(v * 10) / 10}*var(--u))`,
+    GREY = '#46507c';
+  let wall = null, // which one is open
+    sel = null, // the button that is lit
+    at = 'map1', // the map being looked at
+    from = {}, // how far each map's road was moved along
+    sure = '',
+    items = {},
+    ticks = [];
+
+  // ---- the pieces. x and y are the middle of a piece, on a field of 1280 by 720 in the middle of the screen
+  const put = (e, x, y, w, h) => {
+    e.style.left = `calc(50% + ${px(x - 640 - (w || 0) / 2)})`;
+    e.style.top = `calc(50% + ${px(y - 360 - (h || 0) / 2)})`;
+    if (w) e.style.width = px(w);
+    if (h) e.style.height = px(h);
+    box.append(e);
+    return e;
+  };
+  function plate(id, x, y, w, h, o) {
+    const b = el('button', 'wb ' + (o.cls || ''));
+    b.dataset.w = id;
+    b.style.setProperty('--c', o.col);
+    if (o.html) b.innerHTML = o.html;
+    if (o.pic) b.prepend(o.pic);
+    b.setAttribute('aria-label', o.name);
+    for (const k in o.data || {}) b.dataset[k] = o.data[k];
+    items[id] = o;
+    return put(b, x, y, w, h);
+  }
+  const words = (x, y, html, cls = '') => {
+    const e = el('div', 'wt ' + cls);
+    e.innerHTML = html;
+    return put(e, x, y);
+  };
+  const tube = (a, b, y, to, col) => {
+    const e = put(el('div', 'tube'), (a + b) / 2, y, b - a, 5),
+      i = el('i');
+    e.style.setProperty('--c', col);
+    i.style.width = Math.max(0, Math.min(1, (to - a) / (b - a))) * 100 + '%';
+    if (to > a && to < b) i.className = 'end';
+    e.append(i);
+  };
+  // a picture inside a button, w by h
+  const art = (w, h, paint) => {
+    const c = el('canvas'),
+      d = Math.min(2, devicePixelRatio || 1) * app.scale * H.unit;
+    c.width = Math.max(1, Math.round(w * d));
+    c.height = Math.max(1, Math.round(h * d));
+    c.style.width = px(w);
+    c.style.height = px(h);
+    paint(c, c.getContext('2d'));
+    return c;
+  };
+  const shown = id => G.goals.shown(id, app.save),
+    medal = (id, s) =>
+      art(s, s, (c, g) => {
+        const q = D.goals[id];
+        g.translate(c.width / 2, c.height / 2);
+        g.scale(c.width / 2.5, c.width / 2.5);
+        ART.medal(g, id, shown(id) ? q.kind : 'Secret', shown(id) ? G.goals.done(id, app.save) : 0, q.steps.length, 0.1);
+      }),
+    towerPic = (k, s) =>
+      art(s, s, (c, g) => {
+        g.translate(c.width / 2, c.height / 2);
+        g.scale(c.width / 1.6, c.width / 1.6);
+        G.drawTower(g, k, 1, 0, -0.8);
+      }),
+    span = html => Object.assign(el('span', 'g'), { innerHTML: html });
+
+  // ---- the road ahead on one map: what you have, how far you are, and what comes next. The arrows move along it
+  const N = 9;
+  function road(m, y) {
+    const d = app.save,
+      best = d.maps[m].best || 0,
+      wait = G.waits(d, m),
+      all = M.steps(m),
+      t = Object.keys(D.maps).indexOf(m) + 1,
+      next = all.findIndex(q => q[0] > best),
+      last = Math.max(0, all.length - N),
+      first = wait.length ? Math.max(0, all.findIndex(q => wait.includes(q[0])) - 1) : next < 0 ? last : next - 3,
+      a = (from[m] = Math.max(0, Math.min(last, from[m] ?? first))),
+      list = all.slice(a, a + N),
+      X = i => 120 + (i * 1040) / (N - 1),
+      k = list.findIndex(q => q[0] > best),
+      col = D.maps[m].colors.edge;
+    let to = X(list.length - 1);
+    if (k === 0) to = a ? 60 : 60 + (X(0) - 60) * (best / list[0][0]);
+    else if (k > 0) to = X(k - 1) + ((X(k) - X(k - 1)) * (best - list[k - 1][0])) / (list[k][0] - list[k - 1][0]);
+    tube(60, a < last ? 1220 : X(list.length - 1), y, k < 0 && a < last ? 1220 : to, col);
+    if (a)
+      plate('road.back', 40, y, 40, 62, {
+        col: '#6f8dff',
+        name: 'Earlier',
+        icon: 'back',
+        html: '‹',
+        cls: 'arrow',
+        text: 'Move back along the road.',
+        go: () => ((from[m] = a - N + 1), build()),
+      });
+    if (a < last)
+      plate('road.on', 1240, y, 40, 62, {
+        col: '#6f8dff',
+        name: 'Further on',
+        icon: 'play',
+        html: '›',
+        cls: 'arrow',
+        text: 'See what comes later.',
+        go: () => ((from[m] = a + N - 1), build()),
+      });
+    list.forEach(([w, all], i) => {
+      const have = best >= w,
+        can = wait.includes(w),
+        real = all.filter(q => !q.gift),
+        coins = U.gift(w, D.maps[m]),
+        shards = U.shards(w, t),
+        gift = M.gave({ coins, shards }),
+        big = real.find(q => q.art) || real.find(q => q.icon) || real[0],
+        names = real.map(q => q.name).join(', '),
+        pic = big?.art ? towerPic(big.art, 46) : span(svg(big ? big.icon || 'milestones' : shards ? 'shard' : 'coins'));
+      plate('road.' + w, X(i), y, 62, 62, {
+        col: can ? '#7dff9e' : have ? '#5fae7c' : i === k ? '#ffffff' : shards ? '#8f74c9' : '#5a679c',
+        cls: 'bead' + (have ? ' have' : '') + (can ? ' can' : '') + (real.length ? '' : ' small'),
+        name: names || (gift ? cap(gift) : `Wave ${w}`),
+        note: `Wave ${num(w)}`,
+        icon: big ? big.icon : shards ? 'shard' : 'coins',
+        tower: big?.art,
+        pic,
+        data: { wave: w },
+        text: real.length === 1 ? real[0].text : real.map(q => q.text).find(Boolean) || '',
+        more: can
+          ? `Click to collect ${gift}.`
+          : (have ? 'You have this.' : `${num(w - best)} more ${w - best === 1 ? 'wave' : 'waves'}.`) +
+            (gift && names ? ` ${have ? 'It paid' : 'Pays'} ${gift}.` : ''),
+        go: can && (() => take(m, w)),
+      });
+      words(X(i), y + 38, can ? 'Collect' : `Wave ${num(w)}`, 'wm' + (can ? ' can' : have ? ' dimmed' : ''));
+    });
+    return 'road.' + (list[Math.max(0, wait.length ? list.findIndex(q => wait.includes(q[0])) : k)] || list[0])[0];
+  }
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  function take(m, w) {
+    const got = G.claim(app.save, m, w);
+    if (!got.coins && !got.shards) return;
+    G.sound.play(m ? 'gift' : 'big');
+    app.persist();
+    M.dot();
+    from = {};
+    build();
+    flash(`Collected ${M.gave(got)}.`);
+  }
+
+  const BUILD = {
+    milestones() {
+      const d = app.save,
+        n = G.goals.count(d),
+        maps = M.mapsOpen(),
+        waiting = maps.reduce((a, m) => a + G.waits(d, m).length, 0);
+      words(640, 34, `Milestones${n ? ` <em>${n} reached, ${M.gain(n)} bonus</em>` : ''}`, 'head');
+      if (waiting > 1)
+        plate('all', 220, 40, 200, 50, {
+          col: '#7dff9e',
+          cls: 'wide can',
+          name: 'Collect all',
+          icon: 'coins',
+          text: `${waiting} gifts are waiting.`,
+          html: `${svg('coins')}<span>Collect all ${waiting}</span>`,
+          go: () => take(),
+        });
+      if (maps.length > 1) {
+        const there = maps.filter(m => m !== at).reduce((a, m) => a + G.waits(d, m).length, 0);
+        plate('next', 1010, 40, 230, 50, {
+          col: D.maps[at].colors.edge,
+          cls: 'wide',
+          name: D.maps[at].name,
+          icon: 'maps',
+          text: 'Click to see the road on the next map.' + (there ? ` ${there} ${there === 1 ? 'gift waits' : 'gifts wait'} on other maps.` : ''),
+          html: `${svg('maps')}<span>${D.maps[at].name}</span>${there ? `<q>${there}</q>` : ''}`,
+          go: () => turn(1),
+        });
+      }
+      const first = road(at, 134);
+      if (M.goalsOpen())
+        [
+          ['Milestone', 262, 82, 88, '#ffc861'],
+          ['Feat', 380, 72, 76, '#5ef2ff'],
+          ['Secret', 496, 72, 88, '#c79bff'],
+        ].forEach(([kind, y, s, gap, col]) => {
+          const list = Object.keys(D.goals).filter(k => D.goals[k].kind === kind),
+            step = Math.min(gap, 1190 / list.length);
+          list.forEach((id, i) => {
+            const q = D.goals[id],
+              n = G.goals.done(id, d),
+              of = q.steps.length,
+              all = n >= of,
+              veil = !shown(id),
+              hid = veil || (kind === 'Secret' && !n),
+              pin = d.pins.includes(id) && !all,
+              size = Math.min(s, step);
+            plate('goal.' + id, 640 + (i - (list.length - 1) / 2) * step, y, size, size, {
+              col,
+              cls: 'medal' + (pin ? ' pinned' : ''),
+              pic: medal(id, size),
+              data: { goal: id },
+              name: veil ? 'Another map' : hid ? 'A secret' : q.name,
+              goal: id,
+              note: hid ? '' : (of > 1 ? `${n} of ${of}` : '') + (pin ? (of > 1 ? ', ' : '') + 'pinned' : ''),
+              text: veil ? "You haven't been there yet." : hid ? 'You find these by doing odd things.' : G.goals.text(id, d),
+              more: hid ? '' : M.gives(all, of) + (all ? '.' : pin ? '. Click to unpin it.' : '. Click to pin it at home.'),
+              part: hid || all ? undefined : M.bar(id, d),
+              go: !hid && !all && (() => pinUp(id, pin)),
+            });
+          });
+        });
+      return first;
+    },
+
+    maps() {
+      const d = app.save,
+        show = M.tiers(),
+        i0 = Math.max(0, Math.min(show.length - 4, show.findIndex(c => c.m === at) - 1)),
+        four = show.slice(i0, i0 + 4),
+        w = 278,
+        h = 168,
+        y = 172,
+        X = i => 640 + (i - (four.length - 1) / 2) * 300,
+        here = at === d.map,
+        W = D.maps[at];
+      words(640, 34, 'Maps', 'head');
+      four.forEach((c, i) => {
+        const key = [c.m, c.open, app.scale, H.unit, devicePixelRatio].join(),
+          need = c.soon ? c.soon.wave : c.by?.wave,
+          where = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name,
+          how = need && where ? `Wave ${num(need)} in ${low(where)}` : c.soon?.after,
+          known = c.open || !c.m;
+        if (i) tube(X(i - 1) + w / 2, X(i) - w / 2, y, c.open ? 1e4 : 0, '#7dff9e');
+        const pic = c.m && (pics[key] ??= art(w - 8, h - 8, cv => ART.mapPic(cv, D.maps[c.m], G.field(c.m), c.open ? 'open' : 'locked', 0)));
+        plate('map.' + (c.m || i), X(i), y, w, h, {
+          col: c.open ? D.maps[c.m].colors.edge : GREY,
+          cls: 'mapcard' + (c.m === at ? ' here' : ''),
+          pic: pic || span(svg('lock')),
+          name: known ? c.name : 'Not found yet',
+          note: c.m === d.map ? 'You are here' : '',
+          icon: c.open ? 'maps' : 'lock',
+          data: c.open ? { map: c.m } : {},
+          text: !c.open
+            ? c.soon && !where
+              ? how
+              : `Opens at ${low(how || '').replace(/^W/, 'w')}.`
+            : D.maps[c.m].pay
+              ? `Tougher ${D.maps[c.m].many}, but each pays ${M.times(D.maps[c.m])} times the coins.`
+              : 'Where it all started.',
+          more: c.open && c.m === at && c.m !== d.map ? 'Click again to go there.' : '',
+          go: c.open && (() => (c.m === at && c.m !== d.map ? go() : ((at = c.m), build()))),
+        });
+        words(
+          X(i),
+          y + h / 2 + 14,
+          `${c.open ? c.name : '?'}<small>${c.open ? (c.best ? `Best wave ${num(c.best)}` : 'New') + (G.back.working(d).includes(c.m) ? ', in the background' : '') : how || ''}</small>`,
+          'wm' + (c.open ? '' : ' dimmed'),
+        );
+      });
+      road(at, 384);
+      const rate = G.back.rate(d) * app.pace * 60,
+        busy = app.peeking && 'Finish your run first.',
+        only = !here && 'Go to this map first.',
+        acts = [
+          [
+            'go',
+            'play',
+            here ? 'Play here' : 'Go here',
+            '#6fdcff',
+            here ? 'Start a run on this map.' : 'Your towers and presets of this map come back with it.',
+            busy,
+            here ? M.play : go,
+          ],
+          M.mapsOpen().length > 1 && [
+            'background',
+            'background',
+            'Background',
+            '#ffc861',
+            `Maps earn coins while you play another one.${rate ? ` Now ${num(rate)} a minute.` : ''}`,
+            '',
+            M.backs,
+          ],
+          G.queen.open(d, at) && ['queen', 'queen', 'Queen', '#ff7aa8', 'Give something up before a run, and every enemy pays more.', busy || only, M.queen],
+          d.got.stay && ['presets', 'presets', 'Presets', '#b9a6ff', 'Switch your towers, forms and Auto settings all at once.', busy || only, M.presets],
+          G.goals.skins(d).length && [
+            'looks',
+            'looks',
+            'Looks',
+            '#d79bff',
+            'Colors for the map, the orb and the horde. Each look you own gives 1% more coins.',
+            '',
+            M.looks,
+          ],
+          G.missions.open(d) && ['missions', 'missions', 'Missions', '#7dff9e', 'New ones every week.', '', M.missions],
+        ].filter(Boolean);
+      acts.forEach(([k, i, t, col, text, no, f], n) =>
+        plate('act.' + k, 640 + (n - (acts.length - 1) / 2) * 172, 512, 150, 84, {
+          col: no ? GREY : col,
+          cls: no ? 'off' : '',
+          name: t,
+          icon: i,
+          text: no || text,
+          html: `${svg(i)}<span>${t}</span>`,
+          go: !no && f,
+        }),
+      );
+      return 'map.' + at;
+    },
+
+    settings() {
+      const S = app.save.set;
+      words(640, 34, 'Settings', 'head');
+      [
+        ['music', 'music', 'Music'],
+        ['sounds', 'sound', 'Menu sounds'],
+        ['run', 'sound', 'Run sounds'],
+      ].forEach(([k, i, t], n) => {
+        const now = k === 'music' && S.quiet ? 0 : S[k];
+        plate('vol.' + k, 640 + (n - 1) * 330, 126, 306, 84, {
+          col: '#c79bff',
+          cls: 'vol',
+          name: t,
+          note: ['Off', 'Low', 'Middle', 'High'][now],
+          icon: i,
+          text: 'Click a light to set how loud it is, or the button for one step up.',
+          html: `${svg(i)}<span>${t}</span><u>${[1, 2, 3].map(q => `<s data-v="${q}" class="${now >= q ? 'on' : ''}"></s>`).join('')}</u>`,
+          go: v => {
+            S[k] = v ? (v === now ? v - 1 : v) : (now + 1) % 4;
+            if (k === 'music') S.quiet = false;
+            M.sounds(k);
+            build();
+          },
+        });
+      });
+      const FX = {
+          light: ['light', 'Light that slides over the walls.'],
+          grid: ['grid', 'The floor bends under every hit.'],
+          glow: ['glow', 'The shine around everything bright.'],
+          sparks: ['sparks', 'Bits that fly off when an enemy falls.'],
+          shake: ['shake', 'Big hits shake the picture and flash.'],
+        },
+        flips = [
+          ...Object.keys(G.fx).map(k => [
+            k,
+            FX[k]?.[0] || 'sparks',
+            k === 'shake' ? 'Shaking' : G.fx[k],
+            FX[k]?.[1] || '',
+            !S.noFx[k],
+            on => (on ? delete S.noFx[k] : (S.noFx[k] = 1)),
+          ]),
+          ['cash', 'cash', 'Cash numbers', 'Shows the cash each enemy drops.', S.cash, on => (S.cash = on)],
+          ['coins', 'coins', 'Coin numbers', 'Shows the coins each enemy drops.', S.coins, on => (S.coins = on)],
+        ];
+      flips.forEach(([k, i, t, text, on, set], n) =>
+        plate('flip.' + k, 640 + (n - (flips.length - 1) / 2) * 158, 262, 142, 104, {
+          col: on ? '#ffe95c' : GREY,
+          cls: 'flip' + (on ? ' on' : ''),
+          name: t,
+          note: on ? 'On' : 'Off',
+          icon: i,
+          text,
+          html: `${svg(i)}<span>${t}</span>`,
+          go: () => {
+            set(!on);
+            M.sounds();
+            build();
+          },
+        }),
+      );
+      const rest = [
+        ['full', 'full', 'Full screen', 'F11 works too.', !$('full').hidden && (() => $('full').click())],
+        ['player', 'music', 'Songs', 'Pick which songs play. Songs you find give more coins.', M.music],
+        ['mutes', 'sound', 'Choose sounds', 'Switch single sounds of a run on or off.', () => M.settings('mutes')],
+        ['keys', 'keyboard', 'Keys', 'What every key and controller button does.', () => M.settings('keys')],
+        [
+          'save',
+          'save',
+          'Your save',
+          'Copy your save somewhere safe, or load one. In this test version, progress is reset before the full release.',
+          () => M.settings('save'),
+        ],
+        app.feedback && ['feedback', 'feedback', 'Feedback', 'Tell us what you think. Your save and a short log go along.', app.feedback],
+        ['news', 'news', "What's new", G.build.notes, null, `Version ${G.build.v}`],
+        G.host.quit && ['quit', 'quit', 'Quit', 'The game saves by itself first.', G.host.quit],
+      ].filter(q => q && q[4] !== false);
+      const cols = 4;
+      rest.forEach(([k, i, t, text, f, note], n) =>
+        plate('do.' + k, 640 + ((n % cols) - (Math.min(cols, rest.length - n + (n % cols)) - 1) / 2) * 236, 396 + Math.floor(n / cols) * 104, 216, 82, {
+          col: k === 'quit' ? '#ff6b5e' : '#a9c8ff',
+          cls: 'wide',
+          name: t,
+          note,
+          icon: i,
+          text,
+          html: `${svg(i)}<span>${t}</span>`,
+          go: f,
+        }),
+      );
+      return 'vol.music';
+    },
+
+    labs() {
+      const d = app.save,
+        T = G.labWords,
+        rooms = L.rooms(d),
+        speeds = L.speeds(d),
+        cells = L.drops(d),
+        shut = rooms < D.labs.open.length;
+      const head = words(640, 34, 'Labs <em></em>', 'head').lastChild;
+      ticks.push(() => {
+        const h = price(d.coins) + (cells ? ` &nbsp; ${num(Math.floor(d.labs.cells))} ${D.labs.cells}` : '');
+        if (head.innerHTML !== h) head.innerHTML = h;
+      });
+      const n = rooms + shut,
+        w = Math.min(306, 1180 / n - 20);
+      for (let i = 0; i < n; i++) {
+        const j = d.labs.jobs[i],
+          q = j && D.labs.list[j.k],
+          x = 640 + (i - (n - 1) / 2) * (w + 22);
+        if (i >= rooms) {
+          plate('room.' + i, x, 124, w, 92, {
+            col: GREY,
+            cls: 'room empty',
+            name: 'Closed lab',
+            icon: 'lock',
+            text: `Opens at wave ${D.labs.wave} on map ${D.labs.open[rooms]}.`,
+            html: `${svg('lock')}<span>Closed</span>`,
+          });
+          continue;
+        }
+        if (!j) {
+          plate('room.' + i, x, 124, w, 92, {
+            col: '#7dff9e',
+            cls: 'room empty',
+            name: 'Free lab',
+            icon: 'more',
+            text: 'Pick a research below to start it here.',
+            html: `${svg('more')}<span>Free lab</span>`,
+            data: { lab: i },
+          });
+          continue;
+        }
+        const l = L.lv(d, j.k) + 1,
+          o = {
+            col: '#5ff0b0',
+            cls: 'room' + (speeds.length > 1 ? ' fast' : ''),
+            name: q.name + (q.once ? '' : ` ${l}`),
+            icon: ICON[j.k] || 'labs',
+            text: sure === 'room.' + i ? 'Click again to stop it.' : 'Click to stop it. You get the coins back, and the work done so far is kept.',
+            data: { lab: i },
+            html: `${svg(ICON[j.k] || 'labs')}<span><b>${q.name}${q.once ? '' : ' ' + l}</b><small></small></span>${speeds.length > 1 ? `<u>${speeds.map(s => `<s data-v="${s.x}" class="${s.x === j.x ? 'on' : ''}">${s.x}x</s>`).join('')}</u>` : ''}<i class="wbar"></i>`,
+            go: v => {
+              if (v) {
+                L.speed(d, i, v);
+                app.persist();
+                build();
+                const s = speeds.find(s => s.x === v);
+                return flash(s.cells ? `${v} times as fast, for ${num(s.cells)} ${D.labs.cells} an hour.` : 'Normal speed, free.');
+              }
+              if (sure !== 'room.' + i) {
+                sure = 'room.' + i;
+                return build();
+              }
+              sure = '';
+              L.cancel(d, i);
+              G.sound.play('tick');
+              app.persist();
+              build();
+            },
+          },
+          b = plate('room.' + i, x, 124, w, 92, o);
+        ticks.push(() => {
+          if (d.labs.jobs[i] !== j) return;
+          b.querySelector('small').textContent = T.time(L.left(d, j) / L.rate(d, j)) + ' left';
+          b.querySelector('.wbar').style.setProperty('--f', Math.min(1, j.done / L.secs(j.k, l)));
+        });
+      }
+      const list = Object.keys(D.labs.list).filter(k => L.shown(d, k)),
+        auto = L.autoOpen(d),
+        many = list.length + auto,
+        per = many > 21 ? 9 : many > 14 ? 8 : 7,
+        rowsN = Math.ceil(many / per),
+        ph = rowsN > 2 ? 108 : 122,
+        gy = rowsN > 2 ? 124 : 146,
+        gx = Math.min(158, 1210 / per);
+      const spot = i => [640 + ((i % per) - (Math.min(per, many - i + (i % per)) - 1) / 2) * gx, (rowsN > 2 ? 252 : 280) + Math.floor(i / per) * gy];
+      list.forEach((k, i) => {
+        const q = D.labs.list[k],
+          l = L.lv(d, k),
+          why = L.why(d, k),
+          cost = why === 'max' ? 0 : L.cost(d, k, l + 1),
+          col = COL[k] || (q.ult ? '#c79bff' : '#a9c8ff'),
+          b = plate('lab.' + k, ...spot(i), gx - 16, ph, {
+            col: why === 'on' ? '#5ff0b0' : col,
+            cls: 'res' + (why === 'max' ? ' done' : ''),
+            name: q.name,
+            note:
+              (q.once ? '' : `Level ${l} of ${q.max}. `) +
+              (why === 'max'
+                ? 'Done'
+                : why
+                  ? 'Being researched'
+                  : `Takes ${T.time((L.secs(k, l + 1) - (d.labs.part[k] || 0)) / (1 + L.of(d, 'faster')))}${d.labs.part[k] ? ', partly done' : ''}`),
+            icon: ICON[k] || (q.ult ? 'ultimates' : 'labs'),
+            data: { res: k },
+            text: T.next(d, k) + (q.ult ? ` For ${D.ults[q.ult].name.replace(/^(?!Midas)/, 'the ')}.` : ''),
+            html: `${svg(ICON[k] || (q.ult ? 'ultimates' : 'labs'))}<span>${q.name}</span><span class="cost">${why === 'max' ? 'Done' : why ? 'Level ' + (l + 1) : price(cost)}</span>`,
+            go: !why && (() => begin(k, cost)),
+          });
+        if (!why) ticks.push(() => b.classList.toggle('poor', d.coins < cost || L.free(d) < 0));
+      });
+      if (auto)
+        plate('auto', ...spot(list.length), gx - 16, ph, {
+          col: d.labs.auto ? '#ffe95c' : GREY,
+          cls: 'flip' + (d.labs.auto ? ' on' : ''),
+          name: 'Start the next level by itself',
+          note: d.labs.auto ? 'On' : 'Off',
+          icon: 'auto',
+          text: 'A lab goes on with the same research when a level is done.',
+          html: `${svg('auto')}<span>Go on by itself</span>`,
+          go: () => {
+            d.labs.auto = !d.labs.auto;
+            app.persist();
+            build();
+          },
+        });
+      if (rooms < D.labs.ultRooms && Object.values(D.labs.list).some(q => !q.off && d.ults[q.ult]))
+        words(640, 584, `Research for your ultimates opens with lab ${D.labs.ultRooms}.`, 'wm dimmed');
+      return d.labs.jobs.some(Boolean) ? 'room.0' : 'lab.' + list[0];
+    },
+  };
+  const pics = {},
+    ICON = {
+      dmg: 'dmg',
+      hp: 'hp',
+      regen: 'regen',
+      coin: 'coin',
+      cash: 'cash',
+      bomb: 'bombPower',
+      ult: 'ultimates',
+      tower: 'dmg',
+      haste: 'speed',
+      reach: 'range',
+      haggle: 'coins',
+      faster: 'bombWait',
+      cheaper: 'labs',
+    },
+    COL = {
+      dmg: '#ff6b5e',
+      hp: '#ff7aa8',
+      regen: '#7dff9e',
+      coin: '#ffd98a',
+      cash: '#7ef0c8',
+      bomb: '#ffb03b',
+      ult: '#b98bff',
+      tower: '#6fdcff',
+      haste: '#ffe95c',
+      reach: '#6fdcff',
+      haggle: '#ffd98a',
+    };
+  function begin(k, cost) {
+    const d = app.save,
+      i = L.free(d);
+    if (i < 0 || d.coins < cost) return no(i < 0 ? 'Every lab is busy. Stop one, or wait until it is done.' : `You need ${num(cost - d.coins)} more coins.`);
+    L.begin(d, i, k);
+    G.sound.play('big');
+    app.persist();
+    build();
+  }
+  function pinUp(id, pinned) {
+    const d = app.save;
+    if (pinned) d.pins = d.pins.filter(p => p !== id);
+    else {
+      d.pins = d.pins.filter(p => G.goals.target(p, d) !== undefined && p !== id);
+      if (d.pins.length > 2) d.pins.shift();
+      d.pins.push(id);
+    }
+    app.persist();
+    G.sound.play('tick');
+    build();
+  }
+  const go = () => {
+    const m = at;
+    close();
+    M.go(m);
+  };
+  const turn = by => {
+    const l = M.mapsOpen();
+    if ((wall !== 'maps' && wall !== 'milestones') || l.length < 2) return;
+    at = l[(l.indexOf(at) + by + l.length) % l.length];
+    G.sound.play('tick');
+    build();
+    if (wall === 'maps') tell('map.' + at);
+  };
+
+  // ---- the line at the bottom, and what a press does
+  function tell(id) {
+    const o = items[id],
+      e = $('winfo');
+    if (!o || !e) return;
+    if (sure && id !== sure) {
+      sure = '';
+      sel = id;
+      return build();
+    }
+    sel = id;
+    for (const b of box.querySelectorAll('.wb')) b.classList.toggle('sel', b.dataset.w === id);
+    e.style.setProperty('--c', o.col);
+    e.textContent = '';
+    if (o.goal && shown(o.goal)) e.append(medal(o.goal, 74));
+    else if (o.tower) e.append(towerPic(o.tower, 66));
+    else e.append(span(svg(o.icon || 'hidden')));
+    const t = el('div'),
+      p = el('p');
+    p.append(el('b', '', o.name), el('small', '', o.note || ''));
+    t.append(p, el('p', 'now', o.text || ''));
+    if (o.part !== undefined) (t.append(el('i', 'wbar')), t.lastChild.style.setProperty('--f', o.part));
+    if (o.more) t.append(el('p', 'why', o.more));
+    e.append(t);
+  }
+  const flash = t => {
+      const p = $('winfo')?.querySelector('.now');
+      if (p) p.textContent = t;
+    },
+    no = t => {
+      G.sound.play('no');
+      flash(t);
+      if (!M.calm()) box.querySelector('.sel')?.animate([{ translate: '-6px' }, { translate: '6px' }, { translate: '0' }], 160);
+    };
+  function press(id, v) {
+    const o = items[id];
+    if (!o) return;
+    if (id !== sel) tell(id);
+    if (o.go) items[id]?.go(v);
+  }
+  function build() {
+    const keep = sel,
+      lit = box.contains(document.activeElement) && document.activeElement.dataset.w;
+    box.textContent = '';
+    items = {};
+    ticks = [];
+    const b = el('button', 'pl');
+    b.id = 'wallX';
+    b.setAttribute('aria-label', 'Back');
+    b.innerHTML = svg('back');
+    b.onclick = close;
+    box.append(b);
+    const first = BUILD[wall]();
+    for (const f of ticks) f();
+    box.append(Object.assign(el('div'), { id: 'winfo' }));
+    tell(items[keep] ? keep : first);
+    if (lit) box.querySelector(`[data-w="${lit}"]`)?.focus({ preventScroll: true });
+  }
+  function open(k) {
+    if (wall === k) return;
+    H.leave();
+    wall = k;
+    sel = null;
+    sure = '';
+    from = {};
+    at = app.save.map;
+    box.hidden = false;
+    box.classList.add('new');
+    setTimeout(() => box.classList.remove('new'), 400);
+    $('base').classList.add('walled');
+    H.wall(true);
+    build();
+  }
+  function close() {
+    if (!wall) return false;
+    wall = null;
+    box.hidden = true;
+    box.textContent = '';
+    items = {};
+    ticks = [];
+    $('base').classList.remove('walled');
+    H.wall(false);
+    M.closed();
+    return true;
+  }
+  const of = e => e.target.closest('.wb');
+  box.addEventListener('pointerover', e => {
+    const b = of(e);
+    if (b && e.pointerType === 'mouse' && b.dataset.w !== sel) tell(b.dataset.w);
+  });
+  box.addEventListener('focusin', e => {
+    const b = of(e);
+    if (b && b.dataset.w !== sel) tell(b.dataset.w);
+  });
+  box.addEventListener('click', e => {
+    const b = of(e);
+    if (b) press(b.dataset.w, +e.target.dataset?.v || 0);
+    else if (e.target === box) close();
+  });
+  return {
+    get now() {
+      return wall;
+    },
+    open,
+    close,
+    turn,
+    // something changed behind it: a lab finished, a list on top of it was closed, or the window has another size
+    again: () => wall && build(),
+    tick(done) {
+      if (wall !== 'labs') return;
+      if (done) build();
+      else for (const f of ticks) f();
+    },
+  };
 };
 });</script>
 <script>G.later(() => {
@@ -11573,6 +12348,7 @@ G.home = M => {
     else base();
   };
   app.use = d => {
+    app.wall?.close();
     app.save = d;
     d.awayNew = 1;
     app.playing = app.paused = app.arranging = app.waiting = app.peeking = false;
@@ -11633,6 +12409,7 @@ G.home = M => {
     else app.arrange(true);
   };
   app.toTitle = () => {
+    app.wall?.close();
     tip(null);
     app.arranging = app.waiting = app.peeking = false;
     autoPanel(false);
@@ -11794,8 +12571,8 @@ G.home = M => {
       setTimeout(() => hint(`Milestone gifts are now fewer and bigger.${got ? ` The old ones waiting for you were paid: ${got}.` : ''}`), 0);
     }
     shop();
-    $('goalsB').hidden = !goalsOpen();
-    $('looksB').hidden = !G.goals.skins(s).length;
+    $('goalsB').hidden = app.roomy || !goalsOpen();
+    $('looksB').hidden = app.roomy || !G.goals.skins(s).length;
     for (const u of D.unlocks)
       if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) {
         s.told['u.' + u.id] = 1;
@@ -12077,7 +12854,7 @@ G.home = M => {
   function mapPick(only) {
     const box = $('maps'),
       list = mapsOpen();
-    $('mapsB').hidden = list.length < 2;
+    $('mapsB').hidden = list.length < 2 && !(app.roomy && G.goals.skins(app.save).length);
     if (list.length < 2) $('mapsW').hidden = true;
     box.textContent = '';
     const strip = document.createElement('div');
@@ -12122,6 +12899,7 @@ G.home = M => {
   }
   $('missionsB').onclick = () => app.missions();
   $('mapsB').onclick = () => {
+    if (wide('maps')) return;
     H.leave();
     $('mapsW').hidden = !$('mapsW').hidden;
   };
@@ -12197,6 +12975,7 @@ G.home = M => {
   const gain = n => `+${(n * D.goalGain * 100).toFixed(1).replace('.0', '')}%`,
     gives = (all, n) => `${gain(all ? n : 1)} coins, damage, orb health`;
   function goalList() {
+    if (wide('milestones')) return;
     const d = app.save,
       box = $('goals').querySelector('.list'),
       at = $('goals').hidden ? 0 : box.scrollTop,
@@ -12248,18 +13027,35 @@ G.home = M => {
     $('goals').hidden = $('looks').hidden = $('miles').hidden = true;
     if (!$('base').hidden) shop();
   };
+  // on a big screen these are walls (src/walls.js)
+  const wide = k => app.roomy && !$('base').hidden && (app.wall.open(k), true);
   for (const i of ['goals', 'looks', 'miles']) $(i).querySelector('.mid').onclick = closeSheets;
-  $('goalsB').onclick = goalList;
+  $('goalsB').onclick = () => goalList();
   $('looksB').onclick = () => looks();
 
   // ---- milestones: a path for every tier, with what each wave unlocks. All of it is read from the data, so new unlocks appear by themselves
   const cap = t => (t ? t[0].toUpperCase() + t.slice(1) : ''),
     plain = t => t.replace(/^(the|a) (?=[A-Z0-9b])/, '');
+  // which picture stands for what a wave unlocks
+  const NEWS = {
+    stay: 'home',
+    speeds: 'faster',
+    auto: 'hand',
+    backlash: 'glow',
+    bomb: 'bomb',
+    lab: 'labs',
+    head: 'play',
+    again: 'auto',
+    queen: 'queen',
+    rest: 'sleep',
+    preset: 'presets',
+  };
   function steps(m) {
     // wave -> what it gives, on one map
     const M = D.maps[m],
       at = {},
-      add = (w, name, text, art) => (at[w] ??= []).push({ name, text, art });
+      add = (w, name, text, icon, art) => (at[w] ??= []).push({ name, text, icon, art }),
+      pic = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones';
     for (const u of D.unlocks)
       if ((u.map || 'map1') === m) {
         const T = D.towers[u.id];
@@ -12271,16 +13067,19 @@ G.home = M => {
             : D.maps[u.id]
               ? `Tougher ${D.maps[u.id].many}, and each pays ${times(D.maps[u.id])} times the coins.`
               : cap(u.news.replace(/^New[^!]*! ?/, '').replace(/^New: /, '') || '') || (u.speed ? 'Runs can go faster. Coins per run stay the same.' : ''),
+          pic(u.id),
           T && u.id,
         );
       }
-    if (M.lanes?.turn) add(M.lanes.turn, 'The big crowd changes roads', `Every ${M.lanes.turn} waves. The arrow by the way in shows where it goes next.`);
-    else if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.');
-    if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.');
-    for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.');
+    if (M.lanes?.turn)
+      add(M.lanes.turn, 'The big crowd changes roads', `Every ${M.lanes.turn} waves. The arrow by the way in shows where it goes next.`, 'swap');
+    else if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.', 'signpost');
+    if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.', 'ultimates');
+    for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.', 'looks');
     for (const q of D.songs)
-      if (q.map === m) add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`);
-    for (const s of D.soon) if (s.on === m) add(s.wave, 'New map: ' + s.name.replace(/^The /, 'the '), 'Still being built.');
+      if (q.map === m)
+        add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`, 'music');
+    for (const s of D.soon) if (s.on === m) add(s.wave, 'New map: ' + s.name.replace(/^The /, 'the '), 'Still being built.', 'maps');
     for (const w of new Set([...D.lumps.at, ...G.shardWaves(Object.keys(D.maps).indexOf(m) + 1)])) (at[w] ??= []).push({ gift: true });
     return Object.entries(at)
       .map(([w, l]) => [+w, l])
@@ -12464,7 +13263,7 @@ G.home = M => {
       };
     }
   }
-  $('milesB').onclick = $('goal').onclick = () => miles();
+  $('milesB').onclick = $('goal').onclick = () => wide('milestones') || miles();
 
   // ---- looks: skins you own. They only change how things look
   const dressUp = () => {
@@ -12684,8 +13483,8 @@ G.home = M => {
     $('overBest').hidden = true;
     mapPick(true);
     $('again').lastChild.textContent = 'Back';
-    $('goalsB').hidden = !goalsOpen();
-    $('looksB').hidden = !G.goals.skins(app.save).length;
+    $('goalsB').hidden = app.roomy || !goalsOpen();
+    $('looksB').hidden = app.roomy || !G.goals.skins(app.save).length;
     goal();
     hint('');
     shop();
@@ -14645,6 +15444,54 @@ G.home = M => {
       if (held?.id === e.pointerId) held = null;
     });
 
+  // what the walls need: the rules stay here
+  app.wall = G.makeWalls({
+    app,
+    $,
+    D,
+    U,
+    steps,
+    gave,
+    gain,
+    gives,
+    bar,
+    times,
+    goalsOpen,
+    mapsOpen,
+    tiers: tierList,
+    dot: milesDot,
+    calm: () => R.calm,
+    play: () => $('again').click(),
+    go: k => {
+      app.save.map = k;
+      result = null;
+      base();
+      if (D.maps[k].pay) hint(`${D.maps[k].name}: tougher ${D.maps[k].many}, but each pays ${times(D.maps[k])} times the coins.`);
+    },
+    backs,
+    // these two belong to the screen before a run
+    queen: () => (app.wall.close(), $('again').click(), queenList()),
+    presets: () => (app.wall.close(), $('again').click(), presets()),
+    looks,
+    missions: () => app.missions(),
+    music: () => $('musicB').click(),
+    settings: part => settings(true, part),
+    // the volume or an effect changed
+    sounds: k => {
+      show2();
+      G.sound.wake();
+      if (k === 'run') G.sound.run('place', true);
+      else G.sound.play('tick');
+      app.persist();
+    },
+    closed: () => {
+      if ($('base').hidden) return;
+      mapPick(app.peeking);
+      goal();
+      shop();
+    },
+  });
+
   // what src/keys.js needs to play with the keyboard or a controller
   app.keys = {
     aim,
@@ -14748,8 +15595,12 @@ G.home = M => {
   const note = t => {
     $('saveNote').textContent = t;
   };
-  const settings = on => {
+  // part: only this part of it, the wall has the rest
+  const settings = (on, part) => {
     $('settings').hidden = !on;
+    for (const e of $('settings').children) e.classList.toggle('off', !!part && e.dataset.p !== undefined && e.dataset.p !== part);
+    $('settings').classList.toggle('part', !!part);
+    if (!on) app.wall.again();
     if (on) {
       $('mutes').hidden = true;
       $('mutesB').textContent = 'Choose run sounds';
@@ -14760,11 +15611,15 @@ G.home = M => {
       ready = null;
       $('loadSave').hidden = true;
       $('undoSave').hidden = !undo;
+      if (part === 'mutes') {
+        mutes();
+        $('mutes').hidden = false;
+      }
       note(app.noStore ? "This browser isn't letting the game save. Copy your save before you close it." : '');
       $('ver').textContent = `Version ${G.build.v} (${G.build.id})`;
     }
   };
-  $('setB').onclick = $('setP').onclick = $('setT').onclick = () => settings(true);
+  $('setB').onclick = $('setP').onclick = $('setT').onclick = () => (app.roomy ? app.wall.open('settings') : settings(true));
   for (const b of document.querySelectorAll('.switch[data-set]'))
     b.onclick = () => {
       app.save.set[b.dataset.set] = !app.save.set[b.dataset.set];
@@ -15075,23 +15930,7 @@ G.home = M => {
         t = el('div'),
         b = el('button', 'mid');
       c.dataset.res = k;
-      t.append(
-        el('b', '', q.name),
-        el('em', '', q.once ? '' : `Lv ${l}/${q.max}`),
-        el(
-          'p',
-          '',
-          why === 'max'
-            ? does(k, l)
-            : q.knob
-              ? q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`)
-              : l
-                ? q.midas
-                  ? `${does(k, l)}, then +${pct(q.per * (l + 1))}`
-                  : `${does(k, l)} › ${pct(q.per * (l + 1))}`
-                : does(k, 1),
-        ),
-      );
+      t.append(el('b', '', q.name), el('em', '', q.once ? '' : `Lv ${l}/${q.max}`), el('p', '', next(d, k)));
       if (why !== 'max')
         t.append(el('p', '', `Takes ${time((L.secs(k, l + 1) - (d.labs.part[k] || 0)) / (1 + L.of(d, 'faster')))}` + (d.labs.part[k] ? ', partly done' : '')));
       c.append(t, b);
@@ -15120,7 +15959,17 @@ G.home = M => {
     tell();
     box.scrollTop = top;
   }
-  app.labs = paint;
+  // what a level does now and with the next one, in words
+  const next = (d, k) => {
+    const q = N.list[k],
+      l = L.lv(d, k);
+    if (L.why(d, k) === 'max') return does(k, l);
+    if (q.knob) return q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`);
+    if (!l) return does(k, 1);
+    return q.midas ? `${does(k, l)}, then +${pct(q.per * (l + 1))}` : `${does(k, l)} › ${pct(q.per * (l + 1))}`;
+  };
+  G.labWords = { time, next };
+  app.labs = () => (app.roomy ? app.wall.open('labs') : paint());
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;
     app.prices();
@@ -15144,6 +15993,7 @@ G.home = M => {
       else app.hint(t);
       if (sheet.hidden) app.prices();
     }
+    app.wall.tick(done.length);
     if (!sheet.hidden) done.length ? paint() : tell();
   };
   setInterval(app.labTick, 1000);
@@ -15292,6 +16142,7 @@ G.home = M => {
     from = '',
     at = null;
   const last = {},
+    name = {},
     C = [0, 0]; // from: the screen the highlight is on. at: where it was, in case its button is drawn anew. C: the pointer, in map squares
 
   // ---- which buttons can be reached
@@ -15355,6 +16206,7 @@ G.home = M => {
     b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     stage.scrollTop = stage.scrollLeft = document.documentElement.scrollTop = 0;
     last[from] = at = mid(flat(b));
+    name[from] = b.id;
   }
   const near = (list, p) =>
     list
@@ -15365,11 +16217,14 @@ G.home = M => {
       .sort((a, b) => a[0] - b[0])[0]?.[1];
   function begin(l) {
     const list = all(l),
-      p = last[l.id];
+      p = last[l.id],
+      was = p && name[l.id] && list.find(b => b.id === name[l.id]); // the same button again, also where the camera has moved everything
     light(
-      p
-        ? near(list, p)
-        : list.find(b => b.matches('.go')) ||
+      was
+        ? was
+        : p
+          ? near(list, p)
+          : list.find(b => b.matches('.go')) ||
             (l === $('hud') ? list.find(b => b.closest('#deck')) : list.find(b => !b.closest('header') && l.contains(b))) ||
             list[0] ||
             null,
@@ -15491,6 +16346,7 @@ G.home = M => {
     // also for Android's back button. Says whether there was anything to go back from
     const l = top();
     if (!l) return false;
+    if (l.id === 'wall') return app.wall.close();
     const x = l.id === 'settings' ? $('setX') : l.id === 'pause' ? $('resume') : l.matches('.sheet') ? l.querySelector('header .mid') : null;
     if (x) {
       x.click();
@@ -15526,6 +16382,7 @@ G.home = M => {
   const tab = d => {
     const l = top();
     if (l?.id === 'miles') return K.tier(d);
+    if (l?.id === 'wall') return app.wall.turn(d);
     const list = [...stage.querySelectorAll(l?.id === 'base' ? '#maps [data-map]' : '#tabs [data-tab]')].filter(seen),
       i = list.findIndex(b => b.classList.contains('on'));
     if (list.length > 1 && (l?.id === 'base' || field(l))) {
@@ -15622,7 +16479,11 @@ G.home = M => {
       else if (field(l)) app.pause(true);
     } else if (e.code === 'KeyB') bomb();
     else if (l?.id === 'base' && /^Digit[1-9]$/.test(e.code)) app.home.key(+e.code[5]);
-    else if (field(l) && !app.arranging && /^Digit[1-9]$/.test(e.code)) (stage.querySelector(`#tower:not([hidden]) #tUps:not([hidden]) [data-key="${e.code[5]}"]`) || ($('tower').hidden && stage.querySelector(`#ups [data-key="${e.code[5]}"]`)))?.click?.();
+    else if (field(l) && !app.arranging && /^Digit[1-9]$/.test(e.code))
+      (
+        stage.querySelector(`#tower:not([hidden]) #tUps:not([hidden]) [data-key="${e.code[5]}"]`) ||
+        ($('tower').hidden && stage.querySelector(`#ups [data-key="${e.code[5]}"]`))
+      )?.click?.();
     else if (field(l) && e.code === 'KeyX' && !$('lotR').hidden) $('lotR').click();
     else if (l?.id === 'base' && e.code === 'KeyX' && !$('lotS').hidden) $('lotS').click();
     else if (e.code === 'KeyQ') tab(-1);
@@ -16191,6 +17052,7 @@ G.home = M => {
     r.append(b, button('quiet'));
   }
   $('copySave').parentNode.append(button('mid'));
+  app.feedback = open;
 })();
 });</script>
 </body></html>
