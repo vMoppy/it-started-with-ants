@@ -151,7 +151,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bomb{right:12px;bottom:8px;z-index:3}
 #say,#stage:has(#deck.many) #say{left:50%;bottom:calc(var(--dock) + 8px);max-width:min(560px,70%)}#ulDeck{bottom:calc(var(--dock) + 8px)}#stage:has(#ulDeck button:not([hidden])) #say{bottom:calc(var(--dock) + 64px)}
 @container (min-width:960px) and (min-height:560px){
-#bar,#prep,#deck,#tower,#say,#ulDeck,#pauseB,#full,#pace,#toast,#badge{--top:64px;--dock:116px}
+#bar,#prep,#deck,#tower,#say,#ulDeck,#pauseB,#full,#pace,#toast,#badge,#whole{--top:64px;--dock:116px}
 #bar{gap:44px;padding:0 190px 0 24px}#pace{font-size:19px}#bar button{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}#bar small{font-size:14px}#bar b{font-size:27px}
 #hpbox{flex-basis:420px}#hpbox small{display:block}#hpbar{flex:none;width:100%;height:24px}#hpnum{font-size:15px!important}#wave{min-width:74px}
 #prep{padding:0 24px}#prep b{font-size:22px}#prep span{font-size:17px}
@@ -327,6 +327,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @container (max-width:760px){#deck.slim #ups .long i{font-size:10.5px!important;letter-spacing:-.2px}}
 #tUps button{grid-template-columns:auto 1fr auto}#tUps b{grid-area:1/1}#tUps i{grid-area:1/2/2/4}#tUps em{grid-area:2/1/3/3}#tUps span{grid-area:2/3}
 @container (max-width:760px){#tUps span{grid-area:2/1/3/4}}
+#whole{left:10px;top:calc(var(--top) + 8px);height:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:7px;font-size:14px;z-index:3}#whole[hidden]{display:none}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -342,6 +343,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
 <button id="full" class="panel" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
+<button id="whole" class="panel" aria-label="Show the whole map" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v5.5H2.5M12 2.5v5.5h5.5M8 17.5V12H2.5M12 17.5V12h5.5"/></svg>Whole map</button>
 <button id="mute" class="panel" role="switch" aria-label="Music"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5V4.5l9.5-2v11"/><circle cx="4.7" cy="15.5" r="2.3" fill="currentColor"/><circle cx="14.2" cy="13.5" r="2.3" fill="currentColor"/><path class="cut" d="M2 2.5l16 16"/></svg></button>
 <section id="title" class="cover"><h1>It Started With Ants</h1><p id="line">Something about the orb draws them in. First it was just ants.</p><button class="go" id="play">Play</button><button class="quiet" id="setT">Settings</button><button class="quiet" id="quit" hidden>Quit</button><p class="testing"><b>This is a test version.</b> Before the full release, everyone's progress will be reset so we all start equal. Until then, things will change as we balance the game.</p></section>
 <section id="base" class="cover" hidden>
@@ -369,7 +371,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0450","v":"0.6.32","notes":"Goals show what they give. Songs end before the next one starts. Upgrades in a run show their level and maximum, and no longer pop up a note over the map."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0518","v":"0.7.0","notes":"Map 4, the goblin hideout: three roads, the biggest crowd yet, and goblins that keep changing their minds. New Goblin Tower. Pinch to look closer."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -747,6 +749,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         max: 9,
         got: 'gnome',
       },
+      'kind.goblin': {
+        group: 'towers',
+        name: 'Goblin Towers',
+        blurb: 'How many of your towers can be Goblin Towers.',
+        prices: [4e8, 4 * 4e8],
+        up: 8,
+        max: 9,
+        got: 'goblin',
+      },
       'form.arrow': {
         group: 'forms',
         name: 'Arrow forms',
@@ -1037,6 +1048,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         burst: 1.2,
         color: '#ff8d9c',
       },
+      // raid: how many goblins run out at once, one enemy each. pack: how far apart their targets may be. run: how fast they are, in tiles a second
+      goblin: {
+        name: 'Goblin Tower',
+        short: 'Goblins',
+        blurb: 'Goblins run out and rob 4 enemies at a time. Each robbed enemy pays its cash at once, and again when beaten.',
+        cost: 120,
+        dmg: 4,
+        rate: 0.6,
+        range: 3,
+        raid: 4,
+        pack: 2.5,
+        run: 9,
+        color: '#a9d84f',
+      },
     },
     // Ultimates: bought with the rare currency, one of each per run, in slots of their own.
     // stats go from the first value (level 0) to the last (level 15).
@@ -1293,6 +1318,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ants: { at: [800, 400] },
         squirrel: { at: [1000, 500] },
         gnome: { at: [1200, 600] },
+        goblin: { at: [1400, 700] },
       },
     },
     // Background maps: older maps earn a share of their own recent pay while you play another one. Place n needs n + 1 open maps. grown: damage this many times as strong as in the run that set the pay
@@ -1300,7 +1326,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // Tiers that are decided but not in the game yet, for the Milestones screen. Take one out when its map arrives.
     hourLeast: 20, // seconds of real time a run needs before its coins per hour count
     again: { wait: 3 }, // automatic runs: seconds between the orb falling and the next run
-    soon: [{ name: 'The goblins', on: 'map3', wave: 250 }],
+    soon: [],
     // Reached by best wave on map 1, or on `map` if it names one. orRuns: or after this many runs.
     unlocks: [
       { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
@@ -1359,6 +1385,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         goal: 'Restful nights',
         news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
       },
+      { id: 'map4', map: 'map3', wave: 250, goal: 'the fourth map', news: 'New map: the goblin hideout! Pick it between runs.' },
+      { id: 'again.map4', map: 'map4', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the goblin hideout too!' },
+      { id: 'queen.map4', map: 'map4', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
+      {
+        id: 'rest.map4',
+        map: 'map4',
+        wave: 250,
+        rest: true,
+        goal: 'Restful nights',
+        news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
+      },
+      { id: 'goblin', map: 'map4', wave: 250, goal: 'the Goblin Tower', news: 'New: the Goblin Tower! Its goblins rob the crowd, so you get cash early.' },
       { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower', news: 'New: the Squirrel Tower! Its nuts bounce between enemies.' },
       { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower', news: 'New: the Gnome Tower! Its mushrooms burst under the next crowd.' },
     ],
@@ -1380,6 +1418,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         text: 'Reach wave # in the gnome burrow',
         steps: [10, 50, 100, 250, 500, 1000, 2500, 5000],
         got: 'map3',
+      },
+      map4: {
+        kind: 'Milestone',
+        name: 'Goblin Market',
+        text: 'Reach wave # in the goblin hideout',
+        steps: [10, 50, 100, 250, 500, 1000, 2500, 5000],
+        got: 'map4',
       },
       spent: { kind: 'Milestone', name: 'Big Spender', text: 'Spend # coins', steps: [1e3, 1e5, 1e7, 1e9, 1e11, 1e13, 1e15] },
       towers: { kind: 'Milestone', name: 'Town Planner', text: 'Have # towers standing at once', steps: [5, 15, 30] },
@@ -1426,6 +1471,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'ants', map: 'map1', wave: 3500 },
       { id: 'squirrel', map: 'map2', wave: 2250 },
       { id: 'gnome', map: 'map3', wave: 1500 },
+      { id: 'goblin', map: 'map4', wave: 1000 },
     ],
     skinGain: 0.01,
     skins: [
@@ -2124,13 +2170,356 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ],
         colors: { ground: '#3e3042', dot: '#6b566e', path: '#110c12', edge: '#dea05c', rim: '150,105,70', speck: '225,185,150', hint: '#ff6fa3' },
       },
+      // three roads and two crossings nobody needs yet (they are for a wall). crowd: this many times the usual enemies at once, each weaker and paying less by the same share.
+      // lanes.turn: every so many waves the big crowd (the first share) takes the next road. post: where the arrow stands that shows it
+      map4: {
+        name: 'The goblin hideout',
+        short: 'Goblins',
+        skin: {
+          map: 'Moonlit hideout',
+          orb: 'Lantern orb',
+          horde: 'Goblins everywhere',
+          look: 'goblin',
+          colors: { ground: '#2a2a4c', dot: '#454575', path: '#0c0c18', edge: '#a99bff', rim: '110,100,190', speck: '190,185,255', hint: '#ff6fa3' },
+          light: ['255,240,170', '255,214,90', '220,150,40'],
+          body: [255, 226, 130],
+        },
+        one: 'goblin',
+        many: 'goblins',
+        look: 'goblin',
+        enemyHp: 216,
+        enemyDmg: 27,
+        pay: 614,
+        crowd: 1.4,
+        walk: 1.5,
+        hello: "Goblins! They robbed the gnomes. Don't trust them: the big crowd keeps changing roads.",
+        grid: [
+          '########################################',
+          '######++++...++++++++......++++##+++++##',
+          '#####+..........................+.....+#',
+          '###++.................................+#',
+          '###+...+++..++++++++++++++++++.....O..+#',
+          '##+...+###..+#################+.......+#',
+          '##+..+####+.+#+++...+++#####++........+#',
+          '#+...+####+.++.........+++++.....++...##',
+          '#+...##++.......++++++.........++#+...##',
+          '#+..+++.........++++++.......++###+...##',
+          '#+.........++++..........+.++#####+..+##',
+          '+.......++#####+++++++++#+.+#####+...+##',
+          '.......+#################+.+###++....+##',
+          '......++++++++++++++++++++..+++.....+###',
+          '...................................+####',
+          '++++.............................+######',
+          '####+++++++++++++++++....+++++++########',
+          '########################################',
+        ],
+        lanes: { shut: [0.6, 0.2, 0.2], open: [0.6, 0.2, 0.2], wobble: 0.03, turn: 25, post: [0.98, 8.5], say: ['high', 'middle', 'low'], pick: [2.6, 4] },
+        inlet: [12, 13, 14, 15],
+        roads: [
+          {
+            w: 3.2,
+            p: [
+              [-6, 13.6, 3.8],
+              [-5.44, 13.6, 3.8],
+              [-4.65, 13.61, 3.79],
+              [-3.73, 13.61, 3.79],
+              [-2.75, 13.61, 3.79],
+              [-1.81, 13.61, 3.79],
+              [-1, 13.6, 3.8],
+              [-0.28, 13.58, 3.82],
+              [0.44, 13.54, 3.86],
+              [1.11, 13.5, 3.9],
+              [1.72, 13.46, 3.94],
+              [2.22, 13.42, 3.98],
+              [2.6, 13.4, 4],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [2.6, 13.4, 3.8],
+              [2.65, 13.01, 3.73],
+              [2.71, 12.48, 3.62],
+              [2.79, 11.84, 3.5],
+              [2.88, 11.16, 3.38],
+              [2.98, 10.46, 3.27],
+              [3.1, 9.8, 3.2],
+              [3.21, 9.15, 3.17],
+              [3.31, 8.48, 3.16],
+              [3.43, 7.79, 3.16],
+              [3.59, 7.12, 3.18],
+              [3.8, 6.48, 3.19],
+              [4.1, 5.9, 3.2],
+              [4.49, 5.36, 3.2],
+              [4.95, 4.83, 3.2],
+              [5.47, 4.34, 3.2],
+              [6.04, 3.9, 3.2],
+              [6.65, 3.51, 3.2],
+              [7.3, 3.2, 3.2],
+              [7.99, 2.96, 3.2],
+              [8.74, 2.8, 3.2],
+              [9.54, 2.69, 3.2],
+              [10.36, 2.63, 3.2],
+              [11.18, 2.6, 3.2],
+              [12, 2.6, 3.2],
+              [12.82, 2.66, 3.2],
+              [13.64, 2.79, 3.2],
+              [14.48, 2.96, 3.2],
+              [15.32, 3.12, 3.2],
+              [16.16, 3.25, 3.2],
+              [17, 3.3, 3.2],
+              [17.83, 3.26, 3.2],
+              [18.67, 3.14, 3.2],
+              [19.5, 2.99, 3.2],
+              [20.33, 2.83, 3.2],
+              [21.17, 2.69, 3.2],
+              [22, 2.6, 3.2],
+              [22.84, 2.56, 3.2],
+              [23.68, 2.54, 3.2],
+              [24.53, 2.55, 3.2],
+              [25.36, 2.58, 3.2],
+              [26.19, 2.63, 3.2],
+              [27, 2.7, 3.2],
+              [27.8, 2.8, 3.2],
+              [28.59, 2.94, 3.2],
+              [29.37, 3.09, 3.2],
+              [30.14, 3.26, 3.2],
+              [30.88, 3.43, 3.2],
+              [31.6, 3.6, 3.2],
+              [32.32, 3.77, 3.2],
+              [33.07, 3.96, 3.2],
+              [33.79, 4.16, 3.2],
+              [34.44, 4.34, 3.2],
+              [35, 4.49, 3.2],
+              [35.4, 4.6, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [2.6, 13.4, 3.8],
+              [3.01, 13.17, 3.73],
+              [3.59, 12.85, 3.62],
+              [4.26, 12.47, 3.5],
+              [4.99, 12.06, 3.38],
+              [5.72, 11.66, 3.27],
+              [6.4, 11.3, 3.2],
+              [7.03, 10.96, 3.17],
+              [7.67, 10.6, 3.16],
+              [8.3, 10.26, 3.16],
+              [8.93, 9.93, 3.18],
+              [9.57, 9.64, 3.19],
+              [10.2, 9.4, 3.2],
+              [10.88, 9.22, 3.2],
+              [11.61, 9.08, 3.2],
+              [12.34, 8.98, 3.2],
+              [13.01, 8.91, 3.2],
+              [13.59, 8.85, 3.2],
+              [14, 8.8, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [14, 8.8, 3.2],
+              [14.23, 8.63, 3.09],
+              [14.53, 8.4, 2.93],
+              [14.89, 8.12, 2.75],
+              [15.3, 7.84, 2.57],
+              [15.74, 7.59, 2.41],
+              [16.2, 7.4, 2.3],
+              [16.7, 7.27, 2.25],
+              [17.27, 7.17, 2.23],
+              [17.86, 7.11, 2.24],
+              [18.47, 7.07, 2.27],
+              [19.05, 7.07, 2.29],
+              [19.6, 7.1, 2.3],
+              [20.11, 7.18, 2.29],
+              [20.61, 7.3, 2.27],
+              [21.09, 7.46, 2.24],
+              [21.55, 7.63, 2.23],
+              [21.99, 7.82, 2.25],
+              [22.4, 8, 2.3],
+              [22.8, 8.2, 2.41],
+              [23.2, 8.42, 2.57],
+              [23.57, 8.66, 2.75],
+              [23.91, 8.88, 2.93],
+              [24.19, 9.07, 3.09],
+              [24.4, 9.2, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [14, 8.8, 3.2],
+              [14.23, 8.97, 3.09],
+              [14.53, 9.23, 2.93],
+              [14.89, 9.52, 2.75],
+              [15.3, 9.82, 2.57],
+              [15.74, 10.09, 2.41],
+              [16.2, 10.3, 2.3],
+              [16.7, 10.45, 2.25],
+              [17.27, 10.58, 2.23],
+              [17.86, 10.68, 2.24],
+              [18.47, 10.74, 2.27],
+              [19.05, 10.79, 2.29],
+              [19.6, 10.8, 2.3],
+              [20.11, 10.78, 2.29],
+              [20.61, 10.73, 2.27],
+              [21.09, 10.65, 2.24],
+              [21.55, 10.55, 2.23],
+              [21.99, 10.43, 2.25],
+              [22.4, 10.3, 2.3],
+              [22.8, 10.14, 2.41],
+              [23.2, 9.94, 2.57],
+              [23.57, 9.72, 2.75],
+              [23.91, 9.51, 2.93],
+              [24.19, 9.33, 3.09],
+              [24.4, 9.2, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [24.4, 9.2, 3.2],
+              [24.79, 9.15, 3.2],
+              [25.33, 9.1, 3.2],
+              [25.96, 9.02, 3.2],
+              [26.65, 8.93, 3.2],
+              [27.35, 8.79, 3.2],
+              [28, 8.6, 3.2],
+              [28.62, 8.35, 3.2],
+              [29.26, 8.04, 3.2],
+              [29.9, 7.69, 3.2],
+              [30.54, 7.32, 3.2],
+              [31.18, 6.95, 3.2],
+              [31.8, 6.6, 3.2],
+              [32.45, 6.24, 3.2],
+              [33.15, 5.86, 3.2],
+              [33.84, 5.47, 3.2],
+              [34.47, 5.12, 3.2],
+              [35.01, 4.82, 3.2],
+              [35.4, 4.6, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [2.6, 13.4, 3.8],
+              [3.02, 13.59, 3.73],
+              [3.59, 13.86, 3.62],
+              [4.26, 14.18, 3.5],
+              [5.01, 14.5, 3.38],
+              [5.81, 14.79, 3.27],
+              [6.6, 15, 3.2],
+              [7.42, 15.13, 3.17],
+              [8.31, 15.22, 3.16],
+              [9.24, 15.27, 3.16],
+              [10.18, 15.3, 3.18],
+              [11.11, 15.31, 3.19],
+              [12, 15.3, 3.2],
+              [12.86, 15.26, 3.2],
+              [13.7, 15.19, 3.2],
+              [14.53, 15.09, 3.2],
+              [15.35, 14.99, 3.2],
+              [16.17, 14.92, 3.2],
+              [17, 14.9, 3.2],
+              [17.83, 14.94, 3.2],
+              [18.67, 15.03, 3.2],
+              [19.5, 15.14, 3.2],
+              [20.33, 15.25, 3.2],
+              [21.17, 15.35, 3.2],
+              [22, 15.4, 3.2],
+              [22.84, 15.41, 3.2],
+              [23.68, 15.4, 3.2],
+              [24.53, 15.37, 3.2],
+              [25.36, 15.32, 3.2],
+              [26.19, 15.26, 3.2],
+              [27, 15.2, 3.2],
+              [27.8, 15.14, 3.2],
+              [28.59, 15.1, 3.2],
+              [29.37, 15.04, 3.2],
+              [30.14, 14.95, 3.2],
+              [30.88, 14.81, 3.2],
+              [31.6, 14.6, 3.2],
+              [32.31, 14.32, 3.2],
+              [33.03, 13.99, 3.2],
+              [33.73, 13.6, 3.2],
+              [34.37, 13.17, 3.2],
+              [34.94, 12.7, 3.2],
+              [35.4, 12.2, 3.2],
+              [35.75, 11.65, 3.2],
+              [36.01, 11.04, 3.2],
+              [36.19, 10.39, 3.2],
+              [36.31, 9.72, 3.2],
+              [36.38, 9.05, 3.2],
+              [36.4, 8.4, 3.2],
+              [36.35, 7.72, 3.2],
+              [36.21, 6.99, 3.2],
+              [36.01, 6.26, 3.2],
+              [35.8, 5.59, 3.2],
+              [35.62, 5.01, 3.2],
+              [35.5, 4.6, 3.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [10.6, 3, 2.2],
+              [10.67, 3.32, 2.2],
+              [10.76, 3.77, 2.2],
+              [10.87, 4.3, 2.2],
+              [10.99, 4.87, 2.2],
+              [11.1, 5.45, 2.2],
+              [11.2, 6, 2.2],
+              [11.28, 6.56, 2.2],
+              [11.36, 7.17, 2.2],
+              [11.44, 7.79, 2.2],
+              [11.5, 8.36, 2.2],
+              [11.56, 8.85, 2.2],
+              [11.6, 9.2, 2.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [26.4, 9, 2.2],
+              [26.45, 9.32, 2.2],
+              [26.53, 9.77, 2.2],
+              [26.61, 10.3, 2.2],
+              [26.7, 10.87, 2.2],
+              [26.76, 11.45, 2.2],
+              [26.8, 12, 2.2],
+              [26.8, 12.56, 2.2],
+              [26.77, 13.17, 2.2],
+              [26.73, 13.79, 2.2],
+              [26.67, 14.36, 2.2],
+              [26.63, 14.85, 2.2],
+              [26.6, 15.2, 2.2],
+            ],
+          },
+          {
+            w: 3.2,
+            p: [
+              [35.4, 4.5, 6.6],
+              [35.6, 4.5, 6.6],
+            ],
+          },
+        ],
+        routes: [
+          [0, 1, 9],
+          [0, 2, 3, 5, 9],
+          [0, 6, 9],
+        ],
+        colors: { ground: '#2c3d2e', dot: '#4a6249', path: '#0b110c', edge: '#a4cf56', rim: '95,130,60', speck: '200,230,150', hint: '#ff6fa3' },
+      },
     },
   };
   const D = G.data;
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
-    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000 },
+    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000 },
     stats: {
       dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.058, max: 40, cost: 3, up: 1.6, run: [20, 1.27] },
       speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 6, up: 2.6, run: [10, 1.65] },
@@ -2155,19 +2544,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
   for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
   // Formulas from Appendix A of the overview
+  const many = m => m?.crowd || 1;
   G.rules = {
-    waveSize: w => (D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.every) / D.waves.cross,
+    // a bigger crowd (crowd on a map) is no stronger one: each enemy has less health, hits softer and pays less by the same share
+    waveSize: (w, m) =>
+      (many(m) * D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.every) / D.waves.cross,
     waveGap: w => D.waves.every + D.waves.gapMore * Math.exp(-w / D.waves.gapFade), // seconds from this wave to the next
     enemyHp: (w, m) =>
-      6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep),
-    enemyDmg: (w, m) => 4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg,
+      (6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep)) /
+      many(m),
+    enemyDmg: (w, m) => (4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg) / many(m),
     special: w => (w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power))),
-    cash: w => 1 + w / 50,
+    cash: (w, m) => (1 + w / 50) / many(m),
     runCost: (k, r) => Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r)), // r: levels of it this run already has
-    coins: (w, m) => Math.pow(1 + w / 42, 3.25) * (m.pay || 1),
+    coins: (w, m) => (Math.pow(1 + w / 42, 3.25) * (m.pay || 1)) / many(m),
     runPay: (w, m) => {
       let n = 0;
-      for (let i = 1; i <= w; i++) n += G.rules.waveSize(i) * G.rules.coins(i, m);
+      for (let i = 1; i <= w; i++) n += G.rules.waveSize(i, m) * G.rules.coins(i, m);
       return n;
     },
     // on later maps, part of what the run that opened the map paid, so the first gifts there are worth having
@@ -2265,6 +2658,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       'kind.ants': l => 1 + l,
       'kind.squirrel': l => 1 + l,
       'kind.gnome': l => 1 + l,
+      'kind.goblin': l => 1 + l,
       bombPower: l => 1 + 0.01 * l,
       bombHits: l => Math.floor(D.bomb.hits + 0.375 * l),
       bombWait: l => D.bomb.wait * (1 - 0.01 * l),
@@ -2341,7 +2735,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   // Everything a map needs, in small steps, so it can be worked out ahead without a stutter
   G.warm = id => {
     const map = G.data.maps[id];
-    return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes ? [() => G.field(id, true)] : [])];
+    return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes?.wave ? [() => G.field(id, true)] : [])];
   };
   // how far inside a map drawn with roads a point is, with the corners between roads rounded off a little
   const roads = map => {
@@ -2691,6 +3085,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         t.free ??= true;
       } // runs paused in an older version
       this.map = D.maps[this.S.map];
+      const crowd = this.map.crowd || 1;
+      this.cap = Math.round(D.waves.cap * crowd);
+      this.jam = Math.round(D.orb.maxAttackers * crowd);
       this.F = G.field(this.S.map, this.S.open);
       Z.ults ??= {};
       Z.ultSlots ??= 1;
@@ -3159,7 +3556,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]);
         const T = D.enemies[e.type],
           au = (e.au || 1) * this.ringed(e),
-          pay = U.cash(e.w) * T.pay * au * this.stat('cash') * this.lab('cash'),
+          pay = this.purse(e),
           coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay;
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
@@ -3173,6 +3570,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.byId.delete(e.id);
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins });
       }
+    }
+    // the cash one enemy carries
+    purse(e) {
+      return U.cash(e.w, this.map) * D.enemies[e.type].pay * (e.au || 1) * this.ringed(e) * this.stat('cash') * this.lab('cash');
     }
     sweep() {
       const E = this.S.enemies;
@@ -3216,11 +3617,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       for (const k in D.enemies) if (k !== 'basic' && w >= D.enemies[k].from) pool.push(k);
       return pool[Math.floor(this.rnd() * pool.length)] || 'basic';
     }
+    // how much of the horde each lane gets. On a map where the big crowd changes roads, its share moves on every `turn` waves
+    shares() {
+      const N = this.map.lanes,
+        P = this.S.open ? N.open : N.shut;
+      return N.turn ? P.map((_, i) => P[(i - this.big() + P.length) % P.length]) : P;
+    }
+    // the road the big crowd takes in a wave
+    big(w = this.S.wave) {
+      const N = this.map.lanes;
+      return Math.floor(w / N.turn) % N.shut.length;
+    }
     // Which lane a new enemy takes. The shares shift a little with every wave
     lane() {
       const S = this.S,
         N = this.map.lanes,
-        P = S.open ? N.open : N.shut;
+        P = this.shares();
       if (S.shareW !== S.wave || S.share?.length !== P.length) {
         S.shareW = S.wave;
         const q = P.map(p => Math.max(0.05, p + (this.rnd() * 2 - 1) * N.wobble)),
@@ -3263,7 +3675,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           this.ev.push({ k: 'unlock', what: u.id });
         }
       if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp();
-      const f = U.waveSize(S.wave) + S.carry,
+      const f = U.waveSize(S.wave, this.map) + S.carry,
         n = Math.floor(f + 1e-9);
       S.carry = f - n;
       if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
@@ -3276,7 +3688,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         q.n -= cut;
         extra -= cut;
       } // at most one wave waits behind the new one
-      if (lost > 5 && S.enemies.length >= D.waves.cap - 5)
+      if (lost > 5 && S.enemies.length >= this.cap - 5)
         for (const e of S.enemies
           .filter(e => e.hp > 0 && e.w < S.wave)
           .sort((a, b) => a.w - b.w || a.id - b.id)
@@ -3307,10 +3719,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               S.queue.reduce((a, q) => a + q.n, 0),
             )) /
             D.waves.spawnOver +
-          (DT * U.waveSize(S.wave)) / D.waves.spawnOver,
+          (DT * U.waveSize(S.wave, this.map)) / D.waves.spawnOver,
       );
       const L = this.F.inlet;
-      while (S.rel >= 1 && q0() && S.enemies.length < D.waves.cap) {
+      while (S.rel >= 1 && q0() && S.enemies.length < this.cap) {
         S.rel--;
         let done = false;
         if (this.F.doors) {
@@ -3401,7 +3813,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         let gx = dx * cw - dy * sw,
           gy = dx * sw + dy * cw;
         const at = od < (T.stops || reach + T.r + 0.5) && !(T.stops && F.last && F.far(e.x, e.y) > F.last);
-        if (at && attackers < D.orb.maxAttackers) {
+        if (at && attackers < this.jam) {
           attackers++;
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
@@ -3649,6 +4061,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           this.garden(t, T, fast);
           continue;
         }
+        if (T.raid) {
+          this.raid(t, T, fast);
+          continue;
+        }
         if (t.cd > 0) continue;
         const x = t.c + 0.5,
           y = t.r + 0.5,
@@ -3868,6 +4284,79 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (slept) this.ev.push({ k: 'nap', x: m.x, y: m.y });
       }
       if (gone) t.mush = L.filter(m => !m.x0);
+    }
+    // ---- the Goblin Tower: a few goblins run out together, poke the enemies closest to each other and grab their purses. An enemy can be robbed once
+    raid(t, T, fast) {
+      const S = this.S,
+        x = t.c + 0.5,
+        y = t.r + 0.5,
+        spot = t.c * 99 + t.r;
+      if (t.at !== spot) {
+        t.at = spot;
+        t.gang = [];
+      } // it was moved, so everyone starts again from the new place
+      const near = (px, py, far, seen) => {
+        let b = null,
+          m = 1e9;
+        for (const e of S.enemies) {
+          if (e.hp <= 0 || seen.has(e) || this.out(e) || (e.x - x) ** 2 + (e.y - y) ** 2 > T.range * T.range) continue;
+          const d = (e.x - px) ** 2 + (e.y - py) ** 2;
+          if (d > far * far) continue;
+          const q = d + (e.rob ? 1e6 : 0); // a full purse first
+          if (q < m) {
+            m = q;
+            b = e;
+          }
+        }
+        return b;
+      };
+      if (t.cd <= 0) {
+        const seen = new Set();
+        let e = near(x, y, T.range, seen);
+        if (e) {
+          t.cd = Math.max(0, t.cd + 1 / T.rate / fast);
+          t.a = Math.atan2(e.y - y, e.x - x);
+          while (e && seen.size < T.raid) {
+            seen.add(e);
+            t.gang.push({ x, y, px: x, py: y, a: t.a, to: e.id });
+            e = near(e.x, e.y, T.pack, seen);
+          }
+        } else t.cd = 0;
+      }
+      if (!t.gang.length) return;
+      const v = T.run * DT;
+      for (const m of t.gang) {
+        m.px = m.x;
+        m.py = m.y;
+        const e = m.to && this.byId.get(m.to);
+        if (!e || e.hp <= 0) m.to = 0;
+        const dx = (m.to ? e.x : x) - m.x,
+          dy = (m.to ? e.y : y) - m.y,
+          d = Math.hypot(dx, dy),
+          stop = m.to ? D.enemies[e.type].r + 0.1 : 0.05;
+        if (d > stop) {
+          const g = Math.min(v, d - stop);
+          m.x += (dx / d) * g;
+          m.y += (dy / d) * g;
+          m.a = Math.atan2(dy, dx);
+        }
+        if (d > stop + v) continue;
+        if (!m.to) {
+          m.home = 1;
+          continue;
+        }
+        m.to = 0;
+        if (!e.rob) {
+          e.rob = m.rich = 1;
+          const pay = this.purse(e);
+          S.cash += pay;
+          S.earned += pay;
+          S.robbed = (S.robbed || 0) + pay;
+          this.ev.push({ k: 'rob', x: e.x, y: e.y, pay });
+        }
+        this.hurt(e, T.dmg * this.dmg, 'goblin');
+      }
+      t.gang = t.gang.filter(m => !m.home);
     }
     // ---- ultimates
     ultimate(t) {
@@ -4311,6 +4800,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
       map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
       map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
+      map4: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
     },
     totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 },
     run: null,
@@ -4658,6 +5148,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     map1: (d, S) => best(d, 'map1', S),
     map2: (d, S) => best(d, 'map2', S),
     map3: (d, S) => best(d, 'map3', S),
+    map4: (d, S) => best(d, 'map4', S),
     spent: d => d.spent,
     towers: (d, S) => Math.max(d.most || 0, S ? S.towers.length : 0),
     bombs: (d, S) => T(d, S, 'bombKills', 'bombKills'),
@@ -5673,6 +6164,31 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         g.fill();
       }
     },
+    goblin(g) {
+      const c = g.fillStyle;
+      for (const q of [-1, 1]) {
+        g.beginPath();
+        g.moveTo(q * 0.16, -0.12);
+        g.lineTo(q * 0.42, -0.24);
+        g.lineTo(q * 0.2, 0.1);
+        g.fill();
+      }
+      g.beginPath();
+      g.ellipse(0, -0.02, 0.24, 0.22, 0, 0, TAU);
+      g.fill();
+      g.fillStyle = '#16220a';
+      for (const q of [-1, 1]) {
+        g.beginPath();
+        g.ellipse(q * 0.09, -0.04, 0.05, 0.035, q * 0.4, 0, TAU);
+        g.fill();
+      }
+      g.fillStyle = '#ffcf4a';
+      g.beginPath();
+      g.ellipse(0, 0.24, 0.17, 0.13, 0, 0, TAU);
+      g.fill();
+      g.fillRect(-0.06, 0.07, 0.12, 0.08);
+      g.fillStyle = c;
+    },
     cannon(g, b) {
       g.beginPath();
       g.roundRect(-0.1 - b, -0.15, 0.48, 0.3, 0.07);
@@ -5729,7 +6245,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     resize(w, h, sim, k = 1) {
       this.w = w;
       this.h = h;
+      this.k = k;
       this.sim = sim;
+      if (this.on !== sim.map) this.zoom = null; // every map starts whole
       this.on = sim.map;
       const full = Math.min(window.devicePixelRatio || 1, 2) * k,
         dpr = (this.dpr = Math.min(full, Math.max(Math.min(full, 1), (full * this.quality) / 2))); // k: how much bigger the page draws everything
@@ -5738,9 +6256,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const F = sim.F;
       const [top, low] = this.inset || [0, 0],
         [r0, r1] = usedRows(sim.map); // the path and the ground right beside it stay clear of the bars above and below
-      this.T = Math.min(w / F.C, (h - top - low) / (r1 - r0));
-      this.X = (w - F.C * this.T) / 2;
-      this.Y = top + (h - top - low - (r1 - r0) * this.T) / 2 - r0 * this.T;
+      const T = Math.min(w / F.C, (h - top - low) / (r1 - r0));
+      this.base = { T, X: (w - F.C * T) / 2, Y: top + (h - top - low - (r1 - r0) * T) / 2 - r0 * T, top, low, r0, r1 }; // the whole map on the screen
+      this.look();
       this.sheets = {};
       const R = Math.ceil(this.T * dpr);
       this.orbs = {};
@@ -5792,6 +6310,53 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.blueFlames = fire('rgba(40,130,255,.65)', 'rgba(190,235,255,.7)');
       this.paintGround();
     }
+    // ---- zooming in: zoom is how much closer than the whole map, and the spot in the middle of the screen. Nothing when the whole map shows
+    look() {
+      const { w, h, base: B, zoom: Z } = this;
+      if (!Z) return Object.assign(this, { T: B.T, X: B.X, Y: B.Y });
+      const T = (this.T = B.T * Z.z),
+        keep = (v, from, to, a, b) => (b * T - a * T < to - from ? (from + to - (a + b) * T) / 2 : Math.min(from - a * T, Math.max(to - b * T, v))); // no further than the edges of the map
+      this.X = keep(w / 2 - Z.x * T, 0, w, 0, this.sim.F.C);
+      this.Y = keep(h / 2 - Z.y * T, B.top, h - B.low, B.r0, B.r1);
+      Z.x = (w / 2 - this.X) / T;
+      Z.y = (h / 2 - this.Y) / T;
+    }
+    // f times closer, around a spot on the screen that moves along by dx, dy
+    zoomBy(f, px, py, dx = 0, dy = 0) {
+      const { X, Y, T, base: B, w, h } = this,
+        z = Math.max(1, Math.min(3, (T / B.T) * f)),
+        q = (B.T * z) / T;
+      this.zoom = z < 1.01 && f <= 1 ? null : { z, x: (w / 2 - px - dx) / (B.T * z) + (px - X) / T, y: (h / 2 - py - dy) / (B.T * z) + (py - Y) / T };
+      this.look();
+      if (q !== 1 || dx || dy) this.loose = this.time;
+    }
+    whole() {
+      this.zoom = null;
+      this.look();
+      this.loose = this.time;
+    }
+    // keeps the pointer of a keyboard or controller on the screen
+    follow(x, y) {
+      if (!this.zoom) return;
+      const { X, Y, T, w, h, base: B } = this,
+        m = Math.min(90, w / 6),
+        px = X + x * T,
+        py = Y + y * T,
+        dx = Math.max(0, m - px) - Math.max(0, px - w + m),
+        dy = Math.max(0, B.top + m / 2 - py) - Math.max(0, py - h + B.low + m / 2);
+      if (dx || dy) this.zoomBy(1, 0, 0, dx, dy);
+    }
+    // the fingers are still again: paint the map and the horde sharp at this size
+    sharpen() {
+      this.loose = null;
+      if (this.size() !== this.px) this.sheets = {};
+      this.paintGround(true);
+    }
+    // how big the horde is drawn before it is stamped. Very close up it stops growing and gets stretched instead, to save memory
+    size() {
+      const s = this.dpr * 0.62;
+      return Math.min(this.T * s, Math.max(this.base.T * s, 64));
+    }
     dress() {
       // the horde's looks for this map, drawn once
       const w = this.wear.orb || '';
@@ -5804,7 +6369,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         [1, `rgba(${z},0)`],
       ]);
       const who = this.wear.horde || this.sim.map.look || 'ant',
-        px = this.T * this.dpr * 0.62,
+        px = (this.px = this.size()),
         Z = (this.sheets[who] ??= {});
       if (!Z.ants) {
         const kind = G.looks.enemy[who] || antSheet;
@@ -5818,14 +6383,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.giantArt = Z.giant;
       this.crewArt ??= {};
       if (this.crewArt.px !== px) {
-        this.crewArt = { px, a: antSheet(px * 0.95, '#fff0d8', 'ant') };
-        pack([this.crewArt.a]);
+        this.crewArt = { px, a: antSheet(px * 0.95, '#fff0d8', 'ant'), b: goblinSheet(px * 1.05, '#f3ffb8', 'runner') };
+        pack([this.crewArt.a, this.crewArt.b]);
       }
     }
     toMap(x, y) {
       return [(x - this.X) / this.T, (y - this.Y) / this.T];
     }
-    paintGround() {
+    paintGround(again) {
+      // zoomed in there are two pictures: the whole map, shown while the fingers move, and the part on the screen
+      if (this.zoom && !again) {
+        const Z = this.zoom;
+        this.zoom = null;
+        this.look();
+        this.paintGround();
+        this.zoom = Z;
+        this.look();
+      }
+      this.paintView();
+      this.shown = [this.T, this.X, this.Y].join();
+      if (!this.zoom) this.all = this.bg;
+    }
+    paintView() {
       this.dress();
       const own = G.looks.ground[this.sim.S.map];
       if (!own) return this.ground();
@@ -5849,6 +6428,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         F = (this.drawn = sim.F),
         K = this.wear[sim.S.map] ? sim.map.skin.colors : sim.map.colors,
         light = this.orbSkin?.light || ['60,180,240', '45,130,210', '40,110,200'],
+        B = this.base,
         c = (this.bg = mk(this.cv.width, this.cv.height)),
         g = c.getContext('2d');
       g.scale(dpr, dpr);
@@ -5856,10 +6436,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       g.fillRect(0, 0, w, h);
       g.translate(X, Y);
       g.scale(T, T);
-      const x0 = Math.floor(-X / T) - 1,
-        x1 = Math.ceil((w - X) / T) + 1,
-        y0 = Math.floor(-Y / T) - 1,
-        y1 = Math.ceil((h - Y) / T) + 1;
+      const x0 = Math.floor(-B.X / B.T) - 1,
+        x1 = Math.ceil((w - B.X) / B.T) + 1,
+        y0 = Math.floor(-B.Y / B.T) - 1,
+        y1 = Math.ceil((h - B.Y) / B.T) + 1; // always of the whole map, so the same spots show at every zoom
       let q = 7;
       const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < 260; i++) {
@@ -6039,6 +6619,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           if (this.show.cash) this.pop('cash', e.x, e.y, e.pay);
           if (this.show.coins) this.pop('coins', e.x, e.y, e.coins);
         }
+        if (e.k === 'rob') {
+          if (this.show.cash) this.pop('cash', e.x, e.y, e.pay);
+          this.burst(e.x, e.y, '#ffe27a', 2, 2.5, 0.06);
+        }
         if (e.k === 'cell') this.pop('cell', e.x, e.y, e.n);
         if (e.k === 'orbhit' && e.far) {
           this.zaps.push({ x: e.x, y: e.y, tx: this.sim.F.ox, ty: this.sim.F.oy, t: 0, ray: 1 });
@@ -6188,6 +6772,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.shake = 0;
     }
     draw(al, dt) {
+      if (this.loose != null && !this.fingers && this.time - this.loose > 0.18) this.sharpen();
       const { g, dpr, T, sim } = this,
         S = sim.S,
         F = sim.F;
@@ -6203,11 +6788,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-over';
       if (this.drawn !== F) {
-        if (this.on !== this.sim.map) this.resize(this.w, this.h, this.sim);
+        if (this.on !== this.sim.map) this.resize(this.w, this.h, this.sim, this.k);
         else this.paintGround();
       }
-      g.drawImage(this.bg, 0, 0);
-      const k = T * dpr,
+      if (this.shown === [T, this.X, this.Y].join()) g.drawImage(this.bg, 0, 0);
+      else {
+        const B = this.base,
+          q = T / B.T;
+        g.drawImage(this.all, (this.X - B.X * q) * dpr, (this.Y - B.Y * q) * dpr, this.all.width * q, this.all.height * q);
+      }
+      const big = (T * dpr * 0.62) / this.px,
+        k = T * dpr,
         bx = (this.X + sx) * dpr,
         by = (this.Y + sy) * dpr,
         base = () => g.setTransform(k, 0, 0, k, bx, by);
@@ -6326,28 +6917,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         const A = this.ants[e.type][e.tint],
           x = e.px + (e.x - e.px) * al,
           y = e.py + (e.y - e.py) * al,
-          c = Math.cos(e.a),
-          s = Math.sin(e.a),
+          c = Math.cos(e.a) * big,
+          s = Math.sin(e.a) * big,
           f = ((time * (3 + (e.mv || 0) * 9) + e.ph * 3) | 0) % FR;
         g.setTransform(c, s, -s, c, bx + x * k, by + y * k);
         stamp(g, A, f, e.flash > 0);
       }
-      // your own ants from the Ant Tower
+      // your own ants from the Ant Tower, and the Goblin Tower's goblins (golden once they carry a purse)
       for (const t of S.towers)
-        if (t.crew)
-          for (const m of t.crew) {
-            const A = this.crewArt.a,
+        if (t.crew || t.gang)
+          for (const m of t.crew || t.gang) {
+            const A = t.gang ? this.crewArt.b : this.crewArt.a,
               x = m.px + (m.x - m.px) * al,
               y = m.py + (m.y - m.py) * al,
-              c = Math.cos(m.a),
-              s = Math.sin(m.a);
+              c = Math.cos(m.a) * big,
+              s = Math.sin(m.a) * big;
             g.setTransform(1, 0, 0, 1, 0, 0);
-            g.fillStyle = 'rgba(255,214,150,.3)';
+            g.fillStyle = m.rich ? 'rgba(255,214,80,.6)' : 'rgba(255,214,150,.3)';
             g.beginPath();
             g.arc(bx + x * k, by + y * k, k * 0.24, 0, TAU);
             g.fill();
             g.setTransform(c, s, -s, c, bx + x * k, by + y * k);
-            stamp(g, A, m.mv || m.on ? ((time * 12) | 0) % FR : 0);
+            stamp(g, A, m.mv || m.on || t.gang ? ((time * 12) | 0) % FR : 0);
           }
       // flames
       if (S.hot > S.t) {
@@ -6376,7 +6967,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         f.a += f.spin * dt;
         const A = this.ants[f.type][f.tint % this.ants[f.type].length],
           q = f.t / f.life,
-          z = 1 + Math.sin(q * Math.PI) * 0.7,
+          z = (1 + Math.sin(q * Math.PI) * 0.7) * big,
           c = Math.cos(f.a) * z,
           s = Math.sin(f.a) * z;
         g.globalAlpha = 1 - q * q;
@@ -6387,7 +6978,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       g.globalAlpha = 1;
       for (const o of S.giants) {
         const A = this.giantArt,
-          z = 1 + 0.06 * Math.sin(time * 9),
+          z = (1 + 0.06 * Math.sin(time * 9)) * big,
           c = Math.cos(o.a) * z,
           q = Math.sin(o.a) * z;
         base();
@@ -6513,6 +7104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       for (const t of S.towers) this.tower(g, t);
       this.signs(g, sim);
+      if (sim.map.lanes?.turn) this.arrow(g, sim);
       g.globalCompositeOperation = 'lighter';
       // the orb
       if (!this.boom) {
@@ -6874,6 +7466,48 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       g.fillStyle = '#ffc164';
       g.fillText(t, ...at);
     }
+    // where the big crowd goes next: an arrow by the way in that points down that road, and the wave it changes
+    arrow(g, sim) {
+      const N = sim.map.lanes,
+        w = sim.S.wave,
+        at = this.prep || !w ? 0 : (Math.floor(w / N.turn) + 1) * N.turn,
+        l = sim.F.lines[sim.big(at)],
+        a = l[14],
+        b = l[34],
+        to = Math.atan2(b[1] - a[1], b[0] - a[0]),
+        soon = at && at - w <= 5,
+        beat = 0.5 + 0.5 * Math.sin(this.time * (soon ? 7 : 2.5)),
+        [x, y] = N.post;
+      this.turn = this.turn == null || this.calm ? to : this.turn + (to - this.turn) * 0.12;
+      g.save();
+      g.translate(x, y);
+      g.fillStyle = 'rgba(12,17,12,.92)';
+      g.strokeStyle = soon ? `rgba(255,150,80,${0.6 + 0.4 * beat})` : 'rgba(255,193,100,.7)';
+      g.lineWidth = 0.06;
+      g.beginPath();
+      g.roundRect(-0.84, -0.85, 1.68, 1.72, 0.25);
+      g.fill();
+      g.stroke();
+      g.font = '700 .4px Ants Text, system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = '#ffd9a0';
+      g.fillText('Wave ' + (at || 1), 0, 0.58, 1.5);
+      g.translate(0, -0.25);
+      g.rotate(this.turn);
+      g.scale(1 + 0.12 * beat, 1 + 0.12 * beat);
+      g.strokeStyle = soon ? '#ff9a5c' : '#ffc164';
+      g.lineWidth = 0.17;
+      g.lineCap = g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(-0.38, 0);
+      g.lineTo(0.36, 0);
+      g.moveTo(0.1, -0.26);
+      g.lineTo(0.38, 0);
+      g.lineTo(0.1, 0.26);
+      g.stroke();
+      g.restore();
+    }
     signs(g, sim) {
       if (sim.S.open) return;
       for (const t of sim.S.towers) {
@@ -7053,7 +7687,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         g.globalAlpha = 1;
       }
       const back = Math.min(0.12, Math.max(0, t.cd - 1 / T.rate + 0.15) * 0.8);
-      const still = t.type === 'fire' || t.type === 'ants' || t.type === 'squirrel' || t.type === 'gnome';
+      const still = t.type === 'fire' || t.type === 'ants' || t.type === 'squirrel' || t.type === 'gnome' || t.type === 'goblin';
       g.save();
       g.translate(x, y);
       if (!still) g.rotate(t.a);
@@ -7438,6 +8072,82 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ],
       ],
     },
+    // the goblin hideout: a tiptoeing tune a little out of tune, over jingling coins
+    {
+      id: 'goblin',
+      name: 'Sticky Fingers',
+      bpm: 158,
+      lead: 'sneak',
+      critter: 'coins',
+      chords: [
+        [57, 60, 64, 67, 71],
+        [53, 60, 65, 69, 72],
+        [50, 62, 65, 69, 72],
+        [52, 59, 64, 68, 74],
+      ],
+      plan: [0, -1, 1, 0],
+      tunes: [
+        [
+          [0, 69, 0.5],
+          [1, 72, 0.5],
+          [2, 71, 0.5],
+          [3, 72, 0.5],
+          [4, 76, 1],
+          [5.5, 75, 0.5],
+          [6, 76, 1.5],
+          [8, 69, 0.5],
+          [9, 72, 0.5],
+          [10, 77, 0.5],
+          [11, 76, 0.5],
+          [12, 72, 1],
+          [13.5, 71, 0.5],
+          [14, 69, 1.5],
+          [16, 74, 0.5],
+          [17, 77, 0.5],
+          [18, 76, 0.5],
+          [19, 77, 0.5],
+          [20, 81, 1],
+          [21.5, 80, 0.5],
+          [22, 77, 1.5],
+          [24, 76, 0.5],
+          [25, 74, 0.5],
+          [26, 71, 0.5],
+          [27, 68, 0.5],
+          [28, 71, 1],
+          [29.5, 74, 0.5],
+          [30, 76, 1.5],
+        ],
+        [
+          [0, 81, 0.5],
+          [0.5, 80, 0.5],
+          [1, 81, 1],
+          [3, 76, 0.5],
+          [3.5, 79, 0.5],
+          [4, 76, 1],
+          [6, 72, 1],
+          [8, 81, 0.5],
+          [8.5, 80, 0.5],
+          [9, 81, 1],
+          [11, 77, 0.5],
+          [11.5, 79, 0.5],
+          [12, 77, 1],
+          [14, 72, 1],
+          [16, 81, 0.5],
+          [16.5, 84, 0.5],
+          [17, 81, 1],
+          [19, 77, 0.5],
+          [19.5, 76, 0.5],
+          [20, 74, 2],
+          [24, 76, 0.5],
+          [25, 80, 0.5],
+          [26, 83, 0.5],
+          [27, 80, 0.5],
+          [28, 76, 1],
+          [29.5, 75, 0.5],
+          [30, 76, 1.5],
+        ],
+      ],
+    },
   ];
   // a loop with its ring-out folded back over the start, so the repeat has no gap
   async function loop(n, play) {
@@ -7552,6 +8262,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         note(c, bright, 'sine', hz(m) * 3.93, at, 0.01, 0.07, 0.001, 0.07);
         note(c, bright, 'triangle', hz(m - 12), at, 0.02, 0.1, 0.002, 0.2);
       },
+      sneak: (m, at, long) => {
+        // short and hollow, each note a different touch off its pitch
+        const off = Math.sin(m * 12.9 + at * 3.1) * 22,
+          a = note(c, bright, 'triangle', hz(m), at, Math.min(long, 0.5) * 0.45, 0.24, 0.004, 0.1),
+          b = note(c, chip, pulse, hz(m - 12), at, Math.min(long, 0.5) * 0.35, 0.12, 0.004, 0.06);
+        a.detune.value = off;
+        b.detune.value = -off;
+      },
       box: (m, at) => {
         note(c, bright, 'sine', hz(m), at, 0.02, 0.2, 0.001, 0.9);
         note(c, bright, 'sine', hz(m) * 4.02, at, 0.01, 0.035, 0.001, 0.25);
@@ -7582,6 +8300,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (song.critter === 'legs') {
           for (let i = 0; i < 16; i++) if (rnd() < (i % 4 === 2 ? 0.9 : 0.45)) leg(at + i * 0.25 * beat, 0.1 + 0.14 * rnd());
           if (bar % 2) for (let i = 0; i < 7; i++) leg(at + (3 + i * 0.125) * beat, 0.05 + 0.025 * i);
+        } else if (song.critter === 'coins') {
+          const clink = (at, m, v) => {
+            note(c, bright, 'sine', hz(m), at, 0.01, v, 0.001, 0.22);
+            note(c, bright, 'sine', hz(m) * 1.51, at + 0.004, 0.008, v * 0.6, 0.001, 0.14);
+          };
+          for (const [b, m, v] of [
+            [0.5, 103, 0.045],
+            [2.5, 105, 0.04],
+            [2.75, 108, 0.03],
+          ])
+            clink(at + b * beat, m, v);
+          if (bar % 4 === 3) for (let i = 0; i < 6; i++) clink(at + (2.5 + i * 0.22 + rnd() * 0.05) * beat, 100 + Math.floor(rnd() * 9), 0.035);
         } else if (song.critter === 'bells') {
           for (const [b, m, v] of [
             [1.5, 96, 0.05],
@@ -8199,6 +8929,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return true;
     }
   };
+  const times = m => (v => (v < 20 ? Math.round(v * 10) / 10 : Math.round(v)))(m.pay / (m.crowd || 1)); // what one enemy there pays, next to an ant
   const map = () => app.save.maps[app.save.map],
     here = () => (app.playing || app.arranging ? app.sim.map : D.maps[app.save.map]);
   const words = t => {
@@ -8590,7 +9321,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const w = inRun ? S.wave : map().best || 1,
         m = D.maps[app.save.map];
       out.push(
-        `At wave ${w}, a basic ${m.one || 'ant'} pays ${k === 'cash' ? per(U.cash(w) * (inRun ? s.stat('cash') : U.stat.cash(l))) + ' cash' : per(U.coins(w, m) * (inRun ? s.stat('coin') : U.stat.coin(l))) + ' coins'}.`,
+        `At wave ${w}, a basic ${m.one || 'ant'} pays ${k === 'cash' ? per(U.cash(w, m) * (inRun ? s.stat('cash') : U.stat.cash(l))) + ' cash' : per(U.coins(w, m) * (inRun ? s.stat('coin') : U.stat.coin(l))) + ' coins'}.`,
       );
     }
     return out;
@@ -8826,7 +9557,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           app.save.map = k;
           result = null;
           base();
-          if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${m.pay} times the coins.`);
+          if (m.pay) hint(`${m.name}: tougher ${m.many}, but each pays ${times(m)} times the coins.`);
         };
         strip.append(b);
       }
@@ -9006,12 +9737,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           T
             ? T.blurb
             : D.maps[u.id]
-              ? `Tougher ${D.maps[u.id].many}, and each pays ${D.maps[u.id].pay} times the coins.`
+              ? `Tougher ${D.maps[u.id].many}, and each pays ${times(D.maps[u.id])} times the coins.`
               : cap(u.news.replace(/^New[^!]*! ?/, '').replace(/^New: /, '') || '') || (u.speed ? 'Runs can go faster. Coins per run stay the same.' : ''),
           T && u.id,
         );
       }
-    if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.');
+    if (M.lanes?.turn) add(M.lanes.turn, 'The big crowd changes roads', `Every ${M.lanes.turn} waves. The arrow by the way in shows where it goes next.`);
+    else if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.');
     if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.');
     for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.');
     for (const q of D.songs)
@@ -9509,7 +10241,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       draw(t, on) {
         g.drawImage(still, 0, 0);
         g.globalAlpha = on ? 1 : 0.35;
-        g.fillStyle = M.look === 'squirrel' ? '#e0a065' : M.look === 'gnome' ? '#ffb27a' : '#ff9a5c';
+        g.fillStyle = M.look === 'squirrel' ? '#e0a065' : M.look === 'gnome' ? '#ffb27a' : M.look === 'goblin' ? '#b7e05a' : '#ff9a5c';
         for (let i = 0; i < 44; i++) {
           const l = L[i % L.length],
             a = ((((i * 0.618) % 1) + t * 0.02) % 1) * (l.length - 2),
@@ -9717,6 +10449,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       'kind.ants': howMany,
       'kind.squirrel': howMany,
       'kind.gnome': howMany,
+      'kind.goblin': howMany,
       dmg: [one('dmg')],
       speed: [one('speed')],
       hp: [l => G.num(D.orb.hp * U.stat.hp(l))],
@@ -10998,6 +11731,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5));
       else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6));
       else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5));
+      else if (e.k === 'wave' && e.w === 3 && s.map.lanes?.turn && navigator.maxTouchPoints && innerWidth * innerHeight < 6e5)
+        once('zoom', () => say('This map is big. Move two fingers apart to look closer.', 6));
+      else if (e.k === 'wave' && s.map.lanes?.turn && e.w === s.map.lanes.turn - 5)
+        once('turn', () =>
+          say(
+            `From wave ${s.map.lanes.turn}, most ${s.map.many} take the ${s.map.lanes.say[s.big(s.map.lanes.turn)]} road. The arrow by the way in always shows where they go next.`,
+            9,
+          ),
+        );
       else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
         say(
           `The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`,
@@ -11206,6 +11948,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
     G.sound.scene((live || app.waiting || (app.playing && app.sim.S.over)) && !app.peeking ? 'run' : 'menu');
     R.prep = app.arranging;
+    if ($('whole').hidden === (!!R.zoom && (app.playing || app.arranging))) $('whole').hidden = !$('whole').hidden;
     if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt);
     const t2 = performance.now();
     app.onFrame?.(raw, t1 - t0, t2 - t1);
@@ -11234,14 +11977,59 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     s.tap(x, y);
     return true;
   };
+  // two fingers zoom and move the map, and so does the wheel
+  const down = new Map();
+  let was = null,
+    drop = null;
+  const spread = () => {
+    const [a, b = a] = [...down.values()];
+    return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, far: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) };
+  };
+  function twoFingers() {
+    if (!R.fingers) {
+      held = drop = null;
+      if (chosen !== was) choose(was); // the first finger was no tap after all
+      const P = R.placing;
+      if (P) {
+        P.finger = P.at = null;
+        P.slid = false;
+      }
+    }
+    R.fingers = true;
+  }
+  $('cv').addEventListener(
+    'wheel',
+    e => {
+      e.preventDefault();
+      if (app.playing || app.arranging) R.zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : e.ctrlKey ? 0.01 : 0.0015)), ...toStage(e));
+    },
+    { passive: false },
+  );
+  $('whole').onclick = () => R.whole();
   stage.addEventListener('pointerdown', e => {
     if (!($('autoP').hidden && $('speedP').hidden) && !e.target.closest?.('#autoP,#autoB,#speedP,#pace')) autoPanel(false);
     if (e.target !== $('cv') || !(app.playing || app.arranging) || app.paused || app.sim.S.over) return;
+    if (e.pointerType === 'touch') {
+      down.set(e.pointerId, toStage(e));
+      if (down.size > 1) return twoFingers();
+      was = chosen;
+    }
     const [x, y] = R.toMap(...toStage(e));
     if (R.placing) return aimAt(e, true);
+    if (e.pointerType === 'touch' && $('bomb').classList.contains('armed')) return (drop = e.pointerId); // a second finger may still make this a zoom, so the Bomb waits for this one to lift
     if (press(x, y) === true) held = { id: e.pointerId, p: [x, y], at: app.sim.S.t }; // holding does nothing until auto-tap is earned
   });
   stage.addEventListener('pointermove', e => {
+    if (down.has(e.pointerId)) {
+      const a = spread();
+      down.set(e.pointerId, toStage(e));
+      if (R.fingers) {
+        const b = spread();
+        if (down.size > 1) R.zoomBy(b.far / a.far, a.x, a.y, b.x - a.x, b.y - a.y);
+        else R.zoomBy(1, 0, 0, b.x - a.x, b.y - a.y); // one finger left: it still moves the map
+        return;
+      }
+    }
     const p = R.toMap(...toStage(e));
     if (R.placing && (R.placing.finger === e.pointerId || (e.pointerType === 'mouse' && R.placing.finger == null))) {
       if (e.pointerType === 'mouse' && e.target !== $('cv')) R.placing.at = null;
@@ -11252,6 +12040,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   });
   for (const k of ['pointerup', 'pointercancel'])
     addEventListener(k, e => {
+      if (down.delete(e.pointerId) && !down.size) R.fingers = false;
+      if (drop === e.pointerId) {
+        drop = null;
+        if (k === 'pointerup' && app.playing && !app.paused && !app.sim.S.over && $('bomb').classList.contains('armed')) press(...R.toMap(...toStage(e)));
+      }
       const P = R.placing;
       if (P && P.finger === e.pointerId) {
         if (k === 'pointerup' && P.at && !app.paused && !app.sim.S.over) putDown();
@@ -11540,7 +12333,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
   }
   {
-    const steps = ['map1', 'map2', 'map3'].filter(m => m === 'map1' || app.save.got[m]).flatMap(G.warm),
+    const steps = Object.keys(D.maps)
+        .filter(m => m === 'map1' || app.save.got[m])
+        .flatMap(G.warm),
       next = () => {
         const f = steps.shift();
         if (f) {
@@ -12081,6 +12876,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     C[0] = Math.max(0.1, Math.min(F.C - 0.1, C[0] + x));
     C[1] = Math.max(0.1, Math.min(F.R - 0.1, C[1] + y));
     R.cursor = C;
+    R.follow(...C);
     if (R.placing) K.aim(...C);
     if (R.aim) R.aim = [...C];
     K.slide(C);
