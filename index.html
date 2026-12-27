@@ -414,6 +414,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage #tUps{justify-content:center}#stage #tUps button{max-width:150px}
 #stage #deck.plates #ups button b{white-space:normal;line-height:1.05;text-align:center}#stage #deck.plates #ups button i{position:absolute;right:6px;top:5px;font-size:10px}
 #stage #deck.plates:is(.tight,.thin,.bare) #ups button i{display:none}
+#stage #deck.plates #ups button[data-head]{overflow:visible;margin-left:16px}#stage #deck.plates #ups button[data-head]:first-child{margin-left:0}#stage #deck.plates #ups button[data-head]::after{content:attr(data-head);position:absolute;left:0;white-space:nowrap;bottom:calc(100% + 6px);font-size:10px;line-height:1.05;font-weight:700;text-align:left;color:#a9b6e2;text-shadow:0 1px 4px #000,0 0 6px #000}
+#stage #tower .mid small{display:block;font-size:11px;font-weight:600;color:#b9c6ee;white-space:normal;line-height:1.1;max-width:112px}#stage #tower .mid{line-height:1.15}
+#autoN{margin:0;padding:8px 12px;border:1.5px dashed #46548f;border-radius:10px;color:#b9c6ee}#autoN[hidden]{display:none}#autoM button:disabled{opacity:.45}
+#after .foot .pause{display:grid;gap:6px;justify-items:center}#after .foot .until{margin:0;font-weight:800;font-variant-numeric:tabular-nums}#after .waits{display:flex;gap:6px}#after .waits .mid{padding:4px 10px;min-width:0;min-height:0;font-size:max(12px,.8em);border-color:#2c3873}#after .waits .mid.on{border-color:#7dff9e;background:#143046}
+#shop .stat .of{position:absolute;top:0;transform:translateY(-50%);width:max-content;max-width:calc(80*var(--u));font-size:max(11px,calc(13*var(--u)));font-weight:700;color:#a9b6e2;pointer-events:none}#shop .stat .of.l{right:calc(78*var(--u));text-align:right}#shop .stat .of.r{left:calc(78*var(--u))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -456,7 +461,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="miles" class="cover sheet" hidden><header><h2>Milestones</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
-<section id="backs" class="cover sheet" hidden><header><h2>Background maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="backs" class="cover sheet" hidden><header><h2>Older maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="labs" class="cover sheet" hidden><header><h2>Research labs</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="missions" class="cover sheet" hidden><header><h2>Missions</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="queen" class="cover sheet" hidden><header><h2>Feed the Queen</h2><p></p><button class="mid">Done</button></header><div class="list"></div></section>
@@ -464,7 +469,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <p id="hint" role="status"></p>
 <section id="formsP" class="cover sheet" hidden><header><h2>Tower forms</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
-<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="mid" id="autoU">Open upgrades</button></div><button class="tick" id="autoV" role="checkbox" hidden>Visit background maps once a day</button><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><div class="ticks"></div></div>
+<div id="autoP" class="panel" hidden><header><b>Automatic runs</b><button class="switch" id="autoS" role="switch"><i></i><span></span></button></header><p></p><div class="pair"><button class="mid" id="autoU">Open upgrades</button></div><button class="tick" id="autoV" role="checkbox" hidden>Visit older maps once a day</button><div id="autoM" role="radiogroup" aria-label="What to buy first"><button data-mode="cheap" role="radio">Cheapest</button><button data-mode="order" role="radio">In order</button><button data-mode="share" role="radio">By share</button></div><p id="autoN" hidden>Auto-buy: research it in the labs</p><div class="ticks"></div></div>
 <div id="speedP" class="panel" hidden><header><b>Game speed</b></header><div class="ticks" role="radiogroup" aria-label="Game speed"></div><p></p></div>
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="banner" hidden></div>
@@ -472,7 +477,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.2036","v":"0.1.18.0","notes":"After a run: what you unlocked, then your results. Your last 20 runs are under Milestones. New research: choose which enemies get shot first. Upgrades say what they do. Cash shows as $. Smoother wave bar. Automatic runs buy nothing until you tick it."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.2058","v":"0.1.19.0","notes":"Upgrades in a run cost more and do more. Damage for all turrets moved to the orb. Moving a turret has one price that doubles each time, and removing one pays nothing back. Auto-buy is a research now. Results stay 3 minutes between automatic runs. Older maps keep earning once you buy them. New research: up to 24 hours away, then it never stops."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -664,8 +669,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ease: 15,
         up: 1.005,
         max: 6000,
-        run: [1, 1.005],
-        runLeast: 4, // or the first run lasts twice as long
+        run: [2, 1.055],
+        lots: 10,
         always: true,
       },
       dmg: {
@@ -677,7 +682,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ease: 15,
         up: 1.005,
         max: 6000,
-        run: [3.3, 1.005],
+        run: [3, 1.055],
+        lots: 10,
         always: true,
       },
       speed: {
@@ -717,7 +723,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ease: 15,
         up: 1.005,
         max: 6000,
-        run: [6, 1.005],
+        run: [5, 1.055],
+        lots: 10,
         always: true,
         after: 10,
       },
@@ -730,7 +737,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ease: 15,
         up: 1.0053,
         max: 6000,
-        run: [10, 1.015],
+        run: [8, 1.07],
+        lots: 5,
         after: 10,
       },
       armour: {
@@ -1369,10 +1377,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     autoTap: 1 / 3,
     foot: { deep: 0.42, edge: 0.5, pull: 0.7, near: 0.22 }, // turrets: how far inside solid ground the middle must be, how far in it lines up along an edge, how far a tap is pulled to a spot that fits, and how close to an edge or a neighbour it clicks into place
     openBack: 1, // how much of its cash comes back when the game removes a turret that was bought before v0.1.9.1, when they still cost cash
-    moveWait: 4,
-    moveFee: 0.25,
-    movePebble: 3,
-    moveGrow: 2 /* each move of the same tower in a run costs this many times its last one */, // a moved tower needs a few seconds before it shoots again
+    moveWait: 4, // a moved tower needs a few seconds before it shoots again
+    moves: { waves: 2, least: 10, grow: 2 }, // the first move in a run costs what this many waves pay, each further one this many times more
+    // cash upgrades of stats with `lots`: one buy adds a level for every runStep permanent ones, up to that many. The price is for a whole buy
+    runStep: 20,
+    runLeast: 4,
     // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
     speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
     presets: ['preset2', 'preset3', 'preset4'], // the first preset is free, and each of these unlocks opens one more
@@ -1426,11 +1435,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates' },
       // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
       // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
-      // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. secs and cost: a time and a price for each level, for research with only a few. down: makes something smaller.
+      // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. stat: the upgrade and the levels of it that come first. secs and cost: a time and a price for each level, for research with only a few. down: makes something smaller.
       // Research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level, and shows once a player owns that ultimate. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
       at: [1, 10, 25, 50, 100],
       list: {
-        x10: { tab: 'general', once: true, name: 'Buy x10', max: 1, first: 60, grow: 0, p: [500], text: 'Buy 10 levels with one press' },
+        x10: { tab: 'general', once: true, name: 'Buy x10', max: 1, first: 60, grow: 0, p: [500], text: 'Buy 10 times with one press' },
         x100: {
           tab: 'general',
           once: true,
@@ -1440,7 +1449,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           first: 1800,
           grow: 0,
           p: [5e4],
-          text: 'Buy 100 levels with one press, or all you can pay for',
+          text: 'Buy 100 times with one press, or all you can pay for',
         },
         target: {
           tab: 'general',
@@ -1449,6 +1458,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           secs: [600, 14400],
           cost: [25e3, 25e5],
           text: ['Pick one kind of enemy to shoot first', 'Put all kinds of enemies in the order you want them shot'],
+        },
+        autoBuy: {
+          tab: 'general',
+          name: 'Auto-buy',
+          got: 'again.map1',
+          max: 3,
+          secs: [21600, 86400, 259200],
+          cost: [1e8, 2e10, 1e12],
+          text: ['Automatic runs buy the cheapest upgrade you ticked', 'They can also buy in the order you set', 'They can also split your cash by shares'],
         },
         faster: {
           tab: 'general',
@@ -1553,6 +1571,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           grow: 2.4,
           p: [200, 8e4, 4e8, 4e10, 1.5e14],
           text: '×# cash from enemies',
+        },
+        longer: {
+          tab: 'economy',
+          name: 'Longer nights',
+          stat: ['awayTime', 8],
+          max: 24,
+          first: 3600,
+          grow: 1.9,
+          p: [1e8, 2e10, 5e12],
+          hours: 0.5,
+          text: 'The orb earns # longer while the game is closed',
+          last: 'Your orb never stops earning',
         },
         ult: {
           tab: 'ultimates',
@@ -1697,11 +1727,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         goblin: { at: [1400, 700] },
       },
     },
-    // Background maps: older maps earn a share of their own recent pay while you play another one. Place n needs n + 1 open maps. grown: damage this many times as strong as in the run that set the pay
-    back: { show: 'map2', places: [1e8, 5e11, 2e13], share: { cost: 1e8, up: 2.4, max: 15 }, every: 86400, grown: 2 },
+    // Older maps keep running: each has a price of its own (cost, for the first map, the second...; each later one `more` times the last) and then earns a share of its own recent pay for good, except while you play it.
+    // got: the unlock that opens this. grown: damage this many times as strong as in the run that set the pay
+    back: { got: 'older', cost: [25e7, 5e10, 2e12, 2e13, 15e13, 1e15], more: 7, share: { cost: 5e8, up: 3, max: 10 }, every: 86400, grown: 2 },
     // Tiers that are decided but not in the game yet, for the Milestones screen. Take one out when its map arrives.
     hourLeast: 20, // seconds of real time a run needs before its coins per hour count
-    again: { wait: 3 }, // automatic runs: seconds between the orb falling and the next run
+    again: { waits: [180, 60, 10] }, // automatic runs: seconds the results stay before the next run, the first one unless the player picks another
     soon: [],
     // Reached by best wave on map 1, or on `map` if it names one. orRuns: or after this many runs.
     unlocks: [
@@ -1758,6 +1789,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower' },
       { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
       { id: 'map3', map: 'map2', wave: 250, goal: 'the third map' },
+      {
+        id: 'older',
+        map: 'map3',
+        wave: 25,
+        goal: 'older maps that keep running',
+        does: 'Your older maps can keep running and earn coins while you play this one. Each has a price on the Maps wall.',
+      },
       { id: 'again.map3', map: 'map3', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
       { id: 'queen.map3', map: 'map3', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       {
@@ -1814,7 +1852,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       bombs: { kind: 'Milestone', name: 'Kaboom', text: 'Beat # enemies with Bombs', steps: [500, 5e3, 5e4] },
       tanks: { kind: 'Milestone', name: 'Big Game', text: 'Beat # tanks', steps: [100, 1e3, 1e4] },
       shapes: { kind: 'Milestone', name: 'Shape Shifter', text: 'Own forms for # kinds of tower', steps: [1, 4, 7] },
-      passive: { kind: 'Milestone', name: 'Passive Income', text: 'Earn # coins from background maps', steps: [1e9, 1e12, 1e15], got: 'map2' },
+      passive: { kind: 'Milestone', name: 'Passive Income', text: 'Earn # coins from older maps', steps: [1e9, 1e12, 1e15], got: 'map2' },
       royal: { kind: 'Milestone', name: 'Royal Appetite', text: "Beat # of the Queen's challenges", steps: [1, 5, 10, 20, 40], got: 'queen.map1' },
       lone: { kind: 'Feat', name: 'Lone Orb', text: 'Reach wave # with no towers standing', steps: [25] },
       cold: { kind: 'Feat', name: 'Cold Shoulder', text: 'Reach wave # using only Frost Towers', steps: [50] },
@@ -1842,7 +1880,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       away: { kind: 'Secret', name: 'Long Time No See', text: 'Come back after 7 days away', steps: [1] },
       wrong: { kind: 'Secret', name: 'Wrong Forest', text: 'Fight ants on the squirrel map', steps: [1] },
       swaps: { kind: 'Secret', name: 'Make Up Your Mind', text: 'Swap forms # times without starting a run', steps: [10] },
-      landlord: { kind: 'Secret', name: 'Absent Landlord', text: 'Let a background map run for # days without a visit', steps: [7] },
+      landlord: { kind: 'Secret', name: 'Absent Landlord', text: 'Let an older map run for # days without a visit', steps: [7] },
       spoilt: { kind: 'Secret', name: 'Spoilt Dinner', text: 'Feed the Queen 5 things and fall before wave 10', steps: [1] },
     },
     // Skins only change looks, but each one owned gives skinGain more coins
@@ -1862,7 +1900,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'orb', wave: 2500 },
       { id: 'horde', wave: 4500 },
     ],
-    away: { rest: 0.025, most: 0.8, unknown: 0.6, least: 300, long: 7 * 86400, before: { share: 0.25, most: 8 * 3600 } }, // seconds. How much and how long are the stats awaySpeed and awayTime. rest: more share for each Restful nights. most: the closed game never pays more than this share of what Auto earns at the same speed. unknown: what Auto is taken to earn, as a share of the recent pace, until a whole run was played by it. before: the rule until v0.6.6, for time away that began under it
+    // endless: from this many seconds on the orb never stops. From then on each part of the time pays its own share: [until, share]
+    away: {
+      endless: 86400,
+      fades: [
+        [172800, 1],
+        [604800, 0.5],
+        [Infinity, 0.25],
+      ],
+      rest: 0.025,
+      most: 0.8,
+      unknown: 0.6,
+      least: 300,
+      long: 7 * 86400,
+      before: { share: 0.25, most: 8 * 3600 },
+    }, // seconds. How much and how long are the stats awaySpeed and awayTime. rest: more share for each Restful nights. most: the closed game never pays more than this share of what Auto earns at the same speed. unknown: what Auto is taken to earn, as a share of the recent pace, until a whole run was played by it. before: the rule until v0.6.6, for time away that began under it
     maps: {
       map1: {
         // feat: the ground Prime Real Estate asks for, the triangle between the two ways
@@ -3164,7 +3216,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     enemyDmg: (w, m) => (4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg) / many(m),
     special: w => (w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power))),
     cash: (w, m) => (1 + w / 50) / many(m),
-    runCost: (k, r) => Math.max(D.stats[k].runLeast || 1, Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r))), // r: levels of it this run already has
+    // r: levels of it this run already has, z: how many one buy adds
+    runCost: (k, r, z = 1) => {
+      const { run, lots } = D.stats[k];
+      return Math.max(lots ? D.runLeast : 1, Math.round(run[0] * z * Math.pow(run[1], r / z)));
+    },
     coins: (w, m) => (Math.pow(1 + w / 42, 3.25) * (m.pay || 1)) / many(m),
     runPay: (w, m) => {
       let n = 0;
@@ -3259,7 +3315,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       pace: l => (l ? D.speeds.list[l - 1] : 1),
       awayTime: l => 14400 + 1800 * l,
       awaySpeed: l => 0.15 + 0.01 * l,
-      backShare: l => 0.1 + 0.01 * l,
+      backShare: l => 0.05 + 0.01 * l,
       backlash: l => 0.004 * l,
       slots: l => 1 + l,
       'kind.arrow': l => 1 + l,
@@ -3813,11 +3869,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     get dmg() {
       return this.power('dmg');
     }
-    cost(k) {
-      return U.runCost(k, this.S.up[k] || 0);
+    // how many levels one buy adds: more for a stat that already has many, so a buy is always felt. It stays the same for the whole run
+    bulk(k) {
+      const q = D.stats[k].lots;
+      return q ? Math.max(1, Math.min(q, Math.round(this.lv(k) / D.runStep))) : 1;
     }
+    cost(k) {
+      return U.runCost(k, this.S.up[k] || 0, this.bulk(k));
+    }
+    // want: how many buys, or 'max'. n: the levels they add. The last buy before the top adds what is left
     lot(k, want = 1) {
-      return U.lot(r => U.runCost(k, r), this.S.up[k] || 0, D.stats[k].max - this.lvl(k), want, this.S.cash);
+      const z = this.bulk(k),
+        room = D.stats[k].max - this.lvl(k),
+        { n, cost } = U.lot(i => U.runCost(k, (this.S.up[k] || 0) + i * z, z), 0, Math.ceil(room / z), want, this.S.cash);
+      return { n: Math.min(room, n * z), cost };
     }
     buy(k, want = 1, quiet) {
       const S = this.S;
@@ -3851,6 +3916,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     spend() {
       const S = this.S,
         A = S.auto;
+      // buying is a research with a level for each way
+      if ((A.lv || 0) < (A.mode === 'share' ? 3 : A.mode === 'order' ? 2 : 1)) return;
       const all = AUTO.filter(k => this.autoNext(k)),
         order = A.mode === 'order' ? A.order.filter(k => all.includes(k)) : [];
       if (order.length) {
@@ -3956,25 +4023,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         p = this.fitOut([...all, { type: t.type, c: t.c, r: t.r }]).pop();
       return !p || all.includes(p) ? null : this.place(t.type, p.c, p.r);
     }
-    // puts a turret into the pot: one that stands on the map (it costs what a move costs), or a new one of this kind
+    // puts a turret into the pot: one that stands on the map (that is free, only taking it out is a move), or a new one of this kind
     melt(q, free) {
       const S = this.S,
         P = S.towers.find(t => t.type === 'pot'),
         old = typeof q !== 'string',
         type = old ? q.type : q;
       if (S.over || !this.canMelt(type, old && q) || (!old && this.why(type))) return null;
-      const fee = free ? 0 : old ? this.moveFee(q) : this.fee(type);
-      if (S.cash < fee) return null;
-      S.cash -= fee;
+      if (!old && !free) {
+        if (S.cash < this.fee) return null;
+        this.payFee();
+      }
       const was = this.recipes;
       let t = q;
       if (old) {
-        t.mv = (t.mv || 0) + (free ? 0 : 1);
         S.towers.push(...S.towers.splice(S.towers.indexOf(t), 1)); // the list keeps the order they went in
       } else {
-        const mv = (S.sold?.[type] || []).sort((a, b) => a - b).pop();
         t = { type, cd: 0.4, a: 0, paid: 0, free: false };
-        if (mv) t.mv = mv;
         S.towers.push(t);
       }
       Object.assign(t, { pot: 1, c: P.c, r: P.r });
@@ -4011,32 +4076,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     why(type) {
       const S = this.S;
       if (this.gone(type)) return 'locked';
-      if (D.towers[type].ult)
-        return !S.ults[type] ? 'locked' : this.countOf(type) || this.ultCount >= S.ultSlots ? 'slots' : S.cash < this.fee(type) ? 'cash' : '';
+      if (D.towers[type].ult) return !S.ults[type] ? 'locked' : this.countOf(type) || this.ultCount >= S.ultSlots ? 'slots' : S.cash < this.fee ? 'cash' : '';
       return !S.got[type]
         ? 'locked'
         : S.towers.length - this.ultCount >= this.slots
           ? 'slots'
           : this.countOf(type) >= this.limit(type)
             ? 'kind'
-            : S.cash < this.fee(type)
+            : S.cash < this.fee
               ? 'cash'
               : '';
     }
     buyTower(type, c, r) {
       if (this.S.over || this.why(type) || !this.canPlace(c, r)) return null;
-      const S = this.S,
-        fee = this.fee(type),
-        old = (S.sold?.[type] || []).sort((a, b) => a - b).pop();
-      S.cash -= fee;
-      const t = this.place(type, c, r, 0, false);
-      if (old) t.mv = old;
-      return t;
+      this.payFee();
+      return this.place(type, c, r, 0, false);
     }
-    // placing a tower is free. Taking one away and placing that kind again in the same run is a move, so it costs what the move would have
-    fee(type) {
-      const old = this.S.sold?.[type];
-      return old?.length ? this.moveFee({ type, mv: Math.max(...old) - 1 }) : 0;
+    // Placing a tower is free. After taking one away in this run, the next one placed is a move and costs the same, whatever its kind
+    get fee() {
+      return this.S.taken > 0 ? this.moveFee : 0;
+    }
+    payFee() {
+      const S = this.S;
+      if (!(S.taken > 0)) return;
+      S.cash -= this.moveFee;
+      S.moves = (S.moves || 0) + 1;
+      S.taken--;
     }
     // towers that could still be placed: free spots that some kind has room for
     get empty() {
@@ -4044,18 +4109,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       for (const k in D.towers) if (!D.towers[k].ult && this.S.got[k] && !this.gone(k)) n += Math.max(0, this.limit(k) - this.countOf(k));
       return Math.max(0, Math.min(n, this.slots - this.S.towers.length + this.ultCount));
     }
-    // only towers bought in an older version, for cash, pay some of it back
-    sellFor(t) {
-      return t.free ? 0 : Math.max(0, t.paid - this.moveFee(t));
-    }
     sell(t) {
       const S = this.S;
       let i = S.towers.indexOf(t);
       if (i < 0) return;
       if (t.type === 'pot') for (const q of this.inPot) this.sell(q);
       i = S.towers.indexOf(t);
-      S.cash += this.sellFor(t);
-      ((S.sold ??= {})[t.type] ??= []).push((t.mv || 0) + 1);
+      S.taken = (S.taken || 0) + 1;
       S.towers.splice(i, 1);
       this.ev.push({ k: 'sold', x: t.c + 0.5, y: t.r + 0.5 });
     }
@@ -4193,16 +4253,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.ev.push(c === SKY ? { k: 'place', x: this.F.ox, y: this.F.oy } : { k: 'place', x: c + 0.5, y: r + 0.5 });
       return t;
     }
-    moveFee(t) {
-      return (t.type === 'pebble' ? D.movePebble : Math.ceil(D.towers[t.type].cost * D.moveFee)) * Math.pow(D.moveGrow, t.mv || 0);
+    // one price for every tower: some waves' worth of cash, and each move of any tower doubles the next
+    get moveFee() {
+      const S = this.S,
+        w = Math.max(1, S.wave),
+        pay = U.waveSize(w, this.map) * U.cash(w, this.map) * this.stat('cash') * this.lab('cash');
+      return Math.max(D.moves.least, Math.round(D.moves.waves * pay)) * D.moves.grow ** (S.moves || 0);
     }
     move(t, c, r, free) {
       if (!this.canPlace(c, r, t) || Math.hypot(t.c - c, t.r - r) < 0.05) return false;
       if (!free) {
-        const fee = this.moveFee(t);
+        const fee = this.moveFee;
         if (this.S.cash < fee) return false;
         this.S.cash -= fee;
-        t.mv = (t.mv || 0) + 1;
+        this.S.moves = (this.S.moves || 0) + 1;
       }
       if (t.type === 'pot') for (const q of this.inPot) Object.assign(q, { c, r });
       delete t.pot; // moving a melted turret takes it out
@@ -5711,7 +5775,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 6,
+  const VERSION = 7,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -5732,7 +5796,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     book: {}, // recipes found for the Melting Pot
     forms: {},
     tried: {},
-    set: { cash: true, coins: true, quiet: false, music: 2, sounds: 2, run: 2, mute: {}, off: {}, noFx: {}, shuffle: false, repeat: false },
+    set: { cash: true, coins: true, quiet: false, wait: 0, music: 2, sounds: 2, run: 2, mute: {}, off: {}, noFx: {}, shuffle: false, repeat: false },
     ach: {},
     pins: [],
     wear: {},
@@ -5752,7 +5816,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     week: { id: 0, n: 0, took: [] },
     quests: { day: 0, list: [] },
     backEver: 0,
-    back: { places: 0, share: 0, on: {}, visit: false, home: '', last: {} },
+    back: { share: 0, on: {}, visit: false, home: '', last: {} },
     map: 'map1',
     maps: {
       map1: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
@@ -5764,7 +5828,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps };
+  // 6 to 7 (v0.1.19.0): places for background maps became a switch for each map. Whoever had n places has the first n maps for good. Their share starts at 5% instead of 10% now, so it gets the 5 levels between
+  function ownMaps(d) {
+    const B = isObj(d.back) ? d.back : (d.back = {}),
+      on = isObj(B.on) ? B.on : {},
+      n = Math.max(0, Math.floor(B.places) || 0);
+    B.on = {};
+    for (const m of ['map1', 'map2', 'map3', 'map4'].slice(0, n)) B.on[m] = on[m] || d.seen || Date.now();
+    B.share = n ? Math.min(10, (B.share || 0) + 5) : 0;
+    delete B.places;
+    if (d.runs > 0) (d.told = isObj(d.told) ? d.told : {}).dmgOld = 1; // to be told where Turret damage went
+    return d;
+  }
   // 5 to 6 (v0.1.17.0): labs are bought with coins, so the ones a player has stay theirs. The research Damage was split into one for each kind of damage, everyone keeps their levels in all of them.
   // The two Hagglings became one. The first hours and percents of time away are free now, so those levels come off.
   function ownLabs(d) {
@@ -6353,13 +6429,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     wrong: (d, S) => (S && S.map === 'map2' && d.wear.horde === 'ant' && S.wave > 0 ? 1 : 0),
   };
   const L = D.goals;
-  // ---- background maps. The save keeps: places and share (levels bought), on (map: when it began), visit, home (where a daily visit goes back to), last (map: when a visit began)
+  // ---- background maps. The save keeps: on (the maps that were bought: when that was), share (levels bought), visit, home (where a daily visit goes back to), last (map: when a visit began)
   const B = D.back,
     U = G.rules,
     fastest = d => U.stat.pace(d.stats.pace || 0);
   const back = (G.back = {
     maps: d => Object.keys(D.maps).filter(m => m === 'map1' || d.got[m]),
-    room: d => Math.min(d.back.places, back.maps(d).length - 1),
+    open: d => !!d.got[B.got] || Object.keys(d.back.on).length > 0,
+    cost(m) {
+      const i = Object.keys(D.maps).indexOf(m),
+        l = B.cost.length;
+      return i < l ? B.cost[i] : B.cost[l - 1] * B.more ** (i - l + 1);
+    },
+    // only maps that aren't the newest one can keep running
+    older: (d, m) => back.maps(d).indexOf(m) < back.maps(d).length - 1,
     share: d => U.stat.backShare(d.back.share),
     shareCost: d => Math.round(B.share.cost * B.share.up ** d.back.share),
     // what stops a map from running in the background: '' if nothing does
@@ -6371,31 +6454,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     // coins per second of game time from one map
     pays: (d, m) => (d.maps[m]?.rate || 0) * back.share(d),
-    working: d =>
-      back
-        .maps(d)
-        .filter(m => d.back.on[m] && m !== d.map && !back.why(d, m))
-        .slice(0, back.room(d)),
+    working: d => back.maps(d).filter(m => d.back.on[m] && m !== d.map && !back.why(d, m)),
     rate: d => back.working(d).reduce((n, m) => n + back.pays(d, m), 0),
-    set(d, m, on, now = Date.now()) {
-      const n = Object.keys(d.back.on).length;
-      if (!on) delete d.back.on[m];
-      else if (!d.back.on[m] && n < back.room(d) && !back.why(d, m)) d.back.on[m] = now;
-      else return false;
-      return true;
-    },
-    buyPlace(d) {
-      const n = d.back.places,
-        c = B.places[n];
-      if (!c || back.maps(d).length < n + 2 || d.coins < c) return false;
+    buy(d, m, now = Date.now()) {
+      const c = back.cost(m);
+      if (!back.open(d) || d.back.on[m] || !d.maps[m] || !back.older(d, m) || back.why(d, m) || d.coins < c) return false;
       d.coins -= c;
       d.spent += c;
-      d.back.places++;
+      d.back.on[m] = now;
       return true;
     },
     buyShare(d) {
       const c = back.shareCost(d);
-      if (!d.back.places || d.back.share >= B.share.max || d.coins < c) return false;
+      if (!Object.keys(d.back.on).length || d.back.share >= B.share.max || d.coins < c) return false;
       d.coins -= c;
       d.spent += c;
       d.back.share++;
@@ -6606,6 +6677,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       shown(d, k) {
         const q = N.list[k];
         if (q.off || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
+        if (q.stat && !labs.lv(d, k) && (d.stats[q.stat[0]] || 0) < q.stat[1]) return false;
         return !labs.tabShut(d, q.tab) && (!q.got || !!d.got[q.got]) && (!q.ult || !!d.ults[q.ult]);
       },
       secs: (k, l) => (N.list[k].secs ? N.list[k].secs[l - 1] : N.list[k].first * l ** N.list[k].grow),
@@ -6772,14 +6844,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         older = d.awayNew ? Math.floor(time * share * back.rate(d)) : 0;
       return { own, older, n: Math.floor(time * own * d.rate) + older };
     },
+    // how long the orb earns while the game is closed, with Longer nights. From `endless` on it never stops
+    awayMost: (d, l = d.stats.awayTime || 0) => U.stat.awayTime(l) + labs.lv(d, 'longer') * D.labs.list.longer.hours * 3600,
+    // the seconds of an absence that are paid: all of them up to the limit, and without a limit fewer and fewer
+    awaySecs(secs, most) {
+      if (most < D.away.endless) return Math.min(secs, most);
+      let n = 0,
+        from = 0;
+      for (const [to, part] of D.away.fades) {
+        n += Math.max(0, Math.min(secs, to) - from) * part;
+        from = to;
+      }
+      return n;
+    },
     // what a whole absence pays with these levels
-    awayFull: (d, time, pay) => goals.awayCoins({ ...d, awayNew: 1 }, U.stat.awayTime(time) * fastest(d), goals.awayShare(d, pay)).n,
+    awayFull: (d, time, pay) => goals.awayCoins({ ...d, awayNew: 1 }, goals.awayMost(d, time) * fastest(d), goals.awayShare(d, pay)).n,
     away(d, now = Date.now()) {
       const secs = Math.max(0, (now - d.seen) / 1000),
         A = D.away,
-        { share, most } = d.awayNew ? { share: goals.awayShare(d), most: U.stat.awayTime(d.stats.awayTime || 0) } : A.before,
+        { share, most } = d.awayNew ? { share: goals.awayShare(d), most: goals.awayMost(d) } : A.before,
         fast = d.awayNew ? fastest(d) : 1,
-        { own, older, n } = goals.awayCoins(d, Math.min(secs, most) * fast, share);
+        { own, older, n } = goals.awayCoins(d, goals.awaySecs(secs, most) * fast, share);
       if (secs >= A.long) d.longAway = 1;
       d.seen = now;
       d.awayNew = 1;
@@ -6787,7 +6872,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       d.coins += n;
       d.ever += n;
       d.backEver = (d.backEver || 0) + older;
-      return { secs, coins: n, older, fast, share: own, most, full: secs >= most };
+      return {
+        secs,
+        coins: n,
+        older,
+        fast,
+        share: own,
+        most,
+        full: most < A.endless && secs >= most,
+        less: most >= A.endless ? A.fades.filter(q => secs > q[0]).length : 0,
+      };
     },
   });
 })();
@@ -11450,6 +11544,7 @@ G.home = M => {
     const s = app.save,
       ups = q => [`up.${q}.dmg`, `up.${q}.speed`, `up.${q}.range`, `kind.${q}`],
       power = Math.min(1, Math.log10(Math.max(1, U.stat.orbDmg(lvl('orbDmg')))) / 3),
+      early = !Object.keys(D.turret.kinds).some(q => s.got[q] || only(ups(q)).length), // only the little turret from the very start
       list = [];
     objs = {
       orb: {
@@ -11459,7 +11554,7 @@ G.home = M => {
         name: 'Orb',
         col: '#7fdcff',
         zoom: 1.5,
-        stats: only(['orbDmg', 'speed', 'shots', 'bounce', 'hp', 'regen', 'armour', 'backlash']),
+        stats: only(['orbDmg', 'speed', ...(early ? [] : ['dmg']), 'shots', 'bounce', 'hp', 'regen', 'armour', 'backlash']),
         draw: g => {
           const z = 1 + R.orbKick * 0.06;
           g.scale(z, z);
@@ -11513,8 +11608,7 @@ G.home = M => {
         },
       ]);
     }
-    const objs0 = !list.length; // only the little turret from the very start
-    if (objs0)
+    if (early)
       list.push([
         'pebble',
         {
@@ -11526,16 +11620,15 @@ G.home = M => {
           draw: (g, o) => G.drawTower(g, 'pebble', 1, R.time, o.t?.a || 0),
         },
       ]);
-    const every = only(objs0 ? ['slots'] : ['dmg', 'slots']);
-    if (every.length)
+    if (M.open('slots'))
       list.push([
         'room',
         {
-          name: 'All turrets',
-          full: 'All turrets',
-          note: every.includes('slots') ? `max ${U.count(lvl('slots'))}` : '',
+          name: 'Max turrets',
+          full: 'Max turrets',
+          note: '×' + U.count(lvl('slots')),
           col: '#7dff9e',
-          stats: every,
+          stats: ['slots'],
           draw: g => (g.scale(0.6, 0.6), plus(g, '#7dff9e')),
         },
       ]);
@@ -11970,6 +12063,7 @@ G.home = M => {
         const a = (ANGLES[n][i] * Math.PI) / 180;
         return [Math.cos(a) * (Math.abs(Math.sin(a)) < 0.1 ? 330 : 318), Math.sin(a) * (n === 6 ? 238 : 200)];
       }
+      if (n === 9) return i ? spotOf(i - 1, 8) : [0, -240]; // five in a column would not fit, so the first one goes on top
       const l = Math.ceil(n / 2),
         right = i >= l,
         y = ((right ? i - l : i) - ((right ? n - l : l) - 1) / 2) * 134;
@@ -12057,6 +12151,10 @@ G.home = M => {
       const [x, y] = spotOf(i, list.length);
       c.style.left = cx + x * u + 'px';
       c.style.top = cy + y * u + 'px';
+      // in the orb's panel: what isn't only for the orb
+      const h = at === 'orb' && { speed: 'Orb and turrets', dmg: 'All turrets' }[c.dataset.k];
+      if (h) (c.querySelector('.of') || c.appendChild(document.createElement('small'))).textContent = h;
+      if (h) c.lastChild.className = 'of ' + (x > 0 ? 'r' : 'l');
     });
     show();
   }
@@ -12619,6 +12717,7 @@ G.makeWalls = M => {
         here = at === d.map,
         W = D.maps[at];
       words(640, 34, 'Maps', 'head');
+      if (G.back.rate(d)) words(640, 66, `Older maps earn ${num(G.back.rate(d) * app.pace * 3600)} coins an hour`, 'wm');
       four.forEach((c, i) => {
         const key = [c.m, c.open, app.scale, H.unit, devicePixelRatio].join(),
           need = c.soon ? c.soon.wave : c.by?.wave,
@@ -12648,12 +12747,19 @@ G.makeWalls = M => {
         words(
           X(i),
           y + h / 2 + 14,
-          `${c.open ? c.name : '?'}<small>${c.open ? (c.best ? `Best wave ${num(c.best)}` : 'New') + (G.back.working(d).includes(c.m) ? ', in the background' : '') : how || ''}</small>`,
+          `${c.open ? c.name : '?'}<small>${c.open ? (c.best ? `Best wave ${num(c.best)}` : 'New') : how || ''}${M.older(c.m, true)}</small>`,
           'wm' + (c.open ? '' : ' dimmed'),
         );
       });
       road(at, 384);
-      const rate = G.back.rate(d) * app.pace * 60,
+      const K = G.back,
+        sum = Object.keys(d.back.on).length,
+        buying = (f, cost) => () => {
+          if (d.coins < cost || !f()) return;
+          G.sound.play('big');
+          app.persist();
+          build();
+        },
         busy = app.peeking && 'Finish your run first.',
         only = !here && 'Go to this map first.',
         acts = [
@@ -12666,14 +12772,26 @@ G.makeWalls = M => {
             busy,
             here ? M.play : go,
           ],
-          M.mapsOpen().length > 1 && [
-            'background',
-            'background',
-            'Background',
+          K.open(d) &&
+            K.older(d, at) && [
+              'keep',
+              'background',
+              d.back.on[at] ? 'Keeps running' : 'Keep running',
+              '#ffc861',
+              M.older(at),
+              d.back.on[at] ? M.older(at) : K.why(d, at) || d.coins < K.cost(at) ? M.older(at) : '',
+              buying(() => K.buy(d, at), K.cost(at)),
+              d.back.on[at] ? '' : K.cost(at),
+            ],
+          sum && [
+            'share',
+            'up',
+            "Older maps' pay",
             '#ffc861',
-            `Maps earn coins while you play another one.${rate ? ` Now ${num(rate)} a minute.` : ''}`,
-            '',
-            M.backs,
+            M.share(),
+            d.back.share >= D.back.share.max || d.coins < K.shareCost(d) ? M.share() : '',
+            buying(() => K.buyShare(d), K.shareCost(d)),
+            d.back.share >= D.back.share.max ? '' : K.shareCost(d),
           ],
           G.queen.open(d, at) && ['queen', 'queen', 'Queen', '#ff7aa8', 'Give something up before a run, and every enemy pays more.', busy || only, M.queen],
           d.got.stay && ['presets', 'presets', 'Presets', '#b9a6ff', 'Switch your towers, forms and Auto settings all at once.', busy || only, M.presets],
@@ -12688,14 +12806,14 @@ G.makeWalls = M => {
           ],
           G.missions.open(d) && ['missions', 'missions', 'Missions', '#7dff9e', 'New ones every week.', '', M.missions],
         ].filter(Boolean);
-      acts.forEach(([k, i, t, col, text, no, f], n) =>
-        plate('act.' + k, 640 + (n - (acts.length - 1) / 2) * 172, 512, 150, 84, {
+      acts.forEach(([k, i, t, col, text, no, f, cost], n) =>
+        plate('act.' + k, 640 + (n - (acts.length - 1) / 2) * 172, 516, 150, cost ? 104 : 84, {
           col: no ? GREY : col,
           cls: no ? 'off' : '',
           name: t,
           icon: i,
           text: no || text,
-          html: `${svg(i)}<span>${t}</span>`,
+          html: `${svg(i)}<span>${t}</span>${cost ? `<span class="cost">${price(cost)}</span>` : ''}`,
           go: !no && f,
         }),
       );
@@ -13273,7 +13391,7 @@ G.makeAfter = M => {
       line('Extra coins from gold', r.gold ? num(r.gold) : ''),
     );
     const foot = el('div', 'foot');
-    if (o.auto) add(foot, el('p', '', 'The next run starts in a moment.'));
+    if (o.auto) add(foot, ...waiting(o.auto));
     else if (o.past) add(foot, button('Back', list, 'go'));
     else
       add(
@@ -13291,6 +13409,39 @@ G.makeAfter = M => {
     add(box, add(el('div', 'cols'), left, mid, right), foot);
     if (!o.auto) box.querySelector('.go')?.focus({ preventScroll: true });
     if (!o.auto && !o.past && r.hourOld && r.hour > r.hourOld) G.sound.play('gift');
+  }
+
+  // between automatic runs: how long until the next one, and how long it always waits. w: { left(), pick(secs), now, go(), ups() }
+  function waiting(w) {
+    const p = el('p', 'until'),
+      name = s => (s < 60 ? s + ' s' : s / 60 + ' min'),
+      say = () => {
+        const s = Math.max(0, Math.ceil(w.left()));
+        p.textContent = `Next run in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      },
+      picks = el('div', 'waits');
+    picks.setAttribute('role', 'radiogroup');
+    picks.setAttribute('aria-label', 'Wait between automatic runs');
+    for (const s of D.again.waits) {
+      const b = button(name(s), () => {
+        w.pick(s);
+        mark();
+        say();
+      });
+      b.dataset.wait = s;
+      b.setAttribute('role', 'radio');
+      picks.append(b);
+    }
+    const mark = () => {
+      for (const b of picks.children) {
+        b.classList.toggle('on', +b.dataset.wait === w.now());
+        b.setAttribute('aria-checked', +b.dataset.wait === w.now());
+      }
+    };
+    mark();
+    say();
+    const t = setInterval(() => (p.isConnected && !box.hidden ? say() : clearInterval(t)), 250);
+    return [button('Upgrades', w.ups), add(el('div', 'pause'), p, picks), button('Start now', w.go, 'go')];
   }
 
   // ---- what a run unlocked
@@ -13496,7 +13647,7 @@ G.makeAfter = M => {
       if (news()) queue.shift()();
     },
     show: results,
-    wait: r => results(r, { auto: true }),
+    wait: (r, w) => results(r, { auto: w }),
     past: () => ((then = null), list()),
     close: () => {
       box.hidden = true;
@@ -13972,6 +14123,7 @@ G.makeAim = M => {
     app.playing = true;
     app.paused = app.waiting = false;
     acc = 0;
+    app.save.auto.lv = G.labs.lv(app.save, 'autoBuy');
     app.sim.S.auto = autoOn() ? app.save.auto : null;
     awake();
     if (!app.peeking) {
@@ -14393,14 +14545,14 @@ G.makeAim = M => {
       const on = strip.querySelector('.on');
       if (on) strip.scrollLeft = on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2;
     } // many maps: one row that slides, with the chosen one in view
-    if (list.length > 1) {
+    if (list.length > 1 && G.back.open(app.save)) {
       const b = document.createElement('button'),
-        n = G.back.rate(app.save) * app.pace * 60;
+        n = G.back.rate(app.save) * app.pace * 3600;
       b.id = 'backB';
       b.innerHTML = '<b></b><small></small>';
-      b.firstChild.textContent = 'Background maps';
-      b.lastChild.textContent = n ? `+${G.num(n)}/min` : '';
-      b.setAttribute('aria-label', 'Background maps');
+      b.firstChild.textContent = 'Older maps';
+      b.lastChild.textContent = n ? `+${G.num(n)}/hour` : '';
+      b.setAttribute('aria-label', 'Older maps');
       b.onclick = () => backs();
       box.append(b);
     }
@@ -14908,15 +15060,23 @@ G.makeAim = M => {
         autoPanel(true);
       };
     const how = {
-      cheap: 'your cash is spent on the cheapest upgrade you ticked.',
-      order: A.order.length
-        ? 'number 1 gets your cash first, then number 2, and so on.'
-        : 'tap upgrades in the order you want them. Until then it buys the cheapest.',
-      share: 'each upgrade gets its share of your cash. Tap one to give it more, or none.',
-    }[A.mode];
+        cheap: 'your cash is spent on the cheapest upgrade you ticked.',
+        order: A.order.length
+          ? 'number 1 gets your cash first, then number 2, and so on.'
+          : 'tap upgrades in the order you want them. Until then it buys the cheapest.',
+        share: 'each upgrade gets its share of your cash. Tap one to give it more, or none.',
+      }[A.mode],
+      lv = (A.lv = G.labs.lv(s, 'autoBuy')),
+      need = { cheap: 1, order: 2, share: 3 };
     P.querySelector('p').textContent = !A.on
-      ? 'Turn this on and the next run starts by itself, with your cash spent for you.'
-      : 'The next run starts by itself, and ' + how;
+      ? 'Turn this on and the next run starts by itself.'
+      : !lv
+        ? 'The next run starts by itself.'
+        : lv < need[A.mode]
+          ? `The next run starts by itself. This way of buying needs level ${need[A.mode]} of Auto-buy in the labs, so nothing is bought.`
+          : 'The next run starts by itself, and ' + how;
+    $('autoN').hidden = !!lv;
+    $('autoM').hidden = P.querySelector('.ticks').hidden = !lv;
     $('autoS').classList.toggle('on', A.on);
     $('autoS').setAttribute('aria-checked', A.on);
     $('autoS').lastChild.textContent = A.on ? 'On' : 'Off';
@@ -14924,7 +15084,7 @@ G.makeAim = M => {
       A.on = !A.on;
       set();
     };
-    $('autoV').hidden = !s.back.places;
+    $('autoV').hidden = !Object.keys(s.back.on).length;
     $('autoV').className = 'tick' + (s.back.visit ? ' on' : '');
     $('autoV').setAttribute('aria-checked', s.back.visit);
     $('autoV').onclick = () => {
@@ -14934,6 +15094,8 @@ G.makeAim = M => {
     for (const b of $('autoM').children) {
       b.classList.toggle('on', b.dataset.mode === A.mode);
       b.setAttribute('aria-checked', b.dataset.mode === A.mode);
+      b.disabled = lv < need[b.dataset.mode];
+      b.title = b.disabled ? `Level ${need[b.dataset.mode]} of Auto-buy in the labs` : '';
       b.onclick = () => {
         A.mode = b.dataset.mode;
         set();
@@ -14998,6 +15160,7 @@ G.makeAim = M => {
   function unpeek() {
     app.peeking = false;
     if (!app.playing && !app.waiting) return base();
+    if (app.waiting) lull.show();
     $('base').hidden = true;
     H.close();
     R.sim = app.sim;
@@ -15013,13 +15176,13 @@ G.makeAim = M => {
     if (moved)
       say(
         app.save.back.home
-          ? `One run on ${G.data.maps[app.save.map].name.replace(/^The /, 'the ')}, to update what it earns in the background.`
+          ? `One run on ${G.data.maps[app.save.map].name.replace(/^The /, 'the ')}, to update what it earns by itself.`
           : `Back to ${G.data.maps[app.save.map].name.replace(/^The /, 'the ')}.`,
         6,
       );
   }
 
-  // ---- background maps: one screen with what each map earns. Coins come in every second the game is open; goals.js adds them for time away
+  // ---- older maps that keep running: one screen with what each map earns, for small screens. On big ones it is on the Maps wall. Coins come in every second the game is open; goals.js adds them for time away
   let backOwed = 0,
     backAt = performance.now(),
     backArt = [];
@@ -15029,7 +15192,7 @@ G.makeAim = M => {
       secs = past < LOST ? past : 0;
     backAt = now;
     const s = app.save;
-    if (!s || app.locked || !s.back.places) return;
+    if (!s || app.locked) return;
     const r = G.back.rate(s) * app.pace;
     if (!r) return;
     backOwed += r * secs;
@@ -15049,9 +15212,9 @@ G.makeAim = M => {
   };
   const backTell = () => {
     const s = app.save,
-      r = G.back.rate(s) * app.pace * 60;
+      r = G.back.rate(s) * app.pace * 3600;
     $('backs').querySelector('header p').textContent = r
-      ? `Earning ${G.num(r)} coins a minute at ${app.pace}x speed. You have ${G.num(s.coins)} coins.`
+      ? `Earning ${G.num(r)} coins an hour at ${app.pace}x speed. You have ${G.num(s.coins)} coins.`
       : `Older maps can earn coins while you play another one. You have ${G.num(s.coins)} coins.`;
     for (const b of $('backs').querySelectorAll('[data-cost]')) b.classList.toggle('no', s.coins < +b.dataset.cost);
   };
@@ -15099,6 +15262,25 @@ G.makeAim = M => {
       },
     };
   }
+  const olderShut = () => {
+      const u = D.unlocks.find(q => q.id === D.back.got);
+      return `Reach wave ${u.wave} on ${low(D.maps[u.map].name)}, and older maps can keep running while you play.`;
+    },
+    shareText = () =>
+      `Older maps earn ${pct(G.back.share(app.save))} of their own pay.` +
+      (app.save.back.share < D.back.share.max ? ` Next: ${pct(U.stat.backShare(app.save.back.share + 1))}.` : " That's the most.");
+  // one line about an older map on the Maps wall. brief: for under its picture
+  const olderText = (m, brief) => {
+    const s = app.save,
+      K = G.back,
+      why = K.why(s, m),
+      hour = G.num(K.pays(s, m) * app.pace * 3600);
+    if (!s.maps[m] || !K.open(s) || !K.older(s, m)) return '';
+    if (brief) return s.back.on[m] ? (m === s.map ? '' : `<br>Earns ${hour} an hour`) : '';
+    if (s.back.on[m]) return `Earns ${hour} coins an hour whenever you play another map.`;
+    if (why) return why === 'auto' ? `Reach wave ${D.unlocks.find(u => u.id === 'again.' + m)?.wave} here first.` : 'Finish one run here first.';
+    return `It keeps running for good while you play another map, and earns ${hour} coins an hour.`;
+  };
   function backs() {
     const s = app.save,
       K = G.back,
@@ -15117,7 +15299,6 @@ G.makeAim = M => {
     $('backs').hidden = false;
     backArt = [];
     const works = K.working(s),
-      left = K.room(s) - Object.keys(s.back.on).length,
       cards = el('div', 'bmaps');
     for (const m of K.maps(s)) {
       const M = s.maps[m],
@@ -15128,7 +15309,7 @@ G.makeAim = M => {
         c = el('div', 'bmap' + (live ? ' on' : '')),
         art = backMap(m),
         t = el('div'),
-        r = K.pays(s, m) * app.pace * 60;
+        r = K.pays(s, m) * app.pace * 3600;
       c.dataset.bmap = m;
       c.style.setProperty('--c', D.maps[m].colors.edge);
       art.on = live;
@@ -15146,7 +15327,7 @@ G.makeAim = M => {
           ),
         );
       else {
-        t.append(el('strong', '', `${live ? '+' : ''}${G.num(r)} a minute`));
+        t.append(el('strong', '', `${live ? '+' : ''}${G.num(r)} an hour`));
         t.append(
           el(
             'p',
@@ -15157,15 +15338,17 @@ G.makeAim = M => {
         t.append(el('p', '', `Based on your runs here. The last one was ${ago(M.at)} ago.`));
         if (K.grown(s, m)) t.append(el('p', 'warn', "You're much stronger now. A new run here would pay more."));
       }
-      const b = el('button', 'mid' + (on ? ' stop' : ''), on ? 'Stop' : 'Run in background');
-      b.disabled = !on && (!!why || here || left < 1);
-      if (!why && (on || !here) && s.back.places) t.append(b);
-      b.onclick = () => {
-        if (K.set(s, m, !on)) {
+      if (!why && !on && K.open(s) && K.older(s, m)) {
+        const b = el('button', 'mid', 'Keep running, ' + G.num(K.cost(m)));
+        b.dataset.cost = K.cost(m);
+        b.onclick = () => {
+          if (!K.buy(s, m)) return;
+          G.sound.play('big');
           app.persist();
           backs();
-        }
-      };
+        };
+        t.append(b);
+      }
       c.append(art.c, t);
       cards.append(c);
     }
@@ -15190,27 +15373,9 @@ G.makeAim = M => {
         }
         shop.append(c);
       };
-    const n = s.back.places,
-      cost = N.places[n],
-      open = K.maps(s).length;
-    if (cost)
-      offer(
-        n ? `Place ${n + 1} of ${N.places.length}` : 'Your first background map',
-        open < n + 2 ? `Opens when you have ${n + 2} maps.` : 'Room for one map to earn while you play another.',
-        open < n + 2 ? 0 : cost,
-        K.buyPlace,
-        'Buy a place',
-      );
-    const sh = s.back.share;
-    offer(
-      'Bigger share',
-      !n
-        ? 'Raises what background maps earn. Needs your first one.'
-        : `They earn ${pct(K.share(s))} of the map's own pay.` + (sh < N.share.max ? ` Next: ${pct(U.stat.backShare(sh + 1))}.` : " That's the most."),
-      n && sh < N.share.max ? K.shareCost(s) : 0,
-      K.buyShare,
-      'Buy a bigger share',
-    );
+    const n = Object.keys(s.back.on).length;
+    if (!K.open(s)) shop.append(el('p', '', olderShut()));
+    if (n) offer("Older maps' pay", shareText(), s.back.share < N.share.max ? K.shareCost(s) : 0, K.buyShare, "Raise older maps' pay");
     if (n) {
       const v = el('button', 'tick' + (s.back.visit ? ' on' : ''), 'Auto visits them once a day');
       v.setAttribute('role', 'checkbox');
@@ -15260,10 +15425,12 @@ G.makeAim = M => {
     $('over').classList.remove('on');
     H.comeBack(g.coins, `While you were away, ${long(g.secs)}`);
     hint(
-      (g.older ? `${G.num(g.older)} of these came from your background maps. ` : '') +
+      (g.older ? `${G.num(g.older)} of these came from your older maps. ` : '') +
         (g.full
-          ? `The orb stops after ${long(g.most)}. Away time in the vault raises that.`
-          : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`),
+          ? `The orb stops after ${long(g.most)}. ${(app.save.stats.awayTime || 0) < D.stats.awayTime.max ? 'Away time in the vault' : 'Longer nights in the labs'} raises that.`
+          : g.less
+            ? `After 2 days your orb earned half${g.less > 1 ? ', after a week a quarter' : ''}.`
+            : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`),
       true,
     );
   }
@@ -15280,7 +15447,7 @@ G.makeAim = M => {
   });
 
   // ---- permanent upgrades
-  const x = v => 'x' + (v < 100 ? v.toFixed(2) : G.num(v)),
+  const x = v => 'x' + (v < 100 ? v.toFixed(2) : v < 1000 ? v.toFixed(1) : G.num(v)),
     one = k => l => x(U.stat[k](l));
   const howMany = [l => U.count(l)],
     show = {
@@ -15425,7 +15592,7 @@ G.makeAim = M => {
       now = { awayTime: d.stats.awayTime || 0, awaySpeed: d.stats.awaySpeed || 0 };
     if (!(k in now)) return t.blurb;
     const l = now[k],
-      hours = l => long(U.stat.awayTime(l)),
+      hours = l => long(G.goals.awayMost(d, l)),
       pay = l => G.goals.awayFull(d, k === 'awayTime' ? l : now.awayTime, k === 'awaySpeed' ? l : now.awaySpeed);
     return (
       t.blurb.replace('#', k === 'awayTime' ? hours(l) : pct(G.goals.awayShare(d, l))) +
@@ -15954,7 +16121,7 @@ G.makeAim = M => {
                   (T.ult ? '' : ' Raise how many you can have under Upgrades: click that turret.')
               : T.ult
                 ? 'Your ultimate slot is taken. Remove that one first.'
-                : `All ${s.slots} tower spots are used. Raise Max turrets under Upgrades, All turrets, or remove one here.`,
+                : `All ${s.slots} tower spots are used. Raise Max turrets under Upgrades, or remove one here.`,
             999,
           );
         }
@@ -16240,18 +16407,20 @@ G.makeAim = M => {
     if (!t) return;
     hush();
     const T = D.towers[t.type],
-      v = app.sim.sellFor(t);
+      fee = app.sim.moveFee;
     $('tower').querySelector('b').textContent = T.name;
     const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]);
     $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb;
-    const fee = app.sim.moveFee(t);
     $('tMove').textContent = (t.pot ? 'Take out' : 'Move') + (app.arranging ? '' : ' ' + dollars(fee));
+    if (!app.arranging) $('tMove').append(Object.assign(document.createElement('small'), { textContent: 'The next move costs twice as much' }));
     potList(t);
     $('tAim').hidden = !app.aim.ready(t.type);
     $('tAim').textContent = 'First: ' + app.aim.now(t.type);
     $('tMove').classList.toggle('no', !app.arranging && app.sim.S.cash < fee);
     $('tSell').hidden = t.type === 'pebble';
-    $('tSell').textContent = v ? 'Sell +' + dollars(v) : t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
+    $('tSell').textContent = t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
+    if (!app.arranging) $('tSell').append(Object.assign(document.createElement('small'), { textContent: 'Pays nothing back' }));
+    if (t.type !== 'pebble' && !T.ult && app.save.told.dmgOld) once('dmgOrb', () => say("Damage for all turrets is in the orb's panel now.", 6));
     tUps();
   };
   // the Melting Pot's panel: what is inside, the room left, and the recipes found so far. Clicking one that's inside shows its own panel, where it can be taken out
@@ -16298,16 +16467,13 @@ G.makeAim = M => {
     box.append(book);
   }
   // the tapped tower's own upgrades, for every tower of its kind
-  $('tUps').innerHTML = ['all', ...Object.keys(D.turret.stats)]
-    .map(
-      u =>
-        `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span>${H.look(u === 'all' ? 'dmg' : 'up.arrow.' + u).pic}</button>`,
-    )
+  $('tUps').innerHTML = Object.keys(D.turret.stats)
+    .map(u => `<button class="panel" data-u="${u}"><b>${D.turret.stats[u].short}</b><i></i><em></em><span></span>${H.look('up.arrow.' + u).pic}</button>`)
     .join('');
   function tUps() {
     const s = app.sim,
       t = chosen,
-      on = !!t && app.playing && !D.towers[t.type].ult;
+      on = !!t && app.playing && !!D.stats[`up.${t.type}.dmg`];
     $('tUps').hidden = !on;
     $('tower').classList.toggle('ups', on);
     if (!t) return;
@@ -16315,18 +16481,22 @@ G.makeAim = M => {
       const f = (D.forms[t.type] || []).find(q => s.fm[q.id]);
       $('tower').querySelector('span').textContent = `${f ? f.name + ' form. ' : ''}For this run.`;
     }
-    if (app.playing) $('tMove').classList.toggle('no', s.S.cash < s.moveFee(t));
+    if (app.playing) {
+      $('tMove').classList.toggle('no', s.S.cash < s.moveFee);
+      const text = `${t.pot ? 'Take out' : 'Move'} ${dollars(s.moveFee)}`;
+      if ($('tMove').firstChild.data !== text) $('tMove').firstChild.data = text;
+    }
     if (!on) return;
     let nth = 0;
     for (const b of $('tUps').children) {
-      const k = (b.dataset.up = b.dataset.u === 'all' ? 'dmg' : `up.${t.type}.${b.dataset.u}`);
+      const k = (b.dataset.up = `up.${t.type}.${b.dataset.u}`);
       b.hidden = !D.stats[k];
       if (b.hidden) continue;
       b.dataset.key = ++nth;
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lotNow('run'));
-      b.children[1].textContent = k === 'dmg' ? G.num(l) : `${l}/${D.stats[k].max}`;
+      b.children[1].textContent = `${l}/${D.stats[k].max}`;
       b.children[2].textContent = effect(k, l, full, n);
       b.children[3].textContent = full ? 'Max' : dollars(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
@@ -16340,7 +16510,7 @@ G.makeAim = M => {
     b.classList.add('poor');
   };
   for (const b of $('tUps').children) {
-    b.style.setProperty('--c', H.look(b.dataset.u === 'all' ? 'dmg' : 'up.arrow.' + b.dataset.u).col);
+    b.style.setProperty('--c', H.look('up.arrow.' + b.dataset.u).col);
     hold(b, () => {
       const k = b.dataset.up,
         ok = app.playing && app.sim.buy(k, lotNow('run'));
@@ -16351,10 +16521,10 @@ G.makeAim = M => {
   }
   $('tMove').onclick = () => {
     if (!chosen) return;
-    const fee = app.sim.moveFee(chosen);
+    const fee = app.sim.moveFee;
     if (!app.arranging && app.sim.S.cash < fee) {
       choose(null);
-      return say(`Moving this one costs ${G.num(fee)} cash. Each move of the same tower costs twice as much as the last. Between runs it's free.`, 5);
+      return say(`Moving a turret costs ${dollars(fee)} now, and each move in this run doubles the price. Between runs it's free.`, 5);
     }
     pick(chosen, chosen.type);
   };
@@ -16390,8 +16560,7 @@ G.makeAim = M => {
         const w = s.why(k),
           T = D.towers[k];
         choose(null);
-        if (w === 'cash')
-          return say(`You took one away in this run, so placing ${T.name.replace(/^The /, '')} again costs ${G.num(s.fee(k))} cash, like a move.`, 5);
+        if (w === 'cash') return say(`You took a turret away in this run, so the next one costs ${dollars(s.fee)}, like a move.`, 5);
         if (w === 'slots') return say(`You can have ${s.slots} ${s.slots === 1 ? 'tower' : 'towers'} for now. Raise your turret limit between runs.`, 5);
         if (w === 'kind')
           return say(
@@ -16414,7 +16583,7 @@ G.makeAim = M => {
         P = R.placing;
       if (P?.free) return;
       if (P?.type === k && !P.moving) return cancel();
-      if (s.why(k) === 'cash') return say(`You took it away in this run, so placing it again costs ${G.num(s.fee(k))} cash, like a move.`, 5);
+      if (s.why(k) === 'cash') return say(`You took a turret away in this run, so the next one costs ${dollars(s.fee)}, like a move.`, 5);
       if (D.ults[k].sky) {
         cancel();
         if (s.buyTower(k, G.SKY, G.SKY)) keep();
@@ -16429,7 +16598,7 @@ G.makeAim = M => {
       const w = s.why(b.dataset.tower);
       b.hidden = w === 'locked' || w === 'slots' || !!R.placing?.free;
       b.classList.toggle('no', w === 'cash');
-      b.querySelector('span').textContent = s.fee(b.dataset.tower) ? dollars(s.fee(b.dataset.tower)) : '';
+      b.querySelector('span').textContent = s.fee ? dollars(s.fee) : '';
       b.classList.toggle('on', R.placing?.type === b.dataset.tower && !R.placing.moving);
     }
     $('spots').firstChild.data = `${s.S.towers.length - s.ultCount}/${s.slots}`;
@@ -16444,7 +16613,7 @@ G.makeAim = M => {
       b.hidden = w === 'locked' || free || (lots && (w === 'slots' || w === 'kind'));
       b.dataset.show = b.hidden ? '' : 1;
       if (b.hidden) continue;
-      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : s.fee(k) ? dollars(s.fee(k)) : '';
+      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : s.fee ? dollars(s.fee) : '';
       b.querySelector('i').textContent = s.countOf(k) + '/' + s.limit(k);
       b.classList.toggle('no', !!w);
       b.classList.toggle('want', !w);
@@ -16489,11 +16658,19 @@ G.makeAim = M => {
     RUN = Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret),
     tabOf = k => (D.stats[k].group === 'hands' ? 'attack' : D.stats[k].group);
   let tab = 'towers';
-  RUN.sort((a, b) => Object.keys(TABS).indexOf(tabOf(a)) - Object.keys(TABS).indexOf(tabOf(b)));
-  // Turret damage is sold on the panel of a tapped turret, with that kind's own upgrades
-  $('ups').innerHTML = RUN.filter(k => k !== 'dmg')
-    .map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}${H.look(k).pic}</button>`)
-    .join('');
+  // the headings above them on a big screen: what each upgrade is for
+  const HEADS = [
+      ['Orb', 'orbDmg', 'hp', 'regen', 'armour'],
+      ['Orb and turrets', 'speed'],
+      ['All turrets', 'dmg'],
+      ['Taps and Bombs', 'tap', 'bombPower', 'bombWait'],
+      ['Income', 'coin', 'cash'],
+    ],
+    headOf = k => HEADS.find(h => h.includes(k))?.[0] || '';
+  RUN.sort((a, b) => HEADS.flat().indexOf(a) - HEADS.flat().indexOf(b));
+  $('ups').innerHTML = RUN.map(
+    k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}${H.look(k).pic}</button>`,
+  ).join('');
   $('tabs').innerHTML =
     Object.keys(TABS)
       .map(k => `<button data-tab="${k}">${TABS[k]}</button>`)
@@ -16545,7 +16722,8 @@ G.makeAim = M => {
     c.toggle('plates', !!app.roomy);
     const shown = [...$('tows').children].filter(b => b.dataset.show).length,
       each =
-        (app.w - 194 - (shown ? 62 : 0) - ($('tows').classList.contains('crowd') ? Math.ceil(shown / 2) * 66 : shown * 110) - (lots ? 74 : 0)) / have.length; // the room for one plate
+        (app.w - 194 - (shown ? 62 : 0) - ($('tows').classList.contains('crowd') ? Math.ceil(shown / 2) * 66 : shown * 110) - (lots ? 74 : 0) - 40) /
+        have.length; // the room for one plate
     c.toggle('tight', !!app.roomy && each < 84);
     c.toggle('thin', !!app.roomy && each < 67);
     c.toggle('bare', !!app.roomy && each < 53);
@@ -16583,13 +16761,17 @@ G.makeAim = M => {
       s.S.towers.some(t => TUP.some(k => D.stats[k].turret === t.type && s.opened(k) && s.lvl(k) < D.stats[k].max && s.S.cash >= s.cost(k)))
     )
       once('tapTower', () => say('Tap a tower on the map to upgrade only its kind.', 6));
-    let nth = 0;
+    let nth = 0,
+      head = '';
     for (const b of all) {
       const k = b.dataset.up;
       b.hidden = !told || !at.includes(b) || (solo && now === 'towers');
       if (b.hidden) continue;
       if (app.roomy && ++nth < 10) b.dataset.key = nth;
       else delete b.dataset.key;
+      const hd = app.roomy ? headOf(k) : '';
+      if (hd !== head) b.dataset.head = head = hd;
+      else delete b.dataset.head;
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
@@ -16810,22 +16992,54 @@ G.makeAim = M => {
         }, 1000);
       app.waiting = true;
       app.mark();
-      if (!app.peeking) app.after.wait(mine.seen);
+      lull = { mine, from: performance.now() };
+      lull.show = () => app.after.wait(mine.seen, lull);
+      Object.assign(lull, {
+        now: waitSecs,
+        left: () => waitSecs() - (performance.now() - lull.from) / 1000,
+        pick: secs => {
+          app.save.set.wait = secs;
+          app.persist();
+          onward();
+        },
+        go: () => {
+          lull.from = -1e12;
+          onward();
+        },
+        ups: () => {
+          app.after.close();
+          peek();
+        },
+      });
+      if (!app.peeking) lull.show();
       say(
-        `Wave ${mine.wave}: ${G.num(mine.coins)} coins.${mine.hour && mine.hourOld && mine.hour > mine.hourOld ? ` New best: ${G.num(mine.hour)} coins per hour!` : ''}${mine.gift ? ' A milestone gift is waiting.' : ''} The next run starts in a moment.`,
+        `Wave ${mine.wave}: ${G.num(mine.coins)} coins.${mine.hour && mine.hourOld && mine.hour > mine.hourOld ? ` New best: ${G.num(mine.hour)} coins per hour!` : ''}${mine.gift ? ' A milestone gift is waiting.' : ''} The next run starts in ${waitSecs() < 60 ? waitSecs() + ' seconds' : waitSecs() / 60 + (waitSecs() > 60 ? ' minutes' : ' minute')}.`,
         5,
       );
       if (app.peeking) price();
       G.update?.safe?.();
-      later(() => {
-        if (result !== mine || !app.waiting) return;
-        app.waiting = false;
-        app.after.close();
-        if (autoOn()) nextRun();
-        else if (!app.peeking) app.after.run(mine.seen, base);
-        else unpeek();
-      }, D.again.wait * 1000);
+      onward();
     }
+  }
+  // between automatic runs the results stay for a while. lull: whose results, since when, and what their buttons do
+  let lull = null;
+  const waitSecs = () => (D.again.waits.includes(app.save.set.wait) ? app.save.set.wait : D.again.waits[0]);
+  function onward() {
+    if (!lull || result !== lull.mine || !app.waiting) return;
+    const left = lull.left();
+    if (left > 0.01) {
+      if (!(lull.due <= performance.now() + left * 1000 + 50 && lull.due > performance.now())) {
+        lull.due = performance.now() + left * 1000;
+        later(onward, left * 1000);
+      }
+      return;
+    }
+    const { mine } = lull;
+    app.waiting = false;
+    app.after.close();
+    if (autoOn()) nextRun();
+    else if (!app.peeking) app.after.run(mine.seen, base);
+    else unpeek();
   }
   // waits like setTimeout, but also ends on time in a hidden tab, where browsers let timers sleep for up to a minute
   const due = [],
@@ -17132,7 +17346,8 @@ G.makeAim = M => {
       base();
       if (D.maps[k].pay) hint(`${D.maps[k].name}: tougher ${D.maps[k].many}, but each pays ${times(D.maps[k])} times the coins.`);
     },
-    backs,
+    older: olderText,
+    share: shareText,
     // these two belong to the screen before a run
     queen: () => (app.wall.close(), $('again').click(), queenList()),
     presets: () => (app.wall.close(), $('again').click(), presets()),
@@ -17491,6 +17706,7 @@ G.makeAim = M => {
     const q = N.list[k];
     if (q.knob) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
+    if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
   // strength is always a multiplier: ×1.015
@@ -17665,6 +17881,7 @@ G.makeAim = M => {
     if (L.why(d, k) === 'max') return does(k, l);
     if (Array.isArray(q.text)) return q.text[l];
     if (q.knob) return q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`);
+    if (q.last && l === q.max - 1) return q.last;
     return l ? does(k, l, true) : does(k, 1);
   };
   G.labWords = { time, next, more, NTH, SHUT };
