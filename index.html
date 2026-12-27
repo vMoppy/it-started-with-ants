@@ -348,7 +348,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2358","v":"0.6.26","notes":"Turrets start weaker with a shorter reach, and grow more with every upgrade. Turret upgrades open sooner and cost less. Waves come half a second sooner. New research: Turret damage and Turret range."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0008","v":"0.6.27","notes":"More room around the orb on every map, and a rounder ant nest."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -521,7 +521,7 @@ G.data = {
       coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' }, cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' }, bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' }, ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power', midas: 0.4 },
       tower: { name: 'Turret damage', per: 0.005, max: 50, text: '# damage for every turret' }, reach: { name: 'Turret range', per: 0.002, max: 50, text: '# range for every turret' },
       haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
-      ballHits: { off: true, ult: 'ballista', knob: 'ballHits', to: 25, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { off: true, ult: 'ballista', knob: 'tankPull', to: 0.75, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
+      ballHits: { ult: 'ballista', knob: 'ballHits', to: 20, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { off: true, ult: 'ballista', knob: 'tankPull', to: 0.75, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
       goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' }, goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
       giantHits: { off: true, ult: 'turncoat', knob: 'giantHits', to: 10, name: 'Long arms', max: 25, text: 'Each swing hits # enemies on average' }, giantEvery: { off: true, ult: 'turncoat', knob: 'giantEvery', to: 0.3, name: 'Quick arms', max: 25, text: 'A giant swings every # seconds' },
     },
@@ -621,30 +621,37 @@ G.data = {
     map1: {
       // feat: the ground Prime Real Estate asks for, the triangle between the two ways
       feat: (c, r) => c >= 10 && c <= 15 && r >= 5 && r <= 9 && r - c >= -5,
-      skin: { map: 'Desert nest', orb: 'Amber orb', horde: 'Ants everywhere', look: 'ant', colors: { ground: '#5a4632', dot: '#7a6248', path: '#17100a', edge: '#e0ae6a', rim: '170,120,60', hint: '#ff6fa3' }, light: ['255,214,140', '255,170,60', '230,120,30'], body: [255, 214, 130] },
-      name: 'The ant nest', short: 'Ants', enemyHp: 1, enemyDmg: 1, walk: 1.62,
+      skin: { map: 'Desert nest', orb: 'Amber orb', horde: 'Ants everywhere', look: 'ant', colors: { ground: '#5a4632', dot: '#7a6248', path: '#17100a', edge: '#e0ae6a', rim: '170,120,60', speck: '225,190,140', hint: '#ff6fa3' }, light: ['255,214,140', '255,170,60', '230,120,30'], body: [255, 214, 130] },
+      name: 'The ant nest', short: 'Ants', enemyHp: 1, enemyDmg: 1, walk: 1.5,
       grid: [
         '################################',
-        '################################',
-        '..........s#####...........#####',
-        '..........ss####...........#####',
-        '..........sss###...........#####',
-        '#######...#sss##...#####...#####',
-        '#######...##sss#...#####...#####',
-        '#######...###sss...#####.......#',
-        '#######...####ss...#####....O..#',
-        '#######.....##.....#####.......#',
-        '#######............#############',
-        '#######.....##.....#############',
+        '###++++s###########+###++#######',
+        '........+ss######+..++...+######',
+        '..........ss####+.........+#####',
+        '....++....sss###.......+...#####',
+        '++++###...+sss#+..++++##+..+++##',
+        '######+..+#ssss+..+#####+.....+#',
+        '######+..+##ssss...+####+......+',
+        '######+...+##sss...+####+...O..+',
+        '#######+..++##+....+#####+.....+',
+        '#######+..........+#######+...+#',
+        '########+..+##+++++########+++##',
         '################################',
         '################################',
         '################################',
       ],
-      sign: [13.1, 5.9], // where "Breaks at wave" is written
-      shortcut: { wave: 100, outline: [[10, 2], [16, 8], [16, 9], [15, 9], [10, 4]],
-        // the same shape, reaching into the path at both ends so there is no seam. plug: tiles shut while working out the way through the shortcut
-        reach: [[9, 2], [10, 2], [17, 9], [17, 10], [16, 10], [9, 3]], plug: [[12, 9], [12, 10], [12, 11], [13, 9], [13, 10], [13, 11]] },
-      colors: { ground: '#2c3454', dot: '#46507a', path: '#0b0d18', edge: '#6f86cf', hint: '#ff6fa3' },
+      sign: [12.5, 5.85], // where "Breaks at wave" is written
+      // the second lane is the shortcut: rock (s) until its wave. See map 3 for what the numbers mean
+      lanes: { name: 'shortcut', wave: 100, shut: [1], open: [0.5, 0.5], wobble: 0, pick: [9, 5.5] },
+      inlet: [2, 3, 4], last: [17.4, 9.4],
+      // a road point is [x, y, width]. The last road is the room around the orb
+      roads: [{ w: 3, p: [[-6,3.45,3.18],[-5.44,3.45,3.18],[-4.64,3.44,3.18],[-3.7,3.44,3.18],[-2.72,3.44,3.18],[-1.79,3.44,3.18],[-1,3.45,3.18],[-0.36,3.48,3.19],[0.21,3.52,3.2],[0.74,3.57,3.22],[1.23,3.62,3.23],[1.71,3.65,3.23],[2.2,3.65,3.23],[2.69,3.62,3.21],[3.17,3.55,3.18],[3.64,3.47,3.15],[4.1,3.39,3.11],[4.55,3.33,3.08],[5,3.3,3.07],[5.48,3.32,3.07],[5.98,3.36,3.09],[6.47,3.43,3.11],[6.93,3.5,3.14],[7.32,3.56,3.16],[7.6,3.6,3.18]] },
+        { w: 3, p: [[7.6,3.6,3.18],[7.74,3.76,3.16],[7.94,3.98,3.12],[8.18,4.24,3.08],[8.41,4.52,3.04],[8.6,4.82,3],[8.7,5.1,2.97],[8.7,5.38,2.95],[8.62,5.68,2.93],[8.5,5.99,2.92],[8.37,6.3,2.92],[8.26,6.6,2.91],[8.2,6.9,2.92],[8.2,7.19,2.93],[8.23,7.48,2.95],[8.27,7.76,2.98],[8.34,8.04,3.01],[8.42,8.32,3.04],[8.5,8.6,3.07],[8.59,8.89,3.11],[8.68,9.18,3.18],[8.78,9.47,3.24],[8.9,9.75,3.29],[9.04,10,3.31],[9.2,10.2,3.29],[9.39,10.36,3.22],[9.61,10.47,3.12],[9.84,10.56,2.99],[10.09,10.63,2.84],[10.35,10.67,2.67],[10.6,10.7,2.5],[10.86,10.7,2.3],[11.12,10.68,2.06],[11.39,10.63,1.8],[11.66,10.58,1.56],[11.93,10.53,1.35],[12.2,10.5,1.2],[12.47,10.49,1.11],[12.74,10.48,1.06],[13.01,10.48,1.04],[13.27,10.48,1.06],[13.54,10.49,1.12],[13.8,10.5,1.2],[14.05,10.52,1.34],[14.3,10.56,1.53],[14.55,10.6,1.75],[14.8,10.64,1.99],[15.05,10.66,2.21],[15.3,10.65,2.4],[15.58,10.61,2.56],[15.89,10.54,2.72],[16.19,10.46,2.87],[16.48,10.37,2.99],[16.72,10.3,3.1],[16.9,10.25,3.18]] },
+        { w: 3, p: [[7.6,3.6,3],[7.86,3.6,2.92],[8.21,3.59,2.81],[8.64,3.58,2.68],[9.09,3.58,2.54],[9.52,3.62,2.41],[9.9,3.7,2.3],[10.23,3.83,2.21],[10.54,3.99,2.13],[10.84,4.19,2.06],[11.13,4.41,2],[11.42,4.65,1.94],[11.7,4.9,1.9],[11.98,5.18,1.87],[12.25,5.49,1.85],[12.51,5.83,1.85],[12.77,6.16,1.85],[13.04,6.49,1.85],[13.3,6.8,1.85],[13.56,7.08,1.84],[13.82,7.35,1.82],[14.08,7.6,1.8],[14.34,7.86,1.8],[14.61,8.12,1.83],[14.9,8.4,1.9],[15.23,8.72,2.04],[15.61,9.07,2.23],[16,9.43,2.45],[16.37,9.76,2.68],[16.68,10.05,2.87],[16.9,10.25,3]] },
+        { w: 3, p: [[16.9,10.25,3.18],[17.03,10.07,3.17],[17.22,9.83,3.15],[17.44,9.54,3.13],[17.65,9.23,3.11],[17.81,8.91,3.09],[17.9,8.6,3.07],[17.88,8.3,3.05],[17.79,7.98,3.03],[17.65,7.66,3.01],[17.5,7.34,2.99],[17.37,7.01,2.97],[17.3,6.7,2.97],[17.27,6.39,2.97],[17.26,6.08,2.99],[17.28,5.77,3.01],[17.31,5.47,3.03],[17.39,5.18,3.05],[17.5,4.9,3.07],[17.65,4.62,3.09],[17.84,4.34,3.12],[18.06,4.07,3.14],[18.31,3.83,3.17],[18.59,3.63,3.18],[18.9,3.5,3.18],[19.24,3.45,3.16],[19.63,3.49,3.12],[20.04,3.57,3.08],[20.47,3.66,3.03],[20.89,3.73,2.99],[21.3,3.75,2.97],[21.7,3.7,2.97],[22.1,3.6,2.98],[22.49,3.48,3],[22.88,3.38,3.02],[23.25,3.3,3.05],[23.6,3.3,3.07],[23.93,3.36,3.09],[24.26,3.47,3.12],[24.57,3.61,3.14],[24.85,3.78,3.17],[25.1,3.98,3.18],[25.3,4.2,3.18],[25.44,4.45,3.16],[25.54,4.74,3.12],[25.59,5.06,3.07],[25.63,5.38,3.02],[25.66,5.7,2.98],[25.7,6,2.97],[25.73,6.29,2.98],[25.74,6.57,3.01],[25.74,6.85,3.05],[25.76,7.12,3.1],[25.81,7.37,3.15],[25.9,7.6,3.18],[26.05,7.81,3.2],[26.26,8,3.22],[26.49,8.18,3.24],[26.73,8.33,3.26],[26.98,8.46,3.27],[27.2,8.55,3.29],[27.42,8.6,3.31],[27.65,8.61,3.33],[27.88,8.58,3.35],[28.09,8.55,3.36],[28.27,8.52,3.38],[28.4,8.5,3.39]] },
+        { w: 3, p: [[28.2,8.5,5.8],[28.5,8.5,5.8]] }],
+      routes: [[0,1,3],[0,2,3]],
+      colors: { ground: '#2c3454', dot: '#46507a', path: '#0b0d18', edge: '#6f86cf', rim: '70,90,160', speck: '150,165,220', hint: '#ff6fa3' },
     },
     map2: {
       name: 'The squirrel forest', short: 'Squirrels', feat: (c, r) => (c >= 7 && c <= 13 && r >= 4 && r <= 10) || (c >= 21 && c <= 25 && r >= 6 && r <= 10),
@@ -654,23 +661,23 @@ G.data = {
       // '+' is ground partly cut by the curved path: no towers there
       grid: [
         '################################',
-        '#######+++.++###################',
-        '######+.......+#######++########',
-        '#####..........+###+.....++#####',
-        '####+....+++....+#+........+####',
-        '####...+#####....+..........####',
-        '.......######+......++##+......+',
-        '.......#######......+####+..O..+',
-        '.......######+......+####+.....+',
-        '####...+#####....+..+###+...+###',
-        '####+....+++....++...+#+....####',
-        '#####..........+##.........+####',
-        '######+.......+###+.......+#####',
-        '#######+++.++#######+....+######',
+        '########+++++###################',
+        '######++.....++#################',
+        '#####+.........+###++...++######',
+        '####+...+++++...+#+.......++++##',
+        '####+..+#####+..++...+++......+#',
+        '++++..+#######..++..+###++.....+',
+        '......+#######+.....#####+..O..+',
+        '++++..+#######..++..#####+.....+',
+        '####+..+#####+..++..+####+....+#',
+        '####+...+++++...++...+##+..+++##',
+        '#####+.........+##+........+####',
+        '######++.....++####+......+#####',
+        '########+++++#######++++++######',
         '################################',
       ],
       // the real shape: roads of a certain width. routes: which roads make each way from the entrance to the orb
-      roads: [{ w: 2.7, p: [[-6, 7.5], [5.2, 7.5]] }, { w: 2.7, p: arc(10.4, 5.2, 7.5, -4.7) }, { w: 2.7, p: arc(10.4, 5.2, 7.5, 4.7) }, { w: 1.5, p: [[15.6, 7.5], [18.6, 7.5]] }, { w: 2.7, p: arc(22.8, 4.2, 7.5, -3.2) }, { w: 2.7, p: arc(22.8, 4.2, 7.5, 5) }, { w: 2.7, p: [[27, 7.5], [30, 7.5]] }],
+      roads: [{ w: 2.7, p: [[-6, 7.5], [5.2, 7.5]] }, { w: 2.7, p: arc(10.4, 5.2, 7.5, -4.7) }, { w: 2.7, p: arc(10.4, 5.2, 7.5, 4.7) }, { w: 1.5, p: [[15.6, 7.5], [18.6, 7.5]] }, { w: 2.7, p: arc(22.8, 4.2, 7.5, -3.2) }, { w: 2.7, p: arc(22.8, 4.2, 7.5, 5) }, { w: 2.7, p: [[27, 7.5], [30, 7.5]] }, { w: 5.6, p: [[28.4,7.5],[28.6,7.5]] }],
       routes: [[0, 1, 3, 4, 6], [0, 2, 3, 5, 6]],
       trees: [[10.4, 7.5, 2.95], [22.8, 8.35, 2.35], [2, 2.2, 1.3], [4.2, 12.9, 1.4], [16.9, 2.3, 1.6], [17.2, 12.6, 1.5], [29.6, 2.6, 1.6], [29.8, 12.7, 1.4], [1.4, 11.6, 0.9]],
       colors: { ground: '#213e38', dot: '#43705f', path: '#0a0f15', edge: '#6cbd90', rim: '70,150,115', speck: '150,210,180', hint: '#ff6fa3' },
@@ -685,13 +692,13 @@ G.data = {
         '........................sssss###',
         '.....+++....++...........sssss##',
         '##++#####++####++++.+++..+#ssss#',
-        '###################+.+#+.+##sss#',
-        '#############++####+.+##+.+##sss',
-        '#####++++++++...+##+.+##+.+##sss',
-        '###++.........O.+##+.+##+.+##sss',
-        '###+..+++++++...+##..###+.+##sss',
-        '###..+#######++####..###+.+##sss',
-        '###..+#############+.+#+..###sss',
+        '##############+####+.+#+.+##sss#',
+        '############+...+##+.+##+.+##sss',
+        '#####+++++++.....##+.+##+.+##sss',
+        '###++.........O..+#+.+##+.+##sss',
+        '###+..++++++.....##..###+.+##sss',
+        '###..+######+...+##..###+.+##sss',
+        '###..+########+####+.+#+..###sss',
         '###+..++####+++++++..++..+##ssss',
         '####+....++..............ssssss#',
         '#####++.................ssssss##',
@@ -699,7 +706,7 @@ G.data = {
       ],
       // third lane: rock (s) until its wave. shut and open: the share of enemies in each lane. wobble: how much the shares shift from wave to wave. pick: enemies still left of and above this choose again when it opens
       sign: [29.3, 7.5],
-      lanes: { wave: 150, shut: [0.4, 0.6], open: [0.2, 0.3, 0.5], wobble: 0.05, pick: [16, 4] },
+      lanes: { name: 'third lane', wave: 150, shut: [0.4, 0.6], open: [0.2, 0.3, 0.5], wobble: 0.05, pick: [16, 4] },
       inlet: [1, 2], last: [9, 7.55],
       // a road point is [x, y, width]
       roads: [{ w: 2, p: [[-6,1.95,2],[-5.44,1.95,2],[-4.67,1.95,2],[-3.75,1.94,1.99],[-2.78,1.94,1.99],[-1.83,1.94,1.99],[-1,1.95,2],[-0.27,1.96,2.01],[0.43,1.99,2.03],[1.09,2.01,2.06],[1.74,2.04,2.08],[2.37,2.05,2.09],[3,2.05,2.1],[3.61,2.03,2.09],[4.2,1.99,2.07],[4.78,1.94,2.05],[5.35,1.9,2.03],[5.92,1.86,2.01],[6.5,1.85,2],[7.08,1.86,2.01],[7.67,1.9,2.03],[8.25,1.95,2.05],[8.83,2,2.07],[9.42,2.04,2.09],[10,2.05,2.1],[10.59,2.04,2.09],[11.2,2,2.07],[11.81,1.96,2.04],[12.41,1.91,2.01],[12.97,1.87,2],[13.5,1.85,2],[14,1.85,2.03],[14.5,1.86,2.08],[14.97,1.89,2.14],[15.39,1.91,2.21],[15.74,1.94,2.26],[16,1.95,2.3]] },
@@ -709,7 +716,7 @@ G.data = {
         { w: 2, p: [[22.8,12.8,2.2],[22.46,12.84,2.19],[21.99,12.91,2.16],[21.43,12.98,2.14],[20.81,13.05,2.11],[20.19,13.11,2.1],[19.6,13.15,2.1],[18.98,13.16,2.12],[18.3,13.15,2.15],[17.6,13.12,2.19],[16.95,13.09,2.24],[16.4,13.07,2.27],[16,13.05,2.3]] },
         { w: 2, p: [[22,2.15,2.3],[22.37,2.09,2.28],[22.9,2,2.24],[23.51,1.89,2.2],[24.17,1.8,2.16],[24.82,1.74,2.12],[25.4,1.75,2.1],[25.94,1.81,2.09],[26.47,1.91,2.09],[26.99,2.04,2.09],[27.5,2.21,2.1],[27.97,2.43,2.1],[28.4,2.7,2.1],[28.8,3.03,2.09],[29.19,3.43,2.06],[29.55,3.88,2.04],[29.86,4.35,2.01],[30.12,4.83,2],[30.3,5.3,2],[30.38,5.77,2.02],[30.37,6.26,2.06],[30.3,6.75,2.11],[30.21,7.24,2.15],[30.13,7.73,2.19],[30.1,8.2,2.2],[30.15,8.66,2.19],[30.25,9.11,2.15],[30.36,9.55,2.11],[30.45,9.98,2.06],[30.48,10.4,2.02],[30.4,10.8,2],[30.21,11.2,2],[29.93,11.6,2.02],[29.59,11.99,2.04],[29.21,12.34,2.07],[28.81,12.65,2.09],[28.4,12.9,2.1],[27.98,13.08,2.09],[27.53,13.19,2.07],[27.05,13.26,2.04],[26.56,13.3,2.02],[26.08,13.31,2],[25.6,13.3,2],[25.1,13.26,2.02],[24.56,13.18,2.05],[24.03,13.08,2.09],[23.53,12.96,2.14],[23.1,12.86,2.17],[22.8,12.8,2.2]] },
         { w: 2, p: [[16,13.05,2.3],[15.68,13.04,2.28],[15.24,13.01,2.24],[14.71,12.99,2.2],[14.14,12.96,2.16],[13.56,12.95,2.12],[13,12.95,2.1],[12.46,12.97,2.09],[11.9,13.02,2.09],[11.33,13.08,2.09],[10.75,13.13,2.09],[10.17,13.16,2.1],[9.6,13.15,2.1],[9.02,13.12,2.1],[8.41,13.06,2.1],[7.81,12.99,2.11],[7.23,12.9,2.11],[6.69,12.77,2.11],[6.2,12.6,2.1],[5.76,12.39,2.09],[5.35,12.13,2.07],[4.98,11.85,2.04],[4.66,11.54,2.02],[4.4,11.22,2.01],[4.2,10.9,2],[4.07,10.56,2.01],[4.01,10.2,2.03],[4,9.83,2.05],[4.05,9.46,2.07],[4.15,9.11,2.09],[4.3,8.8,2.1],[4.52,8.51,2.09],[4.8,8.24,2.07],[5.14,7.99,2.05],[5.51,7.76,2.03],[5.9,7.58,2.01],[6.3,7.45,2],[6.71,7.39,2.01],[7.15,7.39,2.03],[7.61,7.42,2.05],[8.08,7.48,2.07],[8.55,7.53,2.09],[9,7.55,2.1],[9.44,7.54,2.09],[9.87,7.51,2.07],[10.3,7.47,2.05],[10.73,7.44,2.03],[11.16,7.41,2.01],[11.6,7.4,2],[12.08,7.4,2.01],[12.59,7.42,2.02],[13.11,7.44,2.04],[13.6,7.46,2.07],[14.01,7.49,2.09],[14.3,7.5,2.1]] },
-        { w: 2, p: [[14.3,7.5,3.6],[14.34,7.5,3.6],[14.39,7.5,3.6],[14.45,7.5,3.6],[14.51,7.5,3.6],[14.56,7.5,3.6],[14.6,7.5,3.6]] }],
+        { w: 2, p: [[14.4,7.5,5.3],[14.6,7.5,5.3]] }],
       routes: [[0,1,6],[0,2,3,4,6],[0,2,5,4,6]],
       colors: { ground: '#3e3042', dot: '#6b566e', path: '#110c12', edge: '#dea05c', rim: '150,105,70', speck: '225,185,150', hint: '#ff6fa3' },
     },
@@ -770,15 +777,8 @@ for (const k in D.stats) if (D.stats[k].turret) { const e = D.turret.stats[k.spl
 const G = globalThis.G ??= {};
 const SUB = 4, PAD = 4;
 G.PAD = PAD;
-// how far inside a shape a point is (minus outside)
-const inside = G.inside = (P, x, y) => { let m = 1e9, odd = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ax, ay] = P[i], [bx, by] = P[j], ex = bx - ax, ey = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey))); m = Math.min(m, Math.hypot(x - ax - ex * t, y - ay - ey * t)); if ((ay > y) !== (by > y) && x < ex * (y - ay) / ey + ax) odd = !odd; } return odd ? m : -m; };
-// The map as it is now: closed, or with its shortcut open. When open, ants marked `cut` follow `alt` and the rest keep to the old way.
-G.field = (id, isOpen) => {
-  if (G.data.maps[id].lanes) return laneField(id, isOpen);
-  const all = G.fields ??= {}, map = G.data.maps[id], shut = all[id] ??= G.buildField(map); if (!isOpen || !map.shortcut) return shut; if (all[id + '+']) return all[id + '+'];
-  const S = map.shortcut, B = G.buildField(map, S), tile = (x, y) => shut.open(Math.floor(x), Math.floor(y));
-  return all[id + '+'] = { ...shut, isOpen: true, lines: [shut.line, B.line], wall: B.wall, inCut: (x, y) => !tile(x, y) && inside(S.reach, x, y) > 0, reach: (x, y) => inside(S.reach, x, y) > 0, cells: B.cells, ground: (c, r) => shut.ground(c, r) && map.grid[r][c] !== 's', alt: B };
-};
+// The map as it is now: closed, or with its last lane open
+G.field = (id, isOpen) => G.data.maps[id].lanes ? laneField(id, isOpen) : (G.fields ??= {})[id] ??= G.buildField(G.data.maps[id]);
 // A map with lanes: every enemy keeps to its own lane, and the last lane is rock until it opens. Each lane gets its own flow, all of them share the walls.
 // used: the roads that are open now. rock: how far inside the closed lane a point is
 const oneLane = (id, i) => { const map = G.data.maps[id]; return (G.fields ??= {})[id + '/' + i] ??= someRoads(map, dug(map), [...map.routes[i], ...always(map)], [map.routes[i]]); };
@@ -786,13 +786,13 @@ const always = map => map.roads.map((_, n) => n).filter(n => !map.routes.flat().
 const laneField = (id, isOpen) => {
   const all = G.fields ??= {}, key = id + (isOpen ? '+' : ''); if (all[key]) return all[key];
   const map = G.data.maps[id], N = map.lanes, ways = map.routes.slice(0, (isOpen ? N.open : N.shut).length), used = [...new Set(ways.flat()), ...always(map)], shut = map.roads.filter((_, n) => !used.includes(n));
-  return all[key] = { ...someRoads(map, isOpen ? dug(map) : map.grid, used, ways), lanes: ways.map((_, i) => oneLane(id, i)), used, rock: shut.length ? roads({ roads: shut }) : null };
+  return all[key] = { ...someRoads(map, isOpen ? dug(map) : map.grid, used, ways), isOpen: !!isOpen, lanes: ways.map((_, i) => oneLane(id, i)), used, rock: shut.length ? roads({ roads: shut }) : null };
 };
 // Everything a map needs, in small steps, so it can be worked out ahead without a stutter
-G.warm = id => { const map = G.data.maps[id]; return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes || map.shortcut ? [() => G.field(id, true)] : [])]; };
+G.warm = id => { const map = G.data.maps[id]; return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes ? [() => G.field(id, true)] : [])]; };
 // how far inside a map drawn with roads a point is, with the corners between roads rounded off a little
 const roads = map => { const segs = []; for (const q of map.roads) segs.push(q.p.slice(1).map((b, i) => { const a = q.p[i], w = a[2] ?? q.w; return [a[0], a[1], b[0] - a[0], b[1] - a[1], w / 2, ((b[2] ?? q.w) - w) / 2]; })); return (x, y) => { let best = -99; map.roads.forEach((q, n) => { let v = -99; for (const [ax, ay, ex, ey, wa, we] of segs[n]) { const t = Math.max(0, Math.min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey))), d = wa + we * t - Math.hypot(x - ax - ex * t, y - ay - ey * t); if (d > v) v = d; } const h = Math.max(0, 0.3 - Math.abs(v - best)) / 0.3; best = Math.max(best, v) + h * h * 0.075; }); return best; }; };
-G.buildField = (map, cut) => {
+G.buildField = map => {
   const g = map.grid, R = g.length, C = g[0].length;
   const open = (c, r) => { if (r < 0 || r >= R || c >= C) return false; const ch = g[r][Math.max(0, c)]; return ch === '.' || ch === 'O' || ch === '+'; };
   let ox = 0, oy = 0; const inlet = [];
@@ -803,7 +803,7 @@ G.buildField = (map, cut) => {
   const or = G.data.orb.size;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i, x = X(i), y = Y(j);
-    const c = Math.floor(x), r = Math.floor(y); free[k] = shape ? (depth[k] = shape(x, y)) > 0 ? 1 : 0 : open(c, r) || (cut && inside(cut.reach, x, y) > 0) ? 1 : 0; if (cut?.plug.some(p => p[0] === c && p[1] === r)) free[k] = 0;
+    const c = Math.floor(x), r = Math.floor(y); free[k] = shape ? (depth[k] = shape(x, y)) > 0 ? 1 : 0 : open(c, r) ? 1 : 0;
     if (!free[k]) continue;
     if (i === 0) { phi[k] = 1; fixed[k] = 1; } else if (Math.hypot(x - ox, y - oy) < or) { fixed[k] = 1; } else phi[k] = 1 - i / W;
   }
@@ -817,13 +817,13 @@ G.buildField = (map, cut) => {
     for (let q = 0; q < cells.length; q++) { const n = nbs[q]; let s = 0; for (const a of n) s += phi[a]; const k = cells[q], d = rate * (s / n.length - phi[k]); phi[k] += d; if (d > worst || -d > worst) worst = Math.abs(d); }
     if (worst < 1e-9) break;
   }
-  const fx = new Float32Array(N), fy = new Float32Array(N), weak = new Uint8Array(N), have = new Uint8Array(N);
+  const fx = new Float32Array(N), fy = new Float32Array(N), have = new Uint8Array(N);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i; if (!free[k]) continue;
     const v = (a, ok) => ok && free[a] ? phi[a] : phi[k];
     let gx = v(k - 1, i > 0) - v(k + 1, i < W - 1), gy = v(k - W, j > 0) - v(k + W, j < H - 1);
     if (Math.hypot(X(i) - ox, Y(j) - oy) < or + 0.3) { gx = ox - X(i); gy = oy - Y(j); }
-    const l = Math.hypot(gx, gy); if (cut && l < 2e-4) weak[k] = 1; if (l < 1e-14) continue;
+    const l = Math.hypot(gx, gy); if (l < 1e-14) continue;
     fx[k] = gx / l; fy[k] = gy / l; have[k] = 1;
   }
   // give wall cells their neighbours' direction, so blending near a wall stays sensible
@@ -835,13 +835,13 @@ G.buildField = (map, cut) => {
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i, x = X(i), y = Y(j); if (shape) { dist[k] = depth[k]; continue; } let m = 99;
     for (const [c, r] of open(Math.floor(x), Math.floor(y)) ? solid : clear) { const dx = Math.max(c - x, 0, x - c - 1), dy = Math.max(r - y, 0, y - r - 1), d = dx * dx + dy * dy; if (d < m) m = d; if (m === 0) break; }
-    dist[k] = (open(Math.floor(x), Math.floor(y)) ? 1 : -1) * Math.sqrt(m); if (cut) dist[k] = Math.max(dist[k], inside(cut.reach, x, y));
+    dist[k] = (open(Math.floor(x), Math.floor(y)) ? 1 : -1) * Math.sqrt(m);
   }
   const mix = (A, x, y) => { let u = (x + PAD) * SUB - 0.5, v = y * SUB - 0.5; u = u < 0 ? 0 : u > W - 1.001 ? W - 1.001 : u; v = v < 0 ? 0 : v > H - 1.001 ? H - 1.001 : v; const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * W + i; return (A[k] * (1 - a) + A[k + 1] * a) * (1 - b) + (A[k + W] * (1 - a) + A[k + W + 1] * a) * b; };
   // the middle of the path as points a quarter tile apart, from the entrance to the orb
   const lines = map.routes ? map.routes.map(q => { const o = [], P = q.flatMap(n => map.roads[n].p); let left = 0; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let t = left; for (; t < l; t += 0.25) { const x = a[0] + (b[0] - a[0]) * t / l, y = a[1] + (b[1] - a[1]) * t / l; if (x > -0.6 && Math.hypot(x - ox, y - oy) > or + 0.4 && (x < ox || map.last)) o.push([x, y]); } left = t - l; } return o; }) : [[]], line = lines[0]; if (!map.routes) { let x = -0.5, y = inlet[0] + inlet.length / 2; for (let i = 0; i < 900 && Math.hypot(x - ox, y - oy) > or + 0.4; i++) { line.push([x, y]); const dx = mix(fx, x, y), dy = mix(fy, x, y), l = Math.hypot(dx, dy) || 1; x += dx / l * 0.25; y += dy / l * 0.25; const w = mix(dist, x, y); if (w < 1.1) { const h = 0.15, gx = mix(dist, x + h, y) - mix(dist, x - h, y), gy = mix(dist, x, y + h) - mix(dist, x, y - h), g = Math.hypot(gx, gy); if (g > 1e-3) { x += gx / g * 0.05; y += gy / g * 0.05; } } } }
   return { R, C, line, lines, last: map.last ? mix(phi, ...map.last) : 0, ox, oy, inlet, open, ground: (c, r) => r >= 0 && r < R && c >= 0 && c < C && !open(c, r),
-    dx: (x, y) => mix(fx, x, y), dy: (x, y) => mix(fy, x, y), wall: (x, y) => mix(dist, x, y), far: (x, y) => mix(phi, x, y), weak: (x, y) => { const i = Math.floor((x + PAD) * SUB), j = Math.floor(y * SUB); return i >= 0 && i < W && j >= 0 && j < H && weak[j * W + i] === 1; },
+    dx: (x, y) => mix(fx, x, y), dy: (x, y) => mix(fy, x, y), wall: (x, y) => mix(dist, x, y), far: (x, y) => mix(phi, x, y),
     cells: cells.map(k => [X(k % W), Y((k / W) | 0)]).filter(p => p[0] > 0) };
 };
 })();
@@ -866,6 +866,12 @@ G.Sim = class {
     Z.ults ??= {}; Z.ultSlots ??= 1; Z.balls ??= []; Z.gold ??= []; Z.giants ??= []; Z.craters ??= []; Z.forms ??= {}; this.fm = {}; for (const k in D.forms) { const l = this.lv('form.' + k); if (l) this.fm[Z.forms[k] || D.forms[k][0].id] = l; } // form in use -> its level
     this.mods = { dmg: 1, taken: 1 }; this.tws = {}; this.ev = []; this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
     this.HW = (this.F.C + G.PAD) * 2 + 2; this.HH = this.F.R * 2 + 2; this.head = new Int32Array(this.HW * this.HH); this.link = new Int32Array(1024);
+    if (o.state) this.settleIn();
+  }
+  // a run saved before its map changed: turrets and enemies that would be inside the rock step out of it
+  settleIn() {
+    const S = this.S, F = this.F; S.towers = this.fit(S.towers); let lost = null;
+    for (const e of S.enemies) if (e.x > 0 && F.wall(e.x, e.y) < -.45) { lost ??= F.cells.filter(p => F.wall(p[0], p[1]) > .2); let b = null, m = 1e9; for (const p of lost) { const d = (p[0] - e.x) ** 2 + (p[1] - e.y) ** 2; if (d < m) { m = d; b = p; } } if (b) { e.x = e.px = b[0]; e.y = e.py = b[1]; } }
   }
   rnd() { let a = this.S.seed = (this.S.seed + 0x6D2B79F5) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; }
   lv(k) { return this.S.perm[k] || 0; }
@@ -911,7 +917,7 @@ G.Sim = class {
   sell(t) { const S = this.S, i = S.towers.indexOf(t); if (i < 0) return; S.cash += this.sellFor(t); ((S.sold ??= {})[t.type] ??= []).push((t.mv || 0) + 1); S.towers.splice(i, 1); this.ev.push({ k: 'sold', x: t.c + .5, y: t.r + .5 }); }
   grow() { for (const t of this.S.towers) if (t.type === 'pebble') { t.type = 'arrow'; this.ev.push({ k: 'place', x: t.c + .5, y: t.r + .5 }); } } // the Arrow Tower replaces the Pebble Turret
   // Turrets go anywhere on solid ground: c and r are the footprint's corner, so its middle is half a tile further. The footprint is a circle one tile wide.
-  // Whole numbers are spots from the old grid. They stay good forever, so no turret from an older save ever moves.
+  // Whole numbers are spots from the old grid. They stay good as long as their tile is solid ground.
   canStand(c, r, F = this.F) { const x = c + .5, y = r + .5; return x >= .5 && x <= F.C - .5 && y >= .5 && y <= F.R - .5 && (F.wall(x, y) < -D.foot.deep || (Number.isInteger(c) && Number.isInteger(r) && F.ground(c, r))); }
   canPlace(c, r, but) { return this.canStand(c, r) && !this.S.towers.some(t => t !== but && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6); }
   // Where a turret put down at this point would really go: it clicks to the edge of the road and to its neighbours when it's close to them.
@@ -926,7 +932,13 @@ G.Sim = class {
     let best = null, bd = f.pull; for (let a = 0; a < 16; a++) for (const d of [.2, .4, .6]) { const p = [n(raw[0] + Math.cos(a * Math.PI / 8) * d), n(raw[1] + Math.sin(a * Math.PI / 8) * d)]; if (d < bd && ok(p)) { best = p; bd = d; } } return best ? [...best, true] : [...raw, false];
   }
   // The wave when the ground here breaks open, or 0 if it never does
-  breaks(c, r) { const M = this.map, x = c + .5, y = r + .5, W = M.shortcut || M.lanes; if (!W || this.S.open) return 0; if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0; return (M.shortcut ? G.inside(M.shortcut.reach, x, y) : this.F.rock(x, y)) > -D.foot.deep ? W.wave : 0; }
+  breaks(c, r) { const M = this.map, x = c + .5, y = r + .5, W = M.lanes; if (!W || this.S.open) return 0; if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0; return this.F.rock(x, y) > -D.foot.deep ? W.wave : 0; }
+  // Turrets from a layout or a run, on the map as it is now. One that would stand on the path, because the map has changed since, goes to the nearest free spot that never breaks open
+  fit(list) {
+    const clash = (a, l) => l.some(b => (a.c - b.c) ** 2 + (a.r - b.r) ** 2 < 1 - 1e-6), good = []; for (const t of list) if (this.canStand(t.c, t.r) && !clash(t, good)) good.push(t); if (good.length === list.length) return list;
+    const n = v => Math.round(v * 1000) / 1000, near = t => { for (let d = .1; d < 34; d += .1) for (let a = 0; a < 48; a++) { const p = { ...t, c: n(t.c + Math.cos(a * Math.PI / 24) * d), r: n(t.r + Math.sin(a * Math.PI / 24) * d) }; if (this.canStand(p.c, p.r) && this.F.wall(p.c + .5, p.r + .5) < -D.foot.edge && !this.breaks(p.c, p.r) && !clash(p, good)) return p; } return null; };
+    this.moved = 0; return list.map(t => { if (good.includes(t)) return t; const p = near(t); if (p) { good.push(p); this.moved++; } return p; }).filter(Boolean);
+  }
   place(type, c, r, paid = 0, free = true) { if (!this.canPlace(c, r)) return null; const t = { type, c, r, cd: 0.4, a: 0, paid, free }; this.S.towers.push(t); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return t; }
   moveFee(t) { return (t.type === 'pebble' ? D.movePebble : Math.ceil(D.towers[t.type].cost * D.moveFee)) * Math.pow(D.moveGrow, t.mv || 0); }
   move(t, c, r, free) { if (!this.canPlace(c, r, t) || Math.hypot(t.c - c, t.r - r) < .05) return false; if (!free) { const fee = this.moveFee(t); if (this.S.cash < fee) return false; this.S.cash -= fee; t.mv = (t.mv || 0) + 1; } t.c = c; t.r = r; t.cd = Math.max(t.cd, D.moveWait); this.ev.push({ k: 'place', x: c + .5, y: r + .5 }); return true; }
@@ -956,13 +968,13 @@ G.Sim = class {
     const S = this.S, N = this.map.lanes, P = S.open ? N.open : N.shut; if (S.shareW !== S.wave || S.share?.length !== P.length) { S.shareW = S.wave; const q = P.map(p => Math.max(0.05, p + (this.rnd() * 2 - 1) * N.wobble)), t = q.reduce((a, b) => a + b, 0); S.share = q.map(v => v / t); }
     let u = this.rnd(), i = 0; while (i < S.share.length - 1 && (u -= S.share[i]) > 0) i++; return i;
   }
-  // The shortcut opens. Towers standing on it go, half their price comes back, and half the horde goes that way.
+  // The last lane opens. Towers standing on it go, half their price comes back, and half the horde goes that way.
   openUp() {
     const S = this.S; S.gone = S.towers.filter(t => this.breaks(t.c, t.r)); S.towers = S.towers.filter(t => !S.gone.includes(t)); S.open = true; this.F = G.field(S.map, true);
-    let back = 0; for (const t of S.gone) back += t.free ? 0 : t.paid * D.openBack; S.cash += back; for (const e of S.enemies) if (!this.F.lanes) e.cut = this.rnd() < 0.5; else if (e.x < this.map.lanes.pick[0] && e.y < this.map.lanes.pick[1]) e.lane = this.lane(); this.ev.push({ k: 'open', lost: S.gone.length, back });
+    let back = 0; for (const t of S.gone) back += t.free ? 0 : t.paid * D.openBack; S.cash += back; for (const e of S.enemies) if (e.x < this.map.lanes.pick[0] && e.y < this.map.lanes.pick[1]) e.lane = this.lane(); this.ev.push({ k: 'open', lost: S.gone.length, back });
   }
   waveStart() {
-    const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && S.wave >= ((this.map.shortcut || this.map.lanes)?.wave ?? 1e9)) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
+    const S = this.S, l = S.log; S.wave++; if (S.wave > 1) { l.most = Math.max(l.most, S.towers.length); for (const t of S.towers) { if (!l.kinds.includes(t.type)) l.kinds.push(t.type); if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1; } } for (const u of D.unlocks) if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) { S.got[u.id] = 1; if (u.id === 'arrow') this.grow(); this.ev.push({ k: 'unlock', what: u.id }); } if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp(); const f = U.waveSize(S.wave) + S.carry, n = Math.floor(f + 1e-9); S.carry = f - n;
     if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
     S.queue.push({ w: S.wave, n });
     let extra = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n; for (const q of S.queue) { if (extra <= 0) break; const cut = Math.min(extra, q.n); q.n -= cut; extra -= cut; } // at most one wave waits behind the new one
@@ -985,8 +997,7 @@ G.Sim = class {
     for (let i = 0; i < n; i++) {
       const e = E[i], T = D.enemies[e.type]; e.px = e.x; e.py = e.y; if (e.flash > 0) e.flash -= DT;
       const ox = e.x - F.ox, oy = e.y - F.oy, od = Math.sqrt(ox * ox + oy * oy);
-      if (F.isOpen) { if (!e.cut && F.inCut(e.x, e.y)) e.cut = true; else if (e.cut && F.alt.weak(e.x, e.y)) e.cut = false; }
-      let way = e.cut && F.alt ? F.alt : F; if (F.lanes) { way = F.lanes[e.lane] || F.lanes[0]; if (way.wall(e.x, e.y) < -0.05) { let m = -99; F.lanes.forEach((q, k) => { const v = q.wall(e.x, e.y); if (v > m) { m = v; e.lane = k; } }); way = F.lanes[e.lane]; } } // pushed into another lane, it stays there
+      let way = F; if (F.lanes) { way = F.lanes[e.lane] || F.lanes[0]; if (way.wall(e.x, e.y) < -0.05) { let m = -99; F.lanes.forEach((q, k) => { const v = q.wall(e.x, e.y); if (v > m) { m = v; e.lane = k; } }); way = F.lanes[e.lane]; } } // pushed into another lane, it stays there
       let dx = way.dx(e.x, e.y), dy = way.dy(e.x, e.y); const l = Math.sqrt(dx * dx + dy * dy) || 1;
       const w = 0.32 * Math.sin(S.t * 1.7 + e.ph) + 0.18 * Math.sin(S.t * 4.1 + e.ph * 3), cw = Math.cos(w), sw = Math.sin(w); dx /= l; dy /= l;
       let gx = dx * cw - dy * sw, gy = dx * sw + dy * cw;
@@ -1466,7 +1477,7 @@ G.Renderer = class {
     this.dress(); const own = G.looks.ground[this.sim.S.map]; if (!own) return this.ground(); this.drawn = this.sim.F; const c = this.bg = mk(this.cv.width, this.cv.height), g = c.getContext('2d'); g.scale(this.dpr, this.dpr); g.translate(this.X, this.Y); g.scale(this.T, this.T); own(g, this, () => { this.ground(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0); g.restore(); this.bg = c; });
   }
   ground() {
-    const { w, h, dpr, T, X, Y, sim } = this, F = this.drawn = sim.F, S = sim.map.shortcut, K = this.wear[sim.S.map] ? sim.map.skin.colors : sim.map.colors, light = this.orbSkin?.light || ['60,180,240', '45,130,210', '40,110,200'], c = this.bg = mk(this.cv.width, this.cv.height), g = c.getContext('2d'); g.scale(dpr, dpr);
+    const { w, h, dpr, T, X, Y, sim } = this, F = this.drawn = sim.F, K = this.wear[sim.S.map] ? sim.map.skin.colors : sim.map.colors, light = this.orbSkin?.light || ['60,180,240', '45,130,210', '40,110,200'], c = this.bg = mk(this.cv.width, this.cv.height), g = c.getContext('2d'); g.scale(dpr, dpr);
     g.fillStyle = K.ground; g.fillRect(0, 0, w, h); g.translate(X, Y); g.scale(T, T);
     const x0 = Math.floor(-X / T) - 1, x1 = Math.ceil((w - X) / T) + 1, y0 = Math.floor(-Y / T) - 1, y1 = Math.ceil((h - Y) / T) + 1;
     let q = 7; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
@@ -1480,26 +1491,11 @@ G.Renderer = class {
     if (F.rock) { g.lineCap = g.lineJoin = 'round'; const shut = sim.map.roads.filter((_, n) => !F.used.includes(n)); lay(shut, 0, blend(K.ground, K.hint, .42)); weak(p => { p.lineCap = p.lineJoin = 'round'; lay(shut, -.12, blend(K.ground, K.hint, .16), p); }); }
     const leaf = K.leaf || ['70,150,105', '85,175,120', '110,205,145']; for (const [cx, cy, R] of sim.map.trees || []) for (const [f, col] of [[1, `rgba(${leaf[0]},.22)`], [.72, `rgba(${leaf[1]},.22)`], [.42, `rgba(${leaf[2]},.24)`]]) { g.fillStyle = col; g.beginPath(); for (let k = 0; k < 72; k++) { const a = k * Math.PI / 36, z = R * f * (1 + .07 * Math.sin(a * 9 + cx)); g.lineTo(cx + z * Math.cos(a), cy + z * Math.sin(a)); } g.fill(); }
     const orbLight = () => { const o = g.createRadialGradient(F.ox, F.oy, 0, F.ox, F.oy, 7); o.addColorStop(0, `rgba(${light[0]},${this.orbSkin ? .34 : .5})`); o.addColorStop(.45, `rgba(${light[1]},${this.orbSkin ? .13 : .2})`); o.addColorStop(1, `rgba(${light[2]},0)`); g.fillStyle = o; g.fillRect(F.ox - 7, F.oy - 7, 14, 14); };
-    if (sim.map.roads) { // roads with round bends: the same strokes at smaller and smaller widths make an even edge
+    { // roads with round bends: the same strokes at smaller and smaller widths make an even edge
       const Q = F.used ? F.used.map(n => sim.map.roads[n]) : sim.map.roads, all = (more, col) => lay(Q, more, col); g.lineCap = g.lineJoin = 'round';
       all(.07, K.edge); all(-.07, K.path); const mix = a => { const h = i => parseInt(K.path.slice(i, i + 2), 16), r = K.rim.split(',').map(Number); return `rgb(${[1, 3, 5].map((i, n) => Math.round(h(i) + (r[n] - h(i)) * a)).join(',')})`; }; for (const [d, a] of [[-.07, .42], [-.25, .28], [-.6, .13], [-1.1, 0]]) all(d, mix(a));
       for (let i = 0; i < 420; i++) { const x = x0 + rnd() * (x1 - x0), y = rnd() * F.R; if (F.wall(x, y) < .1) continue; g.fillStyle = `rgba(${K.speck},${.05 + rnd() * .09})`; g.beginPath(); g.ellipse(x, y, .03 + rnd() * .05, .02 + rnd() * .04, 0, 0, TAU); g.fill(); } return orbLight();
     }
-    const path = new Path2D(), edge = new Path2D();
-    for (let r = 0; r < F.R; r++) for (let x = x0; x < F.C; x++) if (F.open(x, r)) { path.rect(x - .01, r - .01, 1.02, 1.02); if (!F.open(x, r - 1)) { edge.moveTo(x, r); edge.lineTo(x + 1, r); } if (!F.open(x, r + 1)) { edge.moveTo(x, r + 1); edge.lineTo(x + 1, r + 1); } if (!F.open(x + 1, r)) { edge.moveTo(x + 1, r); edge.lineTo(x + 1, r + 1); } if (!F.open(x - 1, r)) { edge.moveTo(x, r); edge.lineTo(x, r + 1); } }
-    let rim = edge; if (F.isOpen) { // both ways joined into one shape, with no line across the openings
-      const line = (P, a, b, skip, n) => { for (let i = 0; i < n; i++) { const u = i / n, v = (i + 1) / n, m = (u + v) / 2, q = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; if (!skip(...q(m))) { P.moveTo(...q(u)); P.lineTo(...q(v)); } } };
-      rim = new Path2D(); const tile = (x, y) => F.open(Math.floor(x), Math.floor(y)); for (let r = 0; r < F.R; r++) for (let x = x0; x < F.C; x++) if (F.open(x, r)) for (const [a, b, c, d, ox, oy] of [[x, r, x + 1, r, 0, -1], [x, r + 1, x + 1, r + 1, 0, 1], [x + 1, r, x + 1, r + 1, 1, 0], [x, r, x, r + 1, -1, 0]]) if (!F.open(x + ox, r + oy)) line(rim, [a, b], [c, d], (x, y) => F.reach(x + ox * .02, y + oy * .02), 10);
-      S.outline.forEach((p, i) => { const q = S.outline[(i + 1) % S.outline.length]; if (p[0] !== q[0] && p[1] !== q[1]) line(rim, p, q, tile, 40); }); const cut = new Path2D(); S.outline.forEach((p, i) => i ? cut.lineTo(...p) : cut.moveTo(...p)); cut.closePath(); path.addPath(cut);
-    }
-    g.fillStyle = K.path; g.fill(path); if (F.isOpen) { g.lineWidth = .04; g.strokeStyle = K.path; g.stroke(path); } g.save(); g.clip(path);
-    g.lineCap = 'round'; for (const [lw, a] of [[1.1, .16], [.6, .2], [.25, .3]]) { g.lineWidth = lw; g.strokeStyle = `rgba(${K.rim || '70,90,160'},${a})`; g.stroke(rim); }
-    for (let i = 0; i < 420; i++) { const x = x0 + rnd() * (x1 - x0), y = rnd() * F.R; g.fillStyle = `rgba(150,165,220,${.05 + rnd() * .09})`; g.beginPath(); g.ellipse(x, y, .03 + rnd() * .05, .02 + rnd() * .04, 0, 0, TAU); g.fill(); }
-    g.restore(); g.lineWidth = .07; g.lineCap = 'round'; g.strokeStyle = K.edge; g.stroke(rim);
-    if (S && !F.isOpen) { // the closed doorway: darker floor, plain sides, and a darker door where it meets the path at each end
-      const O = S.outline, poly = new Path2D(); O.forEach((p, i) => i ? poly.lineTo(...p) : poly.moveTo(...p)); poly.closePath(); weak(p => { p.fillStyle = blend(K.ground, '#0b0d18', .42); p.fill(poly); }); g.lineCap = 'butt';
-      for (let i = 0; i < O.length; i++) { const p = O[i], q = O[(i + 1) % O.length], side = p[0] !== q[0] && p[1] !== q[1]; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.lineWidth = side ? .05 : .1; g.strokeStyle = side ? '#46527f' : '#8a4f7d'; g.stroke(); } }
-    orbLight();
   }
   burst(x, y, col, n, v, size = .07) { if (this.bits.length > 260) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); this.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: .25 + Math.random() * .3, col, size: size * (.6 + Math.random() * .8) }); } }
   ring(x, y, r, col, life = .3, w = .08) { if (this.rings.length < 40) this.rings.push({ x, y, r, col, t: 0, life, w }); }
@@ -1519,7 +1515,7 @@ G.Renderer = class {
       if (e.k === 'acorn') { this.ring(e.x, e.y, D.form.acornRadius, '225,165,100', .4, .3); this.burst(e.x, e.y, '#f0c890', 14, 6, .1); }
       if (e.k === 'clap') { this.ring(e.x, e.y, D.form.clapRadius, '226,184,255', .4, .3); this.burst(e.x, e.y, '#f0dcff', 14, 6, .1); }
       if (e.k === 'open' && this.sim.map.lanes) { this.shake = 2; const { shut, open } = this.sim.map.lanes, R = this.sim.map.routes, old = R.slice(0, shut.length).flat(); for (const n of R[open.length - 1]) if (!old.includes(n)) this.sim.map.roads[n].p.forEach((p, i) => { if (i % 2) this.burst(p[0], p[1], ['#a08aa6', '#6b566e', '#ff9fc3'][i % 3], 9, 3.2, .16); }); }
-      else if (e.k === 'open') { const o = this.sim.map.shortcut.outline; this.shake = 2; for (let i = 0; i < 26; i++) { const u = i / 26, x = o[0][0] + .3 + u * 5.2, y = o[0][1] + 1.2 + u * 5.2 + (i % 3 - 1) * .7; this.burst(x, y, ['#8a96c8', '#5a6596', '#ff9fc3'][i % 3], 7, 3.5, .16); } this.ring(13, 5.5, 5, '255,150,190', .7, .25); }
+      else if (e.k === 'open') { const M = this.sim.map, was = M.routes.slice(0, M.lanes.shut.length).flat(), o = M.routes.flat().filter(n => !was.includes(n)).flatMap(n => M.roads[n].p), mid = o[o.length >> 1]; this.shake = 2; for (let i = 0; i < 26; i++) { const q = o[Math.floor((i + .5) / 26 * o.length)]; this.burst(q[0] + (i % 3 - 1) * .5, q[1] + (i % 2 - .5) * .6, ['#8a96c8', '#5a6596', '#ff9fc3'][i % 3], 7, 3.5, .16); } this.ring(mid[0], mid[1], 5, '255,150,190', .7, .25); }
       if (e.k === 'sold') this.burst(e.x, e.y, '#b9c4e6', 14, 3, .08);
       if (e.k === 'die' && e.by === 'bomb' && boom && thrown++ < 45) { const a = Math.atan2(e.y - boom.y, e.x - boom.x) + (Math.random() - .5) * .5, v = 4 + Math.random() * 6; this.flyers.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: e.a, spin: (Math.random() - .5) * 22, t: 0, life: .5 + Math.random() * .35, type: e.type, tint: thrown % 3 }); }
       else if (e.k === 'drop') this.drops.push({ x: e.x, y: e.y, t: 0 });
@@ -1624,7 +1620,7 @@ G.Renderer = class {
   }
   // ground that breaks open later: the wave is written on it while you place or set up, and turrets standing there wear a crack sign with the waves left
   cracks(g, sim) {
-    const W = sim.map.shortcut || sim.map.lanes, at = sim.map.sign; if (!W || !at || sim.S.open || !(this.placing || this.prep)) return; const t = 'Breaks at wave ' + W.wave;
+    const W = sim.map.lanes, at = sim.map.sign; if (!W || !at || sim.S.open || !(this.placing || this.prep)) return; const t = 'Breaks at wave ' + W.wave;
     g.font = '700 .46px Ants Text, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = .2; g.strokeStyle = 'rgba(11,13,24,.9)'; g.strokeText(t, ...at); g.fillStyle = '#ffc164'; g.fillText(t, ...at);
   }
   signs(g, sim) {
@@ -1845,7 +1841,7 @@ function resumeRun(state) { app.save.map = state.map; app.sim = new G.Sim({ stat
 const headStart = () => { const h = U.headStart(app.save.got), o = {}; for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9)); return o; };
 app.newRun = () => {
   if (app.playing && !app.sim.S.over) app.finish(); app.sim = new G.Sim({ map: app.save.map, seed: (Date.now() ^ Math.random() * 4294967296) >>> 0, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), up: headStart(), boost: G.goals.boost(app.save), cells: G.labs.drops(app.save), fed: mealNow(), menu: G.queen.menu(app.save).length }); app.sim.S.preset = app.save.presets.findIndex(p => p && sameAs(p)); app.save.swaps = 0; enter();
-  for (const t of lay()) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; if (needsOne() && !autoOn()) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
+  layOut(); if (needsOne() && !autoOn()) pick(null, starter(), true); const m = app.sim.map; if (m.hello) once('m.' + m.look, () => { say(m.hello, 7); }); for (const f of app.hooks) f('run'); app.persist();
 };
 app.finish = () => { const S = app.sim.S; S.over = true; app.playing = false; result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) }; check(); app.persist(); overAt = performance.now(); hush(); held = null; R.placing = R.aim = null; choose(null); $('bomb').classList.remove('armed'); };
 function base() {
@@ -1920,8 +1916,7 @@ const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '', plain = t => t.replac
 function steps(m) { // wave -> what it gives, on one map
   const M = D.maps[m], at = {}, add = (w, name, text, art) => (at[w] ??= []).push({ name, text, art });
   for (const u of D.unlocks) if ((u.map || 'map1') === m) { const T = D.towers[u.id]; add(u.wave, D.maps[u.id] ? 'New map: ' + D.maps[u.id].name.replace(/^The /, 'the ') : cap(plain(u.goal)), T ? T.blurb : D.maps[u.id] ? `Tougher ${D.maps[u.id].many}, and each pays ${D.maps[u.id].pay} times the coins.` : cap(u.news.replace(/^New[^!]*! ?/, '').replace(/^New: /, '') || '') || (u.speed ? 'Runs can go faster. Coins per run stay the same.' : ''), T && u.id); }
-  if (M.lanes) add(M.lanes.wave, 'The third lane opens', 'In every run, about half the horde takes it from this wave on.');
-  if (M.shortcut) add(M.shortcut.wave, 'The shortcut opens', 'In every run, half the horde takes it from this wave on.');
+  if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.');
   if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.');
   for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.');
   for (const q of D.songs) if (q.map === m) add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`);
@@ -2117,13 +2112,15 @@ const keep = () => { const s = app.sim, ult = t => D.towers[t.type].ult, ok = t 
 // a run without some kinds of tower has its own layout, so what the Queen eats comes back to its old place
 const mealNow = () => G.queen.meal(app.save, app.save.map), mealKey = fed => fed.filter(k => k === 'ults' || D.towers[k]).sort().join(), isFed = (fed, t) => fed.includes(D.towers[t.type]?.ult ? 'ults' : t.type);
 const lay = (fed = mealNow()) => { const k = mealKey(fed), m = map(); return k ? (m.meals?.[k] || m.towers).filter(t => !isFed(fed, t)) : m.towers; }, needsOne = () => !lay().length && !mealKey(mealNow());
+// the saved layout, on the map. Turrets move aside when the map has changed
+const layOut = () => { const s = app.sim; s.moved = 0; for (const t of s.fit(lay())) s.place(t.type, t.c, t.r); s.ev.length = 0; if (s.moved) { keep(); const n = s.moved, tell = k => setTimeout(() => $('say').classList.contains('off') ? say(`This map has a new shape. ${n === 1 ? 'A turret' : n + ' turrets'} moved to the nearest free spot.`, 8) : k && tell(k - 1), 1000); tell(15); } }; // waits for its turn
 const setLay = (list, fed = mealNow()) => { const k = mealKey(fed), m = map(); if (!k) return m.towers = list; const M = { ...m.meals }; delete M[k]; M[k] = list; for (const old of Object.keys(M).slice(0, -6)) delete M[old]; m.meals = M; };
 
 // ---- setting up towers before a run
 const setupSay = () => say(!needsOne() ? 'Tap a tower to move it. It\'s free until the run starts.' + (app.save.runs ? ' Buy more with cash during the run.' : '') : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.', 999);
 app.arrange = on => {
   app.arranging = on; tip(null); $('hud').classList.toggle('arr', on); $('hud').hidden = !on; if (!on) { cancel(); choose(null); return base(); }
-  app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), boost: G.goals.boost(app.save), fed: mealNow() }); R.reset(); for (const t of lay()) app.sim.place(t.type, t.c, t.r); app.sim.ev.length = 0; $('base').hidden = $('title').hidden = true; again(); app.mark();
+  app.demo = false; app.sim = R.sim = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, forms: app.save.forms, ults: app.save.ults, ultSlots: slotsHere(), boost: G.goals.boost(app.save), fed: mealNow() }); R.reset(); layOut(); $('base').hidden = $('title').hidden = true; again(); app.mark();
 };
 // after each change: with no tower at all, the free one is offered again
 const again = () => { const n = app.sim.S.towers.length - app.sim.ultCount; $('prep').lastChild.textContent = `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}${n && app.save.runs ? `. ${n} of ${app.sim.slots} tower ${app.sim.slots === 1 ? 'spot' : 'spots'} used` : ''}`; if (needsOne()) pick(null, starter(), true); $('begin').hidden = needsOne(); const fed = mealNow().length; $('queenB').hidden = !G.queen.open(app.save, app.save.map); $('queenB').textContent = fed ? `Queen: ${fed} fed` : 'Feed the Queen'; $('queenB').classList.toggle('on', fed > 0); $('upsB').hidden = !app.save.runs; $('presetB').hidden = !app.save.got.stay; if (!needsOne()) setupSay(); };
@@ -2131,7 +2128,7 @@ const again = () => { const n = app.sim.S.towers.length - app.sim.ultCount; $('p
 const PRESETS = ['Farming', 'Pushing', 'Preset 3', 'Preset 4'], copy = x => JSON.parse(JSON.stringify(x)); let before = null;
 const snap = name => { const s = app.save, { on, ...auto } = s.auto; return copy({ name, towers: { [s.map]: lay() }, forms: s.forms, auto }); };
 // only what the player still has room for, and what stands on free ground
-const allowed = list => { const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere() }); for (const t of list) { const T = D.towers[t.type]; if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)) m.place(t.type, t.c, t.r); } return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r })); };
+const allowed = list => { const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere() }); for (const t of m.fit(list)) { const T = D.towers[t.type]; if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)) m.place(t.type, t.c, t.r); } return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r })); };
 function usePreset(p) { const s = app.save, t = p.towers?.[s.map]; if (t?.length) { const fed = mealNow(), a = allowed(t.filter(q => !isFed(fed, q))); if (a.length) setLay(a); } if (p.forms) s.forms = { ...s.forms, ...copy(p.forms) }; if (p.auto) Object.assign(s.auto, copy(p.auto)); app.persist(); app.arrange(true); }
 const sameAs = p => { const now = snap(''), key = l => (l || []).map(t => [t.type, t.c, t.r].join()).sort().join(';'); return key(p.towers?.[app.save.map]) === key(now.towers[app.save.map]) && Object.keys(D.forms).every(k => (p.forms?.[k] || D.forms[k][0].id) === (now.forms[k] || D.forms[k][0].id)) && JSON.stringify(p.auto) === JSON.stringify(now.auto); };
 function presets() {
@@ -2211,8 +2208,8 @@ function events() {
   const s = app.sim, ev = s.ev, left = s.S.hp / s.maxHp; if (left < .25 && !danger && !s.S.over) { danger = true; hear('low'); } else if (left > .5) danger = false; if (topped !== s && map().best >= 10 && s.S.wave > map().best) { topped = s; hear('best'); }
   if (!ev.length) return; for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]); R.events(ev); let dead = false;
   for (const e of ev) {
-    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === (s.map.shortcut || s.map.lanes)?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r))) say(`The ${s.map.lanes ? 'third lane' : 'shortcut'} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
-    else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say((s.map.lanes ? `The third lane is open! About half the ${s.map.many} go that way now.` : 'The shortcut is open! Half the ants go that way now.') + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
+    if (e.k === 'over') dead = true; else if (e.k === 'wave' && e.w === 1) once('first', () => say('Here they come. The orb shoots by itself.', 5)); else if (e.k === 'wave' && e.w === 2) once('tap', () => say(words('Tap the ants to zap them.'), 6)); else if (e.k === 'wave' && e.w === 4 && app.save.runs) once('move', () => say('Tap your turret to move it, for a little cash.', 5)); else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r))) say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, for half their price. Selling one you haven't moved pays more.`, 9); else if (e.k === 'wave') { for (const k in D.enemies) if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && a.x > 2)) if (once('e.' + k, () => say(words(D.enemies[k].news), 7))) break; }
+    else if (e.k === 'open') { tip(null); if (R.placing && !R.placing.free) cancel(); choose(null); keep(); const n = e.lost; say(`The ${s.map.lanes.name} is open! About half the ${s.map.many || 'ants'} go that way now.` + (n ? ` ${n} ${n === 1 ? 'tower' : 'towers'} fell${e.back ? `, cash +${G.num(e.back)}` : ''}${s.S.got.stay ? ', back next run' : ''}.` : ''), 8); }
     else if (e.k === 'cell') { app.save.labs.cells += e.n; once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8)); }
     else if (e.k === 'unlock') { const u = D.unlocks.find(u => u.id === e.what); app.save.got[u.id] = app.save.told['u.' + u.id] = 1; keep(); app.persist(); if (ev.some(q => q.k === 'open')) setTimeout(() => { if (app.playing) say(u.news, 8); }, 6000); else say(ev.filter(q => q.k === 'unlock').map(q => D.unlocks.find(u => u.id === q.what).news).join(' '), 8); paceB(); autoB(); } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
   }
@@ -2244,8 +2241,8 @@ stage.addEventListener('pointermove', e => { const p = R.toMap(...toStage(e)); i
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { const P = R.placing; if (P && P.finger === e.pointerId) { if (k === 'pointerup' && P.at && !app.paused && !app.sim.S.over) putDown(); else { P.finger = P.at = null; P.slid = false; } } if (held?.id === e.pointerId) held = null; });
 
 // ---- what the shortcut lines mean: rest the mouse there, or tap there while setting up
-let tipT = 0; const onCut = (x, y) => { const s = app.sim, C = s.map.shortcut; return (app.playing || app.arranging) && !app.paused && !s.S.open && (C ? G.inside(C.outline, x, y) > -.2 : s.F.rock ? s.F.rock(x, y) > 0 && s.F.wall(x, y) < 0 : false); };
-const tip = at => { clearTimeout(tipT); tipT = 0; $('tip').hidden = !at; if (!at) return; const L = app.sim.map.lanes, C = app.sim.map.shortcut || L, t = $('tip'); t.textContent = L ? `Third lane. At wave ${C.wave} this rock breaks open and about half the ${app.sim.map.many} come through. Towers on it go, and you get back half of what you paid.` : `Shortcut. At wave ${C.wave} this rock opens and half the ants come through. Towers on it go, and you get back half of what you paid.`; t.style.left = Math.max(8, Math.min(app.w - 278, at[0] + 16)) + 'px'; t.style.top = Math.max(8, Math.min(app.h - t.offsetHeight - 8, at[1] + 18)) + 'px'; };
+let tipT = 0; const onCut = (x, y) => { const s = app.sim; return (app.playing || app.arranging) && !app.paused && !s.S.open && !!s.F.rock && s.F.rock(x, y) > 0 && s.F.wall(x, y) < 0; };
+const tip = at => { clearTimeout(tipT); tipT = 0; $('tip').hidden = !at; if (!at) return; const L = app.sim.map.lanes, t = $('tip'); t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. At wave ${L.wave} this rock breaks open and about half the ${app.sim.map.many || 'ants'} come through. Towers on it go, and you get back half of what you paid.`; t.style.left = Math.max(8, Math.min(app.w - 278, at[0] + 16)) + 'px'; t.style.top = Math.max(8, Math.min(app.h - t.offsetHeight - 8, at[1] + 18)) + 'px'; };
 let mouse = null; stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse = toStage(e); if (e.target !== $('cv') || !onCut(...R.toMap(...mouse))) return tip(null); if (!tipT && $('tip').hidden) tipT = setTimeout(() => { tipT = 0; if (onCut(...R.toMap(...mouse))) tip(mouse); }, 400); });
 stage.addEventListener('pointerleave', e => e.pointerType === 'mouse' && tip(null)); stage.addEventListener('pointerdown', () => tip(null), true);
 app.tipAt = e => { const p = toStage(e); if (!onCut(...R.toMap(...p))) return; tip(p); tipT = setTimeout(() => tip(null), 6000); };
