@@ -387,6 +387,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wb.tab{font-size:calc(15*var(--u))}.wb.tab.here{background:color-mix(in srgb,var(--c) 26%,#080a18);box-shadow:0 0 calc(14*var(--u)) color-mix(in srgb,var(--c) 60%,transparent)}.wb.tab.off{opacity:.7}
 #stage #deck.plates #ups button{gap:1px}#stage #deck.plates #ups button :is(em,.none){all:unset;display:block!important;order:2;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}#stage #deck.plates #ups button i{font-size:10.5px}#stage #deck.plates #ups button b{font-size:13.5px;letter-spacing:-.2px}#stage #deck.plates.thin #ups button b{font-size:10.5px}#stage #deck.plates:is(.tight,.thin) #ups button :is(em,.none){font-size:11px}#stage #deck.plates #ups .ic{width:22px;height:22px}
 #coinsNow,#rare:not([hidden]){display:flex;align-items:center;line-height:1.2}#shop .pl>svg{font-size:calc(33*var(--u))}#shop .pl{gap:calc(2*var(--u))}
+.wb.room.next b{display:block}.wb.room.next small{font-weight:800;color:var(--c)}.ltab{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border-radius:12px;background:#12172f;color:#aebcf0;font-weight:700}.ltab::before{content:'›';display:inline-block;width:20px}.ltab.on{color:#fff;background:#1f3b45}.ltab.on::before{content:'⌄'}.ltab:disabled{opacity:.55}.dot{display:none}.wb.can>.dot,.ltab>.dot{display:block;width:calc(9*var(--u,1px));height:calc(9*var(--u,1px));min-width:8px;min-height:8px;border-radius:50%;background:#7dff9e;box-shadow:0 0 8px #7dff9e}.ltab>.dot{display:inline-block;margin-left:10px}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -443,7 +444,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1945","v":"0.1.16.0","notes":"Smoother main menu. Waves come in slower, with a longer break and a two-part bar. Turrets have sounds, each can be switched off. Clearer upgrade names, values and levels. A tab for each map's milestones."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1954","v":"0.1.17.0","notes":"New research labs: levels start at seconds and a few coins, five folding tabs, more labs for coins. Orb, turrets, taps and the Bomb each have their own damage research. Fewer special enemies early. Closed game pays 15% for 4 hours from the start."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -592,7 +593,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       cap: 420,
       flatAt: 600,
       sparse: 0.6,
-      spawnOver: 5.2, // seconds a wave takes to come in, evenly. The rest is calm
+      spawnOver: 7, // seconds a wave takes to come in, evenly. The rest is calm
     }, // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
     orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, bounce: 1.6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
     spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 }, // dmg is a share of the orb's damage; wait is the shortest time between taps that count
@@ -760,19 +761,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       awayTime: {
         group: 'economy',
         name: 'Away time',
-        blurb: 'How long the orb keeps earning coins while the game is closed.',
-        cost: 100,
-        up: 2.5,
-        max: 20,
+        blurb: 'The orb keeps earning for # after you close the game.',
+        cost: 5e5,
+        up: 2.4,
+        max: 16,
         after: 25,
       },
       awaySpeed: {
         group: 'economy',
-        name: 'Away speed',
-        blurb: 'How much of your best recent pace the orb earns while the game is closed.',
-        cost: 100,
-        up: 3,
-        max: 15,
+        name: 'Away pay',
+        blurb: 'While the game is closed, the orb earns # of the coins it earns while you play.',
+        cost: 1e6,
+        up: 3.5,
+        max: 10,
         after: 25,
       },
       slots: {
@@ -960,13 +961,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         r: 0.18,
         mass: 2,
         look: 'shielder',
+        maps: 2, // only from the second map on
         shield: 0.2,
         aura: 1.5,
         colors: ['#66e4ee'],
         news: 'Cyan ants shield the ones around them. Beat them first.',
       },
     },
-    special: { from: 8, most: 0.4, flatAt: 2000, power: 0.45 },
+    special: { from: 8, most: 0.4, flatAt: 2000, power: 0.6 },
     towers: {
       pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.2, hits: 1, color: '#b9c4e6', speed: 8 },
       arrow: {
@@ -1373,13 +1375,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         },
       },
     },
-    // Research labs. Everything opens with the number of maps a player has. open: the maps that bring a lab (the unlocks with lab: true), after the first one at their wave `wave`; cells, how many a carrier drops; speeds, with their price in Cells an hour; auto, the next level starts by itself
+    // Research labs. The first comes at wave 25 on map 1, the next ones cost coins (prices). cells and speeds open with the number of maps a player has: drops, how many Cells a carrier drops; speeds, with their price in Cells an hour.
+    // autoRooms: with this many labs the next level can start by itself. ultRooms: with this many the Ultimates tab opens
     labs: {
       cell: 'Cell',
       cells: 'Cells',
-      open: [1, 5, 7, 9, 12],
-      wave: 10,
-      auto: 6,
+      prices: [5e6, 1e9, 5e10, 2e12],
+      autoRooms: 2,
+      ultRooms: 3,
       drops: [
         [12, 3],
         [8, 2],
@@ -1392,45 +1395,242 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         { x: 3, cells: 6, maps: 7 },
         { x: 4, cells: 18, maps: 10 },
       ],
-      // per: what each level adds. Research with 50 levels takes twice as long and has its own prices
-      minutes: 10,
-      grow: 1.5,
-      long: { 100: { cost: 2e7, up: 1.13, time: 1 }, 50: { cost: 4e7, up: 1.28, time: 2 }, 25: { cost: 8e7, up: 1.63, time: 4 } },
-      // research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level. It shows once a player owns that ultimate and has `ultRooms` labs. To add one, add a line. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
-      ultRooms: 2,
-      // once: a single level that opens something, with its own price and minutes, gone from the list when done. after: the research that has to be done first
+      tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates' },
+      // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
+      // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
+      // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. down: makes something smaller.
+      // Research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level, and shows once a player owns that ultimate. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
+      at: [1, 10, 25, 50, 100],
       list: {
-        x10: { once: true, name: 'Buy x10', max: 1, cost: 500, minutes: 10, text: 'Buy 10 levels with one press' },
+        x10: { tab: 'general', once: true, name: 'Buy x10', max: 1, first: 60, grow: 0, p: [500], text: 'Buy 10 levels with one press' },
         x100: {
+          tab: 'general',
           once: true,
           after: 'x10',
           name: 'Buy x100 and Max',
           max: 1,
-          cost: 1e5,
-          minutes: 120,
+          first: 1800,
+          grow: 0,
+          p: [5e4],
           text: 'Buy 100 levels with one press, or all you can pay for',
         },
-        dmg: { name: 'Damage', per: 0.01, max: 100, text: '# damage' },
-        hp: { name: 'Orb health', per: 0.01, max: 100, text: '# orb health' },
-        regen: { name: 'Health regrowth', per: 0.01, max: 100, text: '# regrowth' },
-        coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' },
-        cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' },
-        bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' },
-        ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power', midas: 0.4 },
-        tower: { name: 'Turret damage', per: 0.005, max: 50, text: '# damage for every turret' },
-        haste: { name: 'Turret speed', per: 0.003, max: 50, text: '# attack speed for every turret' },
-        reach: { name: 'Turret range', per: 0.002, max: 50, text: '# range for every turret' },
-        haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' },
-        faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' },
-        cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
-        ballHits: { ult: 'ballista', knob: 'ballHits', to: 20, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' },
-        tankPull: { ult: 'ballista', knob: 'tankPull', to: 0.8, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
-        goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' },
-        goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
-        moonSlow: { ult: 'moon', knob: 'moonSlow', to: 0.35, show: 'pct', name: 'Stronger moonlight', max: 25, text: 'Moonlight slows enemies by #' },
-        tideTank: { ult: 'moon', knob: 'tideTank', to: 0.35, show: 'pct', name: 'Stronger tide', max: 25, text: 'Tanks get washed # as far as others' },
-        giantHits: { off: true, ult: 'turncoat', knob: 'giantHits', to: 10, name: 'Long arms', max: 25, text: 'Each swing hits # enemies on average' },
-        giantEvery: { off: true, ult: 'turncoat', knob: 'giantEvery', to: 0.3, name: 'Quick arms', max: 25, text: 'A giant swings every # seconds' },
+        faster: {
+          tab: 'general',
+          name: 'Research speed',
+          per: 0.005,
+          max: 100,
+          first: 60,
+          grow: 2.2,
+          p: [250, 1e5, 5e8, 5e10, 2e14],
+          text: 'All labs work ×# as fast',
+        },
+        cheaper: {
+          tab: 'general',
+          name: 'Haggling',
+          per: 0.003,
+          max: 100,
+          down: true,
+          first: 60,
+          grow: 2.2,
+          p: [250, 1e5, 5e8, 5e10, 2e14],
+          text: 'Lab research costs ×# coins',
+        },
+        dmg: {
+          tab: 'attack',
+          name: 'Orb damage',
+          per: 0.005,
+          max: 100,
+          first: 10,
+          grow: 2.6,
+          p: [100, 3e4, 1.5e8, 2e10, 1e14],
+          text: "×# damage for the orb's shots",
+        },
+        tower: {
+          tab: 'attack',
+          name: 'Turret damage',
+          per: 0.005,
+          max: 100,
+          first: 10,
+          grow: 2.6,
+          p: [120, 4e4, 2e8, 2.5e10, 1.2e14],
+          text: '×# damage for every turret',
+        },
+        tap: { tab: 'attack', name: 'Tap damage', per: 0.005, max: 100, first: 10, grow: 2.6, p: [60, 1e4, 5e7, 5e9, 3e13], text: '×# damage for your taps' },
+        bomb: {
+          tab: 'attack',
+          got: 'bomb',
+          name: 'Bomb damage',
+          per: 0.005,
+          max: 100,
+          first: 10,
+          grow: 2.6,
+          p: [60, 1e4, 5e7, 5e9, 3e13],
+          text: '×# damage for the Bomb',
+        },
+        haste: {
+          tab: 'attack',
+          name: 'Turret attack speed',
+          per: 0.003,
+          max: 50,
+          first: 300,
+          grow: 2,
+          p: [5e3, 2e7, 8e9, 1e12],
+          text: '×# attack speed for every turret',
+        },
+        reach: {
+          tab: 'attack',
+          name: 'Turret range',
+          per: 0.002,
+          max: 50,
+          first: 600,
+          grow: 2,
+          p: [1e4, 5e7, 1.5e10, 2e12],
+          text: '×# range for every turret',
+        },
+        hp: { tab: 'defence', name: 'Orb health', per: 0.005, max: 100, first: 10, grow: 2.6, p: [100, 3e4, 1.5e8, 2e10, 1e14], text: '×# health for the orb' },
+        regen: {
+          tab: 'defence',
+          name: 'Orb health regrowth',
+          per: 0.005,
+          max: 100,
+          first: 10,
+          grow: 2.6,
+          p: [80, 2e4, 1e8, 1e10, 5e13],
+          text: '×# health regrowth for the orb',
+        },
+        coin: {
+          tab: 'economy',
+          name: 'Coins from enemies',
+          per: 0.001,
+          max: 100,
+          first: 120,
+          grow: 2.1,
+          p: [1e3, 1e6, 2e9, 1.5e11, 5e14],
+          text: '×# coins from enemies',
+        },
+        cash: {
+          tab: 'economy',
+          name: 'Cash from enemies',
+          per: 0.003,
+          max: 100,
+          first: 30,
+          grow: 2.4,
+          p: [200, 8e4, 4e8, 4e10, 1.5e14],
+          text: '×# cash from enemies',
+        },
+        ult: {
+          tab: 'ultimates',
+          name: 'Ultimate power',
+          per: 0.002,
+          max: 50,
+          first: 3600,
+          grow: 1.4,
+          p: [2e8, 5e9, 1e11, 8e12],
+          midas: 0.4,
+          text: '×# strength for every Ultimate Tower',
+        },
+        ballHits: {
+          ult: 'ballista',
+          knob: 'ballHits',
+          to: 20,
+          name: 'Heavier ball',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Each ball hurts # enemies on average',
+        },
+        tankPull: {
+          ult: 'ballista',
+          knob: 'tankPull',
+          to: 0.8,
+          show: 'pct',
+          name: 'Stronger pull',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Tanks get pulled # as far as others',
+        },
+        goldTough: {
+          ult: 'midas',
+          knob: 'goldTough',
+          to: 1.15,
+          show: 'over',
+          name: 'Softer gold',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Enemies on the gold are # tougher',
+        },
+        goldTime: {
+          ult: 'midas',
+          knob: 'goldTime',
+          to: 12,
+          name: 'Lasting gold',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'The gold stays for # seconds',
+        },
+        moonSlow: {
+          ult: 'moon',
+          knob: 'moonSlow',
+          to: 0.35,
+          show: 'pct',
+          name: 'Stronger moonlight',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Moonlight slows enemies by #',
+        },
+        tideTank: {
+          ult: 'moon',
+          knob: 'tideTank',
+          to: 0.35,
+          show: 'pct',
+          name: 'Stronger tide',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Tanks get washed # as far as others',
+        },
+        giantHits: {
+          off: true,
+          ult: 'turncoat',
+          knob: 'giantHits',
+          to: 10,
+          name: 'Long arms',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Each swing hits # enemies on average',
+        },
+        giantEvery: {
+          off: true,
+          ult: 'turncoat',
+          knob: 'giantEvery',
+          to: 0.3,
+          name: 'Quick arms',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'A giant swings every # seconds',
+        },
       },
     },
     // Orb Shards come only from these milestones (and the Queen's first wins), like The Tower's stones: rare, and worth chasing.
@@ -3009,8 +3209,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       tapHits: l => D.spark.hits + (sixth(l) >= 16) + (sixth(l) >= 32),
       tapRadius: l => D.spark.radius + 0.0125 * sixth(l),
       pace: l => (l ? D.speeds.list[l - 1] : 1),
-      awayTime: l => 7200 + 1800 * l,
-      awaySpeed: l => 0.1 + 0.01 * l,
+      awayTime: l => 14400 + 1800 * l,
+      awaySpeed: l => 0.15 + 0.01 * l,
       backShare: l => 0.1 + 0.01 * l,
       backlash: l => 0.004 * l,
       slots: l => 1 + l,
@@ -3380,6 +3580,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   const D = G.data,
     U = G.rules,
     DT = 1 / 30,
+    OWN = { orbDmg: 'dmg', dmg: 'tower', tap: 'tap', bombPower: 'bomb' }, // the research behind each kind of damage
     SKY = -9; // the column and row of a tower that hangs in the sky
   const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret),
     AUTO = [...Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), 'turrets'];
@@ -3536,7 +3737,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (!D.turret.kinds[type]) return T;
         const f = u => this.stat(`up.${type}.${u}`),
           hz = f('speed') * this.lab('haste');
-        return { ...T, hz, dmg: T.dmg * f('dmg') * this.lab('tower'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') };
+        return { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') };
       })(D.towers[type]));
     }
     get bombWait() {
@@ -3556,9 +3757,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     get maxHp() {
       return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.lab('hp');
     }
-    // damage of turrets, the orb, taps and Bombs: a stat each, and the same boosts
+    // damage of turrets, the orb, taps and Bombs: a stat and a research each
     power(k) {
-      return (1 + this.S.boost.all) * this.lab('dmg') * this.stat(k) * this.mods.dmg;
+      return (1 + this.S.boost.all) * this.lab(OWN[k]) * this.stat(k) * this.mods.dmg;
     }
     get dmg() {
       return this.power('dmg');
@@ -4002,7 +4203,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       near.sort((p, q) => p[0] - q[0]);
       const before = S.kills,
-        d = D.orb.dmg * B.dmg * this.power('bombPower') * this.lab('bomb');
+        d = D.orb.dmg * B.dmg * this.power('bombPower');
       let n = 0;
       for (const [far, e] of near) {
         if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb');
@@ -4088,8 +4289,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     kind(w) {
       if (this.rnd() >= U.special(w)) return 'basic';
       const pool = [];
-      for (const k in D.enemies) if (k !== 'basic' && w >= D.enemies[k].from) pool.push(k);
+      for (const k in D.enemies) if (k !== 'basic' && w >= D.enemies[k].from && this.mapNo >= (D.enemies[k].maps || 1)) pool.push(k);
       return pool[Math.floor(this.rnd() * pool.length)] || 'basic';
+    }
+    get mapNo() {
+      return Object.keys(D.maps).indexOf(this.S.map) + 1;
     }
     // how much of the horde each lane gets. On a map where the big crowd changes roads, its share moves on every `turn` waves
     shares() {
@@ -5437,7 +5641,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 5,
+  const VERSION = 6,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -5469,7 +5673,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     ults: {},
     offer: [],
     swaps: 0,
-    labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0 },
+    labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0, rooms: 0, tab: 'general' },
     count: {},
     recent: [],
     week: { id: 0, n: 0, took: [] },
@@ -5487,7 +5691,37 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs };
+  // 5 to 6 (v0.1.17.0): labs are bought with coins, so the ones a player has stay theirs. The research Damage was split into one for each kind of damage, everyone keeps their levels in all of them.
+  // The two Hagglings became one. The first hours and percents of time away are free now, so those levels come off.
+  function ownLabs(d) {
+    const N = isObj(d.labs) ? d.labs : (d.labs = {}),
+      lv = (N.lv = { ...(isObj(N.lv) ? N.lv : {}) }),
+      part = (N.part = { ...(isObj(N.part) ? N.part : {}) }),
+      add = (to, from) => (lv[to] || lv[from]) && (lv[to] = Math.min(100, (lv[to] || 0) + (lv[from] || 0)));
+    N.rooms = [1, 5, 7, 9, 12].filter(n => n <= N.as).length; // the first one comes with its unlock as well
+    add('tower', 'dmg');
+    add('bomb', 'dmg');
+    add('tap', 'dmg');
+    add('cheaper', 'haggle');
+    delete lv.haggle;
+    delete part.haggle;
+    N.jobs = (Array.isArray(N.jobs) ? N.jobs : []).map(j => {
+      if (!isObj(j) || (j.k !== 'haggle' && !(lv[j.k] >= 100))) return j;
+      d.coins += j.paid || 0;
+      return null;
+    });
+    const s = isObj(d.stats) ? d.stats : {};
+    if (s.awayTime > 0) s.awayTime = Math.max(0, s.awayTime - 4);
+    if (s.awaySpeed > 0) s.awaySpeed = Math.max(0, s.awaySpeed - 5);
+    const L = d.run?.boost?.lab;
+    if (isObj(L)) {
+      const all = L.dmg || 0;
+      L.tap = all;
+      for (const k of ['tower', 'bomb']) L[k] = (1 + all) * (1 + (L[k] || 0)) - 1;
+    }
+    return d;
+  }
   // 4 to 5 (v0.1.10.0): Damage became Turret damage, and the orb, taps and Bombs got a damage of their own. Each of them starts as strong as it was
   function fourDamages(d) {
     const P = Math.pow,
@@ -6226,15 +6460,40 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
   });
   // ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
-  // cells, at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
+  // cells, rooms (how many labs, the first comes with its unlock), tab (the open heading), at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
   const N = D.labs,
     labs = (G.labs = {
       maps: d => Math.max(back.maps(d).length, d.labs.as || 0),
-      rooms: d => Math.max(N.open.filter(n => n <= d.labs.as).length, D.unlocks.filter(u => u.lab && d.got[u.id]).length),
+      rooms: d => Math.min(N.prices.length + 1, Math.max(d.got.lab1 ? 1 : 0, d.labs.rooms || 0)),
+      // coins for the next lab, or 0 when there are no more
+      price: d => (labs.open(d) && N.prices[labs.rooms(d) - 1]) || 0,
+      buy(d) {
+        const c = labs.price(d);
+        if (!c || d.coins < c) return false;
+        d.coins -= c;
+        d.spent += c;
+        d.labs.rooms = labs.rooms(d) + 1;
+        return true;
+      },
+      tabShut: (d, t) => t === 'ultimates' && labs.rooms(d) < N.ultRooms,
+      // the headings with what is in them: running, how many work now; can, a lab is free and something can be paid
+      tabs: d =>
+        Object.keys(N.tabs).map(id => {
+          const list = Object.keys(N.list).filter(k => N.list[k].tab === id && labs.shown(d, k)),
+            free = labs.free(d) >= 0;
+          return {
+            id,
+            name: N.tabs[id],
+            shut: labs.tabShut(d, id),
+            list,
+            running: d.labs.jobs.filter(j => j && N.list[j.k].tab === id).length,
+            can: free && list.some(k => !labs.why(d, k) && labs.cost(d, k, labs.lv(d, k) + 1) <= d.coins),
+          };
+        }),
       open: d => labs.rooms(d) > 0,
       drops: d => N.drops.find(q => q[0] <= labs.maps(d))?.[1] || 0,
       speeds: d => N.speeds.filter(q => q.maps <= labs.maps(d)),
-      autoOpen: d => labs.maps(d) >= N.auto,
+      autoOpen: d => labs.rooms(d) >= N.autoRooms,
       lv: (d, k) => d.labs.lv[k] || 0,
       of: (d, k) => labs.per(k) * labs.lv(d, k),
       per: k => {
@@ -6244,21 +6503,35 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       shown(d, k) {
         const q = N.list[k];
         if (q.off || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
-        return !q.ult || labs.lv(d, k) > 0 || (!!d.ults[q.ult] && labs.rooms(d) >= N.ultRooms);
+        return !labs.tabShut(d, q.tab) && (!q.got || !!d.got[q.got]) && (!q.ult || !!d.ults[q.ult]);
       },
-      secs: (k, l) => 60 * (N.list[k].minutes || N.minutes * N.long[N.list[k].max].time) * l ** N.grow,
+      secs: (k, l) => N.list[k].first * l ** N.list[k].grow,
       cost: (d, k, l) => {
-        const q = N.list[k].once ? { cost: N.list[k].cost, up: 1 } : N.long[N.list[k].max];
-        return Math.round(q.cost * q.up ** (l - 1) * (1 - labs.of(d, 'cheaper')));
+        const p = N.list[k].p,
+          at = N.at;
+        let i = 0;
+        while (i < p.length - 2 && l > at[i + 1]) i++;
+        const c = p.length > 1 ? p[i] * (p[i + 1] / p[i]) ** ((l - at[i]) / (at[i + 1] - at[i])) : p[0],
+          z = 10 ** Math.max(0, Math.floor(Math.log10(c)) - 1);
+        return Math.round(Math.round(c / z) * z * (1 - labs.of(d, 'cheaper')));
       },
       boost: d =>
         Object.fromEntries(
-          ['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult', 'tower', 'haste', 'reach', ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k))].map(
-            k => [N.list[k].knob || k, labs.of(d, k)],
-          ),
+          [
+            'dmg',
+            'tap',
+            'hp',
+            'regen',
+            'cash',
+            'bomb',
+            'ult',
+            'tower',
+            'haste',
+            'reach',
+            ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k)),
+          ].map(k => [N.list[k].knob || k, labs.of(d, k)]),
         ),
-      haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
-      // how fast a lab works right now: its own speed while there are Cells to pay for it, and Faster research
+      // how fast a lab works right now: its own speed while there are Cells to pay for it, and Research speed
       rate: (d, j) => (d.labs.cells > 0 ? j.x : 1) * (1 + labs.of(d, 'faster')),
       burn: j => (N.speeds.find(q => q.x === j.x)?.cells || 0) / 3600,
       left: (d, j) => Math.max(0, labs.secs(j.k, labs.lv(d, j.k) + 1) - j.done),
@@ -6389,16 +6662,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // the share of the pace at level l of Away speed, with what Restful nights add
     rest: d => D.away.rest * D.unlocks.filter(u => u.rest && d.got[u.id]).length,
     awayShare: (d, l = d.stats.awaySpeed || 0) => U.stat.awaySpeed(l) + goals.rest(d),
+    // coins for `time` seconds of play at this share: from the latest map (own is its share) and from background maps (older)
+    awayCoins(d, time, share) {
+      const own = d.awayNew ? Math.min(share, D.away.most * (d.autoPart || D.away.unknown)) : share,
+        older = d.awayNew ? Math.floor(time * share * back.rate(d)) : 0;
+      return { own, older, n: Math.floor(time * own * d.rate) + older };
+    },
+    // what a whole absence pays with these levels
+    awayFull: (d, time, pay) => goals.awayCoins({ ...d, awayNew: 1 }, U.stat.awayTime(time) * fastest(d), goals.awayShare(d, pay)).n,
     away(d, now = Date.now()) {
       const secs = Math.max(0, (now - d.seen) / 1000),
         A = D.away,
         { share, most } = d.awayNew ? { share: goals.awayShare(d), most: U.stat.awayTime(d.stats.awayTime || 0) } : A.before,
         fast = d.awayNew ? fastest(d) : 1,
-        time = Math.min(secs, most) * fast;
+        { own, older, n } = goals.awayCoins(d, Math.min(secs, most) * fast, share);
       if (secs >= A.long) d.longAway = 1;
-      const own = d.awayNew ? Math.min(share, A.most * (d.autoPart || A.unknown)) : share,
-        older = d.awayNew ? Math.floor(time * share * back.rate(d)) : 0,
-        n = Math.floor(time * own * d.rate) + older;
       d.seen = now;
       d.awayNew = 1;
       if (secs < A.least || n < 1) return null;
@@ -12393,7 +12671,7 @@ G.makeWalls = M => {
         rooms = L.rooms(d),
         speeds = L.speeds(d),
         cells = L.drops(d),
-        shut = rooms < D.labs.open.length;
+        shut = L.price(d) > 0;
       const head = words(640, 34, 'Labs <em></em>', 'head').lastChild;
       ticks.push(() => {
         const h = price(d.coins) + (cells ? ` &nbsp; ${num(Math.floor(d.labs.cells))} ${D.labs.cells}` : '');
@@ -12406,14 +12684,22 @@ G.makeWalls = M => {
           q = j && D.labs.list[j.k],
           x = 640 + (i - (n - 1) / 2) * (w + 22);
         if (i >= rooms) {
-          plate('room.' + i, x, 124, w, 92, {
-            col: GREY,
-            cls: 'room empty',
-            name: 'Closed lab',
+          const next = plate('room.' + i, x, 124, w, 92, {
+            col: d.coins < L.price(d) ? GREY : '#ffd98a',
+            cls: 'room empty next',
+            name: T.NTH[rooms] + ' lab',
             icon: 'lock',
-            text: `Opens at wave ${D.labs.wave} on map ${D.labs.open[rooms]}.`,
-            html: `${svg('lock')}<span>Closed</span>`,
+            text: T.more(rooms),
+            data: { room: rooms },
+            html: `${svg('lock')}<span><b>${T.NTH[rooms]} lab</b><small>${price(L.price(d))}</small></span>`,
+            go: () => {
+              if (!L.buy(d)) return no(`You need ${num(L.price(d) - d.coins)} more coins.`);
+              G.sound.play('gift');
+              app.persist();
+              build();
+            },
           });
+          ticks.push(() => next.classList.toggle('poor', d.coins < L.price(d)));
           continue;
         }
         if (!j) {
@@ -12463,15 +12749,33 @@ G.makeWalls = M => {
           b.querySelector('.wbar').style.setProperty('--f', Math.min(1, j.done / L.secs(j.k, l)));
         });
       }
-      const list = Object.keys(D.labs.list).filter(k => L.shown(d, k)),
-        auto = L.autoOpen(d),
+      const tabs = L.tabs(d),
+        at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0],
+        TW = 212;
+      tabs.forEach((t, i) => {
+        const here = t === at,
+          b = plate('ltab.' + t.id, 640 + (i - (tabs.length - 1) / 2) * (TW + 12), 236, TW, 46, {
+            col: t.shut ? GREY : here ? '#5ff0b0' : '#3d8f78',
+            cls: 'wide tab' + (here ? ' here' : t.shut ? ' off' : ''),
+            name: t.name,
+            icon: t.shut ? 'lock' : 'labs',
+            data: { ltab: t.id },
+            text: t.shut ? T.SHUT + '.' : (t.running ? `${t.running} running. ` : '') + (here ? 'You are looking at it.' : 'Click to open.'),
+            html: `${t.shut ? svg('lock') : ''}<span>${t.name}</span>${t.running ? `<q>${t.running}</q>` : ''}<i class="dot"></i>`,
+            go: !t.shut && !here && (() => ((d.labs.tab = t.id), G.sound.play('tick'), app.persist(), build())),
+          });
+        ticks.push(() => b.classList.toggle('can', L.tabs(d)[i].can));
+      });
+      const list = at.list,
+        auto = L.autoOpen(d) && at.id === 'general',
         many = list.length + auto,
-        per = many > 21 ? 9 : many > 14 ? 8 : 7,
+        per = many > 6 ? 4 : 6,
         rowsN = Math.ceil(many / per),
-        ph = rowsN > 2 ? 108 : 122,
-        gy = rowsN > 2 ? 124 : 146,
-        gx = Math.min(158, 1210 / per);
-      const spot = i => [640 + ((i % per) - (Math.min(per, many - i + (i % per)) - 1) / 2) * gx, (rowsN > 2 ? 252 : 280) + Math.floor(i / per) * gy];
+        ph = 132,
+        gy = 152,
+        gx = 196;
+      const spot = i => [640 + ((i % per) - (Math.min(per, many - i + (i % per)) - 1) / 2) * gx, (rowsN > 1 ? 366 : 420) + Math.floor(i / per) * gy];
+      if (!many) words(640, 420, 'Everything here is done, or needs something you do not have yet.', 'wm dimmed');
       list.forEach((k, i) => {
         const q = D.labs.list[k],
           l = L.lv(d, k),
@@ -12512,9 +12816,7 @@ G.makeWalls = M => {
             build();
           },
         });
-      if (rooms < D.labs.ultRooms && Object.values(D.labs.list).some(q => !q.off && d.ults[q.ult]))
-        words(640, 584, `Research for your ultimates opens with lab ${D.labs.ultRooms}.`, 'wm dimmed');
-      return d.labs.jobs.some(Boolean) ? 'room.0' : 'lab.' + list[0];
+      return d.labs.jobs.some(Boolean) ? 'room.0' : list.length ? 'lab.' + list[0] : 'ltab.' + at.id;
     },
   };
   const pics = {},
@@ -12529,9 +12831,9 @@ G.makeWalls = M => {
       tower: 'dmg',
       haste: 'speed',
       reach: 'range',
-      haggle: 'coins',
       faster: 'bombWait',
-      cheaper: 'labs',
+      tap: 'tap',
+      cheaper: 'coins',
       moonSlow: 'moonlight',
       tideTank: 'tide',
     },
@@ -12546,7 +12848,8 @@ G.makeWalls = M => {
       tower: '#6fdcff',
       haste: '#ffe95c',
       reach: '#6fdcff',
-      haggle: '#ffd98a',
+      tap: '#5ef2ff',
+      cheaper: '#ffd98a',
     };
   function begin(k, cost) {
     const d = app.save,
@@ -12788,7 +13091,7 @@ G.makeWalls = M => {
         level: `level ${G.num(l)} of ${G.num(t.max)}`,
         now: effect(q, l, true),
         next: n ? effect(q, l + n, true) : '',
-        why: n && short > 0 ? `${G.num(short)} more coins needed` : t.blurb,
+        why: (n && short > 0 ? `${G.num(short)} more coins needed. ` : '') + blurb(q),
       };
     },
   }));
@@ -13213,7 +13516,7 @@ G.makeWalls = M => {
       eff = inRun ? upText : effect,
       out = [
         `${t.name}, level ${l}`,
-        t.blurb,
+        blurb(k),
         max ? `Now ${eff(k, l, true)}. This is the top level.` : `Now ${eff(k, l, true)}. Next level: ${eff(k, l + 1, true)}.`,
       ];
     if (inRun) out.splice(1, 0, `${G.num(s.lv(k))} permanent, ${G.num(l - s.lv(k))} from this run`);
@@ -13952,7 +14255,7 @@ G.makeWalls = M => {
       box.append(b);
     }
     P.querySelector('p').textContent = n
-      ? `Next: ${n}x for ${G.num(G.labs.haggle(s, U.statCost('pace', l.length - 1)))} coins, in the vault between runs.`
+      ? `Next: ${n}x for ${G.num(U.statCost('pace', l.length - 1))} coins, in the vault between runs.`
       : 'You own every speed.';
   }
 
@@ -14389,7 +14692,7 @@ G.makeWalls = M => {
       armour: [l => pct(1 - U.stat.armour(l)), ' less damage'],
       backlash: [l => pct(U.stat.backlash(l)), ' of orb health'],
       awayTime: [l => U.stat.awayTime(l) / 3600, ' hours'],
-      awaySpeed: [l => pct(G.goals.awayShare(app.save, l)), ' of your pace'],
+      awaySpeed: [l => pct(G.goals.awayShare(app.save, l)), ' of your coins'],
       pace: [l => U.stat.pace(l) + 'x'],
       coin: [one('coin')],
       cash: [one('cash')],
@@ -14420,7 +14723,7 @@ G.makeWalls = M => {
     show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
   const formLv = id => app.save.stats['form.' + id] || 0,
     // coins to put a form in use: nothing the first time
-    swapCost = id => (app.save.tried[id] && formLv(id) ? Math.ceil(G.labs.haggle(app.save, U.statCost('form.' + id, formLv(id) - 1)) * D.form.swap) : 0),
+    swapCost = id => (app.save.tried[id] && formLv(id) ? Math.ceil(U.statCost('form.' + id, formLv(id) - 1) * D.form.swap) : 0),
     useForm = (kind, id) => {
       app.save.forms[kind] = id;
       app.save.tried[id] = 1;
@@ -14502,6 +14805,20 @@ G.makeWalls = M => {
     const [f, end = ''] = show[k],
       n = max ? l : l + by;
     return (max ? f(l) : f(l) + ' › ' + f(n)) + (typeof end === 'function' ? end(n) : end);
+  };
+  // what an upgrade is for. Time away says it with the player's own numbers
+  const blurb = k => {
+    const d = app.save,
+      t = D.stats[k],
+      now = { awayTime: d.stats.awayTime || 0, awaySpeed: d.stats.awaySpeed || 0 };
+    if (!(k in now)) return t.blurb;
+    const l = now[k],
+      hours = l => long(U.stat.awayTime(l)),
+      pay = l => G.goals.awayFull(d, k === 'awayTime' ? l : now.awayTime, k === 'awaySpeed' ? l : now.awaySpeed);
+    return (
+      t.blurb.replace('#', k === 'awayTime' ? hours(l) : pct(G.goals.awayShare(d, l))) +
+      (pay(l) >= 1 ? ` ${hours(now.awayTime)} away now pays about ${G.num(pay(l))} coins.` + (l < t.max ? ` Next level: ${G.num(pay(l + 1))}.` : '') : '')
+    );
   };
   const bought = () => Object.keys(D.stats).reduce((a, k) => a + (app.save.stats[k] || 0), 0); // groups open one by one, as you buy upgrades
   const open = (app.sellable = k => {
@@ -14671,7 +14988,7 @@ G.makeWalls = M => {
     const s = app.save,
       t = D.stats[k],
       l = s.stats[k] || 0;
-    return U.lot(q => G.labs.haggle(s, U.statCost(k, q)), l, (t.max || 1e9) - l, t.run ? lotNow('shop') : 1, s.coins);
+    return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run ? lotNow('shop') : 1, s.coins);
   };
   $('lotS').onclick = () => {
     nextLot('shop');
@@ -15525,7 +15842,7 @@ G.makeWalls = M => {
   // One level per stat: a run starts at the permanent level and cash carries on from there
   const upText = (k, l, max, by) =>
     k === 'hp'
-      ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q => G.num(Math.ceil(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all))))
+      ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q => G.num(Math.ceil(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all) * app.sim.lab('hp'))))
       : effect(k, l, max, by);
   // With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
   // what each upgrade makes stronger, as small pictures and in words
@@ -16533,12 +16850,19 @@ G.makeWalls = M => {
     };
   const num = (q, v) => (q.show ? pct(q.show === 'over' ? v - 1 : v) : String(Math.round(v * 1000) / 1000)),
     at = (k, l) => num(N.list[k], D.ult[N.list[k].knob] + L.per(k) * l);
-  const does = (k, l) => {
+  const does = (k, l, more) => {
     const q = N.list[k];
     if (q.knob) return q.text.replace('#', at(k, l));
-    const v = pct(q.per * l);
-    return q.text.replace('#', q.down || k === 'faster' ? v : '+' + v) + (q.midas ? ` (+${pct(q.per * l * q.midas)} for Midas's coins)` : '');
+    return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
+  // strength is always a multiplier: ×1.015
+  const times = (k, l, part = 1) => '×' + (1 + (N.list[k].down ? -1 : 1) * (N.list[k].per || 0) * l * part).toFixed(3);
+  const NTH = ['First', 'Second', 'Third', 'Fourth', 'Fifth'],
+    SHUT = `Opens with your ${NTH[N.ultRooms - 1].toLowerCase()} lab`,
+    // what the next lab brings, when there are n now
+    more = n =>
+      'One more research at the same time.' +
+      (n + 1 === N.autoRooms ? ' Labs can then go on with the next level by themselves.' : n + 1 === N.ultRooms ? ' Opens the Ultimates tab.' : '');
   let rows = [];
   function tell() {
     const d = app.save,
@@ -16611,7 +16935,25 @@ G.makeWalls = M => {
       row.append(stop);
       c.append(row);
     }
-    if (n < N.open.length) cards.append(el('p', 'shut', `Lab ${n + 1} opens at wave ${N.wave} on map ${N.open[n]}.`));
+    if (L.price(d)) {
+      const c = el('div', 'lab'),
+        b = el('button', 'mid', G.num(L.price(d)));
+      b.dataset.room = n;
+      b.setAttribute('aria-label', `Buy lab ${n + 1} for ${G.num(L.price(d))} coins`);
+      rows.push(() => b.classList.toggle('no', d.coins < L.price(d)));
+      b.onclick = () => {
+        if (!L.buy(d)) {
+          G.sound.play('no');
+          sheet.querySelector('header p').textContent = `You need ${G.num(L.price(d) - d.coins)} more coins.`;
+          return;
+        }
+        G.sound.play('gift');
+        app.persist();
+        paint();
+      };
+      c.append(el('b', '', NTH[n] + ' lab'), el('p', '', more(n)), b);
+      cards.append(c);
+    }
     box.append(cards);
     if (L.autoOpen(d)) {
       const b = el('button', 'tick' + (d.labs.auto ? ' on' : ''), 'Start the next level by itself');
@@ -16622,16 +16964,24 @@ G.makeWalls = M => {
       });
       box.append(b);
     }
-    let list, group;
-    const wait = L.rooms(d) < N.ultRooms && Object.values(N.list).some(q => !q.off && d.ults[q.ult]);
-    for (const k in N.list) {
-      if (!L.shown(d, k)) continue;
-      const g = N.list[k].ult || '';
-      if (g !== group) {
-        group = g;
-        list = el('div', 'bmaps');
-        box.append(el('h3', '', g ? `For ${g === 'midas' ? '' : 'the '}${D.ults[g].name}` : 'What to research'), list);
-      }
+    // the headings: one is open, the others are folded
+    const tabs = L.tabs(d),
+      at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0];
+    let list;
+    const heads = tabs.map(t => {
+      const b = el('button', 'ltab' + (t === at ? ' on' : ''), t.name + (t.shut ? '. ' + SHUT : t.running ? ` (${t.running} running)` : ''));
+      b.dataset.ltab = t.id;
+      b.disabled = t.shut;
+      b.setAttribute('aria-expanded', t === at);
+      if (t.can) b.append(el('i', 'dot'));
+      b.onclick = act(() => (d.labs.tab = t.id));
+      return b;
+    });
+    for (const t of tabs) {
+      box.append(heads[tabs.indexOf(t)]);
+      if (t === at) box.append((list = el('div', 'bmaps')));
+    }
+    for (const k of at.list) {
       const q = N.list[k],
         l = L.lv(d, k),
         why = L.why(d, k),
@@ -16665,7 +17015,6 @@ G.makeWalls = M => {
         paint();
       };
     }
-    if (wait) box.append(el('p', 'shut', `Research for your ultimates opens with lab ${N.ultRooms}.`));
     tell();
     box.scrollTop = top;
   }
@@ -16675,10 +17024,9 @@ G.makeWalls = M => {
       l = L.lv(d, k);
     if (L.why(d, k) === 'max') return does(k, l);
     if (q.knob) return q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`);
-    if (!l) return does(k, 1);
-    return q.midas ? `${does(k, l)}, then +${pct(q.per * (l + 1))}` : `${does(k, l)} › ${pct(q.per * (l + 1))}`;
+    return l ? does(k, l, true) : does(k, 1);
   };
-  G.labWords = { time, next };
+  G.labWords = { time, next, more, NTH, SHUT };
   app.labs = () => (app.roomy ? app.wall.open('labs') : paint());
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;
