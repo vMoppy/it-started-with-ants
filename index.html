@@ -434,7 +434,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1049","v":"0.1.14.0","notes":"New Milestones, Maps, Settings and Labs screens, on big screens."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1115","v":"0.1.14.1","notes":"Research for the Moon. Fixed: with the Moon, Fire Towers shot at the same enemy."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1360,6 +1360,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         tankPull: { ult: 'ballista', knob: 'tankPull', to: 0.8, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
         goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' },
         goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
+        moonSlow: { ult: 'moon', knob: 'moonSlow', to: 0.35, show: 'pct', name: 'Stronger moonlight', max: 25, text: 'Moonlight slows enemies by #' },
+        tideTank: { ult: 'moon', knob: 'tideTank', to: 0.35, show: 'pct', name: 'Stronger tide', max: 25, text: 'Tanks get washed # as far as others' },
         giantHits: { off: true, ult: 'turncoat', knob: 'giantHits', to: 10, name: 'Long arms', max: 25, text: 'Each swing hits # enemies on average' },
         giantEvery: { off: true, ult: 'turncoat', knob: 'giantEvery', to: 0.3, name: 'Quick arms', max: 25, text: 'A giant swings every # seconds' },
       },
@@ -4134,7 +4136,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
             S.hp -=
-              U.enemyDmg(e.w, this.map) * T.dmg * this.bite * this.mods.taken * this.stat('armour') * (e.lit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
+              U.enemyDmg(e.w, this.map) * T.dmg * this.bite * this.mods.taken * this.stat('armour') * (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
             this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops });
             const back = this.stat('backlash');
             if (back) this.hurt(e, back * this.maxHp, 'backlash');
@@ -4806,12 +4808,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ev.push({ k: 'tide', x: F.ox, y: F.oy, r: this.ult('moon', 0) });
       }
       for (const e of S.enemies) {
-        e.lit = (e.x - F.ox) ** 2 + (e.y - F.oy) ** 2 < R2;
-        if (!e.lit) continue;
-        e.sl = Math.max(e.slT > S.t ? e.sl : 0, N.moonSlow);
+        e.moonlit = (e.x - F.ox) ** 2 + (e.y - F.oy) ** 2 < R2;
+        if (!e.moonlit) continue;
+        e.sl = Math.max(e.slT > S.t ? e.sl : 0, this.tool('moonSlow'));
         e.slT = Math.max(e.slT || 0, S.t + 0.1);
         if (tide) {
-          e.wash = this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? N.tideTank : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
+          e.wash = this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? this.tool('tideTank') : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
           e.tides = (e.tides || 0) + 1;
           e.cd = -1;
         }
@@ -11942,6 +11944,8 @@ G.makeWalls = M => {
       haggle: 'coins',
       faster: 'bombWait',
       cheaper: 'labs',
+      moonSlow: 'moonlight',
+      tideTank: 'tide',
     },
     COL = {
       dmg: '#ff6b5e',
