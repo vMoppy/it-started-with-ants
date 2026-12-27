@@ -388,15 +388,41 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage #deck.plates #ups button{gap:1px}#stage #deck.plates #ups button :is(em,.none){all:unset;display:block!important;order:2;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}#stage #deck.plates #ups button i{font-size:10.5px}#stage #deck.plates #ups button b{font-size:13.5px;letter-spacing:-.2px}#stage #deck.plates.thin #ups button b{font-size:10.5px}#stage #deck.plates:is(.tight,.thin) #ups button :is(em,.none){font-size:11px}#stage #deck.plates #ups .ic{width:22px;height:22px}
 #coinsNow,#rare:not([hidden]){display:flex;align-items:center;line-height:1.2}#shop .pl>svg{font-size:calc(33*var(--u))}#shop .pl{gap:calc(2*var(--u))}
 .wb.room.next b{display:block}.wb.room.next small{font-weight:800;color:var(--c)}.ltab{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border-radius:12px;background:#12172f;color:#aebcf0;font-weight:700}.ltab::before{content:'›';display:inline-block;width:20px}.ltab.on{color:#fff;background:#1f3b45}.ltab.on::before{content:'⌄'}.ltab:disabled{opacity:.55}.dot{display:none}.wb.can>.dot,.ltab>.dot{display:block;width:calc(9*var(--u,1px));height:calc(9*var(--u,1px));min-width:8px;min-height:8px;border-radius:50%;background:#7dff9e;box-shadow:0 0 8px #7dff9e}.ltab>.dot{display:inline-block;margin-left:10px}
+/* ---- after a run: what it unlocked, its results, past runs (src/after.js). And the window of Target priority (src/aim.js) */
+#after{--v:max(.72px,var(--u));z-index:20;background:rgba(5,6,16,.93);color:#eaf1ff;font-weight:700;font-size:calc(17*var(--v));line-height:1.25;gap:calc(14*var(--v));overflow-y:auto;justify-content:safe center}#after.cover[hidden],#aimW.cover[hidden]{display:none}
+#after svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}#after p,#after h2,#after h3,#after h4{margin:0}
+#after h2{font-size:calc(58*var(--v));line-height:1.05;font-weight:900}#after .new{color:#ffd35c;text-shadow:0 0 12px #ffd35c66}#after .foot{display:flex;gap:calc(16*var(--v));align-items:center;justify-content:center;min-height:calc(60*var(--v))}
+#after .cols{display:grid;grid-template-columns:calc(330*var(--v)) calc(400*var(--v)) calc(350*var(--v));gap:calc(44*var(--v));align-items:start}#after .big{text-align:left}#after .big h3{font-size:calc(42*var(--v));line-height:1.1;font-weight:900;color:#ffd98a;margin-top:calc(26*var(--v))}#after .big h3 .coin{border-width:.1em}#after .big h3.hour{color:#eaf1ff}#after .big p{color:#b9c6ee}#after .big p.new{color:#ffd35c}#after .by{display:flex;align-items:center;gap:calc(10*var(--v));margin-top:calc(16*var(--v))!important}
+#after h4{display:flex;justify-content:space-between;font-size:calc(19*var(--v));font-weight:800;padding-bottom:calc(6*var(--v));border-bottom:1.5px solid #2c3873;margin-bottom:calc(10*var(--v))}#after .facts>h4:not(:first-child){margin-top:calc(22*var(--v))}#after .fact{display:flex;justify-content:space-between;gap:1em;padding:calc(3*var(--v)) 0;color:#b9c6ee}#after .fact b{color:#eaf1ff}#after .src+.fact{margin-top:calc(14*var(--v))}
+#after .src{display:grid;grid-template-columns:1fr auto calc(66*var(--v));gap:0 calc(8*var(--v));text-align:left;margin-bottom:calc(9*var(--v))}#after .src small{color:#b9c6ee;text-align:right;font-size:1em}#after .src i{grid-column:1/-1;height:calc(8*var(--v));border-radius:9px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)),#1b2140 0);box-shadow:0 0 calc(10*var(--v)) color-mix(in srgb,var(--c) 30%,transparent)}
+#after .foes{display:flex;flex-wrap:wrap;gap:calc(6*var(--v)) calc(18*var(--v))}#after .foes span{display:grid;justify-items:center}
+#after.gain{gap:calc(10*var(--v));cursor:pointer}#after.gain .pic{position:relative;display:grid;place-items:center;height:calc(260*var(--v));margin-bottom:calc(6*var(--v))}#after .pic .g{font-size:calc(170*var(--v));color:var(--c);filter:drop-shadow(0 0 calc(16*var(--v)) var(--c))}#after .pic .map{width:calc(400*var(--v));border-radius:calc(16*var(--v));border:calc(3*var(--v)) solid var(--c)}#after.gain .pic>:not(.burst){position:relative}
+#after .burst{position:absolute;left:50%;top:50%;width:calc(620*var(--v));height:calc(620*var(--v));margin:calc(-310*var(--v));border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),color-mix(in srgb,var(--c) 10%,transparent) 45%,transparent);pointer-events:none}
+#after .of{position:absolute;top:calc(24*var(--v));left:0;right:0;color:#8a96cc}#after .does{font-size:calc(22*var(--v));max-width:calc(760*var(--v))}#after .how{display:flex;align-items:center;gap:.5em;color:#ffd98a;font-size:calc(19*var(--v));margin-top:calc(8*var(--v))!important}#after .how .g{font-size:1.3em}#after .next{color:#8a96cc}#after.gain .foot{margin-top:calc(12*var(--v))}
+#after .plates{display:grid;grid-template-columns:repeat(auto-fit,calc(270*var(--v)));gap:calc(16*var(--v));justify-content:center;width:min(100%,calc(1180*var(--v)));margin:calc(16*var(--v)) 0}#after .plates>div{display:grid;justify-items:center;gap:calc(5*var(--v));padding:calc(16*var(--v));border-radius:calc(16*var(--v));background:#0c1024;border:2px solid #2c3873}#after .plates .g{font-size:calc(44*var(--v));color:#ffd98a}#after .plates small{color:#b9c6ee;font-size:.92em}
+#after.gain:not(.still) .pic>:not(.burst){animation:drop-in .55s cubic-bezier(.3,1.5,.5,1) both}#after.gain:not(.still) .burst{animation:burst .9s .3s ease-out both}#after.gain:not(.still)>:is(.new,h2,.does,.how,.next,.foot,.plates){animation:word-in .35s ease-out both}#after.gain:not(.still)>.new{animation-delay:.5s}#after.gain:not(.still)>h2{animation-delay:.65s}#after.gain:not(.still)>.does{animation-delay:.9s}#after.gain:not(.still)>.how{animation-delay:1.15s}#after.gain:not(.still)>.next{animation-delay:1.35s}#after.gain:not(.still)>.foot{animation-delay:1.5s}
+@keyframes drop-in{from{transform:translateY(-60vh) scale(1.8);opacity:0}}@keyframes burst{from{transform:scale(.1);opacity:0}45%{opacity:1;transform:scale(1.25)}}@keyframes word-in{from{opacity:0;transform:translateY(10px)}}
+#after .rows{display:grid;gap:calc(6*var(--v));width:min(100%,calc(1040*var(--v)));max-height:calc(520*var(--v));overflow-y:auto;padding-right:6px}#after .row1{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.3fr 1.2fr;gap:1em;text-align:left;padding:calc(9*var(--v)) calc(14*var(--v));border-radius:calc(10*var(--v));background:#0c1024;border:1.5px solid #2c3873;color:#b9c6ee;font:inherit}#after .row1 b{color:#eaf1ff}#after .row1:hover{border-color:#6fdcff}
+@container (max-width:900px){#after:is(.results,.past){justify-content:flex-start}#after .cols{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));width:100%;gap:18px}}
+#stage:has(#after:not([hidden])) :is(#hint,#toast,#badge,#say,#tip,#mute,#full){visibility:hidden}
+#aimW{z-index:18;background:rgba(5,6,16,.78);color:#eaf1ff;gap:16px;font-weight:700}#aimW h2{margin:0}#aimW .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#aimW .tabs button{padding:8px 14px;border-radius:12px;background:#0c1024;border:2px solid #2c3873;color:#b9c6ee;font:inherit}#aimW .tabs button.on{border-color:#6fdcff;color:#eaf1ff;background:#143046}
+#aimW .aims{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}#aimW .aim{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;width:118px;height:128px;border-radius:16px;background:#0c1024;border:2.5px solid #2c3873;color:#eaf1ff;font:inherit;touch-action:none}#aimW .aim.on{border-color:#7dff9e;box-shadow:0 0 16px #7dff9e44}#aimW .aim canvas{width:74px;height:74px}#aimW .aim b{position:absolute;left:8px;top:6px;color:#7dff9e;font-size:18px}#aimW .aim:hover{border-color:#6fdcff}#aimW p{color:#b9c6ee;margin:0}
+#aimB{position:absolute;left:8px;top:calc(var(--top,40px) + 8px);width:44px;height:40px;display:grid;place-items:center;z-index:3}#aimB[hidden]{display:none}#aimB svg{width:24px;height:24px;fill:none;stroke:#a9c8ff;stroke-width:2;stroke-linecap:round}@container (min-width:960px) and (min-height:560px){#aimB{--top:64px}}#hud.arr #aimB{top:calc(var(--top,40px) + 8px)}
+#aimH{position:relative;margin-left:auto;width:calc(150*var(--u));height:calc(66*var(--u));flex:none}#aimH[hidden]{display:none}#aimH small{display:block;color:#7dff9e;font-size:max(11px,.82em)}#aimH:not([hidden])+#lotS{margin-left:0}
+#after canvas,#aimW canvas{position:relative;inset:auto;display:block}#after .foot .mid{background:#0c1024;border:2px solid #6fdcff;color:#eaf1ff}#after .row1 span{white-space:nowrap}
+#bar button:is(#cash,#coins){flex-direction:row;align-items:center;gap:.3em}#coins .coin{font-size:20px;margin:0;flex:none}@container (max-width:760px){#coins .coin{font-size:14px}}
+#stage #tUps{justify-content:center}#stage #tUps button{max-width:150px}
+#stage #deck.plates #ups button b{white-space:normal;line-height:1.05;text-align:center}#stage #deck.plates #ups button i{position:absolute;right:6px;top:5px;font-size:10px}
+#stage #deck.plates:is(.tight,.thin,.bare) #ups button i{display:none}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
 <div id="hud" hidden>
-<div id="bar" class="panel"><button id="wave" data-tip="The orange bar fills while a wave comes in. Then the blue bar fills until the next wave."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
+<div id="bar" class="panel"><button id="wave" data-tip="The orange bar fills while a wave comes in. Then the blue bar fills until the next wave."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><b>$0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><i class="coin"></i><b>0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div></div>
-<div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><div id="tPot" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
-<div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
+<div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><div id="tPot" hidden></div><button class="mid" id="tAim" hidden></button><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
+<button id="aimB" class="panel" aria-label="Shoot first" hidden></button><div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
@@ -411,18 +437,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="homeS"></div><div id="yard" hidden>Turrets</div>
 <div id="shop"></div>
 <button id="homeB" class="pl" aria-label="Back" hidden></button>
-<div id="over"><h2 id="overWave"></h2><p id="overText"></p><p class="best" id="overBest"></p><p id="overHour" hidden></p></div>
+<div id="over"><p id="overText"></p></div>
 
 <div id="aims"><button id="goal" aria-label="See all milestones"><p></p><span><i></i></span></button><div class="pins"></div><p id="soon" hidden></p></div>
 <div id="tops"><button class="pl" id="missionsB" hidden>Missions</button><button class="pl" id="goalsB" hidden>Goals</button><button class="pl" id="looksB" hidden>Looks</button><button class="pl" id="milesB">Milestones</button><button class="pl" id="mapsB" hidden>Maps</button><button class="pl" id="setB">Settings</button></div>
 <div id="purse"><span id="coinsNow"></span><b id="rare" hidden></b></div>
-<div id="homeP"><div id="homeI" hidden><span></span><div><p><b></b><small></small></p><p class="now"><span></span><em></em></p><p class="why"></p></div></div><button id="lotS" class="pl" aria-label="How many levels to buy at once" hidden></button></div>
+<div id="homeP"><div id="homeI" hidden><span></span><div><p><b></b><small></small></p><p class="now"><span></span><em></em></p><p class="why"></p></div></div><button id="aimH" class="pl" hidden></button><button id="lotS" class="pl" aria-label="How many levels to buy at once" hidden></button></div>
 <div id="mapsW" class="panel" hidden><div id="maps"></div></div>
 <button class="pl" id="again"></button>
 <div id="awayT"></div><button class="pl" id="collect">Collect</button>
 </section>
 <section id="pause" class="cover" hidden><h2>Paused</h2><p id="pauseText"></p><button class="go" id="resume">Keep going</button><button class="quiet" id="endRun">End this run and keep the coins</button><button class="quiet" id="setP">Settings</button></section>
 <section id="wall" class="cover" hidden></section>
+<section id="aimW" class="cover" hidden></section>
+<section id="after" class="cover" hidden></section>
 <section id="settings" class="cover" hidden><h2>Settings</h2><h3 data-p="">Sound</h3><div class="row vols" data-p=""><div data-vol="music" role="radiogroup" aria-label="Music"><span>Music</span></div><div data-vol="sounds" role="radiogroup" aria-label="Menu sounds"><span>Menu sounds</span></div><div data-vol="run" role="radiogroup" aria-label="Run sounds"><span>Run sounds</span></div></div><div class="row" data-p=""><button class="mid" id="musicB">Music player</button><button class="mid" id="mutesB" aria-expanded="false">Choose run sounds</button></div><div class="row" id="mutes" data-p="mutes" hidden></div><h3 data-p="">On the map</h3><div class="row" data-p=""><button class="switch" data-set="cash" role="switch"><i></i>Show cash from ants</button><button class="switch" data-set="coins" role="switch"><i></i>Show coins from ants</button></div><h3 data-p="">Effects</h3><div class="row" data-p="" id="fxs"></div><h3 id="keysH" data-p="keys" hidden>Keyboard and controller</h3><p id="keysT" data-p="keys" hidden></p><h3 data-p="save">Your save</h3><p class="testing" data-p="save"><b>This is a test version.</b> Everyone's progress will be reset before the full release.</p><p data-p="save">The game saves by itself on this device. Clearing your browser's data erases it, so copy your save somewhere safe now and then.</p><div class="row" data-p="save"><button class="mid" id="copySave">Copy my save</button><button class="mid" id="undoSave" hidden>Undo the last paste</button></div><textarea data-p="save" id="saveText" aria-label="Save text" placeholder="Paste a save here to load it" spellcheck="false" autocomplete="off"></textarea><p data-p="save" id="saveNote" role="status"></p><div class="row"><button class="mid" id="loadSave" hidden>Load this save</button><button class="mid" id="setX">Close</button></div><p data-p="save" id="ver"></p></section>
 <button id="badge"><i></i><span></span></button>
 <section id="goals" class="cover sheet" hidden><header><h2>Goals</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -444,7 +472,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1954","v":"0.1.17.0","notes":"New research labs: levels start at seconds and a few coins, five folding tabs, more labs for coins. Orb, turrets, taps and the Bomb each have their own damage research. Fewer special enemies early. Closed game pays 15% for 4 hours from the start."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.2036","v":"0.1.18.0","notes":"After a run: what you unlocked, then your results. Your last 20 runs are under Milestones. New research: choose which enemies get shot first. Upgrades say what they do. Cash shows as $. Smoother wave bar. Automatic runs buy nothing until you tick it."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1398,7 +1426,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates' },
       // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
       // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
-      // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. down: makes something smaller.
+      // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. secs and cost: a time and a price for each level, for research with only a few. down: makes something smaller.
       // Research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level, and shows once a player owns that ultimate. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
       at: [1, 10, 25, 50, 100],
       list: {
@@ -1413,6 +1441,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           grow: 0,
           p: [5e4],
           text: 'Buy 100 levels with one press, or all you can pay for',
+        },
+        target: {
+          tab: 'general',
+          name: 'Target priority',
+          max: 2,
+          secs: [600, 14400],
+          cost: [25e3, 25e5],
+          text: ['Pick one kind of enemy to shoot first', 'Put all kinds of enemies in the order you want them shot'],
         },
         faster: {
           tab: 'general',
@@ -1669,71 +1705,83 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     soon: [],
     // Reached by best wave on map 1, or on `map` if it names one. orRuns: or after this many runs.
     unlocks: [
-      { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', news: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
-      { id: 'bomb', wave: 20, goal: 'the Bomb', news: 'New: the Bomb! Press its button, then tap the crowd.' },
-      { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
-      { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', news: 'New: a research lab! Between runs, click the lab and start with Buy x10.' },
-      { id: 'speeds', wave: 30, goal: 'game speeds', news: 'New: game speeds! Buy a faster one in the vault between runs, and keep it for good.' },
-      { id: 'shots', wave: 30, goal: 'More shots for the orb', news: 'New for the orb: More shots! The orb can shoot at several enemies at once.' },
-      { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
-      { id: 'again.map1', wave: 50, goal: 'automatic runs', news: 'New: automatic runs! Press Auto at the top, and the next run starts by itself.' },
-      { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of the most levels you bought in a run.' },
-      { id: 'bounce', wave: 75, goal: 'Bouncing shots for the orb', news: "New for the orb: Bouncing shots! The orb's shots jump on to the next enemy." },
-      { id: 'frost', wave: 100, goal: 'the Frost Tower', news: 'New: the Frost Tower! It slows everything near it.' },
-      { id: 'auto', wave: 125, goal: 'auto-tap', news: 'New: auto-tap! Hold on the map and it taps for you.' },
-      { id: 'map2', wave: 150, goal: 'the second map', news: 'New map: the squirrel forest! Pick it under Maps between runs.' },
-      { id: 'storm', wave: 200, goal: 'the Storm Spire', news: 'New: the Storm Spire! Its lightning jumps between enemies.' },
-      { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', news: 'New: feed the Queen! Give something up before a run, and every enemy pays more.' },
+      { id: 'arrow', wave: 12, orRuns: 6, goal: 'the Arrow Tower', now: 'New: the Arrow Tower! Your Pebble Turret has turned into one.' },
+      {
+        id: 'bomb',
+        wave: 20,
+        goal: 'the Bomb',
+        does: 'Press its button, then click the crowd. Every enemy in the blast gets hurt.',
+        now: 'New: the Bomb! Press its button, then click the crowd.',
+      },
+      { id: 'stay', wave: 15, goal: 'towers that stay', does: 'Your turrets stay where they are when a run ends.' },
+      { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', does: 'Research makes things a little stronger for good, also while the game is closed.' },
+      { id: 'speeds', wave: 30, goal: 'game speeds', does: 'Buy a faster game speed in the vault and keep it for good.' },
+      { id: 'shots', wave: 30, goal: 'More shots for the orb', does: 'The orb can shoot at several enemies at once. Buy it at the orb.' },
+      { id: 'cannon', wave: 40, goal: 'the Cannon' },
+      { id: 'again.map1', wave: 50, goal: 'automatic runs', does: 'Press Auto at the top of a run, and the next one starts by itself.' },
+      { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', does: 'Runs begin with 25% of the most levels you bought with cash in one run.' },
+      { id: 'bounce', wave: 75, goal: 'Bouncing shots for the orb', does: "The orb's shots jump on to the next enemy. Buy it at the orb." },
+      { id: 'frost', wave: 100, goal: 'the Frost Tower' },
+      {
+        id: 'auto',
+        wave: 125,
+        goal: 'auto-tap',
+        does: 'Hold the mouse button on the map and it taps for you.',
+        now: 'New: auto-tap! Hold on the map and it taps for you.',
+      },
+      { id: 'map2', wave: 150, goal: 'the second map' },
+      { id: 'storm', wave: 200, goal: 'the Storm Spire' },
+      { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', does: 'Give something up before a run, and every enemy pays more.' },
       {
         id: 'rest.map1',
         wave: 250,
         rest: true,
         goal: 'Restful nights',
-        news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
+        does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'backlash', wave: 300, goal: 'Backlash', news: 'New for the orb: Backlash! Enemies that hit your orb get hurt.' },
-      { id: 'head2', wave: 350, head: 0.5, goal: 'a bigger Head start', news: 'Your Head start is now 50%.' },
-      { id: 'ants', wave: 600, goal: 'the Ant Tower', news: 'New: the Ant Tower! It started with ants, and now they work for you.' },
-      { id: 'head3', wave: 750, head: 0.75, goal: 'the biggest Head start', news: 'Your Head start is now 75%.' },
-      { id: 'preset3', wave: 1000, goal: 'another preset', news: 'New: another preset, to save one more setup.' },
-      { id: 'preset4', wave: 2000, goal: 'a fourth preset', news: 'New: another preset, to save one more setup.' },
-      { id: 'preset2', map: 'map2', wave: 250, goal: 'a second preset', news: 'New: a second preset! Save another setup and swap between them.' },
+      { id: 'backlash', wave: 300, goal: 'Backlash', does: 'Enemies that hit your orb get hurt. Buy it at the orb.' },
+      { id: 'head2', wave: 350, head: 0.5, goal: 'a bigger Head start', does: 'It goes from 25% to 50%.' },
+      { id: 'ants', wave: 600, goal: 'the Ant Tower' },
+      { id: 'head3', wave: 750, head: 0.75, goal: 'the biggest Head start', does: 'It goes from 50% to 75%.' },
+      { id: 'preset3', wave: 1000, goal: 'another preset', does: 'Save one more setup of turrets, and swap between them.' },
+      { id: 'preset4', wave: 2000, goal: 'a fourth preset', does: 'Save one more setup of turrets, and swap between them.' },
+      { id: 'preset2', map: 'map2', wave: 250, goal: 'a second preset', does: 'Save one more setup of turrets, and swap between them.' },
       {
         id: 'rest.map2',
         map: 'map2',
         wave: 250,
         rest: true,
         goal: 'Restful nights',
-        news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
+        does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
-      { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower', news: 'New: the Fire Tower! Its fire spreads through a packed crowd.' },
-      { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the squirrel forest too!' },
-      { id: 'map3', map: 'map2', wave: 250, goal: 'the third map', news: 'New map: the gnome garden! Pick it under Maps between runs.' },
-      { id: 'again.map3', map: 'map3', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the gnome garden too!' },
-      { id: 'queen.map3', map: 'map3', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
+      { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
+      { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower' },
+      { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
+      { id: 'map3', map: 'map2', wave: 250, goal: 'the third map' },
+      { id: 'again.map3', map: 'map3', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
+      { id: 'queen.map3', map: 'map3', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       {
         id: 'rest.map3',
         map: 'map3',
         wave: 250,
         rest: true,
         goal: 'Restful nights',
-        news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
+        does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'map4', map: 'map3', wave: 250, goal: 'the fourth map', news: 'New map: the goblin hideout! Pick it under Maps between runs.' },
-      { id: 'again.map4', map: 'map4', wave: 100, goal: 'automatic runs here', news: 'New: automatic runs work in the goblin hideout too!' },
-      { id: 'queen.map4', map: 'map4', wave: 125, goal: 'feeding the Queen here', news: 'New: you can feed the Queen on this map too, for bigger rewards.' },
+      { id: 'map4', map: 'map3', wave: 250, goal: 'the fourth map' },
+      { id: 'again.map4', map: 'map4', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
+      { id: 'queen.map4', map: 'map4', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       {
         id: 'rest.map4',
         map: 'map4',
         wave: 250,
         rest: true,
         goal: 'Restful nights',
-        news: 'New: Restful nights. The orb earns 2.5 points more of your pace while the game is closed.',
+        does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'goblin', map: 'map4', wave: 250, goal: 'the Goblin Tower', news: 'New: the Goblin Tower! Its goblins rob the crowd, so you get cash early.' },
-      { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower', news: 'New: the Squirrel Tower! Its nuts bounce between enemies.' },
-      { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower', news: 'New: the Gnome Tower! Its mushrooms burst under the next crowd.' },
+      { id: 'goblin', map: 'map4', wave: 250, goal: 'the Goblin Tower' },
+      { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower' },
+      { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower' },
     ],
     // Achievements. Each step reached gives goalGain more coins, damage and orb health for good. '#' is the step's number.
     goalGain: 0.005,
@@ -3583,7 +3631,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     OWN = { orbDmg: 'dmg', dmg: 'tower', tap: 'tap', bombPower: 'bomb' }, // the research behind each kind of damage
     SKY = -9; // the column and row of a tower that hangs in the sky
   const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret),
-    AUTO = [...Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), 'turrets'];
+    AUTO = (G.AUTO = [...Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), 'turrets']);
   G.DT = DT;
   G.SKY = SKY;
   G.Sim = class {
@@ -3631,6 +3679,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         boost: { all: 0, coin: 0, ...(o.boost || {}) },
         cells: o.cells || 0,
         fed: [...(o.fed || [])],
+        aim: JSON.parse(JSON.stringify(o.aim || {})), // Target priority: for the orb and each kind of turret, which enemies come first
         menu: o.menu || 0,
       };
       // what the Queen ate: gone for this run, and the horde grows with every bite
@@ -3885,7 +3934,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S;
       if (!S.wave) return [0, 0];
       if (S.calm) return [1, Math.max(0, Math.min(1, 1 - S.next / S.calm))];
-      return [0, Math.max(0, Math.min(1, 1 - S.queue.reduce((a, q) => a + q.n, 0) / (S.come || 1)))];
+      return [0, Math.max(0, Math.min(1, 1 - (S.queue.reduce((a, q) => a + q.n, 0) - Math.min(1, S.rel)) / (S.come || 1)))];
     }
     get inPot() {
       return this.S.towers.filter(t => t.pot);
@@ -4223,7 +4272,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (e.frz > this.S.t) d *= D.form.freezeHurt;
       if (e.bt > this.S.t) d *= D.towers.fire.hurt;
       if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle);
-      this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp));
+      const off = Math.min(d, e.hp),
+        sum = (this.S.dealt ??= {});
+      sum[by] = (sum[by] || 0) + off; // what each thing did in this run, for its results
+      this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + off);
       e.hp -= d;
       if (by !== 'fire' && by !== 'lens') e.flash = 0.1;
       if (e.hp <= 0) {
@@ -4491,13 +4543,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
-            S.hp -=
+            const hit =
               U.enemyDmg(e.w, this.map) *
               T.dmg *
               this.bite *
               this.mods.taken *
               this.stat('armour') *
               (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
+            S.hp -= hit;
+            S.took = (S.took || 0) + hit;
+            S.last = e.type;
             this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops });
             const back = this.stat('backlash');
             if (back) this.hurt(e, back * this.maxHp, 'backlash');
@@ -4677,15 +4732,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ev.push({ k: 'clap', x: first.x, y: first.y });
       }
     }
+    // Target priority: { kind of enemy: its place } for the orb or a kind of turret, or null for simply the closest. A turret without a choice of its own follows the orb
+    order(type) {
+      const A = this.S.aim,
+        l = A && (A[type] || A.orb);
+      return l?.length ? Object.fromEntries(l.map((k, i) => [k, i])) : null;
+    }
     // arrows: a Hunter looks for special ants first, a Volley picks several
     arrows(t, x, y, T) {
       const L = this.fm,
         d = T.dmg * this.dmg,
+        special = L.hunter && !this.S.aim?.arrow,
+        O = special ? null : this.order('arrow'),
         near = [];
       for (const e of this.S.enemies) {
         if (e.hp - e.inc <= 1e-9 || this.out(e)) continue;
         const q = (e.x - x) ** 2 + (e.y - y) ** 2;
-        if (q < T.range * T.range) near.push([q - (L.hunter && e.type !== 'basic' ? 1e6 : 0), e]);
+        if (q < T.range * T.range) near.push([q - (special && e.type !== 'basic' ? 1e6 : 0) + (O ? (O[e.type] ?? 99) * 1e6 : 0), e]);
       }
       if (!near.length) return null;
       near.sort((a, b) => a[0] - b[0]);
@@ -4703,23 +4766,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return E[0];
     }
     // the n nearest enemies that aren't as good as beaten
-    closest(x, y, range, n) {
+    closest(x, y, range, n, O) {
       const L = [];
       for (const e of this.S.enemies) {
         if (e.hp - e.inc <= 1e-9 || this.out(e)) continue;
         const d = (e.x - x) ** 2 + (e.y - y) ** 2;
-        if (d < range * range) L.push([d, e]);
+        if (d < range * range) L.push([O ? d + (O[e.type] ?? 99) * 1e6 : d, e]);
       }
       return L.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id)
         .slice(0, n)
         .map(q => q[1]);
     }
-    nearest(x, y, range) {
+    nearest(x, y, range, O) {
       let b = null,
-        m = range * range;
+        m = O ? 1e9 : range * range;
       for (const e of this.S.enemies) {
         if (e.hp - e.inc <= 1e-9 || this.out(e)) continue;
-        const d = (e.x - x) ** 2 + (e.y - y) ** 2;
+        let d = (e.x - x) ** 2 + (e.y - y) ** 2;
+        if (O) d = d < range * range ? d + (O[e.type] ?? 99) * 1e6 : 1e9;
         if (d < m) {
           m = d;
           b = e;
@@ -4743,7 +4807,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         const n = this.stat('shots'),
           jumps = this.stat('bounce'),
           d = O.dmg * this.power('orbDmg'),
-          to = n > 1 ? this.closest(F.ox, F.oy, O.range, n) : [this.nearest(F.ox, F.oy, O.range)].filter(Boolean);
+          first = this.order('orb'),
+          to = n > 1 ? this.closest(F.ox, F.oy, O.range, n, first) : [this.nearest(F.ox, F.oy, O.range, first)].filter(Boolean);
         for (const e of to) {
           const a = Math.atan2(e.y - F.oy, e.x - F.ox);
           this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
@@ -4779,7 +4844,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         const x = t.c + 0.5,
           y = t.r + 0.5,
           multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley),
-          e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range) : this.nearest(x, y, T.range);
+          e = multi ? this.arrows(t, x, y, T) : T.burn ? this.unlit(x, y, T.range, this.order(t.type)) : this.nearest(x, y, T.range, this.order(t.type));
         if (!e) {
           t.cd = 0;
           continue;
@@ -4808,13 +4873,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
     }
     // ---- fire
-    unlit(x, y, range) {
+    unlit(x, y, range, O) {
       const S = this.S;
       let b = null,
-        m = range * range;
+        m = O ? 1e9 : range * range;
       for (const e of S.enemies) {
         if (e.hp - e.inc <= 1e-9 || this.out(e) || (e.bt > S.t && (e.blue || !this.fm.blue)) || e.lit > S.t) continue;
-        const d = (e.x - x) ** 2 + (e.y - y) ** 2;
+        let d = (e.x - x) ** 2 + (e.y - y) ** 2;
+        if (O) d = d < range * range ? d + (O[e.type] ?? 99) * 1e6 : 1e9;
         if (d < m) {
           m = d;
           b = e;
@@ -5599,7 +5665,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.spend();
       }
       const grow = this.stat('regen') * this.lab('regen');
-      if (grow) S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+      if (grow) {
+        const was = S.hp;
+        S.hp = Math.min(this.maxHp, S.hp + grow * DT);
+        S.grew = (S.grew || 0) + S.hp - was;
+      }
       if (S.bombs.length) {
         for (const b of S.bombs) if ((b.t -= DT) <= 0) this.blast(b);
         S.bombs = S.bombs.filter(b => b.t > 0);
@@ -5656,6 +5726,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     stats: {},
     got: {},
     told: {},
+    news: { got: [], from: {} }, // what still has to be shown after a run (src/after.js)
+    past: [], // the results of the last runs
+    aim: {}, // Target priority: lists of enemy kinds for the orb and each kind of turret
     book: {}, // recipes found for the Melting Pot
     forms: {},
     tried: {},
@@ -5664,7 +5737,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     pins: [],
     wear: {},
     pace: 1,
-    auto: { on: false, skip: [], mode: 'cheap', order: [], share: {} },
+    auto: { on: false, skip: [...G.AUTO], none: 1, mode: 'cheap', order: [], share: {} },
     presets: [],
     lots: { shop: 1, run: 1 },
     most: 0,
@@ -5987,6 +6060,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     if (d.speeds === undefined) d.speeds = [200, 500, 1000, 2000].filter((w, i) => d.got?.['speed' + (i + 1)] || d.maps?.map1?.best >= w).length; // speeds were earned at waves until v0.6.6, and stay
     if (isObj(d.stats) && d.stats.pace === undefined && d.speeds > 0) d.stats.pace = G.data.speeds.was[Math.min(5, d.speeds)]; // until v0.6.15 there were 5 speeds, for cash. Now 8, in steps of 0.5, as a stat
     const old = d.path !== 2;
+    // since v0.1.18.0 nothing is ticked for automatic runs until the player ticks it. Whoever has them running keeps their choice
+    if (isObj(d.auto) && !d.auto.none) {
+      if (!d.auto.on) d.auto.skip = [...G.AUTO];
+      d.auto.none = 1;
+    }
     fill(d, fresh());
     if (old) oldGifts(d);
     if (!G.data.maps[d.map]) d.map = 'map1';
@@ -6154,7 +6232,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     Object.assign(d.got, r.got || (r.bombOn ? { bomb: 1 } : {}));
     d.run = null;
     grants(d);
-    return { coins, gift, shards, old, best: m.best, hour: d.runs > 1 ? hour : 0, hourOld };
+    // what the results after the run and the list of past runs show. Three digits are enough, so the save stays small
+    const r3 = v => (Number.isFinite(v) ? +v.toPrecision(3) : 0),
+      each = o => Object.fromEntries(Object.entries(o || {}).flatMap(([k, v]) => (r3(v) > 0 ? [[k, r3(v)]] : []))),
+      seen = {
+        at: Date.now(),
+        map: r.map,
+        wave: r.wave || 0,
+        old,
+        coins: r3(coins),
+        hour: d.runs > 1 ? r3(hour) : 0,
+        hourOld: r3(hourOld),
+        by: r.hp > 0 ? '' : r.last || '',
+        dealt: each(r.dealt),
+        took: r3(r.took),
+        grew: r3(r.grew),
+        kinds: { ...(r.kinds || {}) },
+        t: Math.round(r.t || 0),
+        secs: Math.round(r.secs || 0),
+        cash: r3(r.earned),
+        buys: r.buys || 0,
+        cells: r.found || 0,
+        gold: r3(r.goldCoins),
+      };
+    if (seen.wave) d.past = [...(d.past || []), seen].slice(-20);
+    if (m.best > old) (d.news ??= { got: [], from: {} }).from[r.map] ??= old;
+    return { coins, gift, shards, old, best: m.best, hour: d.runs > 1 ? hour : 0, hourOld, seen };
   };
   const get = k => G.host.get(k),
     put = (k, v) => G.host.put(k, v); // where saves live is decided in host.js
@@ -6505,8 +6608,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (q.off || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
         return !labs.tabShut(d, q.tab) && (!q.got || !!d.got[q.got]) && (!q.ult || !!d.ults[q.ult]);
       },
-      secs: (k, l) => N.list[k].first * l ** N.list[k].grow,
+      secs: (k, l) => (N.list[k].secs ? N.list[k].secs[l - 1] : N.list[k].first * l ** N.list[k].grow),
       cost: (d, k, l) => {
+        if (N.list[k].cost) return Math.round(N.list[k].cost[l - 1] * (1 - labs.of(d, 'cheaper')));
         const p = N.list[k].p,
           at = N.at;
         let i = 0;
@@ -11192,19 +11296,23 @@ G.home = M => {
       ult: '#c79bff',
     },
     WORD = {
-      orbDmg: 'Damage',
-      dmg: 'Damage',
+      orbDmg: 'Orb damage',
+      dmg: 'Turret damage',
+      speed: 'Attack speed',
+      hp: 'Orb health',
+      regen: 'Health regrowth',
+      armour: 'Orb armour',
       awayTime: 'Away time',
       awaySpeed: 'Away pay',
       slots: 'Max turrets',
-      tap: 'Taps',
-      bombPower: 'Power',
-      bombWait: 'Recharge',
-      shots: 'Shots',
-      bounce: 'Bounce',
+      tap: 'Tap damage',
+      bombPower: 'Bomb damage',
+      bombWait: 'Bomb recharge',
+      shots: 'More shots',
+      bounce: 'Bouncing shots',
       pace: 'Game speed',
-      coin: 'Coins',
-      cash: 'Cash',
+      coin: 'Coins per kill',
+      cash: 'Cash per kill',
     };
   // pictures for each stat of these two. The older ultimates share one
   const ULTS = { lens: ['heat', 'focus', 'afterglow', 'beams'], moon: ['moonlight', 'shelter', 'tide', 'tideTime'], pot: ['size', 'heat', 'spice', 'splash'] };
@@ -12084,6 +12192,7 @@ G.home = M => {
       : o.offer
         ? { name: o.name, now: `◆ ${G.num(s.rare)} of ${o.offer.cost} Orb Shards`, why: 'Milestones with a ◆ pay them, on any map.' }
         : null;
+    aims();
     $('homeI').hidden = !T;
     if (!T) return;
     const E = $('homeI'),
@@ -12098,8 +12207,19 @@ G.home = M => {
     c.textContent = T.why || '';
   }
 
+  // the button for Target priority, beside an orb or a turret that shoots
+  function aims() {
+    const k = objs[at]?.tower || at,
+      b = $('aimH');
+    b.hidden = !at || k === 'pebble' || !app.aim.ready(k);
+    if (b.hidden) return;
+    b.innerHTML = `Shoot first<small>${app.aim.now(k)}</small>`;
+    b.onclick = () => app.aim.open(k);
+  }
+
   // ---- what main.js calls
   const H = {
+    aims,
     get live() {
       return live;
     },
@@ -12411,6 +12531,15 @@ G.makeWalls = M => {
         maps = M.mapsOpen(),
         waiting = maps.reduce((a, m) => a + G.waits(d, m).length, 0);
       words(640, 34, `Milestones${n ? ` <em>${n} reached, ${M.gain(n)} bonus</em>` : ''}`, 'head');
+      plate('past', 1010, 34, 170, 42, {
+        col: '#a9c8ff',
+        cls: 'wide',
+        name: 'Past runs',
+        icon: 'missions',
+        text: 'The results of your last 20 runs.',
+        html: `${svg('missions')}<span>Past runs</span>`,
+        go: () => app.after.past(),
+      });
       if (waiting > 1)
         plate('all', 220, 40, 200, 50, {
           col: '#7dff9e',
@@ -12832,6 +12961,7 @@ G.makeWalls = M => {
       haste: 'speed',
       reach: 'range',
       faster: 'bombWait',
+      target: 'range',
       tap: 'tap',
       cheaper: 'coins',
       moonSlow: 'moonlight',
@@ -13003,6 +13133,521 @@ G.makeWalls = M => {
 };
 });</script>
 <script>G.later(() => {
+// What comes after a run: first the things it unlocked, one at a time, then its results, then home. Also the list of past runs.
+// save.news keeps what still has to be shown: got (ids of unlocks) and from (for each map, the best wave the player had before), so automatic runs save it up. save.past has the last runs, written by G.bank
+G.makeAfter = M => {
+  const { app, $, D, U } = M,
+    ART = globalThis.ART,
+    box = $('after'),
+    num = G.num,
+    svg = app.home.svg,
+    el = (t, c, x) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    },
+    add = (to, ...l) => (to.append(...l.filter(Boolean)), to),
+    low = n => n.replace(/^The /, 'the '),
+    cap = t => t[0].toUpperCase() + t.slice(1),
+    count = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+  let queue = [], // the screens still to come
+    then = null, // where it goes afterwards
+    old = null; // the past run being looked at
+  // a picture s by s in the menu's pixels, drawn around its middle. half: what fits from the middle to the edge
+  const art = (s, half, paint) => {
+      const c = el('canvas'),
+        d = Math.min(2, devicePixelRatio || 1) * app.scale * Math.max(app.home.unit, 0.7);
+      c.width = c.height = Math.round(s * d);
+      c.style.width = c.style.height = `calc(${s}*var(--v))`;
+      const g = c.getContext('2d');
+      g.translate(c.width / 2, c.height / 2);
+      g.scale(c.width / 2 / half, c.width / 2 / half);
+      paint(g);
+      return c;
+    },
+    tower = (k, s) => art(s, 0.8, g => G.drawTower(g, k, 1, 0, -0.8)),
+    enemy = (map, k, s) => {
+      const who = D.maps[map]?.look || 'ant';
+      return art(s, Math.max(...ART.reach(who, k)), g => ART.enemy(g, who, k, 0.1, 0.05));
+    },
+    span = s => Object.assign(el('span', 'g'), { innerHTML: s });
+  const NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders' },
+    BY = { fast: 'a fast one', tank: 'a tank', ranger: 'a shooter', shielder: 'a shielder' },
+    by = r => 'Ended by ' + (BY[r.by] || 'an ordinary ' + (D.maps[r.map]?.one || 'ant')),
+    // who did the damage: its name and color
+    from = {
+      orb: ['Orb', '#7fdcff'],
+      tap: ['Taps', '#5ef2ff'],
+      bomb: ['Bomb', '#ffb03b'],
+      backlash: ['Backlash', '#ff7aa8'],
+      ...Object.fromEntries(Object.keys(D.towers).map(k => [k, [low(D.towers[k].name).replace(/^the /, ''), ART.TOWER[k] || '#c79bff']])),
+      pot: ['Melting Pot', '#c79bff'],
+    };
+  const clock = s => {
+    s = Math.round(s);
+    const h = Math.floor(s / 3600),
+      m = Math.floor(s / 60) % 60;
+    return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`;
+  };
+
+  // ---- the pieces of a screen
+  function show(kind) {
+    box.className = 'cover ' + kind;
+    box.textContent = '';
+    box.scrollTop = 0;
+    box.hidden = false;
+  }
+  function button(text, f, cls = 'mid') {
+    const b = el('button', cls, text);
+    b.onclick = e => {
+      e.stopPropagation();
+      f();
+    };
+    return b;
+  }
+
+  // ---- results
+  function results(r, o = {}) {
+    show('results');
+    const map = D.maps[r.map] || D.maps.map1,
+      line = (k, v) => v && add(el('p', 'fact'), el('span', '', k), el('b', '', v)),
+      left = el('div', 'big'),
+      mid = el('div', 'dealt'),
+      right = el('div', 'facts');
+    const record = r.old && r.wave > r.old;
+    add(
+      left,
+      el('h2', '', `Wave ${num(r.wave)}`),
+      el('p', record ? 'new' : '', record ? `New best! It was wave ${num(r.old)}.` : r.old ? `Your best: ${num(r.old)}` : 'Your first run here'),
+      r.by && add(el('p', 'by'), enemy(r.map, r.by, 54), el('span', '', by(r))),
+      el('h3', '', num(r.coins)),
+      el('p', '', 'coins'),
+    );
+    left.querySelector('h3').prepend(el('i', 'coin'));
+    if (r.hour) {
+      const top = r.hourOld && r.hour > r.hourOld;
+      add(
+        left,
+        el('h3', 'hour', num(r.hour)),
+        el('p', '', 'coins per hour'),
+        r.hourOld && el('p', top ? 'new' : '', top ? `New best! It was ${num(r.hourOld)}.` : `Your best on this map: ${num(r.hourOld)}`),
+      );
+    }
+    const dealt = Object.entries(r.dealt || {}).sort((a, b) => b[1] - a[1]),
+      all = dealt.reduce((a, q) => a + q[1], 0);
+    add(mid, add(el('h4'), el('span', '', 'Damage'), el('b', '', num(all))));
+    for (const [k, v] of dealt) {
+      const [name, col] = from[k] || [cap(k), '#a9c8ff'],
+        row = add(
+          el('div', 'src'),
+          el('span', '', name),
+          el('b', '', num(v)),
+          el('small', '', v / all < 0.01 ? 'under 1%' : Math.round((v / all) * 100) + '%'),
+          el('i'),
+        );
+      row.style.setProperty('--c', col);
+      row.style.setProperty('--f', v / dealt[0][1]);
+      add(mid, row);
+    }
+    if (!dealt.length) add(mid, el('p', '', 'None'));
+    add(mid, line('Damage taken', num(r.took || 0)), line('Health regrown', num(r.grew || 0)));
+    const kinds = Object.keys(D.enemies).filter(k => r.kinds?.[k]),
+      foes = el('div', 'foes');
+    for (const k of kinds) {
+      const f = add(el('span'), enemy(r.map, k, 46), el('b', '', num(r.kinds[k])));
+      f.title = NAME[k] || cap(k);
+      add(foes, f);
+    }
+    add(
+      right,
+      add(el('h4'), el('span', '', 'Enemies beaten'), el('b', '', num(kinds.reduce((a, k) => a + r.kinds[k], 0)))),
+      foes,
+      el('h4', '', 'Run'),
+      line('Map', map.name),
+      line('Time at normal speed', clock(r.t)),
+      line('Real time', r.secs ? clock(r.secs) : ''),
+      line('Cash earned', num(r.cash || 0)),
+      line('Upgrades bought with cash', num(r.buys || 0)),
+      line(`${D.labs.cells} found`, r.cells ? num(r.cells) : ''),
+      line('Extra coins from gold', r.gold ? num(r.gold) : ''),
+    );
+    const foot = el('div', 'foot');
+    if (o.auto) add(foot, el('p', '', 'The next run starts in a moment.'));
+    else if (o.past) add(foot, button('Back', list, 'go'));
+    else
+      add(
+        foot,
+        button('Home', done),
+        button(
+          'Play again',
+          () => {
+            done();
+            M.again();
+          },
+          'go',
+        ),
+      );
+    add(box, add(el('div', 'cols'), left, mid, right), foot);
+    if (!o.auto) box.querySelector('.go')?.focus({ preventScroll: true });
+    if (!o.auto && !o.past && r.hourOld && r.hour > r.hourOld) G.sound.play('gift');
+  }
+
+  // ---- what a run unlocked
+  const RANK = u => (D.maps[u.id] ? 0 : D.towers[u.id] ? 1 : u.lab ? 2 : /^(shots|bounce|backlash)$/.test(u.id) ? 3 : 4);
+  const spotOf = u =>
+    D.maps[u.id]
+      ? () => app.wall.open('maps')
+      : u.lab
+        ? () => app.labs()
+        : (o => o && (() => app.home.enter(o)))(
+            D.towers[u.id]
+              ? u.id === 'arrow'
+                ? 'arrow'
+                : u.id
+              : { shots: 'orb', bounce: 'orb', backlash: 'orb', bomb: 'bomb', auto: 'bomb', speeds: 'vault', rest: 'vault' }[u.id.replace(/\..*/, '')],
+          );
+  const drawing = u => {
+    const g = M.gain(u);
+    if (D.towers[u.id]) return tower(u.id, 210);
+    if (D.maps[u.id]) {
+      const c = el('canvas', 'map');
+      c.width = 640;
+      c.height = 380;
+      ART.mapPic(c, D.maps[u.id], G.field(u.id), 'open', 0);
+      return c;
+    }
+    return span(svg(g.icon));
+  };
+  function unlock(u, i, n) {
+    show('gain');
+    const g = M.gain(u),
+      map = D.maps[u.map || 'map1'],
+      next = D.unlocks.filter(q => (q.map || 'map1') === (u.map || 'map1') && !app.save.got[q.id]).sort((a, b) => a.wave - b.wave)[0],
+      go = spotOf(u),
+      burst = el('i', 'burst'),
+      foot = el('div', 'foot');
+    box.style.setProperty('--c', D.towers[u.id] ? ART.TOWER[u.id] : D.maps[u.id]?.colors.edge || '#ffd98a');
+    if (go)
+      add(
+        foot,
+        button('Show me', () => {
+          queue = [];
+          done();
+          go();
+        }),
+      );
+    add(foot, button('Continue', next1, 'go'));
+    const how = add(
+      el('p', 'how'),
+      span(svg('milestones')),
+      el('span', '', `You reached wave ${num(u.wave)} ${u.map && u.map !== 'map1' ? 'in ' + low(map.name) : 'on map 1'}`),
+    );
+    if (u.orRuns && (app.save.maps.map1.best || 0) < u.wave) how.lastChild.textContent = `You played ${u.orRuns} runs`;
+    add(
+      box,
+      n > 1 && el('p', 'of', `${i} of ${n}`),
+      add(el('div', 'pic'), burst, drawing(u)),
+      el('p', 'new', D.maps[u.id] ? 'New map' : 'New'),
+      el('h2', '', D.maps[u.id] ? D.maps[u.id].name : g.name),
+      el('p', 'does', g.text),
+      how,
+      next && el('p', 'next', `Next: ${low(M.gain(next).name)} at wave ${num(next.wave)}`),
+      foot,
+    );
+    start();
+  }
+  // several small things on one screen, as plates. l: [picture, name, line]
+  function plates(title, l, foot) {
+    show('gain more');
+    const grid = el('div', 'plates');
+    for (const [pic, name, line] of l) add(grid, add(el('div'), pic, el('b', '', name), el('small', '', line)));
+    box.style.setProperty('--c', '#ffd98a');
+    add(box, el('h2', '', title), grid, add(el('div', 'foot'), ...foot));
+    start();
+  }
+  function start() {
+    G.sound.play('gift');
+    box.classList.toggle('still', M.calm());
+    clearTimeout(start.t);
+    start.t = setTimeout(() => box.classList.add('still'), 1900);
+    box.querySelector('.go')?.focus({ preventScroll: true });
+  }
+  // the first click ends the show, the second goes on
+  function next1() {
+    if (box.classList.contains('gain') && !box.classList.contains('still')) return box.classList.add('still');
+    const f = queue.shift();
+    f ? f() : done();
+  }
+  // milestone gifts, Orb Shards, looks and songs since the last look, with the wave that gave them
+  function also(d) {
+    const out = [],
+      gifts = [];
+    let t = 0;
+    for (const m in D.maps) {
+      t++;
+      const a = d.news.from[m],
+        b = d.maps[m]?.best || 0;
+      if (a === undefined) continue;
+      const at = w => `Wave ${num(w)}, ${low(D.maps[m].name)}`,
+        got = w => w > a && w <= b;
+      for (const w of G.waits(d, m).filter(got)) {
+        const coins = G.gifts(d.maps[m]).includes(w) ? U.gift(w, D.maps[m]) : 0,
+          shards = G.gems(d, m).includes(w) ? U.shards(w, t) : 0;
+        gifts.push([m, w]);
+        if (coins) out.push([span('<i class="coin"></i>'), `${num(coins)} coins`, at(w)]);
+        if (shards) out.push([span(svg('shard')), `${num(shards)} Orb Shards`, at(w)]);
+      }
+      for (const k of D.skins) if (got(k.wave)) out.push([span(svg('looks')), M.skin(m, k.id), 'New look. ' + at(k.wave)]);
+      for (const s of D.songs)
+        if (s.map === m && got(s.wave)) out.push([span(svg('music')), G.sound.SONGS.find(q => q.id === s.id).name, 'New song. ' + at(s.wave)]);
+    }
+    return { out, gifts };
+  }
+  function news() {
+    const d = app.save,
+      list = [...new Set(d.news.got)]
+        .map(id => D.unlocks.find(u => u.id === id))
+        .filter(Boolean)
+        .sort((a, b) => RANK(a) - RANK(b)),
+      big = list.length > 4 ? list.slice(0, 3) : list,
+      rest = list.slice(big.length),
+      { out, gifts } = also(d);
+    queue = big.map((u, i) => () => unlock(u, i + 1, big.length));
+    if (rest.length)
+      queue.push(() =>
+        plates(
+          'And also',
+          rest.map(u => [D.towers[u.id] ? tower(u.id, 60) : span(svg(M.gain(u).icon)), M.gain(u).name, M.gain(u).text]),
+          [button('Continue', next1, 'go')],
+        ),
+      );
+    if (out.length)
+      queue.push(() =>
+        plates('Also earned', out, [
+          button(
+            gifts.length ? 'Collect all' : 'Continue',
+            () => {
+              for (const [m, w] of gifts) G.claim(app.save, m, w);
+              if (gifts.length) G.sound.play('big');
+              app.persist();
+              M.dot();
+              box.classList.add('still');
+              next1();
+            },
+            'go',
+          ),
+        ]),
+      );
+    d.news = { got: [], from: {} };
+    app.persist();
+    return queue.length;
+  }
+
+  // ---- past runs
+  function list() {
+    show('past');
+    const l = [...app.save.past].reverse(),
+      t = el('div', 'rows');
+    for (const r of l) {
+      const b = button('', () => results(r, { past: true }), 'row1'),
+        d = new Date(r.at);
+      add(
+        b,
+        el(
+          'span',
+          '',
+          `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`,
+        ),
+        el('span', '', D.maps[r.map]?.name || ''),
+        el('b', '', `Wave ${num(r.wave)}`),
+        el('span', '', r.hour ? `${num(r.hour)} coins per hour` : `${num(r.coins)} coins`),
+        el('span', '', r.by ? by(r) : 'You ended it'),
+      );
+      add(t, b);
+    }
+    add(box, el('h2', '', 'Past runs'), l.length ? t : el('p', '', 'Your next runs will show up here.'), add(el('div', 'foot'), button('Close', done, 'go')));
+  }
+  function done() {
+    queue = [];
+    old = null;
+    box.hidden = true;
+    const f = then;
+    then = null;
+    f?.();
+  }
+  box.addEventListener('click', () => box.classList.contains('gain') && next1());
+  // plain functions, so a test can go around them
+  return {
+    get open() {
+      return !box.hidden;
+    },
+    // a run is over. next: what comes when everything was seen
+    run(r, next) {
+      then = next;
+      news();
+      queue.push(() => (r ? results(r) : done()));
+      queue.shift()();
+    },
+    // unlocks nobody has seen yet, on the way home
+    news() {
+      if (!app.save.news.got.length && !also(app.save).out.length) return;
+      then = null;
+      if (news()) queue.shift()();
+    },
+    show: results,
+    wait: r => results(r, { auto: true }),
+    past: () => ((then = null), list()),
+    close: () => {
+      box.hidden = true;
+      queue = [];
+      then = null;
+    },
+    // Escape: skips what is left
+    back() {
+      if (box.classList.contains('past') || !box.querySelector('.foot button')) return done();
+      if (box.classList.contains('results')) return box.querySelector('.foot button').click();
+      const last = queue[queue.length - 1];
+      queue = [];
+      last && then ? last() : done();
+    },
+  };
+};
+});</script>
+<script>G.later(() => {
+// Target priority: a window where a player picks which enemies the orb and each kind of turret shoot first. It is a research: its first level picks one kind, the second puts all of them in order.
+// save.aim: lists of enemy kinds. No list for a turret means the same as the orb, an empty one means simply the closest. The rules are order() in sim.js
+G.makeAim = M => {
+  const { app, $, D } = M,
+    ART = globalThis.ART,
+    box = $('aimW'),
+    el = (t, c, x) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    },
+    NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders' };
+  let at = 'orb';
+  const level = () => G.labs.lv(app.save, 'target'),
+    shoots = k => k === 'orb' || (!!D.turret.kinds[k] && !D.towers[k].crew && !D.towers[k].plant && !D.towers[k].raid),
+    all = () => ['orb', ...Object.keys(D.turret.kinds).filter(k => shoots(k) && app.save.got[k])],
+    met = () => Object.keys(D.enemies).filter(k => k === 'basic' || app.save.told['e.' + k]),
+    // the whole order of a list: kinds it doesn't name come last
+    full = l => [...l.filter(k => met().includes(k)), ...met().filter(k => !l.includes(k))];
+  function set(l) {
+    const A = app.save.aim;
+    if (l) A[at] = l;
+    else delete A[at];
+    if (app.sim && !app.demo) app.sim.S.aim = JSON.parse(JSON.stringify(A)); // a run going on changes at once
+    G.sound.play('tick');
+    app.persist();
+    paint();
+    M.changed();
+  }
+  const pic = k => {
+    const who = app.sim.map.look || 'ant',
+      c = el('canvas'),
+      d = Math.min(2, devicePixelRatio || 1) * app.scale;
+    c.width = c.height = Math.round(74 * d);
+    const g = c.getContext('2d'),
+      z = c.width / 2 / Math.max(...ART.reach(who, k));
+    g.translate(c.width / 2, c.height / 2);
+    g.scale(z, z);
+    ART.enemy(g, who, k, 0.1, 0.05);
+    return c;
+  };
+  // what is chosen, in a word or two
+  const now = k => {
+    const l = app.save.aim[k];
+    if (!l) return k === 'orb' ? 'Closest' : 'Same as the orb';
+    return l.length ? NAME[l[0]] : 'Closest';
+  };
+  function paint() {
+    const A = app.save.aim,
+      mine = A[at] || (at === 'orb' ? [] : null),
+      two = level() > 1;
+    box.textContent = '';
+    const tabs = el('div', 'tabs');
+    for (const k of all()) {
+      const b = el('button', k === at ? 'on' : '', k === 'orb' ? 'Orb' : D.towers[k].short || D.towers[k].name);
+      b.dataset.aim = k;
+      b.onclick = () => ((at = k), paint());
+      tabs.append(b);
+    }
+    const row = el('div', 'aims'),
+      pick = (name, on, f, key) => {
+        const b = el('button', 'aim plain' + (on ? ' on' : ''), name);
+        b.dataset.first = key;
+        b.onclick = f;
+        row.append(b);
+      };
+    if (at !== 'orb') pick('Same as the orb', !mine, () => set(null), 'same');
+    pick('Closest', mine?.length === 0, () => set([]), 'near');
+    const list = two && mine?.length ? full(mine) : met().filter(k => two || k !== 'basic');
+    for (const k of list) {
+      const b = el('button', 'aim' + (mine?.length && (two || mine[0] === k) ? ' on' : ''));
+      b.dataset.first = k;
+      b.append(pic(k), el('span', '', NAME[k] || k));
+      if (two && mine?.length) b.append(el('b', '', list.indexOf(k) + 1));
+      b.onclick = () => !b.moved && set(two ? full([k, ...(mine || []).filter(q => q !== k)]) : [k]);
+      if (two && mine?.length) drag(b, k, list);
+      row.append(b);
+    }
+    const done = el('button', 'go', 'Done');
+    done.onclick = close;
+    box.append(
+      el('h2', '', 'Shoot first'),
+      tabs,
+      row,
+      el(
+        'p',
+        '',
+        two
+          ? 'Click one to put it first, or drag them into the order you want. Only enemies in range count.'
+          : 'Enemies of this kind get shot first when one is in range, then the closest.',
+      ),
+      done,
+    );
+  }
+  // moving a portrait along the row
+  function drag(b, k, list) {
+    b.onpointerdown = e => {
+      const x0 = e.clientX,
+        rest = [...box.querySelectorAll('.aim:not(.plain)')].map(q => q.getBoundingClientRect());
+      b.setPointerCapture(e.pointerId);
+      b.onpointermove = m => {
+        const dx = m.clientX - x0;
+        if (Math.abs(dx) > 8) b.moved = true;
+        if (b.moved) b.style.transform = `translateX(${dx / app.scale}px)`;
+      };
+      b.onpointerup = b.onpointercancel = m => {
+        b.onpointermove = b.onpointerup = b.onpointercancel = null;
+        if (!b.moved) return;
+        const l = list.filter(q => q !== k),
+          to = rest.filter((r, i) => list[i] !== k && r.left + r.width / 2 < m.clientX).length;
+        l.splice(to, 0, k);
+        set(l);
+      };
+    };
+  }
+  function close() {
+    box.hidden = true;
+  }
+  box.addEventListener('click', e => e.target === box && close());
+  return {
+    ready: k => level() > 0 && shoots(k),
+    now,
+    open(k = 'orb') {
+      at = all().includes(k) ? k : 'orb';
+      box.hidden = false;
+      paint();
+    },
+    close,
+  };
+};
+});</script>
+<script>G.later(() => {
 // Ties the rules, the save, the drawing and the buttons together.
 (() => {
   const G = globalThis.G,
@@ -13121,6 +13766,7 @@ G.makeWalls = M => {
       return true;
     }
   };
+  const dollars = v => '$' + G.num(v); // cash is always written like this, coins have a coin
   const times = m => (v => (v < 20 ? Math.round(v * 10) / 10 : Math.round(v)))(m.pay / (m.crowd || 1)); // what one enemy there pays, next to an ant
   const map = () => app.save.maps[app.save.map],
     here = () => (app.playing || app.arranging ? app.sim.map : D.maps[app.save.map]);
@@ -13367,6 +14013,7 @@ G.makeWalls = M => {
       ults: app.save.ults,
       ultSlots: slotsHere(),
       up: headStart(),
+      aim: G.labs.lv(app.save, 'target') ? app.save.aim : {},
       boost: G.goals.boost(app.save),
       cells: G.labs.drops(app.save),
       fed: mealNow(),
@@ -13414,45 +14061,13 @@ G.makeWalls = M => {
     $('mapsW').hidden = true;
     app.demo = true;
     app.sim = H.open(result && !result.landed ? result.coins : 0);
-    const news = !!(result && !result.landed) || !!s.paidOut,
-      tight = false,
-      record = !!(result && result.old && result.best > result.old);
     if (result) result.landed = true;
-    $('over').classList.toggle('on', news);
+    $('over').classList.toggle('on', !!s.paidOut);
     clearTimeout(app.overT);
     app.overT = setTimeout(() => $('over').classList.remove('on'), 9000);
-    $('overWave').textContent = result ? `The orb fell on wave ${result.wave}` : 'Ready for another go?';
-    $('overText').textContent =
-      result && tight
-        ? `${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')}, ${G.num(result.coins)} coins.`
-        : result
-          ? `You beat ${G.num(result.kills)} ${words(result.kills === 1 ? 'ant' : 'ants')} and earned ${G.num(result.coins)} coins.${result.gift ? ` A milestone gift of ${gave({ coins: result.gift, shards: result.shards })} is waiting: open Milestones.` : ''}`
-          : s.paidOut
-            ? 'An update ended your last run early. Its coins are yours.'
-            : 'Everything you bought is still here.';
-    $('overText').hidden = !result && !s.paidOut && tight;
+    $('overText').textContent = s.paidOut ? 'An update ended your last run early. Its coins are yours.' : '';
     delete s.paidOut;
-    $('overBest').textContent = record
-      ? `New best! It was wave ${result.old}.`
-      : map().best
-        ? `Your best is wave ${map().best}.`
-        : "You haven't been here yet.";
-    $('overBest').hidden = tight || (mapsOpen().length > 1 && !record && !!map().best);
-    const hr = result?.hour || 0,
-      top = hr && result.hourOld && hr > result.hourOld;
-    $('overHour').hidden = !hr;
-    $('overHour').classList.toggle('new', !!top);
-    $('overHour').textContent = top
-      ? tight
-        ? `New best: ${G.num(hr)} an hour!`
-        : `New best: ${G.num(hr)} coins per hour! It was ${G.num(result.hourOld)}.`
-      : tight
-        ? `${G.num(hr)} an hour.${result?.hourOld ? ` Best: ${G.num(result.hourOld)}.` : ''}`
-        : `${G.num(hr)} coins per hour.${result?.hourOld ? ` Your best on this map is ${G.num(result.hourOld)}.` : ''}`;
-    if (top && !result.cheered) {
-      result.cheered = true;
-      G.sound.play('gift');
-    }
+    app.after.close();
     goal();
     mapPick();
     milesDot();
@@ -13471,17 +14086,17 @@ G.makeWalls = M => {
     for (const u of D.unlocks)
       if (s.got[u.id] && !s.told['u.' + u.id] && !(u.id === 'bomb' && s.told.bomb)) {
         s.told['u.' + u.id] = 1;
-        hint(u.news);
+        if (!s.news.got.includes(u.id)) s.news.got.push(u.id);
       }
     for (const m of mapsOpen())
       if (m !== 'map1' && !s.told[m]) {
         s.told[m] = 1;
-        if (!s.maps[m].runs) hint(D.unlocks.find(u => u.id === m).news);
       }
     if (app.awayGot) welcome(app.awayGot);
     if (result?.lost && !s.got.stay)
       hint(`Towers you add leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`);
     app.persist();
+    app.after.news();
     G.update?.safe?.();
   }
   // ---- explanations with real numbers: rest the mouse on an upgrade or a tower button
@@ -13945,26 +14560,22 @@ G.makeWalls = M => {
     rest: 'sleep',
     preset: 'presets',
   };
+  const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
+    // an unlock in words: its name, what it does, and its picture
+    unlockSays = u => ({
+      name: D.maps[u.id] ? 'New map: ' + D.maps[u.id].name.replace(/^The /, 'the ') : cap(plain(u.goal)),
+      text: D.towers[u.id]?.blurb || (D.maps[u.id] ? `Tougher ${D.maps[u.id].many}, and each pays ${times(D.maps[u.id])} times the coins.` : u.does),
+      icon: picOf(u.id),
+    });
   function steps(m) {
     // wave -> what it gives, on one map
     const M = D.maps[m],
       at = {},
-      add = (w, name, text, icon, art) => (at[w] ??= []).push({ name, text, icon, art }),
-      pic = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones';
+      add = (w, name, text, icon, art) => (at[w] ??= []).push({ name, text, icon, art });
     for (const u of D.unlocks)
       if ((u.map || 'map1') === m) {
-        const T = D.towers[u.id];
-        add(
-          u.wave,
-          D.maps[u.id] ? 'New map: ' + D.maps[u.id].name.replace(/^The /, 'the ') : cap(plain(u.goal)),
-          T
-            ? T.blurb
-            : D.maps[u.id]
-              ? `Tougher ${D.maps[u.id].many}, and each pays ${times(D.maps[u.id])} times the coins.`
-              : cap(u.news.replace(/^New[^!]*! ?/, '').replace(/^New: /, '') || '') || (u.speed ? 'Runs can go faster. Coins per run stay the same.' : ''),
-          pic(u.id),
-          T && u.id,
-        );
+        const g = unlockSays(u);
+        add(u.wave, g.name, g.text, g.icon, D.towers[u.id] && u.id);
       }
     if (M.lanes?.turn)
       add(M.lanes.turn, 'The big crowd changes roads', `Every ${M.lanes.turn} waves. The arrow by the way in shows where it goes next.`, 'swap');
@@ -14048,7 +14659,9 @@ G.makeWalls = M => {
     );
     nav.append(arrow('‹', -1, 'Tier before'), name, arrow('›', 1, 'Next tier'));
     const path = el('div', 'mpath');
-    box.append(nav, path);
+    const past = el('button', 'quiet', 'Past runs');
+    past.onclick = () => app.after.past();
+    box.append(nav, path, past);
     let here = null;
     const top = $('miles').querySelector('p');
     top.textContent = '';
@@ -14264,6 +14877,7 @@ G.makeWalls = M => {
     autoOn = () => autoOpen() && app.save.auto.on;
   const autoB = () => {
     $('autoB').hidden = !autoOpen();
+    $('aimB').hidden = !app.aim.ready('orb');
     $('autoB').classList.toggle('on', autoOn());
   };
   // a screen that goes to sleep would stop the runs
@@ -14372,10 +14986,7 @@ G.makeWalls = M => {
     $('over').classList.add('on');
     clearTimeout(app.overT);
     app.overT = setTimeout(() => $('over').classList.remove('on'), 6000);
-    $('overWave').textContent = 'Your run goes on';
-    $('overText').textContent = 'What you buy with coins now counts from the next run.';
-    $('overText').hidden = false;
-    $('overBest').hidden = true;
+    $('overText').textContent = 'Your run goes on. What you buy with coins now counts from the next run.';
     mapPick(true);
     $('again').lastChild.textContent = 'Back';
     $('goalsB').hidden = app.roomy || !goalsOpen();
@@ -14566,6 +15177,7 @@ G.makeWalls = M => {
         c.append(t);
         if (cost) {
           const b = el('button', 'mid', G.num(cost));
+          b.prepend(el('i', 'coin'));
           b.dataset.cost = cost;
           b.setAttribute('aria-label', `${label} for ${G.num(cost)} coins`);
           b.onclick = () => {
@@ -15633,11 +16245,13 @@ G.makeWalls = M => {
     const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]);
     $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb;
     const fee = app.sim.moveFee(t);
-    $('tMove').textContent = (t.pot ? 'Take out' : 'Move') + (app.arranging ? '' : ' -' + G.num(fee));
+    $('tMove').textContent = (t.pot ? 'Take out' : 'Move') + (app.arranging ? '' : ' ' + dollars(fee));
     potList(t);
+    $('tAim').hidden = !app.aim.ready(t.type);
+    $('tAim').textContent = 'First: ' + app.aim.now(t.type);
     $('tMove').classList.toggle('no', !app.arranging && app.sim.S.cash < fee);
     $('tSell').hidden = t.type === 'pebble';
-    $('tSell').textContent = v ? 'Sell +' + G.num(v) : t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
+    $('tSell').textContent = v ? 'Sell +' + dollars(v) : t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
     tUps();
   };
   // the Melting Pot's panel: what is inside, the room left, and the recipes found so far. Clicking one that's inside shows its own panel, where it can be taken out
@@ -15714,7 +16328,7 @@ G.makeWalls = M => {
         { n, cost } = s.lot(k, lotNow('run'));
       b.children[1].textContent = k === 'dmg' ? G.num(l) : `${l}/${D.stats[k].max}`;
       b.children[2].textContent = effect(k, l, full, n);
-      b.children[3].textContent = full ? 'Max' : G.num(cost);
+      b.children[3].textContent = full ? 'Max' : dollars(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
       b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`);
     }
@@ -15815,7 +16429,7 @@ G.makeWalls = M => {
       const w = s.why(b.dataset.tower);
       b.hidden = w === 'locked' || w === 'slots' || !!R.placing?.free;
       b.classList.toggle('no', w === 'cash');
-      b.querySelector('span').textContent = s.fee(b.dataset.tower) || '';
+      b.querySelector('span').textContent = s.fee(b.dataset.tower) ? dollars(s.fee(b.dataset.tower)) : '';
       b.classList.toggle('on', R.placing?.type === b.dataset.tower && !R.placing.moving);
     }
     $('spots').firstChild.data = `${s.S.towers.length - s.ultCount}/${s.slots}`;
@@ -15830,7 +16444,7 @@ G.makeWalls = M => {
       b.hidden = w === 'locked' || free || (lots && (w === 'slots' || w === 'kind'));
       b.dataset.show = b.hidden ? '' : 1;
       if (b.hidden) continue;
-      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : s.fee(k) || '';
+      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : s.fee(k) ? dollars(s.fee(k)) : '';
       b.querySelector('i').textContent = s.countOf(k) + '/' + s.limit(k);
       b.classList.toggle('no', !!w);
       b.classList.toggle('want', !w);
@@ -15979,38 +16593,39 @@ G.makeWalls = M => {
       const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
-      b.children[0].textContent = app.roomy ? { bombPower: 'Bomb', orbDmg: 'Orb damage' }[k] || H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
+      b.children[0].textContent = app.roomy ? H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
       const lv = `${G.num(l)}/${app.w < 760 && slim ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
       b.children[1].textContent = slim || app.roomy ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
       b.classList.toggle('long', slim && !app.roomy && lv.length > (tight || app.w < 760 ? 5 : 7));
       b.children[2].textContent = app.roomy
         ? upText(k, l, true)
             .replace(/,\s.*$/, '')
+            .replace(/ a second$/, '/s')
+            .replace(/^(.*) less damage$/, '-$1')
             .replace(/ sec.*$/, ' s')
         : upText(k, l, full, n);
-      b.title = `${D.stats[k].name}: ${upText(k, l, full, n)}. ${D.stats[k].blurb}`;
-      b.children[3].textContent = full ? 'Max' : G.num(cost);
+      b.children[3].textContent = full ? 'Max' : dollars(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
       b.setAttribute('aria-label', full ? `${D.stats[k].name}, full` : `Buy ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name} for ${G.num(cost)} cash`);
     }
   }
   function hud(dt) {
     if (sayT > 0 && (sayT -= dt) <= 0) hush();
+    const s = app.sim,
+      S = s.S,
+      [calm, part] = s.waveBar;
+    $('wave').style.setProperty('--p', part.toFixed(4));
     if ((hudT -= dt) > 0) return;
     hudT = 0.1;
-    const s = app.sim,
-      S = s.S;
     $('wave').children[1].textContent = S.wave;
-    const [calm, part] = s.waveBar;
-    $('wave').style.setProperty('--p', part.toFixed(3));
     $('wave').classList.toggle('calm', !!calm);
     $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`;
     const h = Math.max(0, S.hp / s.maxHp);
     $('hpfill').style.transform = `scaleX(${h})`;
     $('hpfill').style.background = h < 0.3 ? '#ff6b7d' : '#79dcff';
-    $('cash').lastChild.textContent = G.num(S.cash);
+    $('cash').lastChild.textContent = dollars(S.cash);
     $('coins').hidden = !app.save.runs;
-    $('coins').lastChild.textContent = '+' + G.num(S.coins);
+    $('coins').lastChild.textContent = G.num(S.coins);
     tows();
     ups();
     if (chosen) tUps();
@@ -16171,24 +16786,16 @@ G.makeWalls = M => {
         );
       } else if (e.k === 'cell') {
         app.save.labs.cells += e.n;
+        s.S.found = (s.S.found || 0) + e.n;
         once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8));
       } else if (e.k === 'unlock') {
-        const u = D.unlocks.find(u => u.id === e.what);
-        app.save.got[u.id] = app.save.told['u.' + u.id] = 1;
+        const u = D.unlocks.find(u => u.id === e.what),
+          d = app.save;
+        d.got[u.id] = d.told['u.' + u.id] = 1;
+        d.news.got.push(u.id); // shown when the run is over
         keep();
         app.persist();
-        if (ev.some(q => q.k === 'open'))
-          setTimeout(() => {
-            if (app.playing) say(u.news, 8);
-          }, 6000);
-        else
-          say(
-            ev
-              .filter(q => q.k === 'unlock')
-              .map(q => D.unlocks.find(u => u.id === q.what).news)
-              .join(' '),
-            8,
-          );
+        if (u.now) ev.some(q => q.k === 'open') ? setTimeout(() => app.playing && say(u.now, 8), 6000) : say(u.now, 8);
         paceB();
         autoB();
       } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
@@ -16199,10 +16806,11 @@ G.makeWalls = M => {
       const mine = result;
       if (!autoOn())
         return void later(() => {
-          if (result === mine && !app.playing) base();
+          if (result === mine && !app.playing) app.after.run(mine.seen, base);
         }, 1000);
       app.waiting = true;
       app.mark();
+      if (!app.peeking) app.after.wait(mine.seen);
       say(
         `Wave ${mine.wave}: ${G.num(mine.coins)} coins.${mine.hour && mine.hourOld && mine.hour > mine.hourOld ? ` New best: ${G.num(mine.hour)} coins per hour!` : ''}${mine.gift ? ' A milestone gift is waiting.' : ''} The next run starts in a moment.`,
         5,
@@ -16212,8 +16820,9 @@ G.makeWalls = M => {
       later(() => {
         if (result !== mine || !app.waiting) return;
         app.waiting = false;
+        app.after.close();
         if (autoOn()) nextRun();
-        else if (!app.peeking) base();
+        else if (!app.peeking) app.after.run(mine.seen, base);
         else unpeek();
       }, D.again.wait * 1000);
     }
@@ -16471,6 +17080,34 @@ G.makeWalls = M => {
       if (held?.id === e.pointerId) held = null;
     });
 
+  // which enemies get shot first (src/aim.js)
+  app.aim = G.makeAim({
+    app,
+    $,
+    D,
+    changed: () => {
+      if (chosen) $('tAim').textContent = 'First: ' + app.aim.now(chosen.type);
+      H.aims();
+    },
+  });
+  $('tAim').onclick = () => app.aim.open(chosen?.type);
+  $('aimB').innerHTML = H.svg('range');
+  $('aimB').onclick = () => app.aim.open();
+  // the screens after a run (src/after.js)
+  app.after = G.makeAfter({
+    app,
+    $,
+    D,
+    U,
+    gain: unlockSays,
+    skin: (m, k) => D.maps[m].skin[k],
+    calm: () => R.calm,
+    dot: milesDot,
+    again: () => {
+      overAt = 0;
+      app.arrange(true);
+    },
+  });
   // what the walls need: the rules stay here
   app.wall = G.makeWalls({
     app,
@@ -16615,7 +17252,7 @@ G.makeWalls = M => {
     app.finish();
     $('pause').hidden = true;
     app.paused = false;
-    base();
+    app.after.run(result.seen, base);
   };
   let undo = null,
     ready = null;
@@ -16853,6 +17490,7 @@ G.makeWalls = M => {
   const does = (k, l, more) => {
     const q = N.list[k];
     if (q.knob) return q.text.replace('#', at(k, l));
+    if (Array.isArray(q.text)) return q.text[l - 1];
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
   // strength is always a multiplier: ×1.015
@@ -16939,6 +17577,7 @@ G.makeWalls = M => {
       const c = el('div', 'lab'),
         b = el('button', 'mid', G.num(L.price(d)));
       b.dataset.room = n;
+      b.prepend(el('i', 'coin'));
       b.setAttribute('aria-label', `Buy lab ${n + 1} for ${G.num(L.price(d))} coins`);
       rows.push(() => b.classList.toggle('no', d.coins < L.price(d)));
       b.onclick = () => {
@@ -16996,6 +17635,7 @@ G.makeWalls = M => {
       c.append(t, b);
       list.append(c);
       b.textContent = why === 'max' ? 'Done' : why ? 'Running' : G.num(cost);
+      if (!why) b.prepend(el('i', 'coin'));
       b.disabled = !!why;
       if (!why) {
         rows.push(() => b.classList.toggle('no', L.free(d) < 0 || d.coins < cost));
@@ -17023,6 +17663,7 @@ G.makeWalls = M => {
     const q = N.list[k],
       l = L.lv(d, k);
     if (L.why(d, k) === 'max') return does(k, l);
+    if (Array.isArray(q.text)) return q.text[l];
     if (q.knob) return q.text.replace('#', `${at(k, l)} › ${at(k, l + 1)}`);
     return l ? does(k, l, true) : does(k, 1);
   };
@@ -17405,6 +18046,8 @@ G.makeWalls = M => {
     const l = top();
     if (!l) return false;
     if (l.id === 'wall') return app.wall.close();
+    if (l.id === 'aimW') return (app.aim.close(), true);
+    if (l.id === 'after') return (app.after.back(), true);
     const x = l.id === 'settings' ? $('setX') : l.id === 'pause' ? $('resume') : l.matches('.sheet') ? l.querySelector('header .mid') : null;
     if (x) {
       x.click();
@@ -17458,8 +18101,20 @@ G.makeWalls = M => {
   };
   const start = () => {
     const l = top(),
-      b = l?.id === 'pause' ? $('resume') : l?.id === 'title' ? $('play') : l?.id === 'base' ? $('again') : app.arranging ? $('begin') : null;
-    if (b) {
+      b =
+        l?.id === 'pause'
+          ? $('resume')
+          : l?.id === 'title'
+            ? $('play')
+            : l?.id === 'after'
+              ? l.querySelector('.go')
+              : l?.id === 'base'
+                ? $('again')
+                : app.arranging
+                  ? $('begin')
+                  : null;
+    if (l?.id === 'after') b?.click();
+    else if (b) {
       if (!b.hidden) b.click();
     } else if (field(l)) app.pause(true);
   };
