@@ -348,7 +348,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2353","v":"0.6.25","notes":"Frost Towers do more than twice the damage."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261226.2358","v":"0.6.26","notes":"Turrets start weaker with a shorter reach, and grow more with every upgrade. Turret upgrades open sooner and cost less. Waves come half a second sooner. New research: Turret damage and Turret range."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -391,7 +391,7 @@ const G = globalThis.G ??= {};
 const arc = (cx, rx, cy, ry, n = 48) => Array.from({ length: n + 1 }, (_, k) => [cx - rx * Math.cos(Math.PI * k / n), cy + ry * Math.sin(Math.PI * k / n)]); // half way round a tree
 const bend = (cx, rx, y0, y1, n = 48) => Array.from({ length: n + 1 }, (_, k) => [cx + rx * Math.sin(Math.PI * k / n), (y0 + y1) / 2 - (y1 - y0) / 2 * Math.cos(Math.PI * k / n)]); // a tunnel that turns back, from y0 to y1
 G.data = {
-  waves: { every: 8, gapMore: 6, gapFade: 20, soft: 0.8, softFade: 12, deep: 400, deepMost: 3, cross: 25, cap: 420, flatAt: 600, sparse: 0.6, spawnOver: 6 },   // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
+  waves: { every: 7.5, gapMore: 6, gapFade: 20, soft: 0.8, softFade: 12, deep: 400, deepMost: 3, cross: 25, cap: 420, flatAt: 600, sparse: 0.6, spawnOver: 6 },   // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
   orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
   spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 },   // dmg is a share of the orb's damage; wait is the shortest time between taps that count
   bomb: { hits: 30, radius: 2.5, dmg: 12, wait: 180, fuse: 0.3, push: 5 },   // dmg is times the orb's damage
@@ -454,18 +454,18 @@ G.data = {
   },
   special: { from: 8, most: 0.4, flatAt: 2000, power: 0.45 },
   towers: {
-    pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.5, hits: 1, color: '#b9c4e6', speed: 8 },
-    arrow: { name: 'Arrow Tower', short: 'Arrow', blurb: 'Cheap and steady. Hits one enemy at a time.', cost: 15, dmg: 10, rate: 1.2, range: 3, hits: 1, color: '#79dcff', speed: 15 },
-    cannon: { name: 'Cannon', short: 'Cannon', blurb: 'Slow, but each shot hits up to 5 enemies packed together.', cost: 60, dmg: 22.5, rate: 0.45, range: 2.7, hits: 5, splash: 0.9, color: '#ffd05a', speed: 9 },
-    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 20%. More Frosts slow them more.', cost: 60, dmg: 6, rate: 0.8, range: 2.3, hits: 4, splash: 0.9, slow: 0.2, color: '#a9c8ff', speed: 10 },
-    storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 7.2, rate: 0.8, range: 3, hits: 7, jump: 1.6, color: '#d59bff' },
+    pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.2, hits: 1, color: '#b9c4e6', speed: 8 },
+    arrow: { name: 'Arrow Tower', short: 'Arrow', blurb: 'Cheap and steady. Hits one enemy at a time.', cost: 15, dmg: 6, rate: 1.2, range: 2.4, hits: 1, color: '#79dcff', speed: 15 },
+    cannon: { name: 'Cannon', short: 'Cannon', blurb: 'Slow, but each shot hits up to 5 enemies packed together.', cost: 60, dmg: 13.5, rate: 0.45, range: 2.15, hits: 5, splash: 0.9, color: '#ffd05a', speed: 9 },
+    frost: { name: 'Frost Tower', short: 'Frost', blurb: 'Slows every enemy in range by 20%. More Frosts slow them more.', cost: 60, dmg: 3.6, rate: 0.8, range: 2.1, hits: 4, splash: 0.9, slow: 0.2, color: '#a9c8ff', speed: 10 },
+    storm: { name: 'Storm Spire', short: 'Storm', blurb: 'Lightning that jumps between up to 7 enemies close together.', cost: 140, dmg: 4.3, rate: 0.8, range: 2.4, hits: 7, jump: 1.6, color: '#d59bff' },
     // fire: dmg is per second. Each enemy the shot lights passes it on to `spread` others, and those pass it on no further
-    fire: { name: 'Fire Tower', short: 'Fire', blurb: 'Sets up to 3 enemies alight. The fire spreads to others they touch.', cost: 140, dmg: 4, rate: 0.5, range: 3, hits: 3, splash: 0.9, burn: 4, spread: 2, hurt: 1.1, color: '#ff7b42', speed: 10 },
+    fire: { name: 'Fire Tower', short: 'Fire', blurb: 'Sets up to 3 enemies alight. The fire spreads to others they touch.', cost: 140, dmg: 2.4, rate: 0.5, range: 2.4, hits: 3, splash: 0.9, burn: 4, spread: 2, hurt: 1.1, color: '#ff7b42', speed: 10 },
     // crew: how many ants run out. They hold an enemy for `hold` seconds (tanks half as long), and it can't be held again for `free` seconds
-    ants: { name: 'Ant Tower', short: 'Ants', blurb: 'Four ants of your own run out, bite, and hold enemies in place.', cost: 120, dmg: 8, rate: 1, range: 2.5, crew: 4, run: 4.5, hold: 3, free: 5, bite: 0.3, color: '#ffa262' },
-    squirrel: { name: 'Squirrel Tower', short: 'Squirrel', blurb: 'Throws nuts from far away. Each nut bounces between 4 enemies.', cost: 120, dmg: 13.5, rate: 0.6, range: 4.5, hits: 4, bounce: 2.5, color: '#d99a5b', speed: 11 },
+    ants: { name: 'Ant Tower', short: 'Ants', blurb: 'Four ants of your own run out, bite, and hold enemies in place.', cost: 120, dmg: 4.8, rate: 1, range: 2.1, crew: 4, run: 4.5, hold: 3, free: 5, bite: 0.3, color: '#ffa262' },
+    squirrel: { name: 'Squirrel Tower', short: 'Squirrel', blurb: 'Throws nuts from far away. Each nut bounces between 4 enemies.', cost: 120, dmg: 8.1, rate: 0.6, range: 3.6, hits: 4, bounce: 2.5, color: '#d99a5b', speed: 11 },
     // plant: how many mushrooms can wait on the road. edge: how far from the side of the road they grow. ripe: seconds until one is ready. near: how close an enemy has to come. burst: how far it reaches
-    gnome: { name: 'Gnome Tower', short: 'Gnomes', blurb: 'Gnomes plant mushrooms on the road. They burst under up to 8 enemies.', cost: 120, dmg: 20, rate: 0.5, range: 3, hits: 8, plant: 10, edge: 0.4, ripe: 0.5, near: 0.5, burst: 1.2, color: '#ff8d9c' },
+    gnome: { name: 'Gnome Tower', short: 'Gnomes', blurb: 'Gnomes plant mushrooms on the road. They burst under up to 8 enemies.', cost: 120, dmg: 12, rate: 0.5, range: 2.4, hits: 8, plant: 10, edge: 0.4, ripe: 0.5, near: 0.5, burst: 1.2, color: '#ff8d9c' },
   },
   // Ultimates: bought with the rare currency, one of each per run, in slots of their own.
   // stats go from the first value (level 0) to the last (level 15).
@@ -519,6 +519,7 @@ G.data = {
     list: {
       dmg: { name: 'Damage', per: 0.01, max: 100, text: '# damage' }, hp: { name: 'Orb health', per: 0.01, max: 100, text: '# orb health' }, regen: { name: 'Health regrowth', per: 0.01, max: 100, text: '# regrowth' },
       coin: { name: 'Coins', per: 0.002, max: 100, text: '# coins' }, cash: { name: 'Cash', per: 0.01, max: 100, text: '# cash' }, bomb: { name: 'Bomb damage', per: 0.02, max: 50, text: '# Bomb damage' }, ult: { name: 'Ultimate power', per: 0.01, max: 50, text: '# ultimate power', midas: 0.4 },
+      tower: { name: 'Turret damage', per: 0.005, max: 50, text: '# damage for every turret' }, reach: { name: 'Turret range', per: 0.002, max: 50, text: '# range for every turret' },
       haggle: { name: 'Haggling', per: 0.003, max: 50, down: true, text: 'Coin upgrades cost # less' }, faster: { name: 'Faster research', per: 0.01, max: 50, text: 'Research goes # faster' }, cheaper: { name: 'Cheaper research', per: 0.005, max: 50, down: true, text: 'Research costs # less' },
       ballHits: { off: true, ult: 'ballista', knob: 'ballHits', to: 25, name: 'Heavier ball', max: 25, text: 'Each ball hurts # enemies on average' }, tankPull: { off: true, ult: 'ballista', knob: 'tankPull', to: 0.75, show: 'pct', name: 'Stronger pull', max: 25, text: 'Tanks get pulled # as far as others' },
       goldTough: { ult: 'midas', knob: 'goldTough', to: 1.15, show: 'over', name: 'Softer gold', max: 25, text: 'Enemies on the gold are # tougher' }, goldTime: { ult: 'midas', knob: 'goldTime', to: 12, name: 'Lasting gold', max: 25, text: 'The gold stays for # seconds' },
@@ -716,10 +717,10 @@ G.data = {
 };
 const D = G.data;
 // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
-D.turret = { after: 60, kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000 }, stats: {
-  dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.025, max: 40, cost: 15, up: 1.6, run: [40, 1.25] },
-  speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 25, up: 2.6, run: [60, 1.5] },
-  range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 1 / 60, max: 20, cost: 25, up: 2.6, run: [60, 1.5] } } };
+D.turret = { after: 25, kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000 }, stats: {
+  dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.058, max: 40, cost: 3, up: 1.6, run: [40, 1.25] },
+  speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 6, up: 2.6, run: [60, 1.5] },
+  range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.033, max: 20, cost: 6, up: 2.6, run: [60, 1.5] } } };
 for (const k in D.turret.kinds) for (const u in D.turret.stats) { const { word, blurb, each, ...t } = D.turret.stats[u], n = D.towers[k].name; D.stats[`up.${k}.${u}`] = { ...t, group: 'turrets', turret: k, name: `${n} ${word}`, blurb: `Every ${n} ${blurb}.`, cost: t.cost * D.turret.kinds[k], after: D.turret.after, got: k }; }
 for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
 // Formulas from Appendix A of the overview
@@ -873,7 +874,7 @@ G.Sim = class {
   stat(k) { return U.stat[k](this.lvl(k === 'tapHits' || k === 'tapRadius' ? 'tap' : k === 'bombHits' ? 'bombPower' : k)); }
   opened(k) { const t = D.stats[k]; return !!t.run && !this.noStat.has(k) && (t.always || this.lv(k) > 0); }
   // a tower's numbers with its own upgrades in them. hz: how much faster it is
-  tw(type) { return this.tws[type] ??= (T => { if (!D.turret.kinds[type]) return T; const f = u => this.stat(`up.${type}.${u}`), hz = f('speed'); return { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') }; })(D.towers[type]); }
+  tw(type) { return this.tws[type] ??= (T => { if (!D.turret.kinds[type]) return T; const f = u => this.stat(`up.${type}.${u}`), hz = f('speed'); return { ...T, hz, dmg: T.dmg * f('dmg') * this.lab('tower'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') }; })(D.towers[type]); }
   get bombWait() { return this.stat('bombWait'); }
   lab(k) { return 1 + (this.S.boost.lab?.[k] || 0); } // what research adds
   tool(k) { return D.ult[k] + (this.S.boost.lab?.[k] || 0); } // a number of the ultimates, with its research
@@ -1179,8 +1180,9 @@ function checkRun(d) {
   if (!ok) { G.bank(d, r); d.paidOut = true; } else d.map = r.map; return d;
 }
 // Until v0.6.18 there were three times as many coin gifts, and Orb Shards for every 10 new best waves. What those rules still owed is paid once, and the new
-// path starts above each map's best wave, because the old one already paid more. Never change this step
-function oldGifts(d) {
+// path starts above each map's best wave, because the old one already paid more. Never change this step. It counts with waves the size they were then (every 8 seconds)
+function oldGifts(d) { const W = G.data.waves, now = W.every; W.every = 8; try { oldGiftsThen(d); } finally { W.every = now; } }
+function oldGiftsThen(d) {
   const R = G.rules, big = w => w % (w <= 1000 ? 100 : 500) === 0, was = w => w % (w <= 100 ? 10 : w <= 500 ? 25 : w <= 1000 ? 50 : 100) === 0; let t = 0, coins = 0, shards = 0;
   for (const id in G.data.maps) {
     t++; const m = d.maps[id], M = G.data.maps[id], best = m?.best || 0; if (!m) continue;
@@ -1308,7 +1310,7 @@ const N = D.labs, labs = G.labs = {
   lv: (d, k) => d.labs.lv[k] || 0, of: (d, k) => labs.per(k) * labs.lv(d, k), per: k => { const q = N.list[k]; return q.knob ? (q.to - D.ult[q.knob]) / q.max : q.per; },
   shown: (d, k) => !N.list[k].off && (!N.list[k].ult || labs.lv(d, k) > 0 || !!d.ults[N.list[k].ult] && labs.rooms(d) >= N.ultRooms),
   secs: (k, l) => N.minutes * 60 * N.long[N.list[k].max].time * l ** N.grow, cost: (d, k, l) => { const q = N.long[N.list[k].max]; return Math.round(q.cost * q.up ** (l - 1) * (1 - labs.of(d, 'cheaper'))); },
-  boost: d => Object.fromEntries(['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult', ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k))].map(k => [N.list[k].knob || k, labs.of(d, k)])), haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
+  boost: d => Object.fromEntries(['dmg', 'hp', 'regen', 'cash', 'bomb', 'ult', 'tower', 'reach', ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k))].map(k => [N.list[k].knob || k, labs.of(d, k)])), haggle: (d, cost) => Math.round(cost * (1 - labs.of(d, 'haggle'))),
   // how fast a lab works right now: its own speed while there are Cells to pay for it, and Faster research
   rate: (d, j) => (d.labs.cells > 0 ? j.x : 1) * (1 + labs.of(d, 'faster')), burn: j => (N.speeds.find(q => q.x === j.x)?.cells || 0) / 3600, left: (d, j) => Math.max(0, labs.secs(j.k, labs.lv(d, j.k) + 1) - j.done),
   why(d, k) { return labs.lv(d, k) >= N.list[k].max ? 'max' : d.labs.jobs.some(j => j?.k === k) ? 'on' : ''; },
