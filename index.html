@@ -330,13 +330,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #tUps button{grid-template-columns:auto 1fr auto}#tUps b{grid-area:1/1}#tUps i{grid-area:1/2/2/4}#tUps em{grid-area:2/1/3/3}#tUps span{grid-area:2/3}
 @container (max-width:760px){#tUps span{grid-area:2/1/3/4}}
 #whole{left:10px;top:calc(var(--top) + 8px);height:44px;padding:0 14px 0 10px;display:flex;align-items:center;gap:7px;font-size:14px;z-index:3}#whole[hidden]{display:none}
+
+/* how many towers stand, and a glow on the kinds that still have room */
+#spots,#kinds>b{flex:none;align-self:center;font-size:19px;font-weight:800;line-height:1.05;text-align:center;font-variant-numeric:tabular-nums}#spots{width:54px;text-shadow:0 1px 3px #0b0d18}:is(#spots,#kinds>b) small{display:block;font-size:12px;font-weight:600;color:#aebcf0}
+#tows:not(:has(button:not([hidden]))) #spots{display:none}#tows button span:empty{display:none}#deck .want:not(.on){border-color:#ffd35c!important}
+:is(#kinds,#tows) .want:not(.on){border-color:#ffd35c;box-shadow:0 0 10px rgba(255,211,92,.35)}#begin small{display:block;font-size:14px;font-weight:700;line-height:1.1;opacity:.8}
+@container (min-width:960px) and (min-height:560px){#deck #tows button,#deck.many #tows button{min-width:0;height:58px;padding:0 12px;gap:7px;font-size:16px}#deck.many #tows canvas{display:block;width:28px;height:28px}#deck #tows i{font-size:14px}#deck #tows span{font-size:13px}#deck #tows.crowd button{flex-direction:column;justify-content:center;gap:0;padding:0 9px;min-width:46px}#deck #tows{flex:none}#deck #tows.crowd b:not(#spots){display:none}#deck #tows.crowd canvas{width:26px;height:26px}#deck #tows.crowd span{display:none}}
+@container (max-width:959.9px) or (max-height:559.9px){#begin small{font-size:11px}}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
 <canvas id="cv" aria-label="The map: a horde of ants walking toward your orb"></canvas>
 <div id="hud" hidden>
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
-<div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"></div><div id="ups"></div></div>
+<div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><b>Bomb</b><span></span></button>
@@ -373,7 +380,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0634","v":"0.1.9.0","notes":"Place towers before a run, with a button for each kind. Wider roads on every map. Upgrades come in smaller steps. Every tower form has its own 30 levels, and swapping costs coins after the first try. Research lab at wave 25. Buy x10 and x100 are research now. New drawings for the ultimates."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0641","v":"0.1.9.1","notes":"Placing towers is free, before and during a run. The tower bar shows how many spots are used. Start run says how many are empty."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1144,7 +1151,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     slowAll: 0.6,
     autoTap: 1 / 3,
     foot: { deep: 0.42, edge: 0.5, pull: 0.7, near: 0.22 }, // turrets: how far inside solid ground the middle must be, how far in it lines up along an edge, how far a tap is pulled to a spot that fits, and how close to an edge or a neighbour it clicks into place
-    openBack: 1, // how much of its price comes back when the game removes a turret
+    openBack: 1, // how much of its cash comes back when the game removes a turret that was bought before v0.1.9.1, when they still cost cash
     moveWait: 4,
     moveFee: 0.25,
     movePebble: 3,
@@ -3477,28 +3484,39 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S;
       if (this.gone(type)) return 'locked';
       if (D.towers[type].ult)
-        return !S.ults[type] ? 'locked' : this.countOf(type) || this.ultCount >= S.ultSlots ? 'slots' : S.cash < D.towers[type].cost ? 'cash' : '';
+        return !S.ults[type] ? 'locked' : this.countOf(type) || this.ultCount >= S.ultSlots ? 'slots' : S.cash < this.fee(type) ? 'cash' : '';
       return !S.got[type]
         ? 'locked'
         : S.towers.length - this.ultCount >= this.slots
           ? 'slots'
           : this.countOf(type) >= this.limit(type)
             ? 'kind'
-            : S.cash < D.towers[type].cost
+            : S.cash < this.fee(type)
               ? 'cash'
               : '';
     }
     buyTower(type, c, r) {
       if (this.S.over || this.why(type) || !this.canPlace(c, r)) return null;
       const S = this.S,
-        paid = D.towers[type].cost,
+        fee = this.fee(type),
         old = (S.sold?.[type] || []).sort((a, b) => a - b).pop();
-      S.cash -= paid;
-      const t = this.place(type, c, r, paid, false);
+      S.cash -= fee;
+      const t = this.place(type, c, r, 0, false);
       if (old) t.mv = old;
       return t;
     }
-    // selling and buying again costs the same as a move: the next move's fee comes off the price, and the next one of that kind counts as moved once more
+    // placing a tower is free. Taking one away and placing that kind again in the same run is a move, so it costs what the move would have
+    fee(type) {
+      const old = this.S.sold?.[type];
+      return old?.length ? this.moveFee({ type, mv: Math.max(...old) - 1 }) : 0;
+    }
+    // towers that could still be placed: free spots that some kind has room for
+    get empty() {
+      let n = 0;
+      for (const k in D.towers) if (!D.towers[k].ult && this.S.got[k] && !this.gone(k)) n += Math.max(0, this.limit(k) - this.countOf(k));
+      return Math.max(0, Math.min(n, this.slots - this.S.towers.length + this.ultCount));
+    }
+    // only towers bought in an older version, for cash, pay some of it back
     sellFor(t) {
       return t.free ? 0 : Math.max(0, t.paid - this.moveFee(t));
     }
@@ -10070,7 +10088,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         if (!s.maps[m].runs) hint(D.unlocks.find(u => u.id === m).news);
       }
     if (result?.lost && !s.got.stay)
-      hint(`Towers you buy leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`);
+      hint(`Towers you add leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`);
     app.persist();
     G.update?.safe?.();
   }
@@ -11394,7 +11412,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         G.sound.play('big');
         s.offer = [];
         shop();
-        hint(`${D.ults[k].name} is yours. Place it in your next run for ${D.ult.cash} cash.`);
+        hint(`${D.ults[k].name} is yours. Place it before your next run.`);
         app.persist();
       };
       o.append(b);
@@ -11740,9 +11758,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     hudT = 0;
   }
   // what happens to a turret on ground that breaks open later
-  const breaking = (wave, paid) =>
-    `This breaks at wave ${wave}. ` + (paid ? 'You get your cash back' + (app.sim.S.got.stay ? ', and it returns next run.' : '.') : 'It returns next run.');
-  const paidFor = P => (P.moving ? !P.moving.free && P.moving.paid > 0 : !P.free && !app.arranging);
+  const breaking = (wave, paid) => `This breaks at wave ${wave}. ` + (paid ? '' : 'It returns next run.');
+  const paidFor = P => !(app.sim.S.got.stay || (P.moving ? P.moving.free : P.free));
   // the turret in your hand: follows the mouse, or sits above your finger once you slide, so you can see where it goes
   function aimAt(e, first) {
     const P = R.placing,
@@ -11777,7 +11794,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       paid = paidFor(P);
     P.finger = null;
     if (P.slid) P.slid = false;
-    const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free || app.arranging ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
+    const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
     if (ok) {
       keep();
       cancel();
@@ -11805,6 +11822,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   // before towers stay, only the free one is remembered
   // towers the shortcut knocked out come back next run, if there is still room for them
   const keep = () => {
+    if (app.arranging) guests = app.save.got.stay ? [] : app.sim.S.towers.filter(t => !t.free);
     const s = app.sim,
       ult = t => D.towers[t.type].ult,
       ok = t => t.free || s.S.got.stay,
@@ -11836,10 +11854,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     },
     needsOne = () => !lay().length && !mealKey(mealNow());
   // the saved layout, on the map. Turrets move aside when the map has changed
+  let guests = []; // before towers stay, the ones placed on the screen before a run stand in that run only
   const layOut = () => {
     const s = app.sim;
     s.moved = 0;
     for (const t of s.fit(lay())) s.place(t.type, t.c, t.r);
+    for (const t of guests) s.buyTower(t.type, t.c, t.r);
+    if (app.playing) guests = [];
     s.ev.length = 0;
     if (s.moved) {
       keep();
@@ -11870,9 +11891,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   const setupSay = () =>
     say(
       !needsOne()
-        ? app.save.got.stay
-          ? 'Pick a tower below and place it, or tap one on the map to move it. Free until the run starts.'
-          : "Tap a tower to move it. It's free until the run starts." + (app.save.runs ? ' Buy more with cash during the run.' : '')
+        ? app.save.runs
+          ? 'Pick a tower below and place it, or tap one on the map to move it. Moving is free until the run starts.'
+          : "Tap a tower to move it. It's free until the run starts."
         : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.',
       999,
     );
@@ -11905,11 +11926,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   };
   // after each change: with no tower at all, the free one is offered again
   const again = () => {
-    const n = app.sim.S.towers.length - app.sim.ultCount;
-    $('prep').lastChild.textContent =
-      `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}${n && app.save.runs ? `. ${n} of ${app.sim.slots} tower ${app.sim.slots === 1 ? 'spot' : 'spots'} used` : ''}`;
+    $('prep').lastChild.textContent = `Get ready for ${app.sim.map.name.replace(/^The /, 'the ')}${map().best ? `, best wave ${G.num(map().best)}` : ''}`;
     if (needsOne()) pick(null, starter(), true);
     $('begin').hidden = needsOne();
+    const left = app.save.runs ? app.sim.empty : 0;
+    $('begin').innerHTML = 'Start run' + (left ? `<small>${left} ${left === 1 ? 'spot' : 'spots'} empty</small>` : '');
     const fed = mealNow().length;
     $('queenB').hidden = !G.queen.open(app.save, app.save.map);
     $('queenB').textContent = fed ? `Queen: ${fed} fed` : 'Feed the Queen';
@@ -11919,17 +11940,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     kinds();
     if (!needsOne()) setupSay();
   };
-  // once towers stay for good, each kind has a button here: how many stand, how many there can be, and one more for free
+  // each kind of tower has a button here: how many stand and how many there can be
   function kinds() {
     const s = app.sim,
       box = $('kinds'),
       used = s.S.towers.length - s.ultCount;
     box.textContent = '';
-    box.hidden = !app.save.got.stay || needsOne();
+    box.hidden = !app.save.runs || needsOne();
     $('hud').classList.toggle('pal', !box.hidden);
     if (box.hidden) return;
     const top = document.createElement('b');
-    top.textContent = `${used} of ${s.slots}`;
+    top.innerHTML = `${used}/${s.slots}<small>placed</small>`;
     top.classList.toggle('full', used >= s.slots);
     top.setAttribute('aria-label', `${used} of ${s.slots} tower spots used`);
     box.append(top);
@@ -11947,7 +11968,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       n.textContent = T.ult ? D.ults[k].short : T.name.replace(/ Tower$/, '');
       i.textContent = `${s.countOf(k)}/${most}`;
       b.dataset.kind = k;
-      b.className = 'panel' + (full ? ' no' : '');
+      b.className = 'panel' + (full ? ' no' : T.ult ? '' : ' want');
       b.title = T.name;
       b.setAttribute('aria-label', `${T.name}, ${s.countOf(k)} of ${most} placed`);
       b.append(icon(k, 60), n, i);
@@ -12338,7 +12359,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         const w = s.why(k),
           T = D.towers[k];
         choose(null);
-        if (w === 'cash') return say(`${T.name}: ${T.blurb} You need ${G.num(Math.ceil(T.cost - s.S.cash))} more cash.`, 4);
+        if (w === 'cash')
+          return say(`You took one away in this run, so placing ${T.name.replace(/^The /, '')} again costs ${G.num(s.fee(k))} cash, like a move.`, 5);
         if (w === 'slots') return say(`You can have ${s.slots} ${s.slots === 1 ? 'tower' : 'towers'} for now. Raise Total towers between runs.`, 5);
         if (w === 'kind')
           return say(
@@ -12355,14 +12377,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     b.dataset.tower = k;
     b.hidden = true;
     b.append(icon(k), D.ults[k].short + ' ', t);
-    t.textContent = D.ult.cash;
     $('ulDeck').append(b);
     b.onclick = () => {
       const s = app.sim,
         P = R.placing;
       if (P?.free) return;
       if (P?.type === k && !P.moving) return cancel();
-      if (s.why(k) === 'cash') return say(`${D.ults[k].name}: ${D.ults[k].blurb} You need ${G.num(Math.ceil(D.ult.cash - s.S.cash))} more cash.`, 5);
+      if (s.why(k) === 'cash') return say(`You took it away in this run, so placing it again costs ${G.num(s.fee(k))} cash, like a move.`, 5);
       pick(null, k);
     };
   }
@@ -12372,21 +12393,25 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const w = s.why(b.dataset.tower);
       b.hidden = w === 'locked' || w === 'slots' || !!R.placing?.free;
       b.classList.toggle('no', w === 'cash');
+      b.querySelector('span').textContent = s.fee(b.dataset.tower) || '';
       b.classList.toggle('on', R.placing?.type === b.dataset.tower && !R.placing.moving);
     }
+    $('spots').firstChild.data = `${s.S.towers.length - s.ultCount}/${s.slots}`;
     const kinds = D.unlocks.filter(u => D.towers[u.id] && s.S.got[u.id]).length,
       lots = kinds > 4;
     $('deck').classList.toggle('many', kinds > 2);
-    for (const b of $('tows').children) {
+    $('tows').classList.toggle('crowd', kinds > 4);
+    for (const b of $('tows').querySelectorAll('button')) {
       const k = b.dataset.tower,
         w = s.why(k),
         free = R.placing?.free;
       b.hidden = w === 'locked' || free || (lots && (w === 'slots' || w === 'kind'));
       b.dataset.show = b.hidden ? '' : 1;
       if (b.hidden) continue;
-      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : D.towers[k].cost;
+      b.querySelector('span').textContent = w === 'slots' || w === 'kind' ? 'Full' : s.fee(k) || '';
       b.querySelector('i').textContent = s.countOf(k) + '/' + s.limit(k);
       b.classList.toggle('no', !!w);
+      b.classList.toggle('want', !w);
       b.classList.toggle('on', R.placing?.type === k && !R.placing.moving);
     }
   }
@@ -12465,7 +12490,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       have = all.filter(b => s.opened(b.dataset.up)),
       few = have.length <= 4,
       many = $('deck').classList.contains('many'),
-      room = app.w - 180 - [...$('tows').children].filter(b => b.dataset.show).length * 102;
+      room = app.w - 180 - [...$('tows').children].filter(b => b.dataset.show).length * (app.roomy && $('tows').classList.contains('crowd') ? 58 : 102) - 62;
     const solo = told && (app.roomy ? !few && room < 480 : many || have.length > 2),
       tabbed = told && (!few || solo),
       now = tab === 'towers' && !solo ? 'attack' : tab,
@@ -12489,6 +12514,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const g = b.dataset.tab,
         mine = few ? (g === 'attack' ? have : []) : have.filter(u => u.dataset.g === g);
       const one = few || (narrow && towersNow);
+      if (g === 'towers') b.textContent = `${TABS.towers} ${s.S.towers.length - s.ultCount}/${s.slots}`;
       if (g === 'attack') b.textContent = one ? 'Upgrades' : TABS[g];
       b.hidden = !tabbed || (g === now && (few || narrow)) || (one && g !== 'attack' && g !== 'towers') || (g === 'towers' ? !solo : !mine.length);
       b.classList.toggle('on', g === now);
@@ -12640,7 +12666,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           ),
         );
       else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
-        say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go, and you get their cash back.`, 9);
+        say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go.${s.S.got.stay ? ' They come back next run.' : ''}`, 9);
       else if (e.k === 'wave') {
         for (const k in D.enemies)
           if (D.enemies[k].news && s.S.enemies.some(a => a.type === k && (a.x > 2 || s.F.doors) && !s.out(a)))
@@ -12995,7 +13021,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     if (!at) return;
     const L = app.sim.map.lanes,
       t = $('tip');
-    t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. It opens for the ${app.sim.map.many || 'ants'} at wave ${L.wave}. Towers on it are removed, and you get their cash back.`;
+    t.textContent = `${L.name[0].toUpperCase() + L.name.slice(1)}. It opens for the ${app.sim.map.many || 'ants'} at wave ${L.wave}. Towers on it are removed.`;
     t.style.left = Math.max(8, Math.min(app.w - 278, at[0] + 16)) + 'px';
     t.style.top = Math.max(8, Math.min(app.h - t.offsetHeight - 8, at[1] + 18)) + 'px';
   };
