@@ -229,7 +229,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .group:has(.tkind){flex:1 1 100%!important}.group:has(.tkind) section{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))!important}
 .tkind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1b2140;border-radius:12px;padding:8px}.tkind>b{grid-column:1/4;display:flex;align-items:center;gap:8px;font-size:16px}.tkind>b canvas{position:static;width:28px;height:28px}
 .tkind .stat{flex-direction:column;min-width:0;border-radius:10px}.tkind .stat .nm{padding:6px 4px 5px 9px;font-size:15px}.tkind .stat .nm small{font-size:13px;white-space:nowrap}.tkind .stat .buy{flex:0 0 44px;width:100%;font-size:15px}.tkind .nm span[data-lv]:after{margin-left:5px!important;padding:1px 4px!important;font-size:12px!important}
-#tUps{display:flex;gap:6px;flex:1 1 auto;max-width:640px}#tUps[hidden]{display:none}#tUps button{position:static;flex:1 1 0;min-width:0;height:54px;padding:0 9px;border-radius:11px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 6px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}#tUps button.no{opacity:.6}
+#tUps{display:flex;gap:6px;flex:1 1 auto;max-width:860px}#tUps[hidden]{display:none}#tUps button{position:static;flex:1 1 0;min-width:0;height:54px;padding:0 9px;border-radius:11px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 6px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}#tUps button.no{opacity:.6}
 #tUps b{font-size:14px!important}#tUps i{font-style:normal;font-size:12px;font-weight:700;color:#aebcf0;align-self:center;justify-self:end}#tUps em{font-style:normal;font-size:12px;font-weight:500;color:#c9d6ff;overflow:hidden}#tUps span{font-size:13px;font-weight:800;color:#ffd35c;justify-self:end}
 #tower.ups p{flex:0 1 auto}
 @container (max-width:959.9px) or (max-height:559.9px){#tower.ups{gap:6px;padding-left:10px}#tower.ups p{width:66px;flex:none}#tower.ups p b{font-size:14px;white-space:normal}#tower.ups p span{display:none}#tower.ups .mid{padding:0 6px;font-size:13.5px;width:64px;height:54px;white-space:normal;line-height:1.2;flex:none}}
@@ -337,6 +337,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 :is(#kinds,#tows) .want:not(.on){border-color:#ffd35c;box-shadow:0 0 10px rgba(255,211,92,.35)}#begin small{display:block;font-size:14px;font-weight:700;line-height:1.1;opacity:.8}
 @container (min-width:960px) and (min-height:560px){#deck #tows button,#deck.many #tows button{min-width:0;height:58px;padding:0 12px;gap:7px;font-size:16px}#deck.many #tows canvas{display:block;width:28px;height:28px}#deck #tows i{font-size:14px}#deck #tows span{font-size:13px}#deck #tows.crowd button{flex-direction:column;justify-content:center;gap:0;padding:0 9px;min-width:46px}#deck #tows{flex:none}#deck #tows.crowd b:not(#spots){display:none}#deck #tows.crowd canvas{width:26px;height:26px}#deck #tows.crowd span{display:none}}
 @container (max-width:959.9px) or (max-height:559.9px){#begin small{font-size:11px}}
+#stage #tower:has(#tUps:not([hidden])) p{flex:0 1 110px;min-width:0}
+@container (min-width:960px) and (min-height:560px){#stage #tower:has(#tUps:not([hidden])) p{flex:0 0 130px}}
+@container (max-width:959.9px) or (max-height:559.9px){#deck #tows.crowd button,#deck #tows.crowd button b{font-size:11.5px!important;letter-spacing:-.2px;padding:0 1px}#deck #tows #spots{width:46px;font-size:16px}}
+@container (min-width:960px) and (min-height:560px){#stage #tUps button{padding:0 11px}#stage #tUps em{font-size:14px;letter-spacing:-.1px}}
+@container (max-width:959.9px) or (max-height:559.9px){#stage #tUps button{padding:0 5px;gap:1px 3px}#stage #tUps b{font-size:11.5px!important}#stage #tUps i{font-size:10.5px}#stage #tUps em{display:none}#stage #tUps span{grid-area:2/1/3/4;justify-self:start}#stage #tower:has(#tUps:not([hidden])) p{flex:0 1 74px;font-size:12px}#stage #tower:has(#tUps:not([hidden])){gap:5px}#stage #tower:has(#tUps:not([hidden]))>button{padding:0 8px;font-size:12px}}
+@container (max-width:760px){#deck.slim #ups button i{letter-spacing:-.4px;margin:0 -1px;font-size:10.5px!important}}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -380,7 +386,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0641","v":"0.1.9.1","notes":"Placing towers is free, before and during a run. The tower bar shows how many spots are used. Start run says how many are empty."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.0659","v":"0.1.10.0","notes":"Separate damage for the orb, turrets, taps and Bomb. New for the orb: More shots, Bouncing shots. Turret damage in a run: click a turret. Late Watch is a new song."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -530,7 +536,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       sparse: 0.6,
       spawnOver: 6,
     }, // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
-    orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
+    orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, bounce: 1.6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
     spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 }, // dmg is a share of the orb's damage; wait is the shortest time between taps that count
     bomb: { hits: 30, radius: 2.5, dmg: 12, wait: 180, fuse: 0.3, push: 5 }, // dmg is times the orb's damage
     // Upgrades. Coins raise a level for good, between runs. A stat with `run` can also be bought with cash: a run starts at the permanent level
@@ -559,16 +565,30 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       hands: { name: 'By hand', intro: 'New: By hand. Make your own taps count for more.' },
     },
     stats: {
-      dmg: {
+      // dmg is for turrets. The orb, taps and the Bomb have a damage stat of their own, and boosts and research help all four
+      orbDmg: {
         group: 'attack',
-        name: 'Damage',
-        short: 'Damage',
-        blurb: 'Everything you own hits harder: the orb, your towers, taps and Bombs.',
-        cost: 9,
+        name: 'Orb damage',
+        short: 'Orb',
+        blurb: 'The orb hits harder.',
+        cost: 1.5,
         ease: 15,
         up: 1.005,
         max: 6000,
-        run: [6, 1.005],
+        run: [1, 1.005],
+        runLeast: 4, // or the first run lasts twice as long
+        always: true,
+      },
+      dmg: {
+        group: 'attack',
+        name: 'Turret damage',
+        short: 'Turret damage',
+        blurb: 'Every turret hits harder.',
+        cost: 5,
+        ease: 15,
+        up: 1.005,
+        max: 6000,
+        run: [3.3, 1.005],
         always: true,
       },
       speed: {
@@ -580,6 +600,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         up: 1.21,
         max: 100,
         run: [20, 1.1],
+      },
+      shots: {
+        group: 'attack',
+        name: 'More shots',
+        blurb: 'The orb shoots at more enemies at once.',
+        prices: [2e3, 8e3, 3e4, 12e4, 5e5, 6e6, 4e7, 2e8, 1e9, 4e9, 12e9, 3e10, 8e10, 2e11, 5e11, 1.2e12, 3e12, 8e12, 2e13],
+        up: 2.5,
+        max: 19,
+        got: 'shots',
+      },
+      bounce: {
+        group: 'attack',
+        name: 'Bouncing shots',
+        blurb: 'Each shot of the orb jumps on to more enemies close by, at full damage.',
+        prices: [2e4, 25e4, 12e6, 8e7, 1.5e9, 6e9, 3e10, 15e10, 1e12, 5e12],
+        up: 5,
+        max: 10,
+        got: 'bounce',
       },
       hp: {
         group: 'defence',
@@ -769,24 +807,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       },
       tap: {
         group: 'hands',
-        name: 'Tap power',
+        name: 'Tap damage',
         short: 'Tap',
-        blurb: 'Your taps hit harder and wider.',
+        blurb: 'Your taps hit harder. Every 6 levels they also reach a bit wider.',
         cost: 15,
-        up: 1.4,
-        max: 50,
-        run: [20, 1.15],
+        up: 1.062,
+        max: 520,
+        run: [40, 1.075],
         after: 50,
       },
       bombPower: {
         group: 'hands',
-        name: 'Bomb power',
+        name: 'Bomb damage',
         short: 'Bomb',
-        blurb: 'Bombs hit harder and catch more enemies.',
+        blurb: 'Bombs hit harder. Every 6 levels they also catch more enemies.',
         cost: 15,
-        up: 1.4,
-        max: 50,
-        run: [30, 1.15],
+        up: 1.062,
+        max: 520,
+        run: [40, 1.075],
         got: 'bomb',
       },
       bombWait: {
@@ -1285,9 +1323,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'stay', wave: 15, goal: 'towers that stay', news: 'New: your towers now stay between runs, for good.' },
       { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', news: 'New: a research lab! Between runs, open Research labs and start with Buy x10.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', news: 'New: game speeds! Buy a faster one with coins between runs, and keep it for good.' },
+      { id: 'shots', wave: 30, goal: 'More shots for the orb', news: 'New in Attack: More shots! The orb can shoot at several enemies at once.' },
       { id: 'cannon', wave: 40, goal: 'the Cannon', news: 'New: the Cannon! It hits packed crowds.' },
       { id: 'again.map1', wave: 50, goal: 'automatic runs', news: 'New: automatic runs! Press Auto at the top, and the next run starts by itself.' },
       { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', news: 'New: Head start! Runs now begin with 25% of the most levels you bought in a run.' },
+      { id: 'bounce', wave: 75, goal: 'Bouncing shots for the orb', news: "New in Attack: Bouncing shots! The orb's shots jump on to the next enemy." },
       { id: 'frost', wave: 100, goal: 'the Frost Tower', news: 'New: the Frost Tower! It slows everything near it.' },
       { id: 'auto', wave: 125, goal: 'auto-tap', news: 'New: auto-tap! Hold on the map and it taps for you.' },
       { id: 'map2', wave: 150, goal: 'the second map', news: 'New map: the squirrel forest! Pick it between runs.' },
@@ -2711,7 +2751,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
   for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
   // Formulas from Appendix A of the overview
-  const many = m => m?.crowd || 1;
+  const many = m => m?.crowd || 1,
+    sixth = l => Math.min(50, Math.floor(l / 6)); // taps and Bombs grow wider once every 6 levels
   G.rules = {
     // a bigger crowd (crowd on a map) is no stronger one: each enemy has less health, hits softer and pays less by the same share
     waveSize: (w, m) =>
@@ -2723,7 +2764,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     enemyDmg: (w, m) => (4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg) / many(m),
     special: w => (w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power))),
     cash: (w, m) => (1 + w / 50) / many(m),
-    runCost: (k, r) => Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r)), // r: levels of it this run already has
+    runCost: (k, r) => Math.max(D.stats[k].runLeast || 1, Math.round(D.stats[k].run[0] * Math.pow(D.stats[k].run[1], r))), // r: levels of it this run already has
     coins: (w, m) => (Math.pow(1 + w / 42, 3.25) * (m.pay || 1)) / many(m),
     runPay: (w, m) => {
       let n = 0;
@@ -2803,15 +2844,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // what each permanent upgrade does at level l
     stat: {
       dmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
+      orbDmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
+      shots: l => 1 + l,
+      bounce: l => l,
       speed: l => 1 + 0.012 * l,
       hp: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
       regen: l => 0.2 * l * Math.sqrt(1 + l / 500) * Math.pow(1.0015, l),
       armour: l => 1 - 0.006 * l,
       coin: l => 1 + 0.02 * l,
       cash: l => 1 + 0.03 * l,
-      tap: l => 1 + 0.01 * l,
-      tapHits: l => D.spark.hits + (l >= 16) + (l >= 32),
-      tapRadius: l => D.spark.radius + 0.0125 * l,
+      tap: l => 1.034 ** l,
+      tapHits: l => D.spark.hits + (sixth(l) >= 16) + (sixth(l) >= 32),
+      tapRadius: l => D.spark.radius + 0.0125 * sixth(l),
       pace: l => (l ? D.speeds.list[l - 1] : 1),
       awayTime: l => 7200 + 1800 * l,
       awaySpeed: l => 0.1 + 0.01 * l,
@@ -2827,8 +2871,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       'kind.squirrel': l => 1 + l,
       'kind.gnome': l => 1 + l,
       'kind.goblin': l => 1 + l,
-      bombPower: l => 1 + 0.01 * l,
-      bombHits: l => Math.floor(D.bomb.hits + 0.375 * l),
+      bombPower: l => 1.034 ** l,
+      bombHits: l => Math.floor(D.bomb.hits + 0.375 * sixth(l)),
       bombWait: l => D.bomb.wait * (1 - 0.01 * l),
     },
   };
@@ -3358,8 +3402,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     get maxHp() {
       return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.lab('hp');
     }
+    // damage of turrets, the orb, taps and Bombs: a stat each, and the same boosts
+    power(k) {
+      return (1 + this.S.boost.all) * this.lab('dmg') * this.stat(k) * this.mods.dmg;
+    }
     get dmg() {
-      return (1 + this.S.boost.all) * this.lab('dmg') * this.stat('dmg') * this.mods.dmg;
+      return this.power('dmg');
     }
     cost(k) {
       return U.runCost(k, this.S.up[k] || 0);
@@ -3685,7 +3733,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       near.sort((a, b) => a[0] - b[0]);
       const hit = near.slice(0, hits).map(n => n[1]);
       this.ev.push({ k: 'spark', x, y, r: rad, to: hit.map(e => [e.x, e.y]) });
-      for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.dmg * this.stat('tap'), 'tap');
+      for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.power('tap'), 'tap');
       this.sweep();
       return true;
     }
@@ -3708,7 +3756,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       near.sort((p, q) => p[0] - q[0]);
       const before = S.kills,
-        d = D.orb.dmg * B.dmg * this.dmg * this.stat('bombPower') * this.lab('bomb');
+        d = D.orb.dmg * B.dmg * this.power('bombPower') * this.lab('bomb');
       let n = 0;
       for (const [far, e] of near) {
         if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb');
@@ -4195,6 +4243,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         );
       return E[0];
     }
+    // the n nearest enemies that aren't as good as beaten
+    closest(x, y, range, n) {
+      const L = [];
+      for (const e of this.S.enemies) {
+        if (e.hp - e.inc <= 1e-9 || this.out(e)) continue;
+        const d = (e.x - x) ** 2 + (e.y - y) ** 2;
+        if (d < range * range) L.push([d, e]);
+      }
+      return L.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id)
+        .slice(0, n)
+        .map(q => q[1]);
+    }
     nearest(x, y, range) {
       let b = null,
         m = range * range;
@@ -4220,12 +4280,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         fast = this.stat('speed');
       S.orbCd -= DT;
       if (S.orbCd <= 0) {
-        const e = this.nearest(F.ox, F.oy, O.range);
-        if (e) {
-          S.orbCd = Math.max(0, S.orbCd + 1 / O.rate / fast);
+        // one shot for each of the nearest enemies, never two at the same one
+        const n = this.stat('shots'),
+          jumps = this.stat('bounce'),
+          d = O.dmg * this.power('orbDmg'),
+          to = n > 1 ? this.closest(F.ox, F.oy, O.range, n) : [this.nearest(F.ox, F.oy, O.range)].filter(Boolean);
+        for (const e of to) {
           const a = Math.atan2(e.y - F.oy, e.x - F.ox);
-          this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, O.dmg * this.dmg, 13);
-        } else S.orbCd = 0;
+          this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
+          if (jumps) Object.assign(S.shots[S.shots.length - 1], { left: jumps, seen: [e.id] });
+        }
+        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / fast) : 0;
       }
       for (const t of S.towers) {
         const T = this.tw(t.type);
@@ -4707,7 +4772,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S,
         N = D.ult;
       if (S.balls.length) {
-        const d = this.ult('ballista', 3) * this.dmg * this.lab('ult');
+        const d = this.ult('ballista', 3) * Math.max(this.dmg, this.power('orbDmg')) * this.lab('ult');
         for (const b of S.balls) {
           if (b.wait > 0) {
             if ((b.wait -= DT) <= 0) {
@@ -4849,7 +4914,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           const T = D.towers[s.kind];
           if (T?.splash) this.splash(s, T);
           else if (e) this.hurt(e, s.d, s.kind);
-          if (T?.bounce && this.fm.acorn && s.seen.length === 1 && (this.S.nuts = (this.S.nuts || 0) + 1) % D.form.acornEvery === 0) {
+          if (s.kind === 'squirrel' && this.fm.acorn && s.seen.length === 1 && (this.S.nuts = (this.S.nuts || 0) + 1) % D.form.acornEvery === 0) {
             const was = this.S.kills;
             for (const o of this.S.enemies)
               if (o.hp > 0 && (o.x - s.tx) ** 2 + (o.y - s.ty) ** 2 < D.form.acornRadius ** 2) this.hurt(o, s.d * U.form.acorn(this.fm.acorn), s.kind);
@@ -4858,7 +4923,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           }
           if (s.left > 0) {
             let b = null,
-              m = T.bounce ** 2;
+              m = (T || D.orb).bounce ** 2;
             for (const o of this.S.enemies) {
               if (o.hp <= 0 || s.seen.includes(o.id)) continue;
               const q = (o.x - s.tx) ** 2 + (o.y - s.ty) ** 2;
@@ -4869,8 +4934,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             }
             if (b) {
               s.left--;
+              if (!T) this.ev.push({ k: 'jump', x: s.tx, y: s.ty, to: [b.x, b.y] });
               s.seen.push(b.id);
-              if (this.fm.hard) s.d *= U.form.hard(this.fm.hard);
+              if (this.fm.hard && T) s.d *= U.form.hard(this.fm.hard);
               s.to = b.id;
               s.x = s.px = s.tx;
               s.y = s.py = s.ty;
@@ -4939,7 +5005,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 4,
+  const VERSION = 5,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -4988,7 +5054,48 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages };
+  // 4 to 5 (v0.1.10.0): Damage became Turret damage, and the orb, taps and Bombs got a damage of their own. Each of them starts as strong as it was
+  function fourDamages(d) {
+    const P = Math.pow,
+      all = l => P(1 + l / 30, 1.5) * P(1.00147, l),
+      fits = v => Math.min(520, Math.max(0, Math.ceil(Math.log(v) / Math.log(1.034) - 1e-9))),
+      own = s => fits(all(s.dmg || 0) * (1 + 0.01 * (s.tap || 0))),
+      bomb = s => fits(all(s.dmg || 0) * (1 + 0.01 * (s.bombPower || 0)));
+    const stats = s => (s.dmg > 0 || s.tap > 0 || s.bombPower > 0 ? { ...s, orbDmg: s.dmg || 0, tap: own(s), bombPower: bomb(s) } : s);
+    // levels on top of the permanent ones. s: the permanent levels as they were
+    const extra = (s, up) => {
+      const sum = {};
+      for (const k of ['dmg', 'tap', 'bombPower']) sum[k] = (s[k] || 0) + (up[k] || 0);
+      if (!(up.dmg > 0 || up.tap > 0 || up.bombPower > 0)) return up;
+      return { ...up, orbDmg: up.dmg || 0, tap: own(sum) - own(s), bombPower: bomb(sum) - bomb(s) };
+    };
+    const old = isObj(d.stats) ? d.stats : {},
+      M = isObj(d.maps) ? d.maps : {};
+    for (const m in M) if (isObj(M[m]) && isObj(M[m].topUp)) M[m].topUp = extra(old, M[m].topUp);
+    d.stats = stats(old);
+    // tap and Bomb upgrades nobody had bought are open now, so Auto must not start paying for them by itself
+    const quiet = old.dmg > 0 ? ['tap', 'bombPower'].filter(k => !(old[k] > 0)) : [];
+    if (quiet.length && !isObj(d.auto)) d.auto = { on: false, skip: [] };
+    const r = d.run;
+    if (isObj(r) && r.v === 2) {
+      const p = isObj(r.perm) ? r.perm : {};
+      r.up = extra(p, isObj(r.up) ? r.up : {});
+      r.perm = stats(p);
+    }
+    // Auto treats Orb damage the way it treated Damage
+    for (const a of [d.auto, r?.auto, ...(Array.isArray(d.presets) ? d.presets : []).map(p => p?.auto)]) {
+      if (!isObj(a)) continue;
+      for (const k of ['skip', 'order'])
+        if (Array.isArray(a[k]) && a[k].includes('dmg') && !a[k].includes('orbDmg')) a[k] = a[k].flatMap(q => (q === 'dmg' ? ['dmg', 'orbDmg'] : [q]));
+      if (isObj(a.share) && a.share.dmg !== undefined) a.share.orbDmg = a.share.dmg;
+      for (const k of quiet) {
+        if (Array.isArray(a.skip) && !a.skip.includes(k)) a.skip = [...a.skip, k];
+        a.share = { ...(isObj(a.share) ? a.share : {}), [k]: 0 };
+      }
+    }
+    return d;
+  }
   // 3 to 4 (v0.9.0): map 1 got wider roads on a slightly bigger map, and smaller upgrade steps. Damage, health and regrowth move to the lowest new level that is at least as strong as the old one,
   // turret damage and range have twice the levels, and each tower form has three times the levels and a level of its own.
   function smallSteps(d) {
@@ -7580,8 +7687,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             this.zaps.push({ x: e.x, y: e.y - 0.25, tx: t[0], ty: t[1], t: 0 });
             this.burst(t[0], t[1], '#e8f4ff', 3, 1.5, 0.045);
           }
-        } else if (e.k === 'place') this.ring(e.x, e.y, 1, '185,196,230', 0.4, 0.1);
-        else if (e.k === 'buy') this.ring(this.sim.F.ox, this.sim.F.oy, 2.2, e.what === 'dmg' ? '255,170,110' : '130,235,180', 0.5, 0.14);
+        } else if (e.k === 'jump') this.zaps.length < 60 && this.zaps.push({ x: e.x, y: e.y, tx: e.to[0], ty: e.to[1], t: 0.04, ray: this.orbCol() });
+        else if (e.k === 'place') this.ring(e.x, e.y, 1, '185,196,230', 0.4, 0.1);
+        else if (e.k === 'buy') this.ring(this.sim.F.ox, this.sim.F.oy, 2.2, /dmg$/i.test(e.what) ? '255,170,110' : '130,235,180', 0.5, 0.14);
         else if (e.k === 'over') {
           this.boom = 0.001;
           const F = this.sim.F;
@@ -7710,7 +7818,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       this.world(g, dt, k, bx, by, see);
       const hp = Math.min(1, S.hp / sim.maxHp),
-        power = (this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('dmg'))) / 3));
+        power = (this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('orbDmg'))) / 3));
       if (this.prep) {
         base();
         this.guide(g, sim);
@@ -8048,7 +8156,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.restore();
         g.globalCompositeOperation = 'lighter';
       }
-      // shots
+      // shots. Many at a time from the orb are drawn thinner
+      const slim = Math.max(0.55, 1.05 - 0.05 * sim.stat('shots'));
       for (const s of S.shots) {
         const x = s.px + (s.x - s.px) * al,
           y = s.py + (s.y - s.py) * al;
@@ -8056,7 +8165,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         const l = Math.hypot(s.x - s.px, s.y - s.py) || 1,
           dx = (s.x - s.px) / l,
           dy = (s.y - s.py) / l,
-          big = (s.kind === 'cannon' ? 1.55 : s.kind === 'pebble' ? 0.75 : 1) * (0.9 + power * 0.35);
+          big = (s.kind === 'cannon' ? 1.55 : s.kind === 'pebble' ? 0.75 : s.kind === 'orb' ? slim : 1) * (0.9 + power * 0.35);
         for (const [L, w, f] of [
           [1.05, 0.1, s.kind === 'orb' ? (this.orbSkin ? '#ffd9a0' : '#58c8ff') : ART.TOWER[s.kind] || '#dde4fb'],
           [0.5, 0.06, '#fff'],
@@ -8092,7 +8201,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         if ((z.t += dt) > 0.14) continue;
         this.zaps[n++] = z;
         g.globalAlpha = 1 - z.t / 0.14;
-        g.strokeStyle = z.ray ? '#b98bff' : z.bolt ? '#d79bff' : '#8fd8ff';
+        g.strokeStyle = z.ray ? (z.ray === 1 ? '#b98bff' : z.ray) : z.bolt ? '#d79bff' : '#8fd8ff';
         g.lineWidth = z.ray ? 0.05 : z.bolt ? 0.1 + power * 0.05 : 0.08;
         g.beginPath();
         g.moveTo(z.x, z.y);
@@ -8594,49 +8703,47 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     {
       id: 'late',
       name: 'Late Watch',
-      bpm: 168,
+      bpm: 104,
+      lead: 'hum',
+      slow: true, // half the drums, long held notes and no running notes, so it is nothing like Orb Glow
       chords: [
-        [55, 59, 62, 66, 69],
-        [57, 61, 64, 66, 71],
-        [54, 57, 61, 64, 69],
-        [47, 62, 66, 69, 73],
+        [50, 57, 60, 64, 65],
+        [55, 59, 62, 65, 69],
+        [48, 55, 59, 62, 64],
+        [57, 60, 64, 67, 71],
       ],
-      plan: [0, -1, 1, 0],
+      plan: [-1, 0, 1, 0],
       tunes: [
         [
-          [0, 78, 1],
-          [1.5, 76, 0.5],
-          [2, 74, 2],
-          [5, 76, 0.5],
-          [6, 78, 1.5],
-          [8, 81, 2],
-          [10.5, 78, 0.5],
-          [11, 76, 3],
-          [16, 73, 1.5],
-          [18, 76, 0.75],
-          [19, 78, 2],
-          [22, 76, 1],
-          [24, 74, 2],
-          [26.5, 71, 0.5],
-          [27, 74, 4],
+          [0, 69, 3],
+          [3.5, 72, 0.5],
+          [4, 76, 3.5],
+          [8, 74, 2],
+          [10.5, 71, 1],
+          [12, 67, 3.5],
+          [16, 71, 1.5],
+          [18, 74, 1.5],
+          [20, 76, 2],
+          [22.5, 74, 1],
+          [24, 72, 2.5],
+          [27, 71, 0.75],
+          [28, 69, 3.5],
         ],
         [
-          [0, 83, 1.5],
-          [2, 81, 0.75],
-          [3, 78, 2.5],
-          [6, 81, 1],
-          [8, 76, 1.5],
-          [10, 78, 0.5],
-          [11, 76, 0.75],
-          [12, 73, 3],
-          [16, 81, 1],
-          [17.5, 78, 0.5],
-          [18, 76, 2],
-          [21, 73, 0.5],
-          [22, 76, 1],
-          [24, 78, 1.5],
-          [26, 74, 0.5],
-          [27, 71, 4],
+          [0, 77, 2],
+          [2.5, 76, 1],
+          [4, 72, 3],
+          [8, 71, 1],
+          [9.5, 74, 1],
+          [11, 77, 1],
+          [12.5, 76, 3],
+          [16, 79, 2.5],
+          [19, 76, 0.75],
+          [20, 74, 3],
+          [24, 76, 1.5],
+          [26, 72, 1.5],
+          [28, 67, 1],
+          [29.5, 69, 2.5],
         ],
       ],
     },
@@ -9031,6 +9138,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     echo.connect(back);
     echo.connect(level(c, 0.4, out));
     chip.connect(echo);
+    const bright = filter(c, 'lowpass', 5200, level(c, 0.8, out));
+    bright.connect(echo);
     const pulse = c.createPeriodicWave(
       new Float32Array(16),
       Float32Array.from({ length: 16 }, (_, n) => (n ? (2 / (n * Math.PI)) * Math.sin(n * Math.PI * 0.25) : 0)),
@@ -9045,6 +9154,27 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const at = bar * 4 * beat,
         [low, ...top] = song.chords[(bar / 2) % 4],
         root = low > 52 ? low - 24 : low - 12;
+      if (song.slow) {
+        for (const [i, m] of top.entries()) depth.connect(note(c, soft, 'triangle', hz(m), at + i * 0.09 * beat, 6.6 * beat, 0.1, 0.35, 1.1).detune);
+        for (const [b, i] of [
+          [1.5, 1],
+          [3, 3],
+          [5.5, 2],
+          [6.5, 0],
+        ]) {
+          // an electric piano answers between the chords
+          note(c, bright, 'sine', hz(top[i % top.length] + 12), at + b * beat, 0.03, 0.09, 0.003, 0.9);
+          note(c, bright, 'sine', hz(top[i % top.length]) * 6, at + b * beat, 0.01, 0.012, 0.002, 0.2);
+        }
+        for (const [b, m, long] of [
+          [0, root, 3.4],
+          [3.5, root + 7, 0.4],
+          [4, root, 2.6],
+          [7, root + 12, 0.8],
+        ])
+          note(c, sub, 'sine', hz(m), at + b * beat, long * beat, 0.42, 0.02, 0.12);
+        continue;
+      }
       for (const [i, m] of top.entries())
         for (const [b, long, v] of [
           [0, 3.2, 0.085],
@@ -9068,10 +9198,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           note(c, chip, 'square', hz(top[[0, 2, 1, 3, 2, 0, 3, 1][i % 8] % top.length] + 12), at + i * 0.5 * beat, 0.22 * beat, 0.035);
         }
     }
-    const bright = filter(c, 'lowpass', 5200, level(c, 0.8, out));
-    bright.connect(echo);
     const lead = {
       // [note, seconds in, seconds long]
+      hum: (m, at, long) => {
+        // low, round and slow to start, like someone humming on guard
+        depth.connect(note(c, soft, 'sine', hz(m), at, long, 0.3, 0.07, 0.35).detune);
+        depth.connect(note(c, soft, 'triangle', hz(m - 12), at, long, 0.1, 0.1, 0.35).detune);
+      },
       creep: (m, at, long) => {
         depth.connect(note(c, chip, pulse, hz(m), at, long * 0.7, 0.13, 0.006, 0.07).detune);
         note(c, soft, 'triangle', hz(m - 12), at, long * 0.6, 0.16, 0.006, 0.08);
@@ -9170,6 +9303,16 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const [low, ...top] = song.chords[bar >> 1],
         root = low > 52 ? low - 12 : low,
         at = bar * 4 * beat;
+      if (song.slow) {
+        for (const m of top) note(c, lift, 'triangle', hz(m + 12), at + 0.02, 3.4 * beat, 0.03, 0.6, 0.8);
+        for (const [b, up] of [
+          [0, 0],
+          [1.5, 0],
+          [2.5, 7],
+        ])
+          note(c, deep, 'triangle', hz(root + up), at + b * beat, 0.7 * beat, 0.2, 0.01, 0.1);
+        continue;
+      }
       for (let i = 0; i < 16; i++)
         if ((i * 7 + bar) % 16 < 10) {
           const g = level(c, 1, lift);
@@ -9220,6 +9363,18 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     for (let bar = 0; bar < 8; bar++) {
       const at = b => (bar * 4 + b) * beat,
         last = bar % 4 === 3;
+      if (song.slow) {
+        // a lazy head nod: one snare a bar and swung hats
+        kick(at(0), 0.62);
+        kick(at(bar % 2 ? 2.66 : 1.66), 0.38);
+        snare(at(2), 0.4);
+        if (last) snare(at(3.66), 0.12);
+        for (let i = 0; i < 4; i++) {
+          hiss(at(i), 7000, 'highpass', 0.05, 0.05);
+          hiss(at(i + 0.66), 7000, 'highpass', 0.09, 0.07);
+        }
+        continue;
+      }
       kick(at(0), 0.6);
       kick(at(2.5), 0.5);
       if (bar % 2) kick(at(1.75), 0.22);
@@ -10130,11 +10285,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     if (inRun) out.splice(1, 0, `${G.num(s.lv(k))} permanent, ${G.num(l - s.lv(k))} from this run`);
     if (k === 'dmg')
       out.push(
-        `The orb hits for ${per(D.orb.dmg * dmg)}.` +
-          (app.save.got.arrow
-            ? ` An Arrow Tower hits for ${per(D.towers.arrow.dmg * dmg * (inRun ? s.stat('up.arrow.dmg') : U.stat['up.arrow.dmg'](st['up.arrow.dmg'] || 0)))}.`
-            : ''),
+        ...(app.save.got.arrow
+          ? [`An Arrow Tower hits for ${per(D.towers.arrow.dmg * dmg * (inRun ? s.stat('up.arrow.dmg') : U.stat['up.arrow.dmg'](st['up.arrow.dmg'] || 0)))}.`]
+          : []),
       );
+    if (k === 'orbDmg') out.push(`The orb hits for ${per(D.orb.dmg * (inRun ? s.power(k) : U.stat[k](l)))}.`);
     if (k === 'speed') out.push(`The orb shoots ${per(D.orb.rate * fast)} times a second.`);
     if (k === 'cash' || k === 'coin') {
       const w = inRun ? S.wave : map().best || 1,
@@ -11270,6 +11425,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       'kind.gnome': howMany,
       'kind.goblin': howMany,
       dmg: [one('dmg')],
+      orbDmg: [one('orbDmg')],
+      shots: [l => U.stat.shots(l), l => (l ? ' enemies at once' : ' enemy at a time')],
+      bounce: [l => U.stat.bounce(l), l => (l === 1 ? ' jump' : ' jumps')],
       speed: [one('speed')],
       hp: [l => G.num(D.orb.hp * U.stat.hp(l))],
       regen: [l => U.stat.regen(l).toFixed(2), ' a second'],
@@ -11561,7 +11719,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         max = l >= (D.stats[k].max || 1e9),
         { n, cost } = shopLot(k),
         b = c.querySelector('.buy');
-      c.querySelector('.nm span').dataset.lv = l ? 'Lv ' + G.num(l) : '';
+      c.querySelector('.nm span').dataset.lv = l ? G.num(l) : '';
       c.querySelector('small').textContent = effect(k, l, max, n);
       b.dataset.n = n > 1 ? '+' + G.num(n) : '';
       b.textContent = max ? 'Max' : G.num(Math.ceil(cost));
@@ -12276,28 +12434,31 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     tUps();
   };
   // the tapped tower's own upgrades, for every tower of its kind
-  $('tUps').innerHTML = Object.keys(D.turret.stats)
-    .map(u => `<button class="panel" data-u="${u}"><b>${D.turret.stats[u].short}</b><i></i><em></em><span></span></button>`)
+  $('tUps').innerHTML = ['all', ...Object.keys(D.turret.stats)]
+    .map(u => `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span></button>`)
     .join('');
   function tUps() {
     const s = app.sim,
       t = chosen,
-      on = !!t && app.playing && !!D.turret.kinds[t.type] && TUP.some(k => D.stats[k].turret === t.type && s.opened(k));
+      on = !!t && app.playing && !D.towers[t.type].ult;
     $('tUps').hidden = !on;
     $('tower').classList.toggle('ups', on);
     if (!t) return;
     if (on) {
       const f = (D.forms[t.type] || []).find(q => s.fm[q.id]);
-      $('tower').querySelector('span').textContent = `${f ? f.name + ' form. ' : ''}These help every ${D.towers[t.type].name} for this run.`;
+      $('tower').querySelector('span').textContent =
+        `${f ? f.name + ' form. ' : ''}For this run.`;
     }
     if (app.playing) $('tMove').classList.toggle('no', s.S.cash < s.moveFee(t));
     if (!on) return;
     for (const b of $('tUps').children) {
-      const k = (b.dataset.up = `up.${t.type}.${b.dataset.u}`),
-        l = s.lvl(k),
+      const k = (b.dataset.up = b.dataset.u === 'all' ? 'dmg' : `up.${t.type}.${b.dataset.u}`);
+      b.hidden = !D.stats[k];
+      if (b.hidden) continue;
+      const l = s.lvl(k),
         full = l >= D.stats[k].max,
         { n, cost } = s.lot(k, lotNow('run'));
-      b.children[1].textContent = (app.w < 760 ? '' : 'Lv ') + `${l}/${D.stats[k].max}`;
+      b.children[1].textContent = k === 'dmg' ? G.num(l) : `${l}/${D.stats[k].max}`;
       b.children[2].textContent = effect(k, l, full, n);
       b.children[3].textContent = full ? 'Max' : G.num(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
@@ -12423,7 +12584,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   // With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
   // what each upgrade makes stronger, as small pictures and in words
   const WHO = {
-    dmg: ['orb tower tap bomb', 'Orb, towers, taps and Bombs'],
+    dmg: ['tower', 'Every turret'],
+    orbDmg: ['orb', 'Orb only'],
+    shots: ['orb', 'Orb only'],
+    bounce: ['orb', 'Orb only'],
     speed: ['orb tower', 'Orb and all towers'],
     tap: ['tap', 'Your taps only'],
     bombPower: ['bomb', 'Bombs only'],
@@ -12449,9 +12613,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     tabOf = k => (D.stats[k].group === 'hands' ? 'attack' : D.stats[k].group);
   let tab = 'towers';
   RUN.sort((a, b) => Object.keys(TABS).indexOf(tabOf(a)) - Object.keys(TABS).indexOf(tabOf(b)));
-  $('ups').innerHTML = RUN.map(
-    k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}</button>`,
-  ).join('');
+  // Turret damage is sold on the panel of a tapped turret, with that kind's own upgrades
+  $('ups').innerHTML = RUN.filter(k => k !== 'dmg')
+    .map(k => `<button class="panel" data-g="${tabOf(k)}" data-up="${k}" hidden><b></b><i></i><em></em><span></span>${who(k)}</button>`)
+    .join('');
   $('tabs').innerHTML =
     Object.keys(TABS)
       .map(k => `<button data-tab="${k}">${TABS[k]}</button>`)
@@ -12525,7 +12690,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           : mine.some(u => s.lvl(u.dataset.up) < D.stats[u.dataset.up].max && s.S.cash >= s.cost(u.dataset.up)),
       );
     }
-    if (!told && s.S.cash >= s.cost('dmg')) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5));
+    if (!told && s.S.cash >= s.cost('orbDmg')) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5));
     if (
       told &&
       !chosen &&
