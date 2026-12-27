@@ -480,7 +480,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.2128","v":"0.1.21.0","notes":"New ultimate: the Old Oak. You draw where its roots grow, and they hurt and slow whoever walks over them. Two researches for it."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.2134","v":"0.1.22.0","notes":"New ultimate: the Wall. It stands across the road, stops everyone, then falls on the crowd. Two researches for it."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1219,6 +1219,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           { id: 'grow', name: 'Growth', from: 0.12, to: 0.5, unit: ' tiles a minute' },
         ],
       },
+      wall: {
+        name: 'Wall',
+        short: 'Wall',
+        blurb: 'Stands across the road and stops everyone, then falls on the crowd behind it. What it heals makes it taller.',
+        color: '#ffab5e',
+        range: 2,
+        stats: [
+          { id: 'fix', name: 'Regrowth', from: 0.3, to: 2, unit: '% a second' },
+          { id: 'time', name: 'Duration', from: 20, to: 100, unit: ' seconds' },
+          { id: 'health', name: 'Health', from: 20, to: 100, unit: "% of the orb's" },
+          { id: 'toll', name: 'Toll', from: 25, to: 100, unit: '% more coins' },
+        ],
+      },
       turncoat: {
         name: 'Colossus',
         short: 'Colossus',
@@ -1313,6 +1326,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       warcry: 0, // how much more damage turrets do to enemies close to a giant
       cryReach: 2, // tiles, for both
       glow: 0, // how much more an enemy pays once the Magnifying Glass has touched it
+      wallWait: 150, // seconds from the moment the Wall is up to the next one
+      wallClose: 4, // seconds it takes to grow in from both sides
+      wallTouch: 0.003, // each enemy that touches it costs it this share of its health a second
+      wallHit: 0.5, // how much of an enemy's usual hits on the orb it takes
+      wallCrush: 10, // what falls on the crowd, in times its full health
+      wallMost: 160, // enemies under it
+      wallReach: 2.5, // how many tiles it falls,
+      wallGrow: 5, // and how many more once it has healed
+      wallFull: 1.5, // this many times its health
+      tollReach: 2, // tiles from the Wall where beaten enemies pay more
       rootWide: 0.55, // tiles to each side of a root
       rootStart: 0, // how much of the Old Oak's roots is there from the start of a run
       stand: 0, // 1: the Magnifying Glass reaches the whole map
@@ -1780,6 +1803,30 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           grow: 1.7,
           p: [2e8, 2e10, 2e12],
           text: 'Roots reach # tiles to each side',
+        },
+        tollReach: {
+          ult: 'wall',
+          knob: 'tollReach',
+          to: 4,
+          name: 'Wider toll',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Enemies beaten within # tiles of the Wall pay the toll',
+        },
+        wallWait: {
+          ult: 'wall',
+          knob: 'wallWait',
+          to: 100,
+          name: 'Quicker wall',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'A new wall every # seconds',
         },
         giantHits: {
           off: true,
@@ -4223,7 +4270,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               : '';
     }
     buyTower(type, c, r) {
-      if (this.S.over || this.why(type) || !this.canPlace(c, r)) return null;
+      if (this.S.over || this.why(type) || !this.fits(type, c, r)) return null;
       this.payFee();
       return this.place(type, c, r, 0, false);
     }
@@ -4275,18 +4322,71 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         (F.wall(x, y) < -D.foot.deep || (Number.isInteger(c) && Number.isInteger(r) && F.ground(c, r)))
       );
     }
+    // the Wall stands on the road itself. Everywhere it can stand: the middle of the road, the direction enemies walk there, half its width, and which lanes it blocks
+    get wallSpots() {
+      if (this.walls?.F === this.F) return this.walls.list;
+      const F = this.F,
+        list = [],
+        n = v => Math.round(v * 1000) / 1000;
+      for (const L of this.lines())
+        for (let i = 10; i < L.length - 5; i++) {
+          const p = L[i],
+            a = L[i - 3],
+            z = L[i + 3],
+            l = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1,
+            dx = (z[0] - a[0]) / l,
+            dy = (z[1] - a[1]) / l,
+            side = s => {
+              let d = 0;
+              while (d < F.wall(p[0], p[1]) + 1 && F.wall(p[0] - dy * s * d, p[1] + dx * s * d) > 0) d += 0.05;
+              return d;
+            },
+            [u, v] = [side(1), side(-1)],
+            m = (u - v) / 2,
+            x = p[0] - dy * m,
+            y = p[1] + dx * m;
+          // where roads fork or meet there are no two sides to stand between
+          if (x < 1 || x > F.C - 1 || Math.max(u, v) > F.wall(p[0], p[1]) + 0.9) continue;
+          const half = (u + v) / 2,
+            close = this.lines().map(q => Math.min(...q.map(o => Math.hypot(o[0] - p[0], o[1] - p[1])))),
+            block = close.map(d => d < 0.35);
+          if (close.some((d, k) => !block[k] && d < half + 0.5)) continue;
+          list.push({ c: n(x - 0.5), r: n(y - 0.5), x, y, dx, dy, half, block });
+        }
+      this.walls = { F, list };
+      return list;
+    }
+    wallSpot(x, y, far = 2.2) {
+      let b = null,
+        m = far * far;
+      for (const p of this.wallSpots) {
+        const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (d < m) {
+          m = d;
+          b = p;
+        }
+      }
+      return b;
+    }
+    fits(type, c, r, but) {
+      return type === 'wall' ? !!this.wallSpot(c + 0.5, r + 0.5, 0.1) : this.canPlace(c, r, but);
+    }
     canPlace(c, r, but) {
-      return this.canStand(c, r) && !this.S.towers.some(t => t !== but && !t.pot && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6);
+      return this.canStand(c, r) && !this.S.towers.some(t => t !== but && !t.pot && t.type !== 'wall' && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6);
     }
     // Where a turret put down at this point would really go: it clicks to the edge of the road and to its neighbours when it's close to them.
     // Gives back [c, r, true], or the point itself with false when nothing near it fits.
-    settle(px, py, but) {
+    settle(px, py, but, type) {
+      if (type === 'wall') {
+        const w = this.wallSpot(px, py);
+        return w ? [w.c, w.r, true] : [px - 0.5, py - 0.5, false];
+      }
       const f = D.foot,
         F = this.F,
         n = v => Math.round(v * 1000) / 1000,
         raw = [n(px - 0.5), n(py - 0.5)],
         ok = p => this.canPlace(p[0], p[1], but) && Math.hypot(p[0] - raw[0], p[1] - raw[1]) <= f.pull,
-        all = this.S.towers.filter(t => t !== but && !t.pot && Math.hypot(t.c - raw[0], t.r - raw[1]) < 2.6);
+        all = this.S.towers.filter(t => t !== but && !t.pot && t.type !== 'wall' && Math.hypot(t.c - raw[0], t.r - raw[1]) < 2.6);
       const nudge = (near, deep) => {
         let x = px,
           y = py;
@@ -4339,7 +4439,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         x = c + 0.5,
         y = r + 0.5,
         W = M.lanes;
-      if (!W || !this.F.rock) return 0;
+      if (!W || !this.F.rock || this.F.wall(x, y) > 0.3) return 0; // on the road itself only the Wall stands
       if (Number.isInteger(c) && Number.isInteger(r)) return M.grid[r][c] === 's' ? W.wave : 0;
       return this.F.rock(x, y) > -D.foot.deep ? W.wave : 0;
     }
@@ -4355,6 +4455,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return out === rest ? list : out.concat(melted);
     } // what's in the pot goes where the pot goes
     fitOut(list) {
+      const wall = list.find(t => t.type === 'wall');
+      if (wall) {
+        const rest = list.filter(t => t !== wall),
+          out = this.fitOut(rest),
+          p = this.wallSpot(wall.c + 0.5, wall.r + 0.5, 99);
+        if (out === rest && this.fits('wall', wall.c, wall.r)) return list;
+        if (p) Object.assign(wall, { c: p.c, r: p.r });
+        return p ? [...out, wall] : out;
+      }
       const clash = (a, l) => l.some(b => (a.c - b.c) ** 2 + (a.r - b.r) ** 2 < 1 - 1e-6),
         good = [];
       for (const t of list) if (this.canStand(t.c, t.r) && !clash(t, good)) good.push(t);
@@ -4382,7 +4491,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         .filter(Boolean);
     }
     place(type, c, r, paid = 0, free = true) {
-      if (!this.canPlace(c, r)) return null;
+      if (!this.fits(type, c, r)) return null;
       const t = { type, c, r, cd: 0.4, a: 0, paid, free };
       this.S.towers.push(t);
       this.ev.push(c === SKY ? { k: 'place', x: this.F.ox, y: this.F.oy } : { k: 'place', x: c + 0.5, y: r + 0.5 });
@@ -4396,7 +4505,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return Math.max(D.moves.least, Math.round(D.moves.waves * pay)) * D.moves.grow ** (S.moves || 0);
     }
     move(t, c, r, free) {
-      if (!this.canPlace(c, r, t) || Math.hypot(t.c - c, t.r - r) < 0.05) return false;
+      if (!this.fits(t.type, c, r, t) || Math.hypot(t.c - c, t.r - r) < 0.05) return false;
       if (!free) {
         const fee = this.moveFee;
         if (this.S.cash < fee) return false;
@@ -4487,7 +4596,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         const T = D.enemies[e.type],
           au = (e.au || 1) * this.ringed(e),
           pay = this.purse(e),
-          coins = U.coins(e.w, this.map) * T.pay * au * this.stat('coin') * (1 + S.boost.all + S.boost.coin) * this.pay * (e.glow ? 1 + this.tool('glow') : 1);
+          coins =
+            U.coins(e.w, this.map) *
+            T.pay *
+            au *
+            this.stat('coin') *
+            (1 + S.boost.all + S.boost.coin) *
+            this.pay *
+            (e.glow ? 1 + this.tool('glow') : 1) *
+            this.tolled(e);
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
         if (S.ults.turncoat) this.fallen(e);
@@ -5471,6 +5588,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     ultimate(t) {
       if (t.type === 'pot') return this.brew(t);
       if (t.type === 'oak') return this.rooted(t);
+      if (t.type === 'wall') return; // walled(), right after everyone has walked
       const S = this.S,
         x = t.c + 0.5,
         y = t.r + 0.5;
@@ -5644,6 +5762,121 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.hurt(e, this.ult('lens', 0) * (i ? D.ult.sideBeam : 1) * b.heat * this.lab('ult') * Math.max(this.dmg, this.power('orbDmg')) * DT, 'lens');
       });
     }
+    // ---- the Wall. t.w: how it's doing. up: seconds it still stands, gap: how open the road still is while it grows in, wait: until the next one, hp: 0 to 1, heal: healed so far
+    tolled(e) {
+      const w = this.toll;
+      return w && (e.x - w.x) ** 2 + (e.y - w.y) ** 2 < this.tool('tollReach') ** 2 ? 1 + this.ult('wall', 3) / 100 : 1;
+    }
+    walled(t) {
+      const S = this.S,
+        N = D.ult;
+      let w = t.w;
+      if (!w || w.c !== t.c || w.r !== t.r || w.open !== S.open) {
+        const p = this.wallSpot(t.c + 0.5, t.r + 0.5, 99),
+          same = w && w.c === t.c && w.r === t.r; // moved: it falls apart and grows again, but the wait goes on
+        w = t.w = {
+          up: 0,
+          hp: 0,
+          wait: w?.wait || 0,
+          gap: 1,
+          heal: 0,
+          ...(same && { up: w.up, hp: w.hp, gap: w.gap, heal: w.heal }),
+          ...p,
+          c: t.c,
+          r: t.r,
+          open: S.open,
+        };
+        for (const e of S.enemies) e.wq = undefined;
+      }
+      if (t.cd > 0) return void (t.cd -= DT);
+      w.wait -= DT;
+      if (!w.up) {
+        if (w.wait > 0) return;
+        if ((w.gap -= DT / N.wallClose) <= 0) {
+          Object.assign(w, { up: this.ult('wall', 1), hp: 1, heal: 0, gap: 0, wait: this.tool('wallWait') });
+          S.walls = (S.walls || 0) + 1;
+          this.ev.push({ k: 'wallup', x: w.x, y: w.y });
+        }
+      }
+      const max = (this.ult('wall', 2) / 100) * this.maxHp * this.lab('ult'),
+        can = this.F.lanes && w.block.some(v => !v);
+      let lost = 0;
+      for (const e of S.enemies) {
+        if (e.hp <= 0) continue;
+        const x = e.x - w.x,
+          y = e.y - w.y,
+          q = x * w.dx + y * w.dy, // how far past it
+          v = Math.abs(y * w.dx - x * w.dy),
+          T = D.enemies[e.type];
+        if (v > w.half + 0.3 || q > 1 || q < -8) {
+          e.wq = undefined;
+          if (can && w.up && w.block[e.lane]) this.turn(e, w);
+          continue;
+        }
+        const was = e.wq ?? q,
+          edge = -(T.r + 0.2);
+        e.wq = q;
+        if (was >= 0) continue;
+        if (q > edge && v + T.r * 0.8 > w.gap * w.half) {
+          e.x -= w.dx * (q - edge);
+          e.y -= w.dy * (q - edge);
+          e.wq = edge;
+        }
+        if (w.up && q > edge - 0.4 && !T.stops)
+          lost +=
+            (U.enemyDmg(e.w, this.map) * T.dmg * (e.soft || 1) * this.bite * this.mods.taken * this.stat('armour') * N.wallHit) / D.orb.hitEvery / max +
+            N.wallTouch;
+      }
+      if (!w.up) return;
+      const h = w.hp - lost * DT,
+        grown = Math.max(0, Math.min(1 - h, (this.ult('wall', 0) / 100) * DT));
+      w.heal += grown;
+      w.hp = h + grown;
+      w.up -= DT;
+      if (w.hp > 0 && w.up > 0) return;
+      const reach = this.wallFall(w),
+        pile = [];
+      Object.assign(w, { up: 0, gap: 1 });
+      for (const e of S.enemies) {
+        const x = e.x - w.x,
+          y = e.y - w.y;
+        e.wq = undefined;
+        if (e.hp > 0 && x * w.dx + y * w.dy < 0.3 && x * x + y * y < reach * reach) pile.push([x * x + y * y, e]);
+      }
+      pile.sort((a, b) => a[0] - b[0]);
+      const k = S.kills;
+      this.toll = w; // those it falls on still pay the toll
+      for (const [, e] of pile.slice(0, N.wallMost)) this.hurt(e, N.wallCrush * max, 'wall');
+      S.crushed = (S.crushed || 0) + S.kills - k;
+      this.ev.push({ k: 'crush', x: w.x, y: w.y, dx: w.dx, dy: w.dy, half: w.half, r: reach });
+    }
+    // how far it would fall now
+    wallFall(w) {
+      return D.ult.wallReach + D.ult.wallGrow * Math.min(1, w.heal / D.ult.wallFull);
+    }
+    // at a fork, an enemy whose own road is blocked further on changes to a free one, as long as both still run together
+    turn(e, w) {
+      const F = this.F;
+      if ((e.id + Math.round(this.S.t * 30)) % 5) return;
+      const L = F.lines[e.lane],
+        at = L && this.along(L, e.x, e.y);
+      if (at === undefined || at < 0 || at >= this.along(L, w.x, w.y)) return;
+      for (let k = 0; k < F.lanes.length; k++)
+        if (!w.block[k] && F.lines[k] && F.lanes[k].wall(e.x, e.y) > 0.3 && this.along(F.lines[k], e.x, e.y) >= 0) return void (e.lane = k);
+    }
+    // which point of a line is closest, or -1 when all are more than a tile and a half away
+    along(L, x, y) {
+      let b = -1,
+        m = 2.25;
+      for (let i = 0; i < L.length; i += 2) {
+        const d = (L[i][0] - x) ** 2 + (L[i][1] - y) ** 2;
+        if (d < m) {
+          m = d;
+          b = i;
+        }
+      }
+      return b;
+    }
     // ---- the Old Oak: roots grow along the player's drawing, or along the road when there is none
     // where they leave the ground: the closest point of the road
     rootBase(t) {
@@ -5753,7 +5986,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
     // how far an ultimate reaches. The Magnifying Glass sees the whole map from its Turning stand
     reachOf(k) {
-      return k === 'lens' && this.tool('stand') ? 99 : D.ults[k]?.range;
+      return k === 'lens' && this.tool('stand') ? 99 : k === 'wall' ? this.tool('tollReach') : D.ults[k]?.range;
     }
     fallen(e) {
       for (const t of this.S.towers)
@@ -6056,6 +6289,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.moon = S.ults.moon ? S.towers.find(t => t.type === 'moon') : null;
       if (this.moon) this.moonrise(this.moon);
       this.walk();
+      const wall = S.ults.wall && S.towers.find(t => t.type === 'wall');
+      if (wall) this.walled(wall);
+      this.toll = wall?.w.up > 0 ? wall.w : null;
       if (Math.round(S.t * 30) % 6 === 0) {
         if (S.wave >= D.enemies.shielder.from) this.shields();
         this.chill();
@@ -7272,7 +7508,7 @@ A.turret = (g, type, level = 1, t = 0, aim = 0) => {
 };
 
 // ---------- the ultimates: eight-sided and bigger than any turret. how: ballista = how far it is wound up, lens = its heat, turncoat = how close the next giant is, both 0..1 ----------
-A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4', oak: '#7fdc5a', lens: '#ffdc9c', pot: '#ff4fd8' }; A.MOON = '#a9c8ff';
+A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4', oak: '#7fdc5a', wall: '#ffab5e', lens: '#ffdc9c', pot: '#ff4fd8' }; A.MOON = '#a9c8ff';
 const mirror = (g, f) => { for (const s of [1, -1]) { g.save(); g.scale(1, s); f(s); g.restore(); } };
 const ULT = {
   // a crossbow that holds a small black hole
@@ -7289,6 +7525,12 @@ const ULT = {
     g.lineWidth = .04; line(g, [-.46, .17], [.46, .17]); if (l > 1) line(g, [-.28, .02], [-.14, .17], [0, -.12], [.14, .17], [.28, .02]);
     g.fillStyle = '#fff6cf'; for (const [x, y] of [[-.56, -.22], [0, -.5], [.56, -.22]]) { dot(g, x, y, .065); g.fill(); }
     g.lineWidth = .045; g.fillStyle = DARK; for (let i = 0; i < 2 + l; i++) { const a = t * .7 + i * TAU / (2 + l); g.save(); g.translate(C(a) * .78, S(a) * .78); g.scale(.25 + .75 * Math.abs(C(t * 2 + i)), 1); dot(g, 0, 0, .11); both(g); g.restore(); }
+  },
+  // a piece of wall, higher with each level
+  wall(g, l) {
+    const n = 2 + l, h = .25, y0 = .5; g.lineWidth = .07;
+    for (let j = 0; j < n; j++) { const y = y0 - (j + 1) * h; for (let i = -1; i < 2; i++) { const w = .4, x = i * w - w / 2 + (j % 2 ? .1 : -.1); g.beginPath(); g.rect(x, y, w, h); both(g); } }
+    const y = y0 - n * h; for (const x of [-.44, -.1, .24]) { g.beginPath(); g.rect(x, y - .15, .2, .15); both(g); }
   },
   // an old tree over its own roots: more branches and leaves with each level
   oak(g, l, t) {
@@ -7342,6 +7584,16 @@ A.goldring = (g, r, t = 0) => { // Midas's circle: always there, so it stays qui
   g.save(); pen(g, 'rgba(255,214,90,.42)', .05, 'rgba(255,205,70,.05)'); dot(g, 0, 0, r); both(g); g.lineWidth = .035; const n = Math.round(r * 6); g.save(); g.rotate(t * .06); for (let i = 0; i < n; i++) { g.rotate(TAU / n); line(g, i % 3 ? [r - .16, 0] : [r - .3, 0], [r - .08, 0]); } g.restore(); g.restore(); };
 A.traitor = (g, left = 1, t = 0) => { // under a giant: its time left is the bright part of the ring
   g.save(); g.fillStyle = 'rgba(75,232,164,.14)'; dot(g, 0, 0, .78); g.fill(); g.lineWidth = .07; g.strokeStyle = 'rgba(75,232,164,.3)'; dot(g, 0, 0, .78); g.stroke(); g.strokeStyle = '#c9ffe6'; g.beginPath(); g.arc(0, 0, .78, -TAU / 4, -TAU / 4 + TAU * left); g.stroke(); g.restore(); };
+A.wall = (g, half, how = {}) => { // the Wall on the road, from side to side, enemies come from the left. gap: 0..1 still open while it grows in, hp: 0..1, tall: 0..1 from what it healed, ready: 0..1 until the next one
+  const { gap = 0, hp = 1, tall = 0, ready = 1, t = 0 } = how, col = A.ULT.wall, w = .3 + .32 * tall, H = half + .1; g.save();
+  // its footing in the road, always there. It fills with light until the next wall
+  g.strokeStyle = 'rgba(255,171,94,.28)'; g.lineWidth = .05; g.setLineDash([.16, .12]); g.strokeRect(-.17, -H, .34, H * 2); g.setLineDash([]); if (gap >= 1 && ready < 1) { g.fillStyle = 'rgba(255,171,94,.22)'; g.fillRect(-.17, -H, .34, H * 2 * ready); }
+  if (gap < 1) { const S1 = .42; for (const s of [-1, 1]) { const len = H * (1 - gap); g.save(); g.beginPath(); g.rect(-1.2, s < 0 ? -H : H - len, 2.4, len); g.clip();
+      g.fillStyle = 'rgba(255,150,60,.16)'; g.fillRect(-w - .22, -H, w * 2 + .44, H * 2); pen(g, col, .055, '#1c0f05'); g.globalAlpha = .55 + .45 * hp;
+      const n = Math.ceil(H * 2 / S1), rows = tall > .5 ? 3 : 2; for (let j = 0; j < rows; j++) for (let i = -1; i < n + 1; i++) { const x = -w + j * w * 2 / rows; g.beginPath(); g.rect(x, -H + (i + (j % 2) / 2) * S1, w * 2 / rows, S1); both(g); }
+      g.lineWidth = .1; g.strokeStyle = '#ffe0b8'; line(g, [-w, -H], [-w, H]);
+      if (hp < .75) { g.strokeStyle = '#fff'; g.lineWidth = .045; for (let i = 0; i < (1 - hp) * 9; i++) { const y = -H + H * 2 * ((i * .37 + .12) % 1); line(g, [-w, y], [-w * .2, y + .14], [w * .1, y - .08], [w * .8, y + .1]); } } g.restore(); } }
+  for (const s of [-1, 1]) { pen(g, col, .07, '#1c0f05'); dot(g, 0, s * (H + .05), .24); both(g); g.fillStyle = '#ffe0b8'; dot(g, 0, s * (H + .05), .08 + .02 * S(t * 3)); g.fill(); } g.restore(); };
 A.roots = (g, pts, level = 1, wide = .55, t = 0) => { // the Old Oak's roots. pts: [x, y, index it grows from, grown]. Lines still to grow stay faint
   const deep = []; for (const [i, p] of pts.entries()) deep[i] = p[2] < 0 ? 0 : (deep[p[2]] ?? 0) + 1;
   const ways = on => { g.beginPath(); for (const [i, p] of pts.entries()) { if (!!p[3] !== on) continue; const q = pts[p[2]]; if (q) g.moveTo(q[0], q[1]); else g.moveTo(p[0] - .01, p[1]); g.lineTo(p[0], p[1]); } };
@@ -9105,6 +9357,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.burst(e.x, e.y, '#8dffd0', 26, 5, 0.12);
           this.shake = Math.max(this.shake, 1);
         }
+        if (e.k === 'wallup') this.shake = Math.max(this.shake, 0.4);
+        if (e.k === 'crush') {
+          // it falls toward where they come from
+          for (let i = 0; i < 5; i++) {
+            const f = ((i + 1) / 5) * e.r;
+            this.blast(e.x - e.dx * f * 0.7, e.y - e.dy * f * 0.7, 0.8 + e.r * 0.2, '#ffab5e', 0.2);
+            for (const s of [-1, 0, 1]) this.burst(e.x - e.dx * f - e.dy * s * e.half * 0.7, e.y - e.dy * f + e.dx * s * e.half * 0.7, '#ffcf9a', 4, 3, 0.12);
+          }
+          this.ring(e.x, e.y, e.r, '255,190,120', 0.6, 0.25);
+          this.shake = Math.max(this.shake, 1.4);
+        }
         if (e.k === 'timber') {
           this.ring(e.x, e.y, D.ult.cryReach, '95,240,176', 0.5, 0.25);
           this.blast(e.x, e.y, D.ult.cryReach, '#4be8a4');
@@ -9480,6 +9743,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.arc(x, y, 0.35 + 0.08 * Math.sin(time * 5), 0, TAU);
           g.stroke();
         }
+      }
+      // the Wall's toll: who falls here pays more
+      if (sim.toll && !this.home) {
+        base();
+        g.strokeStyle = 'rgba(255,214,90,.5)';
+        g.fillStyle = 'rgba(255,205,70,.06)';
+        g.lineWidth = 0.05;
+        g.beginPath();
+        g.arc(sim.toll.x, sim.toll.y, sim.tool('tollReach'), 0, TAU);
+        g.fill();
+        g.stroke();
       }
       // cold ground, and frost under slowed ants
       base();
@@ -10010,7 +10284,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         q.fillStyle = '#a0beff';
         q.fillRect(0, 0, m.width, m.height);
       }
-      g.globalAlpha = 0.16 + 0.1 * on;
+      g.globalAlpha = P.type === 'wall' ? 0 : 0.16 + 0.1 * on;
       g.imageSmoothingEnabled = true;
       g.drawImage(P.glow, 0, 0, F.C, F.R);
       g.globalAlpha = 1;
@@ -10035,6 +10309,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const x = a.c + 0.5,
         y = a.r + 0.5,
         col = !a.ok ? '255,90,100' : a.wave ? '255,176,64' : '110,240,150';
+      if (a.ok && P.type === 'wall') {
+        this.wall(g, { type: 'wall', c: a.c, r: a.r });
+        g.strokeStyle = 'rgba(255,214,90,.6)';
+        g.lineWidth = 0.05;
+        g.beginPath();
+        g.arc(x, y, sim.tool('tollReach'), 0, TAU);
+        g.stroke();
+        return;
+      }
       if (a.ok && P.type === 'midas') this.halo(g, x, y, sim.ring);
       if (a.ok) {
         g.strokeStyle = 'rgba(190,215,255,.5)';
@@ -10242,9 +10525,36 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (own) own(g, t, this, () => this.turret(g, t));
       else this.turret(g, t);
     }
+    // the Wall lies across the road, so it has no round base like the others
+    wall(g, t, spot) {
+      const w = t.w?.c === t.c && t.w.r === t.r ? t.w : null,
+        p = spot || w || this.sim.wallSpot(t.c + 0.5, t.r + 0.5, 99);
+      if (!p) return;
+      g.save();
+      g.translate(p.x, p.y);
+      g.rotate(Math.atan2(p.dy, p.dx));
+      ART.wall(g, p.half, {
+        gap: w ? w.gap : 0, // before a run it stands there complete
+        hp: w ? w.hp || 1 : 1,
+        tall: w ? Math.min(1, w.heal / D.ult.wallFull) : 0,
+        ready: w ? 1 - Math.max(0, w.wait) / this.sim.tool('wallWait') : 1,
+        t: this.calm ? 0 : this.time,
+      });
+      g.restore();
+    }
     turret(g, t) {
       const x = t.c + 0.5,
         y = t.r + 0.5;
+      if (t.type === 'wall') {
+        this.wall(g, t);
+        if (this.placing?.moving !== t && this.picked !== t) return;
+        g.strokeStyle = 'rgba(255,214,90,.6)';
+        g.lineWidth = 0.05;
+        g.beginPath();
+        g.arc(x, y, this.sim.tool('tollReach'), 0, TAU);
+        g.stroke();
+        return;
+      }
       const sel = this.placing?.moving === t || this.picked === t;
       if (D.towers[t.type].ult) {
         const id = t.type,
@@ -11483,6 +11793,16 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       },
     },
     gold: { name: 'Midas', gap: 0.8, ult: 'midas', play: o => [88, 91, 95, 100].forEach((m, i) => o.tone('sine', m, i * 0.045, 0.06, 0.1, 0.3)) },
+    crush: {
+      name: 'Wall',
+      gap: 1,
+      ult: 'wall',
+      play: o => {
+        o.tone('triangle', [36, 28, 0.3], 0, 0.5, 0.5, 0.35);
+        o.hiss([900, 160], 0, 0.7, 0.28);
+        o.hiss([2400, 500], 0.12, 0.4, 0.1, 'bandpass');
+      },
+    },
     giant: {
       name: 'Colossus',
       gap: 0.6,
@@ -16342,17 +16662,19 @@ G.makeRoots = M => {
     R.placing = { moving, type, free, at: null, glow: null };
     choose(null);
     say(
-      moving
-        ? 'Tap its new spot, or hold and slide to line it up.' +
+      (type || moving?.type) === 'wall'
+        ? `${moving ? '' : D.towers.wall.blurb + ' '}Click the road where it should stand.`
+        : moving
+          ? 'Tap its new spot, or hold and slide to line it up.' +
             (app.sim.canMelt(type, moving) ? ' Drop it on the Melting Pot to melt it.' : '') +
             (app.arranging ? '' : ' It needs a few seconds to set up.')
-        : !free
-          ? (app.arranging ? `${D.towers[type].name}. ${D.towers[type].blurb} ` : '') +
-            'Tap the ground beside the path, or hold and slide to line it up.' +
-            (app.sim.canMelt(type) ? ' Drop it on the Melting Pot to melt it.' : '')
-          : type === 'pebble'
-            ? 'You have one small turret. Tap the glowing ground beside the path to place it.'
-            : 'Your first Arrow Tower is free. Tap the glowing ground beside the path.',
+          : !free
+            ? (app.arranging ? `${D.towers[type].name}. ${D.towers[type].blurb} ` : '') +
+              'Tap the ground beside the path, or hold and slide to line it up.' +
+              (app.sim.canMelt(type) ? ' Drop it on the Melting Pot to melt it.' : '')
+            : type === 'pebble'
+              ? 'You have one small turret. Tap the glowing ground beside the path to place it.'
+              : 'Your first Arrow Tower is free. Tap the glowing ground beside the path.',
       999,
     );
     hudT = 0;
@@ -16374,7 +16696,7 @@ G.makeRoots = M => {
   }
   function aim(x, y) {
     const P = R.placing,
-      a = app.sim.settle(x, y, P.moving);
+      a = app.sim.settle(x, y, P.moving, P.type || P.moving?.type);
     P.at = { c: a[0], r: a[1], ok: a[2], wave: a[2] ? app.sim.breaks(a[0], a[1]) : 0 };
     const pot = !P.free && app.sim.canMelt(P.type, P.moving) && app.sim.S.towers.find(t => t.type === 'pot');
     if (pot && Math.hypot(pot.c + 0.5 - x, pot.r + 0.5 - y) < 0.95) P.at = { c: pot.c, r: pot.r, ok: true, wave: 0, melt: true, x, y };
@@ -16432,11 +16754,13 @@ G.makeRoots = M => {
       P.at = null;
       P.told = 0;
       say(
-        s.S.towers.some(t => t !== P.moving && Math.hypot(t.c + 0.5 - x, t.r + 0.5 - y) < 1)
-          ? "Turrets can't overlap. Pick a spot with more room."
-          : s.F.wall(x, y) > 0
-            ? 'That is the path. Pick solid ground beside it.'
-            : "It doesn't fit there. Pick a spot with more room.",
+        (P.type || P.moving?.type) === 'wall'
+          ? 'The Wall stands on the road. Pick a spot there, not right at its ends.'
+          : s.S.towers.some(t => t !== P.moving && Math.hypot(t.c + 0.5 - x, t.r + 0.5 - y) < 1)
+            ? "Turrets can't overlap. Pick a spot with more room."
+            : s.F.wall(x, y) > 0
+              ? 'That is the path. Pick solid ground beside it.'
+              : "It doesn't fit there. Pick a spot with more room.",
         999,
       );
       P.was = null;
@@ -17345,6 +17669,8 @@ G.makeRoots = M => {
       steam: 'steam',
       giant: 'giant',
       timber: 'giant',
+      wallup: 'place',
+      crush: 'crush',
       cell: 'cell',
     },
     hear = k => {
@@ -17709,7 +18035,12 @@ G.makeRoots = M => {
       s.bomb(x, y);
       return arm(false);
     }
-    const far = t => Math.hypot(t.c + 0.5 - x, t.r + 0.5 - y),
+    const far = t => {
+        const dx = x - t.c - 0.5,
+          dy = y - t.r - 0.5,
+          w = t.type === 'wall' && s.wallSpot(t.c + 0.5, t.r + 0.5, 99);
+        return w && Math.abs(dy * w.dx - dx * w.dy) < w.half + 0.3 ? Math.abs(dx * w.dx + dy * w.dy) : Math.hypot(dx, dy);
+      },
       t = s.S.towers.filter(t => !t.pot && far(t) < 0.6).sort((a, b) => far(a) - far(b))[0];
     if (t) return choose(chosen === t ? null : t);
     if (chosen) choose(null);
