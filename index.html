@@ -378,6 +378,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage :is(.sheet,#settings) .mid:is(.no,:disabled){--c:#46507c;color:#8b96bd}
 #stage .sheet :is(.pin,.preset,.food,.boffer){background:#0c1024;border:2px solid #2c3873}#stage .sheet .pin.on,#stage .sheet .food.on{border-color:#ffd35c;box-shadow:0 0 14px #ffd35c55}
 }
+#tPot{display:flex;gap:10px;align-items:center}#tPot[hidden]{display:none}#stage #tower #tPot .in{min-width:74px;height:84px;font-size:13px;font-weight:700;padding:0 6px}#stage #tower #tPot .in canvas{width:42px;height:42px}#stage #tower #tPot .none{--c:#ff4fd8;border-style:dashed;opacity:.6;box-shadow:none}
+#tPot .book{display:grid;grid-template-columns:repeat(3,38px);gap:6px}#stage #tower #tPot .rec{--c:#ff4fd8;width:38px;height:38px!important;padding:0;border-radius:10px;border-width:2px;box-shadow:none;transform:none;font-size:17px;font-weight:800}#stage #tower #tPot .rec svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#stage #tower #tPot .rec.on{background:color-mix(in srgb,#ff4fd8 38%,#080a18)}#stage #tower #tPot .rec.no{opacity:.5;border-width:1.5px}
+#tPot canvas{position:static}#stage #tower:has(#tPot:not([hidden])) p{max-width:210px}
+@container (min-width:960px) and (min-height:560px){#stage:has(#hud.arr) #tower:has(#tPot:not([hidden])) p{position:absolute;left:24px;bottom:calc(100% + 2px);max-width:none;display:flex;gap:10px;align-items:baseline;white-space:nowrap;margin:0}}
+@container (max-width:959.9px) or (max-height:559.9px){#tPot{gap:4px}#stage #tower #tPot .in{min-width:44px;height:50px;font-size:10.5px;padding:0 2px;border-radius:10px;transform:none;box-shadow:none}#stage #tower #tPot .in canvas{width:24px;height:24px}#tPot .book{grid-template-columns:repeat(3,24px);gap:4px}#stage #tower #tPot .rec{width:24px;height:24px!important;border-radius:7px;font-size:13px}#stage #tower #tPot .rec svg{width:16px;height:16px}#stage #tower:has(#tPot:not([hidden])) p{display:none}#stage:has(#hud.arr) #tower:has(#tPot:not([hidden])){gap:6px;padding-left:8px}#stage:has(#hud.arr) #tower:has(#tPot:not([hidden]))>.mid{min-width:0;padding:0 8px;font-size:13px}}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -385,7 +390,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="hud" hidden>
 <div id="bar" class="panel"><button id="wave" data-tip="Waves keep marching in, ready or not. They come faster as you go."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" data-tip="Cash comes from beaten ants. Spend it on upgrades that last until the orb falls."><small>Cash</small><b>0</b></button><button id="coins" data-tip="Coins are yours to keep. Spend them between runs." hidden><small>Coins</small><b>+0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div></div>
-<div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
+<div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><div id="tPot" hidden></div><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
 <div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
@@ -434,7 +439,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1115","v":"0.1.14.1","notes":"Research for the Moon. Fixed: with the Moon, Fire Towers shot at the same enemy."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1129","v":"0.1.15.0","notes":"New ultimate: Melting Pot. Drop turrets on it to melt them into one giant turret. Some mixes are recipes."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1143,6 +1148,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           { id: 'wait', name: 'Time between tides', from: 15, to: 9, unit: ' seconds' },
         ],
       },
+      pot: {
+        name: 'Melting Pot',
+        short: 'Pot',
+        blurb: 'Melts turrets into one giant turret with all their powers. Some mixes are secret recipes.',
+        color: '#ff4fd8',
+        range: 2.5, // turrets this close get the Splash
+        stats: [
+          { id: 'size', name: 'Size', from: 2, to: 4, unit: ' turrets', whole: true },
+          { id: 'heat', name: 'Heat', from: 1.4, to: 1.9, unit: 'x damage' },
+          { id: 'spice', name: 'Spice', from: 100, to: 150, unit: '% recipe strength' },
+          { id: 'splash', name: 'Splash', from: 5, to: 15, unit: '% more damage nearby' },
+        ],
+      },
       turncoat: {
         name: 'Turncoat',
         short: 'Turncoat',
@@ -1170,6 +1188,50 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       tideTank: 0.25, // tanks are washed this much as far
       tideAgain: 0.8, // each further tide washes the same enemy this much as far, so nobody is held back for good
       tideSpeed: 9, // tiles a second
+      potReach: 1.3, // a melted turret sees this much further
+      potChill: 1.5, // and its Frost slows this much more
+      // the secret recipes: two kinds that do something new together, on top of both their powers. Damage is counted in shots of the named kind
+      recipes: {
+        snow: {
+          name: 'Snowball',
+          icon: 'snowball',
+          of: ['frost', 'cannon'],
+          text: 'A snowball rolls up the road and grows.',
+          wait: 8,
+          dmg: 0.8,
+          hits: 15,
+          roll: 7,
+          speed: 2.6,
+          from: 0.5,
+          to: 1.3,
+          slow: 0.4,
+          cold: 2,
+        },
+        steam: {
+          name: 'Steam',
+          icon: 'steam',
+          of: ['fire', 'frost'],
+          text: 'A cloud of steam burns and slows.',
+          wait: 6,
+          dmg: 1,
+          hits: 10,
+          last: 4,
+          size: 1.5,
+          slow: 0.3,
+        },
+        sparks: { name: 'Sparking arrows', icon: 'sparkArrows', of: ['arrow', 'storm'], text: 'Arrows jump between enemies.', jumps: 1, hop: 1.8 },
+        boom: {
+          name: 'Ant cannon',
+          icon: 'antCannon',
+          of: ['ants', 'cannon'],
+          text: 'The cannon fires ants. They cling on and explode.',
+          dmg: 0.35,
+          fuse: 1.2,
+          hits: 5,
+          size: 1.2,
+        },
+        fireball: { name: 'Fireballs', icon: 'fireballs', of: ['fire', 'squirrel'], text: 'Nuts burn, and light everyone they bounce to.', dmg: 1.4 },
+      },
       ballSpeed: 1.8,
       pullSpeed: 2.9,
       pullMost: 1.4,
@@ -3610,6 +3672,75 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     ult(id, k) {
       return U.ultStat(id, k, this.S.ults[id]?.[k] || 0);
     }
+    // ---- the Melting Pot. What's melted stays in the list of towers, with `pot` set and the pot's place, so limits, spots, layouts and saves count it as always
+    get inPot() {
+      return this.S.towers.filter(t => t.pot);
+    }
+    get potFree() {
+      const P = this.S.towers.find(t => t.type === 'pot');
+      return P ? Math.floor(this.ult('pot', 0) + 1e-6) - this.inPot.length : 0;
+    }
+    // whether this one could go in right now, money aside
+    canMelt(type, from) {
+      return this.potFree > 0 && !D.towers[type].ult && type !== 'pebble' && !from?.pot;
+    }
+    // one turret of a layout. What was in the pot goes back in, or beside it when there's no room for it any more
+    stand(t) {
+      if (!t.pot) return this.place(t.type, t.c, t.r);
+      const q = this.melt(t.type, true);
+      if (q) return Object.assign(q, { free: true });
+      const all = this.S.towers.filter(a => !a.pot),
+        p = this.fitOut([...all, { type: t.type, c: t.c, r: t.r }]).pop();
+      return !p || all.includes(p) ? null : this.place(t.type, p.c, p.r);
+    }
+    // puts a turret into the pot: one that stands on the map (it costs what a move costs), or a new one of this kind
+    melt(q, free) {
+      const S = this.S,
+        P = S.towers.find(t => t.type === 'pot'),
+        old = typeof q !== 'string',
+        type = old ? q.type : q;
+      if (S.over || !this.canMelt(type, old && q) || (!old && this.why(type))) return null;
+      const fee = free ? 0 : old ? this.moveFee(q) : this.fee(type);
+      if (S.cash < fee) return null;
+      S.cash -= fee;
+      const was = this.recipes;
+      let t = q;
+      if (old) {
+        t.mv = (t.mv || 0) + (free ? 0 : 1);
+        S.towers.push(...S.towers.splice(S.towers.indexOf(t), 1)); // the list keeps the order they went in
+      } else {
+        const mv = (S.sold?.[type] || []).sort((a, b) => a - b).pop();
+        t = { type, cd: 0.4, a: 0, paid: 0, free: false };
+        if (mv) t.mv = mv;
+        S.towers.push(t);
+      }
+      Object.assign(t, { pot: 1, c: P.c, r: P.r });
+      this.ev.push({ k: 'melt', x: P.c + 0.5, y: P.r + 0.5 });
+      for (const k of this.recipes) if (!was.includes(k)) this.ev.push({ k: 'recipe', id: k, x: P.c + 0.5, y: P.r + 0.5 });
+      return t;
+    }
+    get recipes() {
+      const has = new Set(this.inPot.map(t => t.type)),
+        R = D.ult.recipes;
+      return Object.keys(R).filter(k => R[k].of.every(q => has.has(q)));
+    }
+    // a turret's numbers where it stands: in the pot, close to it, or anywhere else. heat: how many times its usual damage
+    twOf(t) {
+      const T = this.tw(t.type),
+        P = this.pot;
+      if (!P || T.ult) return T;
+      const near = !t.pot && (t.c - P.c) ** 2 + (t.r - P.r) ** 2 < D.ults.pot.range ** 2,
+        heat = t.pot ? 1 + (this.ult('pot', 1) - 1) * this.lab('ult') : near ? 1 + this.ult('pot', 3) / 100 : 1;
+      if (heat === 1) return T;
+      const k = `${t.type}|${heat}|${t.pot ? 1 : 0}`;
+      return (this.tws[k] ??= {
+        ...T,
+        heat,
+        dmg: T.dmg * heat,
+        range: T.range * (t.pot ? D.ult.potReach : 1),
+        slow: (T.slow || 0) * (t.pot ? D.ult.potChill : 1),
+      });
+    }
     // why a tower can't be bought right now, or '' if it can
     gone(type) {
       return this.fed.has(D.towers[type].ult ? 'ults' : type);
@@ -3655,9 +3786,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return t.free ? 0 : Math.max(0, t.paid - this.moveFee(t));
     }
     sell(t) {
-      const S = this.S,
-        i = S.towers.indexOf(t);
+      const S = this.S;
+      let i = S.towers.indexOf(t);
       if (i < 0) return;
+      if (t.type === 'pot') for (const q of this.inPot) this.sell(q);
+      i = S.towers.indexOf(t);
       S.cash += this.sellFor(t);
       ((S.sold ??= {})[t.type] ??= []).push((t.mv || 0) + 1);
       S.towers.splice(i, 1);
@@ -3685,7 +3818,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       );
     }
     canPlace(c, r, but) {
-      return this.canStand(c, r) && !this.S.towers.some(t => t !== but && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6);
+      return this.canStand(c, r) && !this.S.towers.some(t => t !== but && !t.pot && (t.c - c) ** 2 + (t.r - r) ** 2 < 1 - 1e-6);
     }
     // Where a turret put down at this point would really go: it clicks to the edge of the road and to its neighbours when it's close to them.
     // Gives back [c, r, true], or the point itself with false when nothing near it fits.
@@ -3695,7 +3828,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         n = v => Math.round(v * 1000) / 1000,
         raw = [n(px - 0.5), n(py - 0.5)],
         ok = p => this.canPlace(p[0], p[1], but) && Math.hypot(p[0] - raw[0], p[1] - raw[1]) <= f.pull,
-        all = this.S.towers.filter(t => t !== but && Math.hypot(t.c - raw[0], t.r - raw[1]) < 2.6);
+        all = this.S.towers.filter(t => t !== but && !t.pot && Math.hypot(t.c - raw[0], t.r - raw[1]) < 2.6);
       const nudge = (near, deep) => {
         let x = px,
           y = py;
@@ -3754,6 +3887,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
     // Turrets from a layout or a run, on the map as it is now. One that would stand on the path, because the map has changed since, goes to the nearest free spot that never breaks open
     fit(list) {
+      if (!list.some(t => t.pot)) return this.fitOut(list);
+      if (!list.some(t => t.type === 'pot')) return this.fitOut(list.map(({ pot, ...t }) => t)); // no pot any more: they stand on the map again
+      const rest = list.filter(t => !t.pot),
+        out = this.fitOut(rest),
+        P = out.find(t => t.type === 'pot');
+      if (!P) return out;
+      const melted = list.filter(t => t.pot).map(t => Object.assign(t, { c: P.c, r: P.r }));
+      return out === rest ? list : out.concat(melted);
+    } // what's in the pot goes where the pot goes
+    fitOut(list) {
       const clash = (a, l) => l.some(b => (a.c - b.c) ** 2 + (a.r - b.r) ** 2 < 1 - 1e-6),
         good = [];
       for (const t of list) if (this.canStand(t.c, t.r) && !clash(t, good)) good.push(t);
@@ -3798,6 +3941,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.S.cash -= fee;
         t.mv = (t.mv || 0) + 1;
       }
+      if (t.type === 'pot') for (const q of this.inPot) Object.assign(q, { c, r });
+      delete t.pot; // moving a melted turret takes it out
       t.c = c;
       t.r = r;
       t.cd = Math.max(t.cd, D.moveWait);
@@ -4136,7 +4281,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
             S.hp -=
-              U.enemyDmg(e.w, this.map) * T.dmg * this.bite * this.mods.taken * this.stat('armour') * (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
+              U.enemyDmg(e.w, this.map) *
+              T.dmg *
+              this.bite *
+              this.mods.taken *
+              this.stat('armour') *
+              (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
             this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops });
             const back = this.stat('backlash');
             if (back) this.hurt(e, back * this.maxHp, 'backlash');
@@ -4272,7 +4422,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (!F.length && !C.length) return;
       for (const e of S.enemies) {
         let n = 0;
-        for (const t of F) if ((e.x - t.c - 0.5) ** 2 + (e.y - t.r - 0.5) ** 2 < T.range * T.range) n++;
+        for (const t of F) {
+          const Q = this.twOf(t);
+          if ((e.x - t.c - 0.5) ** 2 + (e.y - t.r - 0.5) ** 2 < Q.range * Q.range) n += Q.slow / T.slow;
+        }
         const pit = cs && C.some(c => (e.x - c.x) ** 2 + (e.y - c.y) ** 2 < R) ? cs : 0;
         if (n || pit) {
           e.sl = Math.min(D.slowAll, Math.min(D.slowMost, n * T.slow) + pit);
@@ -4387,8 +4540,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         }
         S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / fast) : 0;
       }
+      this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
+      const mix = this.pot ? this.recipes : [],
+        R = D.ult.recipes,
+        spice = mix.length ? (this.ult('pot', 2) / 100) * this.lab('ult') : 1;
       for (const t of S.towers) {
-        const T = this.tw(t.type);
+        const T = this.twOf(t),
+          n0 = S.shots.length;
         if (T.ult) {
           this.ultimate(t);
           continue;
@@ -4417,15 +4575,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         }
         t.cd += 1 / T.rate / fast;
         if (t.cd < 0) t.cd = 1 / T.rate / fast;
-        if (multi) continue;
+        const spark = t.pot && t.type === 'arrow' && mix.includes('sparks');
+        if (multi) {
+          if (spark) for (const s of S.shots.slice(n0)) Object.assign(s, { left: this.about(R.sparks.jumps * spice), hop: R.sparks.hop, seen: [s.to] });
+          continue;
+        }
         t.a = Math.atan2(e.y - y, e.x - x);
         if (T.jump) this.arc(t, x, y, e, T);
         else if (T.burn) {
           this.shoot(t.type, x + Math.cos(t.a) * 0.35, y + Math.sin(t.a) * 0.35, e, 0, T.speed);
           e.lit = S.t + 0.6;
+          S.shots[S.shots.length - 1].heat = T.heat;
         } else {
           this.shoot(t.type, x + Math.cos(t.a) * 0.35, y + Math.sin(t.a) * 0.35, e, T.dmg * this.dmg, T.speed);
-          if (T.bounce) Object.assign(S.shots[S.shots.length - 1], { left: T.hits - 1, seen: [e.id] });
+          const s = S.shots[S.shots.length - 1];
+          if (T.bounce) Object.assign(s, { left: T.hits - 1, seen: [e.id] });
+          if (spark) Object.assign(s, { left: this.about(R.sparks.jumps * spice), hop: R.sparks.hop, seen: [e.id] });
+          if (t.pot && T.bounce && mix.includes('fireball')) s.lights = T.heat * R.fireball.dmg * spice;
+          if (t.pot && t.type === 'cannon' && mix.includes('boom')) s.cling = R.boom.dmg * spice;
         }
       }
     }
@@ -4444,11 +4611,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       return b;
     }
-    light(e, pass) {
+    light(e, pass, heat = 1) {
       const S = this.S;
       if (e.hp <= 0 || e.bt > S.t) return;
       e.bt = S.t + D.towers.fire.burn;
       e.bn = pass;
+      e.bh = heat;
       e.blue = 0;
       S.hot = e.bt;
     }
@@ -4476,12 +4644,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             if (o.bt > S.t || o.hp <= 0) continue;
             const m = r + D.enemies[o.type].r;
             if ((o.x - e.x) ** 2 + (o.y - e.y) ** 2 < m * m) {
-              this.light(o, 0);
+              this.light(o, 0, e.bh);
               e.bn--;
             }
           }
         }
-        this.hurt(e, e.blue ? d * hot : d, 'fire');
+        this.hurt(e, (e.blue ? d * hot : d) * (e.bh || 1), 'fire');
       }
       if (blues > (S.topBlue || 0)) S.topBlue = blues;
     }
@@ -4700,7 +4868,109 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       t.gang = t.gang.filter(m => !m.home);
     }
     // ---- ultimates
+    // the snowball and the steam start here, and everything the recipes leave on the map lives here
+    brew(P) {
+      const S = this.S,
+        R = D.ult.recipes,
+        mix = this.recipes,
+        spice = (this.ult('pot', 2) / 100) * this.lab('ult'),
+        x = P.c + 0.5,
+        y = P.r + 0.5,
+        of = k => this.twOf(this.inPot.find(t => t.type === k));
+      for (const k of ['snow', 'steam']) {
+        if (!mix.includes(k)) continue;
+        const c = (P.brew ??= {}),
+          T = of(k === 'snow' ? 'cannon' : 'fire');
+        if ((c[k] = (c[k] ?? 2) - DT) > 0) continue;
+        const near = this.closest(x, y, T.range, 60);
+        if (near.length < 3) {
+          c[k] = 0;
+          continue;
+        }
+        c[k] = R[k].wait / this.stat('speed');
+        if (k === 'snow') {
+          const [L, i] = this.onLine(near[0].x, near[0].y);
+          (S.snow ??= []).push({ id: S.uid++, L, i, x: near[0].x, y: near[0].y, left: R.snow.roll, d: T.dmg * R.snow.dmg * spice, hit: [] });
+          this.ev.push({ k: 'snow', x: near[0].x, y: near[0].y });
+        } else {
+          let b = near[0],
+            m = 0;
+          for (let i = 0; i < near.length; i += 3) {
+            let n = 0;
+            for (const e of near) if ((e.x - near[i].x) ** 2 + (e.y - near[i].y) ** 2 < R.steam.size ** 2) n++;
+            if (n > m) {
+              m = n;
+              b = near[i];
+            }
+          }
+          (S.steam ??= []).push({ x: b.x, y: b.y, t: R.steam.last, d: T.dmg * R.steam.dmg * spice });
+          this.ev.push({ k: 'steam', x: b.x, y: b.y });
+        }
+      }
+    }
+    brewed() {
+      const S = this.S,
+        R = D.ult.recipes;
+      if (S.snow?.length) {
+        const N = R.snow;
+        for (const b of S.snow) {
+          this.back(b, N.speed * DT);
+          b.left -= N.speed * DT;
+          if (b.i <= 4) b.left = 0;
+          const size = N.from + (N.to - N.from) * (1 - Math.max(0, b.left) / N.roll);
+          b.size = size;
+          for (const e of S.enemies) {
+            if (b.hit.length >= N.hits) break;
+            if (e.hp <= 0 || (e.x - b.x) ** 2 + (e.y - b.y) ** 2 > size * size || b.hit.includes(e.id)) continue;
+            b.hit.push(e.id);
+            e.sl = Math.max(e.slT > S.t ? e.sl : 0, N.slow);
+            e.slT = Math.max(e.slT || 0, S.t + N.cold);
+            this.hurt(e, b.d * this.dmg, 'pot');
+          }
+        }
+        S.snow = S.snow.filter(b => b.left > 0);
+      }
+      if (S.steam?.length) {
+        const N = R.steam,
+          tick = Math.round(S.t * 30) % 6 === 0;
+        for (const c of S.steam) {
+          c.t -= DT;
+          let n = 0;
+          if (tick)
+            for (const e of S.enemies) {
+              if (n >= N.hits) break;
+              if (e.hp <= 0 || (e.x - c.x) ** 2 + (e.y - c.y) ** 2 > N.size ** 2) continue;
+              n++;
+              e.sl = Math.max(e.slT > S.t ? e.sl : 0, N.slow);
+              e.slT = Math.max(e.slT || 0, S.t + 0.25);
+              this.hurt(e, c.d * this.dmg * 0.2, 'pot');
+            }
+        }
+        S.steam = S.steam.filter(c => c.t > 0);
+      }
+      if (S.cling?.length) {
+        const N = R.boom;
+        for (const c of S.cling) {
+          const e = this.byId.get(c.to);
+          if (e) {
+            c.x = e.x;
+            c.y = e.y;
+          }
+          if ((c.t -= DT) > 0) continue;
+          const near = [];
+          for (const o of S.enemies) {
+            const q = (o.x - c.x) ** 2 + (o.y - c.y) ** 2;
+            if (o.hp > 0 && q < N.size ** 2) near.push([q, o]);
+          }
+          near.sort((a, b) => a[0] - b[0]);
+          for (const [, o] of near.slice(0, N.hits)) this.hurt(o, c.d, 'pot');
+          this.ev.push({ k: 'burst', x: c.x, y: c.y, r: N.size });
+        }
+        S.cling = S.cling.filter(c => c.t > 0);
+      }
+    }
     ultimate(t) {
+      if (t.type === 'pot') return this.brew(t);
       const S = this.S,
         x = t.c + 0.5,
         y = t.r + 0.5;
@@ -4813,7 +5083,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         e.sl = Math.max(e.slT > S.t ? e.sl : 0, this.tool('moonSlow'));
         e.slT = Math.max(e.slT || 0, S.t + 0.1);
         if (tide) {
-          e.wash = this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? this.tool('tideTank') : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
+          e.wash =
+            this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? this.tool('tideTank') : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
           e.tides = (e.tides || 0) + 1;
           e.cd = -1;
         }
@@ -5013,7 +5284,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         let n = T.hits;
         for (const [, e] of near)
           if (n) {
-            if (!(e.bt > S.t)) this.light(e, T.spread);
+            if (!(e.bt > S.t)) this.light(e, T.spread, s.heat);
             else if (m.blue && !e.blue) {
               e.blue = 1;
               e.bt = S.t + T.burn;
@@ -5059,6 +5330,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           const T = D.towers[s.kind];
           if (T?.splash) this.splash(s, T);
           else if (e) this.hurt(e, s.d, s.kind);
+          if (s.lights && e) this.light(e, D.towers.fire.spread, s.lights);
+          if (s.cling) {
+            (this.S.cling ??= []).push({ to: s.to, x: s.tx, y: s.ty, t: D.ult.recipes.boom.fuse, d: s.d * s.cling });
+            if (e && e.hp > 0) e.hu = Math.max(e.hu || 0, this.S.t + D.ult.recipes.boom.fuse * (e.type === 'tank' ? 0.5 : 1));
+          }
           if (s.kind === 'squirrel' && this.fm.acorn && s.seen.length === 1 && (this.S.nuts = (this.S.nuts || 0) + 1) % D.form.acornEvery === 0) {
             const was = this.S.kills;
             for (const o of this.S.enemies)
@@ -5068,7 +5344,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           }
           if (s.left > 0) {
             let b = null,
-              m = (T || D.orb).bounce ** 2;
+              m = (s.hop || (T || D.orb).bounce) ** 2;
             for (const o of this.S.enemies) {
               if (o.hp <= 0 || s.seen.includes(o.id)) continue;
               const q = (o.x - s.tx) ** 2 + (o.y - s.ty) ** 2;
@@ -5081,7 +5357,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               s.left--;
               if (!T) this.ev.push({ k: 'jump', x: s.tx, y: s.ty, to: [b.x, b.y] });
               s.seen.push(b.id);
-              if (this.fm.hard && T) s.d *= U.form.hard(this.fm.hard);
+              if (this.fm.hard && T?.bounce) s.d *= U.form.hard(this.fm.hard);
               s.to = b.id;
               s.x = s.px = s.tx;
               s.y = s.py = s.ty;
@@ -5136,6 +5412,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.guns();
       this.fly();
       if (this.ultCount || S.balls.length || S.gold.length || S.giants.length) this.wonders();
+      this.brewed();
       this.sweep();
       if (S.hp > 0 && S.hp < this.maxHp * 0.1) S.low = (S.low || 0) + DT;
       else S.low = 0;
@@ -5167,6 +5444,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     stats: {},
     got: {},
     told: {},
+    book: {}, // recipes found for the Melting Pot
     forms: {},
     tried: {},
     set: { cash: true, coins: true, quiet: false, music: 2, sounds: 2, run: 2, mute: {}, off: {}, noFx: {}, shuffle: false, repeat: false },
@@ -6129,7 +6407,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
 //   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
 //   ART.turret(g, type, level, t, aim) level 1..3 | t: seconds | aim: angle
-//   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat lens; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom, beam, moon, moonlight, tide
+//   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat lens pot; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom, beam, moon, moonlight, tide, pot, snowball, steam, cling, antboom
 //   ART.orb(g, level, t, health)       level 1..5 | health 0..1
 //   ART.coin(g, tier, t)               tier 0..7, one for every 1,000x
 //   ART.vault(g, stage, fill, tier, t) stage 0..3 (cup, jar, chest, treasure room) | fill 0..1
@@ -6204,7 +6482,7 @@ A.turret = (g, type, level = 1, t = 0, aim = 0) => {
 };
 
 // ---------- the ultimates: eight-sided and bigger than any turret. how: ballista = how far it is wound up, lens = its heat, turncoat = how close the next giant is, both 0..1 ----------
-A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4', lens: '#ffdc9c' }; A.MOON = '#a9c8ff';
+A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4', lens: '#ffdc9c', pot: '#ff4fd8' }; A.MOON = '#a9c8ff';
 const mirror = (g, f) => { for (const s of [1, -1]) { g.save(); g.scale(1, s); f(s); g.restore(); } };
 const ULT = {
   // a crossbow that holds a small black hole
@@ -6233,6 +6511,14 @@ const ULT = {
   },
 };
 Object.assign(ULT, {
+  // a cauldron. how: 0 seen from the front, for buttons and while it is empty; 1 seen from above, with room for the giant turret (use ART.pot)
+  pot(g, l, t, how) {
+    const wave = (y, w, h) => { g.beginPath(); for (let i = 0; i <= 16; i++) g.lineTo(-w + i * w / 8, y + S(i * .8 + t * 3) * h); g.stroke(); };
+    if (how >= 1) { g.lineWidth = .05; for (let i = 0; i < 6 + l * 2; i++) { const a = i * 2.4 + 1, z = (t * .6 + i * .37) % 1; g.globalAlpha = S(z * Math.PI) * .9; dot(g, C(a) * .74, S(a) * .74, .03 + .06 * z); g.stroke(); } g.globalAlpha = 1; return; }
+    for (const s of [-1, 1]) { line(g, [s * .3, .5], [s * .38, .66]); g.beginPath(); g.moveTo(s * .55, -.02); g.lineTo(s * .7, .02); g.lineTo(s * .68, .2); g.lineTo(s * .56, .22); g.stroke(); }
+    g.beginPath(); g.moveTo(-.46, -.16); g.lineTo(-.58, .14); g.lineTo(-.4, .48); g.lineTo(.4, .48); g.lineTo(.58, .14); g.lineTo(.46, -.16); g.closePath(); both(g); g.beginPath(); g.moveTo(-.56, -.18); g.lineTo(.56, -.18); g.stroke();
+    g.strokeStyle = '#ffd0f4'; g.lineWidth = .05; wave(.06, .4, .035); g.fillStyle = '#ffd0f4'; for (let i = 0; i < 1 + l; i++) { const z = (t * .5 + i * .41) % 1; g.globalAlpha = 1 - z; dot(g, (i - l / 2) * .24, -.28 - z * .36, .045 + .035 * z); g.stroke(); } g.globalAlpha = 1;
+  },
   // a big glass on an arm. how: its heat, 0 at 1x and 1 at 4x
   lens(g, l, t, how) {
     line(g, [-.4, 0], [-.8, 0]); g.lineWidth = .15; line(g, [-.58, 0], [-.8, 0]); g.lineWidth = .085;
@@ -6277,6 +6563,32 @@ A.tide = (g, r, q) => { // a wave rolling out from the orb. q: 0..1 from the orb
   if (q <= 0 || q >= 1) return; const R = .7 + (r - .7) * q, a = Math.min(1, (1 - q) * 2.5), n = 9 + Math.round(r); g.save(); g.lineCap = g.lineJoin = 'round';
   const wave = (R, h, turn) => { g.beginPath(); for (let i = 0; i <= n * 8; i++) { const b = i / n / 8 * TAU, z = R + h * Math.abs(S(b * n / 2 + turn)); g.lineTo(C(b) * z, S(b) * z); } g.stroke(); };
   g.globalAlpha = a * .22; g.strokeStyle = '#6f9cff'; g.lineWidth = .55; dot(g, 0, 0, Math.max(.1, R - .3)); g.stroke(); g.globalAlpha = a; g.strokeStyle = '#e6efff'; g.lineWidth = .09; wave(R, .2, 0); g.globalAlpha = a * .6; g.strokeStyle = A.MOON; g.lineWidth = .05; wave(Math.max(.1, R - .38), .16, .8); g.restore(); };
+// The Melting Pot. inside: the turrets in it, like [{ type: 'frost', level: 2 }, ...]. The first one stands in it as a giant, the others show as small signs on the rim. room: how many fit. glow: 1 while a turret held over it would fit
+A.POT = A.ULT.pot;
+A.pot = (g, level = 1, t = 0, inside = [], aim = 0, room = 2, glow = 0) => {
+  const col = A.POT, R = 1.02, first = inside[0]; g.save();
+  if (glow) { g.save(); g.fillStyle = `rgba(255,79,216,${.16 + .08 * S(t * 6)})`; poly(g, 8, 1.42, TAU / 16); g.fill(); g.restore(); }
+  A.ultimate(g, 'pot', level, t, 0, first ? 1 : 0);
+  if (first) { const c = A.TOWER[first.type]; g.save(); pen(g, c, .06); g.scale(1.32, 1.32); if (AIMS[first.type]) g.rotate(aim); GUN[first.type](g, first.level || 1, t); g.restore(); }
+  // one place on the rim for each turret that fits
+  for (let i = 1; i < room; i++) { const a = TAU / 4 - (i - room / 2) * TAU / 8 * 1.05, T = inside[i]; g.save(); g.translate(C(a) * 1.04, S(a) * 1.04); const c = T ? A.TOWER[T.type] : 'rgba(255,79,216,.55)'; pen(g, c, T ? .055 : .035); dot(g, 0, 0, .27); if (!T) g.setLineDash([.1, .08]); both(g); g.setLineDash([]); if (T) { g.scale(.36, .36); g.lineWidth = .12; if (AIMS[T.type]) g.rotate(-.8); GUN[T.type](g, 1, 0); } g.restore(); }
+  g.restore();
+};
+A.snowball = (g, r, t = 0, dir = 0) => { // r: how big it is by now. dir: which way it rolls
+  g.save(); g.rotate(dir); g.strokeStyle = 'rgba(200,225,255,.4)'; g.lineCap = 'round'; g.lineWidth = .05; for (const y of [-.6, 0, .6]) line(g, [-r * 1.12, y * r], [-r * (1.55 + .15 * S(t * 9 + y * 5)), y * r]);
+  pen(g, '#dcebff', .07, 'rgba(24,38,86,.68)'); g.beginPath(); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + t * 2.4 / r, q = r * (i % 2 ? .93 : 1.04); g.lineTo(C(a) * q, S(a) * q); } g.closePath(); both(g);
+  // the flake inside turns with it
+  g.rotate(t * 2.4 / r); g.strokeStyle = A.TOWER.frost; g.lineWidth = .05; g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * TAU / 6, x = C(a) * r, y = S(a) * r; g.moveTo(0, 0); g.lineTo(x * .68, y * .68); for (const q of [-.6, .6]) { g.moveTo(x * .42, y * .42); g.lineTo(x * .42 + C(a + q) * r * .24, y * .42 + S(a + q) * r * .24); } } g.stroke(); g.restore(); };
+A.steam = (g, r, t = 0, q = 1) => { // a cloud r tiles in radius. q: 1 while it stands, falling to 0 as it leaves. Enemies stay readable through it
+  g.save(); g.globalAlpha *= Math.max(0, Math.min(1, q)); const G = g.createRadialGradient(0, 0, 0, 0, 0, r); G.addColorStop(0, 'rgba(255,190,170,.2)'); G.addColorStop(1, 'rgba(190,215,255,.05)'); g.fillStyle = G; dot(g, 0, 0, r); g.fill(); g.lineCap = 'round';
+  // puffs round the edge, and curls that rise from the middle
+  g.strokeStyle = 'rgba(226,236,255,.75)'; g.lineWidth = .05; const n = Math.round(r * 6); g.beginPath(); for (let i = 0; i < n; i++) { const a = i * TAU / n + t * .15, z = r * (.86 + .04 * S(t * 2 + i * 2)), w = r * Math.PI / n * 1.05, x = C(a) * z, y = S(a) * z; g.moveTo(x + C(a - 1.45) * w, y + S(a - 1.45) * w); g.arc(x, y, w, a - 1.45, a + 1.45); } g.stroke();
+  g.strokeStyle = 'rgba(255,190,170,.8)'; for (let i = 0; i < 5; i++) { const z = (t * .5 + i * .37) % 1, x = (i - 2) * r * .3, y = r * (.5 - z), h = r * .13; g.globalAlpha = q * S(z * Math.PI) * .9; g.beginPath(); g.moveTo(x, y + h); g.bezierCurveTo(x + h, y + h * .4, x - h, y - h * .4, x, y - h); g.stroke(); } g.restore(); };
+A.cling = (g, q, t = 0) => { // the ant cannon's ants holding their target. q: 0..1 until they go off
+  g.save(); const c = A.TOWER.ants; g.lineCap = 'round'; for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * TAU / 4 + .5 + S(t * 20 + i) * .06); g.translate(.36, 0); g.scale(-.24, .24); pen(g, q > .6 && S(t * 40) > 0 ? '#fff' : c, .2, DARK); g.beginPath(); for (const x of [-.25, 0, .25]) { g.moveTo(x, -.5); g.lineTo(x, .5); } g.stroke(); oval(g, -.35, 0, .32, .24); both(g); oval(g, .3, 0, .22, .2); both(g); g.restore(); }
+  g.strokeStyle = '#fff3c4'; g.lineWidth = .05; g.beginPath(); g.arc(0, 0, .62, -TAU / 4, -TAU / 4 + TAU * Math.min(1, q)); g.stroke(); g.restore(); };
+A.antboom = (g, r, q) => { // and their small blast, r tiles in radius. q: 0..1, about a third of a second
+  if (q <= 0 || q >= 1) return; const z = 1 - (1 - q) * (1 - q); g.save(); g.globalAlpha *= 1 - q; pen(g, '#fff3c4', .12 * (1 - q) + .03, 'rgba(255,140,60,.25)'); star(g, 8, r * z, r * z * .6, q); both(g); g.strokeStyle = A.TOWER.ants; for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + .4; line(g, [C(a) * r * z * .75, S(a) * r * z * .75], [C(a) * r * z * 1.15, S(a) * r * z * 1.15]); } g.restore(); };
 A.roadshroom = (g, up = 1, t = 0) => { // what the Gnome Tower grows on the road. up: 0..1 while it comes out; its spots light up once it is ready
   const col = A.TOWER.gnome, z = .3 + .7 * up, ready = up >= 1; g.save(); g.globalAlpha *= ready ? 1 : .6; g.scale(z, z * (ready ? 1 + .04 * S(t * 3) : 1)); g.strokeStyle = 'rgba(255,143,208,.35)'; g.lineWidth = .03; oval(g, 0, .17, .3, .11); g.stroke(); pen(g, col, .055, '#12061a');
   g.beginPath(); g.moveTo(-.07, -.02); g.lineTo(-.1, .17); g.lineTo(.1, .17); g.lineTo(.07, -.02); g.closePath(); both(g); g.beginPath(); g.moveTo(-.3, 0); g.lineTo(-.21, -.2); g.lineTo(0, -.31); g.lineTo(.21, -.2); g.lineTo(.3, 0); g.closePath(); both(g);
@@ -6449,6 +6761,11 @@ A.ICONS = {
   afterglow: 'M12 3v5M5 6l3.500 3.500M19 6l-3.500 3.500M6.500 16a5.500 5.500 0 0111 0M2 16h20M5.500 20h13', beams: 'M3.500 12L21 4.500M3.500 12H21.500M3.500 12L21 19.500M3.400 12h.2', moon: 'M20 14.500A8.700 8.700 0 1110 3.800a7 7 0 0010 10.700z',
   moonlight: `${ring(12, 12, 9.5)}M16.500 13.500a5 5 0 11-5.700-6.200 4 4 0 005.700 6.200z`, shelter: 'M12 3v1.500M2.500 13a9.500 8.500 0 0119 0c-2-1.700-4.300-1.700-6.300 0-2-1.700-4.400-1.700-6.400 0-2-1.700-4.300-1.700-6.300 0zM12 12.500V19a2 2 0 01-4 0',
   tide: 'M2 18.500c5 0 5-13 13-13 4 0 6.500 2.500 6.500 5-1.500-1.500-5-1.500-5.500 1.500-.5 3.500 2.500 6.500 6 6.500zM2 22h20', tideTime: `${ring(12, 9.5, 7)}M12 5.500v4l2.500 1.500M2 20.500c2.500-2.500 4.500-2.500 6.700 0s4.300 2.500 6.600 0 4.200-2.500 6.700 0`,
+  // the Melting Pot, its stats and its recipes
+  pot: `M4 9.500h16M5.500 9.500L3.500 14.500l3 6h11l3-6-2-5M7 20.500l-1 2M17 20.500l1 2${ring(9, 5.5, 1.3)}${ring(14.5, 3.5, 1.6)}`, size: 'M9.500 9.500h5v5h-5zM3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5', spice: 'M14.500 7c4 2 5 7 1.500 11-3 3.300-8 4-13 2.500 4.500-1 7-3.500 7.500-7 .3-2.500 1.500-5.500 4-6.500zM14.500 7c0-2.500 1-4 3.500-4.500',
+  splash: `M12 21a4.500 4.500 0 004.500-4.500C16.500 13.500 12 9 12 9s-4.500 4.500-4.500 7.500A4.500 4.500 0 0012 21zM12 5.500V2.500M5.500 9L3.500 6.800M18.500 9l2-2.200M4 15.500l-2.500-.5M20 15.500l2.500-.5`,
+  snowball: `${ring(14, 13, 8)}M14 8v10M9.700 10.500l8.600 5M18.300 10.500l-8.600 5M1.500 8.500h4M1 13.500h2.500M1.500 18.500h4`, steam: 'M7 3c3 3-3 5 0 8.500M12 2c3 3-3 6 0 9.500M17 3c3 3-3 5 0 8.500M3 17c3-3 6 2 9 0s6-3 9 0M5 21.500c2.500-2 5 1 7 0s5-2 7 0', sparkArrows: 'M2.500 21.500L13 11M7.500 5.500L18.500 5.500V16.500M18.500 5.500L13 11M4 8L2 11h3l-2 3M16.500 19l-2 2.500h3.500l-2 2',
+  antCannon: `${ring(8, 16, 5.5)}M11 11.300L16.500 5.800l3.200 3.200-5.500 5.300M17.500 2v2.500M22 6.500h-2.500M21 3l-2 2M5.500 14.500l5 3M8 13.500v5M10.500 14.500l-5 3`, fireballs: `${ring(16, 16, 5)}M12.500 12.500L3 3M16 11L9.500 3M11 16L3 9.500M14.500 16.500a1.800 1.800 0 012-2`,
   // for medals
   skull: 'M5 15.500C3.500 14 3 12.500 3 10.500 3 6 7 3 12 3s9 3 9 7.500c0 2-.5 3.500-2 5V20H5zM9 20v-3M12 20v-3M15 20v-3M7 11l3 1-2 2zM17 11l-3 1 2 2z', bomb: `${ring(10.5, 14, 7.5)}M15.500 8.500L18 6c1-1 2-1 3 0M7 14a3.500 3.500 0 013.500-3.500`,
   coins: `${ring(8, 15.5, 5.5)}${ring(16, 9, 5.5)}M8 13.500v4M16 7v4`, hand: 'M7 12.500V6a1.500 1.500 0 013 0v5M10 11V4a1.500 1.500 0 013 0v7M13 11V5a1.500 1.500 0 013 0v7M16 12V8a1.500 1.500 0 013 0v7c0 4-2.500 6.500-6 6.500-3 0-4.500-1-6-3.500L4 13.500c-.8-1.500 1-2.500 2-1.500l1.500 2M2.500 2.500l19 19',
@@ -7613,6 +7930,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.rings = [];
       this.zaps = [];
       this.tides = [];
+      this.booms = [];
+      this.rolled = new WeakMap();
       this.flyers = [];
       this.drops = [];
       this.aim = null;
@@ -7920,6 +8239,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.shake = Math.max(this.shake, 0.6);
         }
         if (e.k === 'tide') this.tides.push({ x: e.x, y: e.y, r: e.r, t: 0 });
+        if (e.k === 'burst' && this.booms.length < 40) this.booms.push({ x: e.x, y: e.y, r: e.r, t: 0 });
+        if (e.k === 'melt') {
+          this.ring(e.x, e.y, 1.6, '255,79,216', 0.5, 0.15);
+          this.burst(e.x, e.y, '#ff9be8', 18, 3.5, 0.1);
+        }
         if (e.k === 'gold') {
           this.ring(e.x, e.y, 1.6, '255,214,80', 0.5, 0.15);
           this.burst(e.x, e.y, '#ffe27a', 16, 3.5, 0.1);
@@ -8060,7 +8384,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     reset() {
       this.pops.length = 0;
-      this.tides.length = this.bits.length = this.rings.length = this.zaps.length = this.flyers.length = this.drops.length = this.bubbles.length = 0;
+      this.booms.length =
+        this.tides.length =
+        this.bits.length =
+        this.rings.length =
+        this.zaps.length =
+        this.flyers.length =
+        this.drops.length =
+        this.bubbles.length =
+          0;
       this.aim = null;
       this.flash = 0;
       this.boom = 0;
@@ -8259,7 +8591,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.strokeStyle = `rgba(170,205,255,${0.16 + 0.08 * Math.sin(time * 2 + t.c)})`;
           g.lineWidth = 0.05;
           g.beginPath();
-          g.arc(t.c + 0.5, t.r + 0.5, sim.tw('frost').range, 0, TAU);
+          g.arc(t.c + 0.5, t.r + 0.5, sim.tw('frost').range * (t.pot ? D.ult.potReach : 1), 0, TAU);
           g.fill();
           g.stroke();
         }
@@ -8443,6 +8775,31 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           t.beams.forEach((b, i) => {
             if (b.id) ART.beam(g, t.c + 0.5 + Math.cos(t.a) * 0.3, t.r + 0.5 + Math.sin(t.a) * 0.3, b.x, b.y, b.heat, this.calm ? 0 : time, i > 0);
           });
+      // what the pot's recipes leave on the map
+      const still = this.calm ? 0 : time,
+        put = (x, y, f) => {
+          g.save();
+          g.translate(x, y);
+          f();
+          g.restore();
+        };
+      for (const c of S.steam || []) put(c.x, c.y, () => ART.steam(g, D.ult.recipes.steam.size, still, Math.min(1, c.t * 2)));
+      for (const b of S.snow || []) {
+        const o = this.rolled.get(b) || { x: b.x, y: b.y, a: 0 };
+        if (Math.hypot(b.x - o.x, b.y - o.y) > 0.02) {
+          o.a = Math.atan2(b.y - o.y, b.x - o.x);
+          o.x = b.x;
+          o.y = b.y;
+        }
+        this.rolled.set(b, o);
+        put(b.x, b.y, () => ART.snowball(g, b.size || D.ult.recipes.snow.from, still, o.a));
+      }
+      for (const c of (S.cling || []).slice(0, this.thin ? 10 : 40)) put(c.x, c.y, () => ART.cling(g, 1 - c.t / D.ult.recipes.boom.fuse, still));
+      for (let i = this.booms.length; i--; ) {
+        const b = this.booms[i];
+        if ((b.t += dt / 0.35) >= 1) this.booms.splice(i, 1);
+        else put(b.x, b.y, () => ART.antboom(g, b.r, b.t));
+      }
       for (let i = this.tides.length; i--; ) {
         const w = this.tides[i];
         if ((w.t += dt / 0.8) >= 1) {
@@ -8526,7 +8883,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       base();
       g.lineCap = g.lineJoin = 'round';
       if (this.home) this.home.draw(g);
-      else for (const t of S.towers) this.tower(g, t);
+      else for (const t of S.towers) t.pot || this.tower(g, t);
       g.globalCompositeOperation = 'lighter';
       // the orb
       if (!this.boom && !this.home) {
@@ -8760,13 +9117,21 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.lineWidth = 0.045;
       g.strokeStyle = 'rgba(190,215,255,.45)';
       for (const t of sim.S.towers)
-        if (t !== P.moving && t.c !== G.SKY) {
+        if (t !== P.moving && t.c !== G.SKY && !t.pot) {
           g.beginPath();
           g.arc(t.c + 0.5, t.r + 0.5, 0.5, 0, TAU);
           g.stroke();
         }
       const a = P.at;
       if (!a) return;
+      if (a.melt) {
+        // over the pot: it goes in
+        g.save();
+        g.translate(a.x, a.y);
+        g.scale(0.8, 0.8);
+        G.drawTower(g, P.type, 1, this.time, P.moving?.a || 0);
+        return g.restore();
+      }
       const x = a.c + 0.5,
         y = a.r + 0.5,
         col = !a.ok ? '255,90,100' : a.wave ? '255,176,64' : '110,240,150';
@@ -8869,7 +9234,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     signs(g, sim) {
       if (sim.S.open) return;
       for (const t of sim.S.towers) {
-        const w = sim.breaks(t.c, t.r);
+        const w = !t.pot && sim.breaks(t.c, t.r);
         if (!w) continue;
         const left = Math.max(1, w - sim.S.wave),
           n = String(left),
@@ -8911,7 +9276,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       for (const t of sim.S.towers)
         if (!D.towers[t.type].ult) {
           g.beginPath();
-          g.arc(t.c + 0.5, t.r + 0.5, sim.tw(t.type).range, 0, TAU);
+          g.arc(t.c + 0.5, t.r + 0.5, sim.tw(t.type).range * (t.pot ? D.ult.potReach : 1), 0, TAU);
           g.fill();
           g.stroke();
         }
@@ -8998,8 +9363,28 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.save();
         g.translate(x, y);
         g.scale(0.62, 0.62);
-        ART.ultimate(g, id, lv, this.time, t.a || 0, Math.max(0, Math.min(1, how)));
+        const at = this.picked?.pot ? this.picked : null; // one of the turrets in the pot
+        if (id === 'pot') {
+          const P = this.placing,
+            inside = this.sim.inPot;
+          ART.pot(
+            g,
+            lv,
+            this.time,
+            inside.map(q => ({ type: q.type, level: 1 + Math.min(2, Math.floor((this.power || 0) * 3)) })),
+            inside[0]?.a || 0,
+            Math.floor(this.sim.ult('pot', 0) + 1e-6),
+            P && !P.free && this.sim.canMelt(P.type, P.moving) ? 1 : 0,
+          );
+        } else ART.ultimate(g, id, lv, this.time, t.a || 0, Math.max(0, Math.min(1, how)));
         g.restore();
+        if (id === 'pot' && at) {
+          g.strokeStyle = 'rgba(190,215,255,.5)';
+          g.lineWidth = 0.05;
+          g.beginPath();
+          g.arc(x, y, this.sim.tw(at.type).range * D.ult.potReach, 0, TAU);
+          g.stroke();
+        }
         if (sel) {
           g.strokeStyle = 'rgba(190,215,255,.5)';
           g.lineWidth = 0.05;
@@ -10061,6 +10446,32 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         o.hiss([400, 1600], 0, 0.2, 0.1, 'bandpass');
       },
     },
+    melt: {
+      name: 'Melting Pot',
+      gap: 0.2,
+      ult: 'pot',
+      play: o => {
+        o.tone('sine', [50, 62, 0.12], 0, 0.1, 0.2, 0.05);
+        o.tone('sine', [55, 69, 0.12], 0.13, 0.1, 0.18, 0.05);
+        o.tone('sine', [48, 60, 0.14], 0.28, 0.12, 0.2, 0.08);
+        o.hiss([500, 1500], 0, 0.45, 0.05, 'bandpass');
+      },
+    },
+    snow: {
+      name: 'Snowball',
+      gap: 1,
+      ult: 'pot',
+      play: o => {
+        o.hiss([260, 700], 0, 0.7, 0.14);
+        o.tone('sine', [40, 47, 0.6], 0, 0.55, 0.14, 0.15);
+      },
+    },
+    steam: {
+      name: 'Steam',
+      gap: 1,
+      ult: 'pot',
+      play: o => o.hiss([5200, 1800], 0, 0.6, 0.06, 'bandpass'),
+    },
     burn: {
       name: 'Magnifying Glass',
       gap: 1.1,
@@ -10361,7 +10772,7 @@ G.home = M => {
       cash: 'Cash',
     };
   // pictures for each stat of these two. The older ultimates share one
-  const ULTS = { lens: ['heat', 'focus', 'afterglow', 'beams'], moon: ['moonlight', 'shelter', 'tide', 'tideTime'] };
+  const ULTS = { lens: ['heat', 'focus', 'afterglow', 'beams'], moon: ['moonlight', 'shelter', 'tide', 'tideTime'], pot: ['size', 'heat', 'spice', 'splash'] };
   for (const l of Object.values(ULTS)) for (const k of l) COL[k] = COL.ult;
   const icon = q =>
       q.startsWith('ult.')
@@ -14163,9 +14574,13 @@ G.makeWalls = M => {
     choose(null);
     say(
       moving
-        ? 'Tap its new spot, or hold and slide to line it up.' + (app.arranging ? '' : ' It needs a few seconds to set up.')
+        ? 'Tap its new spot, or hold and slide to line it up.' +
+            (app.sim.canMelt(type, moving) ? ' Drop it on the Melting Pot to melt it.' : '') +
+            (app.arranging ? '' : ' It needs a few seconds to set up.')
         : !free
-          ? (app.arranging ? `${D.towers[type].name}. ${D.towers[type].blurb} ` : '') + 'Tap the ground beside the path, or hold and slide to line it up.'
+          ? (app.arranging ? `${D.towers[type].name}. ${D.towers[type].blurb} ` : '') +
+            'Tap the ground beside the path, or hold and slide to line it up.' +
+            (app.sim.canMelt(type) ? ' Drop it on the Melting Pot to melt it.' : '')
           : type === 'pebble'
             ? 'You have one small turret. Tap the glowing ground beside the path to place it.'
             : 'Your first Arrow Tower is free. Tap the glowing ground beside the path.',
@@ -14192,6 +14607,8 @@ G.makeWalls = M => {
     const P = R.placing,
       a = app.sim.settle(x, y, P.moving);
     P.at = { c: a[0], r: a[1], ok: a[2], wave: a[2] ? app.sim.breaks(a[0], a[1]) : 0 };
+    const pot = !P.free && app.sim.canMelt(P.type, P.moving) && app.sim.S.towers.find(t => t.type === 'pot');
+    if (pot && Math.hypot(pot.c + 0.5 - x, pot.r + 0.5 - y) < 0.95) P.at = { c: pot.c, r: pot.r, ok: true, wave: 0, melt: true, x, y };
     const w = P.at.wave;
     if (w !== P.told) {
       if (w) {
@@ -14210,6 +14627,26 @@ G.makeWalls = M => {
       paid = paidFor(P);
     P.finger = null;
     if (P.slid) P.slid = false;
+    if (P.at.melt) {
+      const q = s.melt(P.moving || P.type, app.arranging);
+      cancel();
+      if (!q) return app.arranging && again();
+      keep();
+      if (app.arranging) {
+        again();
+        hear('melt');
+      }
+      const B = (app.save.book ??= {}),
+        fresh = s.recipes.filter(k => !B[k]);
+      for (const k of fresh) B[k] = 1;
+      say(
+        fresh.length
+          ? fresh.map(k => `New recipe: ${D.ult.recipes[k].name}. ${D.ult.recipes[k].text}`).join(' ')
+          : `${D.towers[q.type].name} melted. ${s.potFree ? `Room for ${s.potFree} more.` : 'The pot is full.'} Click the pot to take one out.`,
+        fresh.length ? 9 : 5,
+      );
+      return app.persist();
+    }
     const ok = fits && (P.moving ? s.move(P.moving, c, r, app.arranging) : P.free ? s.place(P.type, c, r) : s.buyTower(P.type, c, r));
     if (ok) {
       keep();
@@ -14250,10 +14687,7 @@ G.makeWalls = M => {
           : all.filter(a => !ult(a)).length < s.slots && all.filter(a => a.type === t.type).length < s.limit(t.type)
       )
         all.push(t);
-    setLay(
-      all.map(t => ({ type: t.type, c: t.c, r: t.r })),
-      s.S.fed,
-    );
+    setLay(all.map(potted), s.S.fed);
   };
   // a run without some kinds of tower has its own layout, so what the Queen eats comes back to its old place
   const mealNow = () => G.queen.meal(app.save, app.save.map),
@@ -14274,8 +14708,10 @@ G.makeWalls = M => {
   const layOut = () => {
     const s = app.sim;
     s.moved = 0;
-    for (const t of s.fit(lay())) s.place(t.type, t.c, t.r);
-    for (const t of guests) s.buyTower(t.type, t.c, t.r);
+    const L = lay(),
+      spilled = L.some(t => t.pot) && !L.some(t => t.type === 'pot'); // the Queen ate the pot
+    for (const t of s.fit(L)) s.stand(t);
+    for (const t of guests) t.pot ? s.melt(t.type) : s.buyTower(t.type, t.c, t.r);
     if (app.playing) guests = [];
     s.ev.length = 0;
     if (s.moved) {
@@ -14289,9 +14725,10 @@ G.makeWalls = M => {
                 : k && tell(k - 1),
             1000,
           );
-      tell(15);
+      if (!spilled) tell(15);
     }
   }; // waits for its turn
+  const potted = t => ({ type: t.type, c: t.c, r: t.r, ...(t.pot && { pot: 1 }) }); // what a layout keeps of a turret
   const setLay = (list, fed = mealNow()) => {
     const k = mealKey(fed),
       m = map();
@@ -14449,9 +14886,9 @@ G.makeWalls = M => {
           ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere()
           : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)
       )
-        m.place(t.type, t.c, t.r);
+        m.stand(t);
     }
-    return m.S.towers.map(t => ({ type: t.type, c: t.c, r: t.r }));
+    return m.S.towers.map(potted);
   };
   // the kinds of tower whose form this preset changes, and what those swaps cost
   const swapped = p => Object.keys(p.forms || {}).filter(k => D.forms[k]?.some(f => f.id === p.forms[k]) && formLv(p.forms[k]) && formOf(k).id !== p.forms[k]),
@@ -14480,7 +14917,7 @@ G.makeWalls = M => {
     const now = snap(''),
       key = l =>
         (l || [])
-          .map(t => [t.type, t.c, t.r].join())
+          .map(t => [t.type, t.c, t.r, t.pot || 0].join())
           .sort()
           .join(';');
     return (
@@ -14702,12 +15139,56 @@ G.makeWalls = M => {
     const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]);
     $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb;
     const fee = app.sim.moveFee(t);
-    $('tMove').textContent = app.arranging ? 'Move' : 'Move -' + G.num(fee);
+    $('tMove').textContent = (t.pot ? 'Take out' : 'Move') + (app.arranging ? '' : ' -' + G.num(fee));
+    potList(t);
     $('tMove').classList.toggle('no', !app.arranging && app.sim.S.cash < fee);
     $('tSell').hidden = t.type === 'pebble';
-    $('tSell').textContent = v ? 'Sell +' + G.num(v) : 'Remove';
+    $('tSell').textContent = v ? 'Sell +' + G.num(v) : t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
     tUps();
   };
+  // the Melting Pot's panel: what is inside, the room left, and the recipes found so far. Clicking one that's inside shows its own panel, where it can be taken out
+  function potList(t) {
+    const box = $('tPot'),
+      s = app.sim,
+      on = t.type === 'pot';
+    box.hidden = !on;
+    box.textContent = '';
+    if (!on) return;
+    const text = $('tower').querySelector('span'),
+      inside = s.inPot,
+      add = (to, c, f) => {
+        const b = document.createElement('button');
+        b.className = c;
+        b.onclick = f;
+        to.append(b);
+        return b;
+      };
+    text.textContent = inside.length ? `Click a turret to ${app.playing ? 'upgrade it or ' : ''}take it out.` : 'Empty. Drop a turret on it to melt it.';
+    for (const q of inside) {
+      const b = add(box, 'in', () => choose(q));
+      b.style.setProperty('--c', ART.TOWER[q.type]);
+      b.append(icon(q.type), D.towers[q.type].short);
+      b.dataset.melted = q.type;
+    }
+    for (let i = 0; i < s.potFree; i++)
+      add(box, 'in none', () => (text.textContent = 'Room for one more. Move a turret and drop it on the pot.')).textContent = 'Empty';
+    const book = document.createElement('div'),
+      R = D.ult.recipes,
+      B = app.save.book || {},
+      now = s.recipes;
+    book.className = 'book';
+    for (const k in R) {
+      const line = B[k]
+          ? `${R[k].name}: ${R[k].of.map(q => D.towers[q].short).join(' + ')}. ${R[k].text}`
+          : 'A recipe you have not found yet. Two of the right turrets make it.',
+        b = add(book, 'rec' + (now.includes(k) ? ' on' : B[k] ? '' : ' no'), () => (text.textContent = line));
+      b.title = line;
+      b.setAttribute('aria-label', line);
+      if (B[k]) b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ART.ICONS[R[k].icon]}"/></svg>`;
+      else b.textContent = '?';
+    }
+    box.append(book);
+  }
   // the tapped tower's own upgrades, for every tower of its kind
   $('tUps').innerHTML = ['all', ...Object.keys(D.turret.stats)]
     .map(
@@ -15054,6 +15535,9 @@ G.makeWalls = M => {
       bolt: 'bolt',
       gold: 'gold',
       tide: 'tide',
+      melt: 'melt',
+      snow: 'snow',
+      steam: 'steam',
       giant: 'giant',
       cell: 'cell',
     },
@@ -15361,7 +15845,7 @@ G.makeWalls = M => {
       return arm(false);
     }
     const far = t => Math.hypot(t.c + 0.5 - x, t.r + 0.5 - y),
-      t = s.S.towers.filter(t => far(t) < 0.6).sort((a, b) => far(a) - far(b))[0];
+      t = s.S.towers.filter(t => !t.pot && far(t) < 0.6).sort((a, b) => far(a) - far(b))[0];
     if (t) return choose(chosen === t ? null : t);
     if (chosen) choose(null);
     if (app.arranging) return tipOn(x, y);
