@@ -398,7 +398,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1010","v":"0.1.12.0","notes":"The bar during a run looks like the new menu: every upgrade in one row, no tabs. Click a turret for its own. Keys 1 to 9 buy."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261227.1024","v":"0.1.13.0","notes":"New ultimate: Magnifying Glass, burns the toughest enemy. New ultimate: Moon, slows enemies near the orb and washes them back."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1081,6 +1081,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           { id: 'wait', name: 'Cooldown', from: 20, to: 10, unit: ' seconds' },
         ],
       },
+      lens: {
+        name: 'Magnifying Glass',
+        short: 'Glass',
+        blurb: 'Burns the toughest enemy in reach. The longer it burns the same one, the hotter it gets.',
+        color: '#ffdc9c',
+        range: 5,
+        stats: [
+          { id: 'heat', name: 'Heat', from: 30, to: 55, unit: 'x damage a second' },
+          { id: 'focus', name: 'Focus', from: 40, to: 60, unit: '% hotter a second' },
+          { id: 'keep', name: 'Afterglow', from: 20, to: 40, unit: '% heat kept' },
+          { id: 'beams', name: 'Extra beams', from: 0, to: 3, unit: '', whole: true },
+        ],
+      },
+      moon: {
+        name: 'Moon',
+        short: 'Moon',
+        blurb: 'Circles your orb. Enemies in its light are slower and hit softer, and its tide washes them back up the road.',
+        color: '#a9c8ff',
+        sky: true, // it circles the orb and takes no spot on the map
+        stats: [
+          { id: 'light', name: 'Moonlight', from: 4, to: 6, unit: ' tiles' },
+          { id: 'shelter', name: 'Shelter', from: 20, to: 45, unit: '% softer hits' },
+          { id: 'tide', name: 'Tide', from: 5, to: 8, unit: ' tiles' },
+          { id: 'wait', name: 'Time between tides', from: 15, to: 9, unit: ' seconds' },
+        ],
+      },
       turncoat: {
         name: 'Turncoat',
         short: 'Turncoat',
@@ -1102,6 +1128,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       levels: 15,
       secondSlot: 400,
       thirdSlot: 'map6' /* one more on every map once this map is open */,
+      hottest: 4, // the Magnifying Glass gets this many times as hot
+      sideBeam: 0.25, // an extra beam, against the first
+      moonSlow: 0.3, // how much slower enemies walk in its light,
+      tideTank: 0.25, // tanks are washed this much as far
+      tideAgain: 0.8, // each further tide washes the same enemy this much as far, so nobody is held back for good
+      tideSpeed: 9, // tiles a second
       ballSpeed: 1.8,
       pullSpeed: 2.9,
       pullMost: 1.4,
@@ -3241,10 +3273,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   const G = (globalThis.G ??= {});
   const D = G.data,
     U = G.rules,
-    DT = 1 / 30;
+    DT = 1 / 30,
+    SKY = -9; // the column and row of a tower that hangs in the sky
   const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret),
     AUTO = [...Object.keys(D.stats).filter(k => D.stats[k].run && !D.stats[k].turret), 'turrets'];
   G.DT = DT;
+  G.SKY = SKY;
   G.Sim = class {
     constructor(o = {}) {
       this.S = o.state || {
@@ -3601,6 +3635,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // Turrets go anywhere on solid ground: c and r are the footprint's corner, so its middle is half a tile further. The footprint is a circle one tile wide.
     // Whole numbers are spots from the old grid. They stay good as long as their tile is solid ground.
     canStand(c, r, F = this.F) {
+      if (c === SKY) return true; // the Moon hangs in the sky
       const x = c + 0.5,
         y = r + 0.5;
       return (
@@ -3670,6 +3705,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
     // The wave when the ground here breaks open, or 0 if it never does
     breaks(c, r) {
+      if (c === SKY) return 0;
       const M = this.map,
         x = c + 0.5,
         y = r + 0.5,
@@ -3710,7 +3746,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (!this.canPlace(c, r)) return null;
       const t = { type, c, r, cd: 0.4, a: 0, paid, free };
       this.S.towers.push(t);
-      this.ev.push({ k: 'place', x: c + 0.5, y: r + 0.5 });
+      this.ev.push(c === SKY ? { k: 'place', x: this.F.ox, y: this.F.oy } : { k: 'place', x: c + 0.5, y: r + 0.5 });
       return t;
     }
     moveFee(t) {
@@ -3792,7 +3828,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle);
       this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + Math.min(d, e.hp));
       e.hp -= d;
-      if (by !== 'fire') e.flash = 0.1;
+      if (by !== 'fire' && by !== 'lens') e.flash = 0.1;
       if (e.hp <= 0) {
         const S = this.S;
         if (this.fm.wild && e.bt > S.t) (S.wild ??= []).push([e.x, e.y]);
@@ -4056,12 +4092,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         let gx = dx * cw - dy * sw,
           gy = dx * sw + dy * cw;
         const at = od < (T.stops || reach + T.r + 0.5) && !(T.stops && F.last && F.far(e.x, e.y) > F.last);
-        if (at && attackers < this.jam) {
+        if (at && !(e.wash > 0) && attackers < this.jam) {
           attackers++;
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
-            S.hp -= U.enemyDmg(e.w, this.map) * T.dmg * this.bite * this.mods.taken * this.stat('armour');
+            S.hp -=
+              U.enemyDmg(e.w, this.map) * T.dmg * this.bite * this.mods.taken * this.stat('armour') * (e.lit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
             this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops });
             const back = this.stat('backlash');
             if (back) this.hurt(e, back * this.maxHp, 'backlash');
@@ -4071,8 +4108,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * slow * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
         const sp = (at ? (T.stops ? 0 : 0.35) : 1) * e.spd * slow * eager,
           m = DT * 7;
-        e.vx += (gx * sp - e.vx) * m;
-        e.vy += (gy * sp - e.vy) * m;
+        if (e.wash > 0 && !this.out(e)) {
+          e.wash -= D.ult.tideSpeed * DT;
+          e.vx = -dx * D.ult.tideSpeed;
+          e.vy = -dy * D.ult.tideSpeed;
+        } else {
+          e.vx += (gx * sp - e.vx) * m;
+          e.vy += (gy * sp - e.vy) * m;
+        }
         e.x += e.vx * DT;
         e.y += e.vy * DT;
         if (S.balls.length) this.drag(e);
@@ -4623,9 +4666,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S,
         x = t.c + 0.5,
         y = t.r + 0.5;
-      if ((t.cd -= DT) > 0) return;
+      if (t.c === SKY || (t.cd -= DT) > 0) return;
       t.cd = 0;
-      if (t.type === 'ballista') {
+      if (t.type === 'lens') this.glass(t, x, y);
+      else if (t.type === 'ballista') {
         // aims at the thickest crowd in reach
         const R = D.ults.ballista.range,
           near = S.enemies.filter(e => !this.out(e) && (e.x - x) ** 2 + (e.y - y) ** 2 < R * R);
@@ -4714,6 +4758,29 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ev.push({ k: 'giant', x, y });
       }
     }
+    // the Moon stands with the towers in the list, but off the map (SKY): it circles the orb and needs no ground
+    moonrise(M) {
+      const S = this.S,
+        N = D.ult,
+        F = this.F,
+        R2 = this.ult('moon', 0) ** 2,
+        tide = (M.next = (M.next ?? this.ult('moon', 3)) - DT) <= 0;
+      if (tide) {
+        M.next += this.ult('moon', 3);
+        this.ev.push({ k: 'tide', x: F.ox, y: F.oy, r: this.ult('moon', 0) });
+      }
+      for (const e of S.enemies) {
+        e.lit = (e.x - F.ox) ** 2 + (e.y - F.oy) ** 2 < R2;
+        if (!e.lit) continue;
+        e.sl = Math.max(e.slT > S.t ? e.sl : 0, N.moonSlow);
+        e.slT = Math.max(e.slT || 0, S.t + 0.1);
+        if (tide) {
+          e.wash = this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? N.tideTank : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
+          e.tides = (e.tides || 0) + 1;
+          e.cd = -1;
+        }
+      }
+    }
     lines() {
       return this.F.lines;
     }
@@ -4738,6 +4805,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         f = Math.min(1, o.i - n);
       o.x = L[n][0] + (L[n + 1][0] - L[n][0]) * f;
       o.y = L[n][1] + (L[n + 1][1] - L[n][1]) * f;
+    }
+    // the Magnifying Glass: each beam stays on the toughest enemy in reach until it falls or leaves
+    glass(t, x, y) {
+      const R2 = D.ults.lens.range ** 2,
+        inReach = e => e.hp > 0 && !this.out(e) && (e.x - x) ** 2 + (e.y - y) ** 2 < R2,
+        near = this.S.enemies.filter(inReach),
+        all = 1 + this.ult('lens', 3);
+      t.beams ??= [];
+      while (t.beams.length < all) t.beams.push({ id: 0, heat: 1 });
+      const held = new Set(t.beams.map(b => b.id));
+      t.beams.forEach((b, i) => {
+        let e = b.id && near.find(e => e.id === b.id && e.hp > 0);
+        if (!e) {
+          held.delete(b.id);
+          for (const q of near) if (q.hp > 0 && !held.has(q.id) && (!e || q.hp > e.hp)) e = q;
+          b.heat = 1 + ((b.heat - 1) * this.ult('lens', 2)) / 100;
+          b.id = e ? e.id : 0;
+          if (!e) return;
+          held.add(e.id);
+        }
+        b.x = e.x;
+        b.y = e.y;
+        if (!i) t.a = Math.atan2(e.y - y, e.x - x);
+        b.heat = Math.min(D.ult.hottest, b.heat + (this.ult('lens', 1) / 100) * DT);
+        this.hurt(e, this.ult('lens', 0) * (i ? D.ult.sideBeam : 1) * b.heat * this.lab('ult') * Math.max(this.dmg, this.power('orbDmg')) * DT, 'lens');
+      });
     }
     fallen(e) {
       for (const t of this.S.towers)
@@ -4994,6 +5087,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.waveStart();
       }
       this.spawns();
+      this.moon = S.ults.moon ? S.towers.find(t => t.type === 'moon') : null;
+      if (this.moon) this.moonrise(this.moon);
       this.walk();
       if (Math.round(S.t * 30) % 6 === 0) {
         if (S.wave >= D.enemies.shielder.from) this.shields();
@@ -7446,7 +7541,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       z = ult ? 0.5 : 0.66;
     g.save();
     g.scale(z, z);
-    if (ult) ART.ultimate(g, type, level, t, aim, 0.6);
+    if (D.towers[type].sky) {
+      g.scale(1.75, 1.75);
+      ART.moon(g, level, t);
+    } else if (ult) ART.ultimate(g, type, level, t, aim, 0.6);
     else ART.turret(g, type, level, t, aim);
     g.restore();
   };
@@ -7476,6 +7574,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.bits = [];
       this.rings = [];
       this.zaps = [];
+      this.tides = [];
       this.flyers = [];
       this.drops = [];
       this.aim = null;
@@ -7782,6 +7881,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.push(e.x, e.y, e.r, -0.3);
           this.shake = Math.max(this.shake, 0.6);
         }
+        if (e.k === 'tide') this.tides.push({ x: e.x, y: e.y, r: e.r, t: 0 });
         if (e.k === 'gold') {
           this.ring(e.x, e.y, 1.6, '255,214,80', 0.5, 0.15);
           this.burst(e.x, e.y, '#ffe27a', 16, 3.5, 0.1);
@@ -7922,7 +8022,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     reset() {
       this.pops.length = 0;
-      this.bits.length = this.rings.length = this.zaps.length = this.flyers.length = this.drops.length = this.bubbles.length = 0;
+      this.tides.length = this.bits.length = this.rings.length = this.zaps.length = this.flyers.length = this.drops.length = this.bubbles.length = 0;
       this.aim = null;
       this.flash = 0;
       this.boom = 0;
@@ -8106,6 +8206,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             w = 0.5 + 0.5 * Math.sin(time * 5 + i * 1.7);
           g.fillRect(p[0] + Math.cos(a) * 0.9, p[1] + Math.sin(a) * 0.9, 0.09 * w, 0.09 * w);
         });
+      }
+      const moon = S.ults.moon && S.towers.some(t => t.type === 'moon');
+      if (moon && !this.home) {
+        base();
+        g.translate(F.ox, F.oy);
+        ART.moonlight(g, sim.ult('moon', 0), this.calm || this.thin ? 0 : time);
       }
       // cold ground, and frost under slowed ants
       base();
@@ -8294,6 +8400,22 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.restore();
       }
       base();
+      for (const t of S.towers)
+        if (t.beams)
+          t.beams.forEach((b, i) => {
+            if (b.id) ART.beam(g, t.c + 0.5 + Math.cos(t.a) * 0.3, t.r + 0.5 + Math.sin(t.a) * 0.3, b.x, b.y, b.heat, this.calm ? 0 : time, i > 0);
+          });
+      for (let i = this.tides.length; i--; ) {
+        const w = this.tides[i];
+        if ((w.t += dt / 0.8) >= 1) {
+          this.tides.splice(i, 1);
+          continue;
+        }
+        g.save();
+        g.translate(w.x, w.y);
+        ART.tide(g, w.r, w.t);
+        g.restore();
+      }
       if (sim.fm.spores) {
         g.fillStyle = '#ffe3f3';
         g.font = '800 .34px Ants Text, system-ui, sans-serif';
@@ -8600,7 +8722,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.lineWidth = 0.045;
       g.strokeStyle = 'rgba(190,215,255,.45)';
       for (const t of sim.S.towers)
-        if (t !== P.moving) {
+        if (t !== P.moving && t.c !== G.SKY) {
           g.beginPath();
           g.arc(t.c + 0.5, t.r + 0.5, 0.5, 0, TAU);
           g.stroke();
@@ -8815,12 +8937,30 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const sel = this.placing?.moving === t || this.picked === t;
       if (D.towers[t.type].ult) {
         const id = t.type,
+          sky = D.towers[id].sky,
           sum = (this.sim.S.ults[id] || []).reduce((n, v) => n + v, 0),
-          how = id === 'ballista' ? 1 - (t.cd || 0) / this.sim.ult(id, 0) : id === 'turncoat' ? (t.k || 0) / this.sim.ult(id, 0) : 0;
+          how =
+            id === 'ballista'
+              ? 1 - (t.cd || 0) / this.sim.ult(id, 0)
+              : id === 'turncoat'
+                ? (t.k || 0) / this.sim.ult(id, 0)
+                : id === 'lens'
+                  ? ((t.beams?.[0].heat || 1) - 1) / (D.ult.hottest - 1)
+                  : 0;
+        const lv = 1 + Math.min(2, Math.floor(sum / 15));
+        if (sky) {
+          // the Moon goes round the orb in half a minute
+          const a = this.sim.S.t * 0.21 - 0.9;
+          g.save();
+          g.translate(this.sim.F.ox + Math.cos(a) * 1.9, this.sim.F.oy + Math.sin(a) * 1.9);
+          ART.moon(g, lv, this.time);
+          g.restore();
+          return;
+        }
         g.save();
         g.translate(x, y);
         g.scale(0.62, 0.62);
-        ART.ultimate(g, id, 1 + Math.min(2, Math.floor(sum / 15)), this.time, t.a || 0, Math.max(0, Math.min(1, how)));
+        ART.ultimate(g, id, lv, this.time, t.a || 0, Math.max(0, Math.min(1, how)));
         g.restore();
         if (sel) {
           g.strokeStyle = 'rgba(190,215,255,.5)';
@@ -9883,6 +10023,25 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         o.hiss([400, 1600], 0, 0.2, 0.1, 'bandpass');
       },
     },
+    burn: {
+      name: 'Magnifying Glass',
+      gap: 1.1,
+      ult: 'lens',
+      play: o => {
+        o.hiss([3200, 5200], 0, 0.7, 0.05, 'bandpass');
+        o.hiss([1400, 2200], 0.1, 0.5, 0.03, 'bandpass');
+      },
+    },
+    tide: {
+      name: 'Moon',
+      gap: 1,
+      ult: 'moon',
+      play: o => {
+        o.hiss([300, 1300], 0, 0.5, 0.14, 'bandpass');
+        o.hiss([1200, 260], 0.4, 0.8, 0.1, 'bandpass');
+        o.tone('sine', [57, 64, 0.5], 0, 0.7, 0.07, 0.4);
+      },
+    },
     gold: { name: 'Midas', gap: 0.8, ult: 'midas', play: o => [88, 91, 95, 100].forEach((m, i) => o.tone('sine', m, i * 0.045, 0.06, 0.1, 0.3)) },
     giant: {
       name: 'Turncoat',
@@ -10163,9 +10322,12 @@ G.home = M => {
       coin: 'Coins',
       cash: 'Cash',
     };
+  // pictures for each stat of these two. The older ultimates share one
+  const ULTS = { lens: ['heat', 'focus', 'afterglow', 'beams'], moon: ['moonlight', 'shelter', 'tide', 'tideTime'] };
+  for (const l of Object.values(ULTS)) for (const k of l) COL[k] = COL.ult;
   const icon = q =>
       q.startsWith('ult.')
-        ? 'ult'
+        ? ULTS[q.split('.')[1]]?.[q.split('.')[2]] || 'ult'
         : q.startsWith('form.')
           ? 'form'
           : q === 'slots' || q.startsWith('kind.')
@@ -12926,7 +13088,7 @@ G.home = M => {
       s.offer = [];
       H.leave();
       shop();
-      hint(`${D.ults[k].name} is yours. Place it before your next run.`);
+      hint(`${D.ults[k].name} is yours. ${D.ults[k].sky ? 'Switch it on' : 'Place it'} before your next run.`);
       app.persist();
     };
   function ultBuy(id, k) {
@@ -13433,6 +13595,13 @@ G.home = M => {
         if (full) {
           cancel();
           choose(null);
+          if (T.sky && s.countOf(k)) {
+            s.S.towers = s.S.towers.filter(t => t.type !== k);
+            keep();
+            app.persist();
+            again();
+            return say(`${T.name} off.`, 999);
+          }
           return say(
             s.countOf(k) >= most
               ? `You have ${most === 1 ? 'your only' : `all ${most} of your`} ${T.name}${most === 1 ? '' : 's'}.` +
@@ -13442,6 +13611,14 @@ G.home = M => {
                 : `All ${s.slots} tower spots are used. Raise Total towers under Upgrades, or remove one here.`,
             999,
           );
+        }
+        if (T.sky) {
+          cancel();
+          s.buyTower(k, G.SKY, G.SKY);
+          keep();
+          app.persist();
+          again();
+          return say(`${T.name} on. ${T.blurb}`, 999);
         }
         pick(null, k);
         for (const q of box.querySelectorAll('button')) q.classList.toggle('on', q === b);
@@ -13730,7 +13907,10 @@ G.home = M => {
   };
   // the tapped tower's own upgrades, for every tower of its kind
   $('tUps').innerHTML = ['all', ...Object.keys(D.turret.stats)]
-    .map(u => `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span>${H.look(u === 'all' ? 'dmg' : 'up.arrow.' + u).pic}</button>`)
+    .map(
+      u =>
+        `<button class="panel" data-u="${u}"><b>${u === 'all' ? 'All turrets' : D.turret.stats[u].short}</b><i></i><em></em><span></span>${H.look(u === 'all' ? 'dmg' : 'up.arrow.' + u).pic}</button>`,
+    )
     .join('');
   function tUps() {
     const s = app.sim,
@@ -13843,6 +14023,11 @@ G.home = M => {
       if (P?.free) return;
       if (P?.type === k && !P.moving) return cancel();
       if (s.why(k) === 'cash') return say(`You took it away in this run, so placing it again costs ${G.num(s.fee(k))} cash, like a move.`, 5);
+      if (D.ults[k].sky) {
+        cancel();
+        if (s.buyTower(k, G.SKY, G.SKY)) keep();
+        return;
+      }
       pick(null, k);
     };
   }
@@ -13965,7 +14150,8 @@ G.home = M => {
     c.toggle('tabbed', !!tabbed);
     c.toggle('plates', !!app.roomy);
     const shown = [...$('tows').children].filter(b => b.dataset.show).length,
-      each = (app.w - 194 - (shown ? 62 : 0) - ($('tows').classList.contains('crowd') ? Math.ceil(shown / 2) * 66 : shown * 110) - (lots ? 74 : 0)) / have.length; // the room for one plate
+      each =
+        (app.w - 194 - (shown ? 62 : 0) - ($('tows').classList.contains('crowd') ? Math.ceil(shown / 2) * 66 : shown * 110) - (lots ? 74 : 0)) / have.length; // the room for one plate
     c.toggle('tight', !!app.roomy && each < 84);
     c.toggle('thin', !!app.roomy && each < 67);
     c.toggle('bare', !!app.roomy && each < 53);
@@ -14064,6 +14250,7 @@ G.home = M => {
       nap: 'nap',
       bolt: 'bolt',
       gold: 'gold',
+      tide: 'tide',
       giant: 'giant',
       cell: 'cell',
     },
@@ -14120,6 +14307,7 @@ G.home = M => {
       topped = s;
       hear('best');
     }
+    if (s.S.ults.lens && s.S.towers.some(t => t.beams?.[0].id && t.beams[0].heat > 1.5)) hear('burn');
     if (!ev.length) return;
     for (const e of ev) if (HEAR[e.k]) hear(HEAR[e.k]);
     if (!dark && !H.live) R.events(ev);
