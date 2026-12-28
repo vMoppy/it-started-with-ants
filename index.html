@@ -445,7 +445,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage #emb{display:flex;gap:14px;flex:none;overflow:visible}#emb[hidden],#pinB[hidden],#stage #deck #tows[hidden]{display:none}#stage #emb button{all:unset;position:relative;width:56px;height:56px;cursor:pointer;border-radius:50%;transition:transform .1s}#stage #emb button[hidden]{display:none}#stage #emb button:hover{transform:scale(1.07)}#stage #emb button:active{transform:scale(.95)}#stage #emb button:focus-visible{outline:3px solid #fff}#emb canvas{position:absolute;left:50%;top:50%;width:106px;height:106px;transform:translate(-50%,-50%);pointer-events:none}#emb small{position:absolute;right:-3px;bottom:-4px;font-size:12px;font-weight:800;color:#9fb0e6;text-shadow:0 0 4px #04050d,0 0 4px #04050d}
 #stage #deck.plates{height:auto;min-height:78px;right:auto;max-width:calc(100% - 150px);padding:0 16px;overflow:visible}#stage #deck.plates:not(.open){background:none;pointer-events:none}#stage #deck.plates:not(.open) #emb{pointer-events:auto}#stage #deck.plates.open{border-radius:0 26px 0 0;background:linear-gradient(rgba(6,8,20,.82),rgba(4,5,13,.95))}#stage #deck.plates>:is(#ups,#tows){animation:barin .18s ease-out}@keyframes barin{from{translate:-24px 0;opacity:0}}#stage #deck.plates #ups{flex:0 1 auto;justify-content:flex-start}#stage #deck.plates #ups button{width:112px;flex:0 1 112px}#stage #deck.plates #ups:not(:has(button:not([hidden]))){display:none}
 #stage #pinB{order:4;all:unset;order:4;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;cursor:pointer;color:#6b7ab8}#stage #pinB:hover{color:#cfe0ff}#stage #pinB.on{color:#ffe95c;filter:drop-shadow(0 0 6px #ffe95c)}#pinB svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#stage #pinB:not(.on) svg{rotate:35deg}
-@container (min-width:960px) and (min-height:560px){#stage:has(#deck.plates:not(.open)) :is(#say,#ulDeck,#toast,#badge){--dock:78px}}
+@container (min-width:960px) and (min-height:560px){#stage:has(#deck.plates:not(.open)):not(:has(#tower:not([hidden]))) :is(#say,#ulDeck,#toast,#badge){--dock:78px}}
 /* stats in a run, the label on an enemy, the log book */
 #foe{position:absolute;z-index:6;transform:translate(-50%,-100%);padding:3px 10px;border-radius:9px;background:rgba(6,8,20,.9);border:1.5px solid #46548f;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}#statsR.on{border-color:#8fd0ff;box-shadow:0 0 12px #8fd0ff88}
 #stats{position:absolute;right:72px;top:calc(var(--top,64px) + 36px);bottom:126px;width:min(33%,360px);z-index:6;overflow-y:auto;scrollbar-width:thin;padding:12px 16px;font-size:14.5px;font-weight:600;color:#eaf1ff;background:rgba(6,8,20,.93);border:2px solid #34437c;border-radius:16px;--v:.82px}#stats[hidden],#foe[hidden]{display:none}#stats h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:22px}#stats.left{right:auto;left:12px;top:84px}#stage #stats .mid{position:absolute;right:12px;top:10px;height:30px;min-height:0;min-width:0;margin:0;padding:0 12px;font-size:14px;border-radius:9px;box-shadow:none}#stage #emb+*{border:0}
@@ -511,7 +511,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0712","v":"0.1.26.0","notes":"Upgrades sit behind four buttons at the bottom left. Click or press Q, E, R, F. The pin keeps one open.\nEnemies lose their light as they lose health. Point at one to see its health.\nDamage numbers for taps and Bombs. More or fewer in Settings.\nStats button in a run, or Tab.\nLog book at home: totals and your last 50 runs."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0738","v":"0.1.27.0","notes":"Map 5: the orc camp. Orcs from both sides, on four roads. Opens at wave 250 on map 4.\nOrc Tower: a guard who holds enemies on the road. Wave 250 on map 5. Two forms.\nNew card: War Drum.\nNew milestones, map look, orb skin and song.\nThe numbers under the tub no longer go off the screen."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -938,6 +938,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         max: 9,
         got: 'goblin',
       },
+      'kind.orc': {
+        group: 'towers',
+        name: 'Orc Towers',
+        blurb: 'How many of your towers can be Orc Towers.',
+        prices: [1.6e9, 4 * 1.6e9],
+        up: 8,
+        max: 9,
+        got: 'orc',
+      },
       tap: {
         group: 'hands',
         name: 'Tap damage',
@@ -1170,6 +1179,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         pack: 2.5,
         run: 9,
         color: '#a9d84f',
+      },
+      // guard: his health, as a share of the orb's. most: enemies he holds at once. reach: how close they have to be. back: seconds until he stands again
+      orc: {
+        name: 'Orc Tower',
+        short: 'Orcs',
+        blurb: 'An orc stands guard on the road. Enemies who reach him fight him instead of the orb.',
+        cost: 120,
+        dmg: 9,
+        rate: 0.8,
+        range: 2.4,
+        guard: 0.25,
+        most: 6,
+        hits: 3,
+        reach: 0.9,
+        back: 12,
+        color: '#4fe0a8',
       },
     },
     // Ultimates: bought with the rare currency, one of each per run, in slots of their own.
@@ -1440,6 +1465,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       goblin: [
         { id: 'pick', name: 'Pickpockets', blurb: 'Robbed enemies pay more cash at once.', best: 'Best when you are short of cash' },
         { id: 'sabo', name: 'Saboteurs', blurb: 'Robbed enemies lose their weapon too and hit your orb softer.', best: 'Best when your orb is in trouble' },
+      ],
+      orc: [
+        { id: 'phalanx', name: 'Shield Wall', blurb: 'He holds more enemies and stands up again sooner.', best: 'Best where the crowd is thick' },
+        { id: 'berserk', name: 'Berserker', blurb: 'He hits harder for every enemy he holds.', best: 'Best when you need damage' },
       ],
     },
     form: {
@@ -1920,6 +1949,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         squirrel: { at: [1000, 500] },
         gnome: { at: [1200, 600] },
         goblin: { at: [1400, 700] },
+        orc: { at: [1600, 800] },
       },
     },
     // Older maps keep running: each has a price of its own (cost, for the first map, the second...; each later one `more` times the last) and then earns a share of its own recent pay for good, except while you play it.
@@ -2020,6 +2050,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
       { id: 'goblin', map: 'map4', wave: 250, goal: 'the Goblin Tower' },
+      { id: 'map5', map: 'map4', wave: 250, goal: 'the fifth map' },
+      { id: 'again.map5', map: 'map5', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
+      { id: 'queen.map5', map: 'map5', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
+      {
+        id: 'rest.map5',
+        map: 'map5',
+        wave: 250,
+        rest: true,
+        goal: 'Restful nights',
+        does: 'The orb earns 2.5 points more of your coins while the game is closed.',
+      },
+      { id: 'orc', map: 'map5', wave: 250, goal: 'the Orc Tower' },
       { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower' },
       { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower' },
     ],
@@ -2047,6 +2089,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         text: 'Reach wave # in the goblin hideout',
         steps: [10, 50, 100, 250, 500, 1000, 2500, 5000],
         got: 'map4',
+      },
+      map5: {
+        kind: 'Milestone',
+        name: 'Orc-ward Neighbours',
+        text: 'Reach wave # in the orc camp',
+        steps: [10, 50, 100, 250, 500, 1000, 2500, 5000],
+        got: 'map5',
       },
       spent: { kind: 'Milestone', name: 'Big Spender', text: 'Spend # coins', steps: [1e3, 1e5, 1e7, 1e9, 1e11, 1e13, 1e15] },
       towers: { kind: 'Milestone', name: 'Town Planner', text: 'Have # towers standing at once', steps: [5, 15, 30] },
@@ -2094,6 +2143,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'squirrel', map: 'map2', wave: 2250 },
       { id: 'gnome', map: 'map3', wave: 1500 },
       { id: 'goblin', map: 'map4', wave: 1000 },
+      { id: 'orc', map: 'map5', wave: 750 },
     ],
     skinGain: 0.01,
     skins: [
@@ -3367,21 +3417,376 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         colors: { ground: '#27331a', path: '#090a06', edge: '#bae242' },
         art: { place: 'hideout', seed: 7 },
       },
+      // two gates, four roads and three crossings. The way in decides the road. lanes.drums: where the drums stand, which roads start at each and a point on them to call towards
+      map5: {
+        name: 'The orc camp',
+        short: 'Orcs',
+        skin: {
+          map: 'Desert war camp',
+          orb: 'War orb',
+          horde: 'Orcs everywhere',
+          look: 'orc',
+          colors: { ground: '#3a1d10', path: '#0d0705', edge: '#ff9d5a' },
+          art: { place: 'warcamp', wall: [255, 150, 84], floor: '#0d0705', rock: '#180b08', earth: [170, 84, 44], cloud: [200, 60, 90] },
+          light: ['255,190,150', '255,110,70', '200,40,30'],
+          body: [255, 150, 110],
+        },
+        one: 'orc',
+        many: 'orcs',
+        look: 'orc',
+        enemyHp: 950,
+        enemyDmg: 65,
+        pay: 3380,
+        crowd: 1.6,
+        walk: 1.7,
+        hello: 'Orcs! They come from both sides. Listen for the drums.',
+        grid: [
+          '############################################',
+          '########+++++++##############+++++++########',
+          '######++........++++++++++++.........+######',
+          '####++................................+#####',
+          '###+...................................+####',
+          '##+......+..++......+###+....+++..+.....+###',
+          '++.....+++..+##+....+###+...+##+..+++....+##',
+          '......+###..+###+...+###....+##+..##++....+#',
+          '......+###..+###+...+##+....###+..###+....++',
+          '.....+###+..+####....+#+...+###+..+###+.....',
+          '......+##+..+####+...+#+...+####..+###+.....',
+          '++....+##+.+#####+....+....#####+.+###+.....',
+          '##+....+#+.+######........+#####+.+##+......',
+          '###+....++.+######+.......+#####+.+#++....++',
+          '###++......++##++++.......+++++#+.++.....+##',
+          '####++................O.................+###',
+          '#####++................................+####',
+          '#######++............................++#####',
+          '#########+++++++++++++.++#+++++++++++#######',
+          '############################################',
+        ],
+        lanes: {
+          apart: true,
+          shut: [0.55, 0.15, 0.15, 0.15],
+          open: [0.55, 0.15, 0.15, 0.15],
+          wobble: 0.03,
+          turn: 20,
+          say: ['high left', 'high right', 'low left', 'low right'],
+          pick: [0, 0],
+          drums: [
+            { x: 1.6, y: 4.7, roads: { 0: [6.5, 4.6], 2: [6, 13.5] } },
+            { x: 42.4, y: 14.9, roads: { 1: [39, 7], 3: [38, 15.2] } },
+          ],
+        },
+        inlet: [6, 7, 8, 9, 10, 11],
+        roads: [
+          {
+            w: 4,
+            p: [
+              [-6, 9, 4.8],
+              [-5.44, 9, 4.8],
+              [-4.67, 9, 4.8],
+              [-3.75, 9, 4.8],
+              [-2.78, 9, 4.8],
+              [-1.83, 9, 4.8],
+              [-1, 9, 4.8],
+              [-0.23, 9, 4.8],
+              [0.56, 9, 4.8],
+              [1.31, 9, 4.8],
+              [2, 9, 4.8],
+              [2.58, 9, 4.8],
+              [3, 9, 4.8],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [50, 11, 4.8],
+              [49.44, 11, 4.8],
+              [48.67, 11, 4.8],
+              [47.75, 11, 4.8],
+              [46.78, 11, 4.8],
+              [45.83, 11, 4.8],
+              [45, 11, 4.8],
+              [44.23, 11, 4.8],
+              [43.44, 11, 4.8],
+              [42.69, 11, 4.8],
+              [42, 11, 4.8],
+              [41.42, 11, 4.8],
+              [41, 11, 4.8],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [3, 9, 4.8],
+              [3.27, 8.61, 4.73],
+              [3.62, 8.07, 4.63],
+              [4.05, 7.42, 4.51],
+              [4.53, 6.76, 4.39],
+              [5.06, 6.13, 4.28],
+              [5.6, 5.6, 4.2],
+              [6.18, 5.16, 4.14],
+              [6.81, 4.75, 4.1],
+              [7.49, 4.38, 4.06],
+              [8.19, 4.06, 4.04],
+              [8.89, 3.8, 4.02],
+              [9.6, 3.6, 4],
+              [10.32, 3.48, 3.99],
+              [11.07, 3.42, 3.99],
+              [11.84, 3.42, 3.99],
+              [12.59, 3.47, 3.99],
+              [13.32, 3.57, 4],
+              [14, 3.7, 4],
+              [14.65, 3.87, 4],
+              [15.28, 4.09, 4],
+              [15.89, 4.36, 4],
+              [16.45, 4.66, 4],
+              [16.96, 5.01, 4],
+              [17.4, 5.4, 4],
+              [17.75, 5.84, 4],
+              [18.02, 6.35, 4],
+              [18.24, 6.89, 4],
+              [18.42, 7.46, 4],
+              [18.6, 8.04, 4],
+              [18.8, 8.6, 4],
+              [19.01, 9.16, 4],
+              [19.2, 9.73, 3.99],
+              [19.39, 10.31, 3.99],
+              [19.58, 10.89, 3.99],
+              [19.78, 11.45, 3.99],
+              [20, 12, 4],
+              [20.26, 12.56, 4.02],
+              [20.56, 13.14, 4.06],
+              [20.88, 13.71, 4.1],
+              [21.17, 14.24, 4.14],
+              [21.42, 14.68, 4.18],
+              [21.6, 15, 4.2],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [3, 9, 4.8],
+              [3.22, 9.42, 4.73],
+              [3.51, 10.01, 4.63],
+              [3.86, 10.71, 4.51],
+              [4.27, 11.44, 4.39],
+              [4.72, 12.16, 4.28],
+              [5.2, 12.8, 4.2],
+              [5.73, 13.38, 4.15],
+              [6.33, 13.97, 4.12],
+              [6.96, 14.54, 4.1],
+              [7.63, 15.06, 4.08],
+              [8.31, 15.52, 4.05],
+              [9, 15.9, 4],
+              [9.7, 16.18, 3.91],
+              [10.43, 16.38, 3.79],
+              [11.18, 16.51, 3.65],
+              [11.93, 16.6, 3.53],
+              [12.67, 16.66, 3.44],
+              [13.4, 16.7, 3.4],
+              [14.12, 16.72, 3.44],
+              [14.83, 16.7, 3.53],
+              [15.54, 16.65, 3.65],
+              [16.24, 16.58, 3.79],
+              [16.93, 16.49, 3.91],
+              [17.6, 16.4, 4],
+              [18.3, 16.29, 4.06],
+              [19.04, 16.14, 4.1],
+              [19.76, 15.98, 4.14],
+              [20.43, 15.83, 4.16],
+              [20.99, 15.69, 4.18],
+              [21.4, 15.6, 4.2],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [41, 11, 4.8],
+              [40.85, 10.58, 4.73],
+              [40.65, 9.99, 4.63],
+              [40.41, 9.3, 4.51],
+              [40.13, 8.56, 4.39],
+              [39.79, 7.84, 4.28],
+              [39.4, 7.2, 4.2],
+              [38.95, 6.6, 4.14],
+              [38.44, 6, 4.1],
+              [37.89, 5.41, 4.06],
+              [37.29, 4.87, 4.04],
+              [36.66, 4.39, 4.02],
+              [36, 4, 4],
+              [35.3, 3.7, 3.99],
+              [34.53, 3.46, 3.99],
+              [33.74, 3.29, 3.99],
+              [32.93, 3.19, 3.99],
+              [32.15, 3.16, 4],
+              [31.4, 3.2, 4],
+              [30.67, 3.33, 4],
+              [29.93, 3.54, 4],
+              [29.21, 3.83, 4],
+              [28.53, 4.17, 4],
+              [27.92, 4.57, 4],
+              [27.4, 5, 4],
+              [26.99, 5.5, 4],
+              [26.67, 6.07, 4],
+              [26.41, 6.7, 4],
+              [26.2, 7.35, 4],
+              [26, 7.99, 4],
+              [25.8, 8.6, 4],
+              [25.6, 9.18, 4],
+              [25.44, 9.76, 3.99],
+              [25.29, 10.34, 3.99],
+              [25.14, 10.9, 3.99],
+              [24.98, 11.46, 3.99],
+              [24.8, 12, 4],
+              [24.57, 12.56, 4.02],
+              [24.31, 13.14, 4.06],
+              [24.04, 13.71, 4.1],
+              [23.78, 14.24, 4.14],
+              [23.56, 14.68, 4.18],
+              [23.4, 15, 4.2],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [41, 11, 4.8],
+              [40.81, 11.38, 4.74],
+              [40.56, 11.92, 4.65],
+              [40.25, 12.55, 4.55],
+              [39.89, 13.21, 4.44],
+              [39.47, 13.85, 4.32],
+              [39, 14.4, 4.2],
+              [38.45, 14.88, 4.06],
+              [37.83, 15.36, 3.9],
+              [37.15, 15.81, 3.73],
+              [36.44, 16.21, 3.57],
+              [35.71, 16.54, 3.45],
+              [35, 16.8, 3.4],
+              [34.28, 16.96, 3.43],
+              [33.54, 17.03, 3.52],
+              [32.79, 17.04, 3.65],
+              [32.04, 17.01, 3.79],
+              [31.3, 16.96, 3.92],
+              [30.6, 16.9, 4],
+              [29.93, 16.83, 4.03],
+              [29.27, 16.72, 4.04],
+              [28.63, 16.59, 4.03],
+              [28, 16.46, 4.01],
+              [27.39, 16.32, 4],
+              [26.8, 16.2, 4],
+              [26.19, 16.09, 4.02],
+              [25.57, 15.97, 4.06],
+              [24.96, 15.86, 4.1],
+              [24.41, 15.75, 4.14],
+              [23.94, 15.66, 4.18],
+              [23.6, 15.6, 4.2],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [17.2, 5.2, 2.8],
+              [17.48, 5.03, 2.8],
+              [17.86, 4.79, 2.8],
+              [18.31, 4.51, 2.8],
+              [18.83, 4.22, 2.8],
+              [19.4, 3.97, 2.8],
+              [20, 3.8, 2.8],
+              [20.68, 3.69, 2.8],
+              [21.46, 3.62, 2.8],
+              [22.29, 3.58, 2.8],
+              [23.12, 3.58, 2.8],
+              [23.91, 3.62, 2.8],
+              [24.6, 3.7, 2.8],
+              [25.23, 3.85, 2.8],
+              [25.83, 4.08, 2.8],
+              [26.39, 4.34, 2.8],
+              [26.88, 4.61, 2.8],
+              [27.29, 4.84, 2.8],
+              [27.6, 5, 2.8],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [10.4, 3.6, 2.4],
+              [10.5, 4.08, 2.4],
+              [10.66, 4.76, 2.4],
+              [10.84, 5.55, 2.4],
+              [11.01, 6.4, 2.4],
+              [11.14, 7.24, 2.4],
+              [11.2, 8, 2.4],
+              [11.18, 8.69, 2.4],
+              [11.09, 9.36, 2.4],
+              [10.96, 10.01, 2.4],
+              [10.82, 10.67, 2.4],
+              [10.69, 11.33, 2.4],
+              [10.6, 12, 2.4],
+              [10.54, 12.74, 2.4],
+              [10.5, 13.54, 2.4],
+              [10.46, 14.35, 2.4],
+              [10.44, 15.1, 2.4],
+              [10.42, 15.74, 2.4],
+              [10.4, 16.2, 2.4],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [33.6, 3.6, 2.4],
+              [33.49, 4.08, 2.4],
+              [33.33, 4.73, 2.4],
+              [33.15, 5.51, 2.4],
+              [32.98, 6.36, 2.4],
+              [32.85, 7.2, 2.4],
+              [32.8, 8, 2.4],
+              [32.85, 8.76, 2.4],
+              [32.99, 9.53, 2.4],
+              [33.16, 10.31, 2.4],
+              [33.35, 11.09, 2.4],
+              [33.51, 11.85, 2.4],
+              [33.6, 12.6, 2.4],
+              [33.62, 13.37, 2.4],
+              [33.6, 14.19, 2.4],
+              [33.55, 14.99, 2.4],
+              [33.49, 15.73, 2.4],
+              [33.43, 16.35, 2.4],
+              [33.4, 16.8, 2.4],
+            ],
+          },
+          {
+            w: 4,
+            p: [
+              [22.4, 15.5, 7],
+              [22.6, 15.5, 7],
+            ],
+          },
+        ],
+        routes: [
+          [0, 2, 9],
+          [1, 4, 9],
+          [0, 3, 9],
+          [1, 5, 9],
+        ],
+        colors: { ground: '#0f3038', path: '#05090b', edge: '#4ad6e2' },
+        art: { place: 'warcamp', seed: 7 },
+      },
     },
   };
   const D = G.data;
   // What each step of a goal gives, in percent, in the order of its steps. Everything of one sort is added up, then multiplied with the rest. A map has its own specialty (own)
-  D.own = { map1: 'orb', map2: 'hp', map3: 'turret', map4: 'coin' };
+  D.own = { map1: 'orb', map2: 'hp', map3: 'turret', map4: 'coin', map5: 'regen' };
   const each = (k, ...v) => v.map(x => ({ [k]: x })),
+    // regen counts double, because it's worth less
+    twice = o => (o === 'regen' ? 2 : 1),
     mapSteps = o => [
       { hp: 1 },
       { cash: 2 },
-      { [o]: 1.5 },
+      { [o]: 1.5 * twice(o) },
       { coin: 1 },
       { turret: 1.5 },
-      { [o]: 2 },
+      { [o]: 2 * twice(o) },
       { hp: 1.5, turret: 1 },
-      { coin: 1.5, [o === 'coin' ? 'turret' : o]: 3 },
+      { coin: 1.5, [o === 'coin' ? 'turret' : o]: 3 * twice(o) },
     ];
   D.gains = {
     ...Object.fromEntries(Object.keys(D.own).map(m => [m, mapSteps(D.own[m])])),
@@ -3445,7 +3850,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     queen: {
       hands: 25,
-      ...{ frost: 50, fire: 50, ants: 50, squirrel: 50, gnome: 50, goblin: 50 },
+      ...{ frost: 50, fire: 50, ants: 50, squirrel: 50, gnome: 50, goblin: 50, orc: 50 },
       ...{ arrow: 100, cannon: 100, storm: 100, armour: 100 },
       ults: 150,
     },
@@ -3480,6 +3885,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.'),
     coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', 'Every 60 seconds all enemies freeze for #. Tanks half as long.'),
     luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
+    warDrum: card('rare', 'War Drum', 1.15, 1.6, 'x', 'On every 10th wave your turrets attack # as fast.', { map: 'map5', wave: 100 }),
     waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', 'A # chance that the next wave comes as soon as only a tenth of this one is left.'),
     biggerHorde: card('epic', 'Bigger Horde', 1.05, 1.35, 'x', 'Every wave brings # as many enemies.'),
     understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One more turret of a kind you choose, above every limit. It hits with # of the damage.'),
@@ -3487,11 +3893,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     bubble: card('epic', 'Bubble', 3, 10, 's', 'Below half health nothing hurts the orb for #. Ready again 45 seconds later.', { map: 'map4', wave: 150 }),
   };
   D.pastRuns = 50; // how many runs the log book keeps
-  D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, rush: 0.1, bubbleAt: 0.5, bubbleWait: 45 };
+  D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, drum: 10, rush: 0.1, bubbleAt: 0.5, bubbleWait: 45 };
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
-    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000 },
+    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000, orc: 80000 },
     stats: {
       dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 3, ease: 20, up: 1.2, run: [10, 1.108] },
       speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 30, up: 1.5, run: [10, 1.35] },
@@ -3511,6 +3917,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     squirrel: { name: 'Bouncier nuts', blurb: 'Nuts bounce to more enemies.', max: 3, cost: 6e10, up: 4, add: { hits: 1 } },
     gnome: { name: 'Bigger mushrooms', blurb: 'Each mushroom bursts wider and hits more enemies.', max: 5, cost: 3e10, up: 3, add: { hits: 1, burst: 0.04 } },
     goblin: { name: 'Bigger gang', blurb: 'More goblins run out together.', max: 3, cost: 8e10, up: 4, add: { raid: 1 } },
+    orc: { name: 'Bigger club', blurb: 'Holds more enemies and hits more of them.', max: 4, cost: 8e10, up: 3, add: { most: 1, hits: 0.5 } },
   };
   for (const k in D.turret.more) {
     const { name, blurb, max, cost, up } = D.turret.more[k];
@@ -3637,6 +4044,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       caps: l => 0.2 + 0.04 * (l - 1),
       pick: l => 1.1 + 0.05 * (l - 1),
       sabo: l => 0.1 + 0.0138 * (l - 1),
+      phalanx: l => Math.floor(l / 5), // more enemies held
+      phalanxBack: l => 12 - (3 * (l - 1)) / 29, // seconds until he stands again
+      berserk: l => 0.01 + (0.11 * (l - 1)) / 29, // more damage for each enemy he holds
       spores: l => 0.05 + 0.0155 * (l - 1),
     },
     // Orb Shards at wave w on map number t, what the next ultimate costs, and what its next stat level costs
@@ -3683,6 +4093,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       'kind.squirrel': l => 1 + l,
       'kind.gnome': l => 1 + l,
       'kind.goblin': l => 1 + l,
+      'kind.orc': l => 1 + l,
       bombPower: l => 1.034 ** l,
       bombHits: l => Math.floor(D.bomb.hits + 0.375 * sixth(l)),
       bombWait: l => D.bomb.wait * (1 - 0.01 * l),
@@ -4859,6 +5270,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
     }
     // Lucky Seven: every 7th wave pays more
+    // War Drum: every 10th wave
+    drum() {
+      return this.cd.warDrum && this.S.wave && this.S.wave % D.card.drum === 0 ? this.cd.warDrum : 1;
+    }
     sevens(e) {
       return this.cd.luckySeven && e.w % D.card.seven === 0 ? this.cd.luckySeven : 1;
     }
@@ -5036,6 +5451,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               y = d.y - d.uy * u + d.ux * v;
             if (S.enemies.some(e => (e.x - x) ** 2 + (e.y - y) ** 2 < 0.05)) continue;
             const e = this.spawn(q0().w, x, y, this.kind(q0().w), n);
+            Object.assign(e, { vx: d.ux * this.map.walk, vy: d.uy * this.map.walk, a: Math.atan2(d.uy, d.ux) });
             if (S.lamp) {
               S.lamp = 0;
               e.cell = S.cells;
@@ -5067,6 +5483,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         }
         if (!done) break;
       }
+    }
+    // health the orb grows back in a second
+    get mend() {
+      return this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1);
+    }
+    // what one hit of an enemy takes away
+    blow(e) {
+      return (
+        U.enemyDmg(e.w, this.map) *
+        D.enemies[e.type].dmg *
+        this.bite *
+        this.mods.taken *
+        (e.soft || 1) *
+        this.stat('armour') *
+        (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1)
+      );
     }
     walk() {
       const S = this.S,
@@ -5113,20 +5545,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         let gx = dx * cw - dy * sw,
           gy = dx * sw + dy * cw;
         const at = od < (T.stops || reach + T.r + 0.5) && !(T.stops && F.last && F.far(e.x, e.y) > F.last);
-        if (at && !(e.wash > 0) && attackers < this.jam) {
+        if (at && !(e.gd > S.t) && !(e.wash > 0) && attackers < this.jam) {
           attackers++;
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
-            const hit =
-              U.enemyDmg(e.w, this.map) *
-              T.dmg *
-              this.bite *
-              this.mods.taken *
-              (e.soft || 1) *
-              this.stat('armour') *
-              (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1) *
-              (S.safe > S.t ? 0 : 1);
+            const hit = this.blow(e) * (S.safe > S.t ? 0 : 1);
             S.hp -= hit;
             S.took = (S.took || 0) + hit;
             S.last = e.type;
@@ -5379,7 +5803,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S,
         F = this.F,
         O = D.orb,
-        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')) * (this.cd.quickHands || 1); // what cash buys in a run is for the orb alone; every turret has its own
+        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')) * (this.cd.quickHands || 1) * this.drum(); // what cash buys in a run is for the orb alone; every turret has its own
       S.orbCd -= DT;
       if (S.orbCd <= 0) {
         // one shot for each of the nearest enemies, never two at the same one
@@ -5413,6 +5837,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         }
         if (T.plant) {
           this.garden(t, T, fast);
+          continue;
+        }
+        if (T.guard) {
+          this.guard(t, T, fast);
           continue;
         }
         if (T.raid) {
@@ -5656,6 +6084,76 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (slept) this.ev.push({ k: 'nap', x: m.x, y: m.y });
       }
       if (gone) t.mush = L.filter(m => !m.x0);
+    }
+    // ---- the Orc Tower: a guard stands on the road beside it and holds the enemies who reach him. They hit him and not the orb
+    // where he stands: close to the tower, but in the middle of the road
+    post(t, T) {
+      const x = t.c + 0.5,
+        y = t.r + 0.5;
+      let b = null,
+        m = 1e9;
+      for (const p of this.F.cells) {
+        const d = Math.hypot(p[0] - x, p[1] - y);
+        if (d > T.range) continue;
+        const q = d - 2 * Math.min(0.8, this.F.wall(p[0], p[1]));
+        if (q < m) {
+          m = q;
+          b = [p[0], p[1]];
+        }
+      }
+      return b;
+    }
+    guard(t, T, fast) {
+      const S = this.S,
+        spot = [t.c, t.r, S.open ? 1 : 0, T.range].join(),
+        W = this.fm.phalanx,
+        B = this.fm.berserk;
+      if (t.spot !== spot) {
+        t.spot = spot;
+        t.post = this.post(t, T);
+      }
+      t.hp ??= 1;
+      t.held = 0;
+      if (!t.post) return;
+      if (t.down > 0) {
+        if ((t.down -= DT) > 0) return;
+        t.down = 0;
+        t.hp = 1;
+      }
+      const [x, y] = t.post,
+        max = this.maxHp * T.guard * (T.dmg / D.towers.orc.dmg), // what makes him hit harder makes him tougher as well
+        near = [];
+      for (const e of S.enemies) {
+        const q = (e.x - x) ** 2 + (e.y - y) ** 2;
+        if (e.hp > 0 && q < T.reach * T.reach) near.push([q, e]);
+      }
+      near.sort((a, b) => a[0] - b[0]);
+      const held = near.slice(0, T.most + (W ? U.form.phalanx(W) : 0));
+      t.held = held.length;
+      if (held.length) t.face = held[0][1].x < x ? -1 : 1;
+      for (const [, e] of held) {
+        e.hu = Math.max(e.hu || 0, S.t + 0.1);
+        e.gd = S.t + 0.1; // busy with him
+        if ((e.gcd = (e.gcd ?? 0.7) - DT) > 0) continue;
+        e.gcd += D.orb.hitEvery;
+        t.hp -= this.blow(e) / max;
+      }
+      t.hp = Math.min(1, t.hp + (this.mend / this.maxHp) * DT);
+      if (t.cd <= 0) {
+        t.cd = 0;
+        if (held.length) {
+          t.cd = 1 / T.rate / fast;
+          t.sw = S.t;
+          const d = T.dmg * this.dmg * (B ? 1 + U.form.berserk(B) * held.length : 1);
+          for (const [, e] of near.slice(0, Math.floor(T.hits))) this.hurt(e, d, 'orc');
+          this.ev.push({ k: 'club', x, y });
+        }
+      }
+      if (t.hp <= 0) {
+        t.down = t.backs = W ? U.form.phalanxBack(W) : T.back;
+        t.held = 0;
+        this.ev.push({ k: 'fallen', x, y });
+      }
     }
     // ---- the Goblin Tower: a few goblins run out together, poke the enemies closest to each other and grab their purses. An enemy can be robbed once
     raid(t, T, fast) {
@@ -6545,7 +7043,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         S.autoCd = 0.5;
         this.spend();
       }
-      const grow = this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1);
+      const grow = this.mend;
       if (grow) {
         const was = S.hp;
         S.hp = Math.min(this.maxHp, S.hp + grow * DT);
@@ -6680,6 +7178,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       map2: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
       map3: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
       map4: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
+      map5: { best: 0, runs: 0, towers: [], topUp: {}, lump: 0 },
     },
     totals: { kills: 0, taps: 0, bombs: 0, bombKills: 0, tanks: 0, time: 0 },
     run: null,
@@ -7305,6 +7804,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     map2: (d, S) => best(d, 'map2', S),
     map3: (d, S) => best(d, 'map3', S),
     map4: (d, S) => best(d, 'map4', S),
+    map5: (d, S) => best(d, 'map5', S),
     spent: d => d.spent,
     towers: (d, S) => Math.max(d.most || 0, S ? S.towers.length : 0),
     bombs: (d, S) => T(d, S, 'bombKills', 'bombKills'),
@@ -8784,6 +9284,20 @@ Object.assign(LAND, {
   stakes(g, { x, y, r, seed }) { const d = dice(seed); d(); const n = 6, a = (d() - .5) * .5; for (let i = 0; i < n; i++) { const t = i / (n - 1) * 2 - 1, X = x + t * r, Y = y + t * r * a + r * .3, h = r * (.62 + d() * .25), w = r * .15, k = (d() - .5) * .12 * r; face(g, [[X - w, Y], [X, Y + w * .4], [X + k, Y - h + w * .5], [X - w + k, Y - h]], -.6, .3, x, y, 1.5); face(g, [[X, Y + w * .4], [X + w, Y], [X + w + k, Y - h], [X + k, Y - h + w * .5]], .7, .3, x, y, 1.5); const l = face(g, [[X - w + k, Y - h], [X + k, Y - h + w * .5], [X + w + k, Y - h], [X + k * 1.4, Y - h - w * 1.9]], 0, 0, x, y, 2.4); rim(g, [X - w + k, Y - h], [X + k * 1.4, Y - h - w * 1.9], l + .1, .025); } },
   // a stolen crate with coins spilling out
   loot(g, { x, y, r, seed }) { const d = dice(seed); d(); coins(g, x + r * .15, y + r * .62, r * .95, d, 9); boxy(g, x - r * .1, y + r * .2, r * .62, r * .6, r * .26); coins(g, x - r * .1, y - r * .42, r * .4, d, 6); },
+  // an orc hut: hides over bent poles, tusks over the door, firelight inside
+  hut(g, { x, y: Y, r, seed }) { const y = Y + r * .5, q = g.createRadialGradient(x, y, 0, x, y, r * 1.3); q.addColorStop(0, 'rgba(255,150,80,.34)'); q.addColorStop(1, 'rgba(255,130,70,0)'); g.fillStyle = q; g.beginPath(); g.ellipse(x, y + r * .1, r * 1.35, r * .55, 0, 0, TAU); g.fill();
+    const P = (u, v) => [x + u * r, y + v * r], low = [[-1.05, -.1], [-.62, .12], [-.2, .2], [.2, .2], [.62, .12], [1.05, -.1]].map(p => P(...p)), mid = [[-.86, -.62], [-.5, -.5], [-.17, -.46], [.17, -.46], [.5, -.5], [.86, -.62]].map(p => P(...p)), top = [[-.34, -1.08], [-.2, -1.02], [-.07, -1], [.07, -1], [.2, -1.02], [.34, -1.08]].map(p => P(...p));
+    for (let i = 0; i < 5; i++) { const n = (i - 2) / 2.1; if (i !== 2) face(g, [low[i], low[i + 1], mid[i + 1], mid[i]], n, .4, x, y, 1.6); const l = face(g, [mid[i], mid[i + 1], top[i + 1], top[i]], n * .7, .1, x, y, 2.1); rim(g, mid[i], mid[i + 1], Math.max(.16, l), .03); }
+    face(g, top, 0, 0, x, y, 2.8); g.fillStyle = '#ffb066'; g.beginPath(); g.moveTo(...low[2]); g.lineTo(...mid[2]); g.lineTo(...mid[3]); g.lineTo(...low[3]); g.fill();
+    g.strokeStyle = `rgb(${col.map(c => Math.round(c * .55 + 40)).join()})`; g.lineCap = 'round'; g.lineWidth = r * .075; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(...P(s * .3, .16)); g.quadraticCurveTo(...P(s * .52, -.42), ...P(s * .1, -.72)); g.stroke(); } },
+  // a pole with a horned skull and a torn banner
+  totem(g, { x, y: Y, r }) { const y = Y + r * .7, P = (u, v) => [x + u * r, y + v * r], dim = k => `rgb(${col.map(c => Math.round((c * k + 12) * (.4 + .6 * reach(x, y)))).join()})`; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = dim(.42); g.lineWidth = r * .1; g.beginPath(); g.moveTo(...P(0, 0)); g.lineTo(...P(0, -1.5)); g.moveTo(...P(-.5, -1.02)); g.lineTo(...P(.5, -1.02)); g.stroke();
+    const l = face(g, [[-.42, -1], [.42, -1], [.36, -.34], [.16, -.5], [.02, -.24], [-.18, -.46], [-.36, -.3]].map(p => P(...p)), 0, 0, x, y, 1.7); rim(g, P(-.42, -1), P(.42, -1), l + .15, .035);
+    g.fillStyle = dim(.8); g.beginPath(); for (const p of [[-.2, -1.62], [.2, -1.62], [.17, -1.34], [.08, -1.18], [-.08, -1.18], [-.17, -1.34]]) g.lineTo(...P(...p)); g.fill(); g.strokeStyle = dim(.8); g.lineWidth = r * .07; g.beginPath(); for (const s of [-1, 1]) { g.moveTo(...P(s * .2, -1.54)); g.quadraticCurveTo(...P(s * .46, -1.56), ...P(s * .44, -1.86)); } g.stroke(); g.fillStyle = '#06070d'; for (const s of [-1, 1]) { g.beginPath(); g.arc(...P(s * .09, -1.45), r * .05, 0, TAU); g.fill(); } },
+  // a campfire in a ring of stones: the only warm light out here
+  fire(g, { x, y, r, seed }) { const d = dice(seed), q = g.createRadialGradient(x, y, 0, x, y, r * 2.6); d(); q.addColorStop(0, 'rgba(255,150,70,.42)'); q.addColorStop(.4, 'rgba(255,110,60,.14)'); q.addColorStop(1, 'rgba(255,90,50,0)'); g.fillStyle = q; g.beginPath(); g.arc(x, y, r * 2.6, 0, TAU); g.fill();
+    for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + d() * .3; LAND.rock(g, { x: x + C(a) * r * .8, y: y + r * .25 + S(a) * r * .5, r: r * (.2 + d() * .08), seed: 1 + (d() * 1e6 | 0) }); }
+    for (const [k, c] of [[1, '#ff7a35'], [.6, '#ffc25e'], [.28, '#fff1c4']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - .34 * r * k, y + r * .28); g.lineTo(x - .26 * r * k, y + r * (.28 - .55 * k)); g.lineTo(x - .1 * r * k, y + r * (.28 - .36 * k)); g.lineTo(x + .06 * r * k, y + r * (.28 - 1.05 * k)); g.lineTo(x + .2 * r * k, y + r * (.28 - .5 * k)); g.lineTo(x + .34 * r * k, y + r * .28); g.fill(); } },
   crate(g, { x, y, r }) { boxy(g, x, y + r * .4, r * .8, r * .75, r * .32); },
 });
 // what each place is made of: big things, middling things, and small ones to fill the gaps
@@ -8792,6 +9306,7 @@ ART.PLACES = {
   forest: { big: ['stump', 'root', 'fern', 'root', 'fern'], mid: ['leaf', 'acorn', 'fern', 'leaf'], small: ['tuft', 'tuft', 'tuft', 'leaf', 'tuft'], few: 130 },
   garden: { big: ['house', 'house', 'hedge'], most: 9, mid: ['shroom', 'sunflower', 'shroom'], some: 11, small: ['tuft', 'rock', 'tuft', 'daisy'], few: 60 }, // calm on purpose: Moppy found a full garden too busy
   hideout: { big: ['tent', 'stakes', 'tent', 'rock'], most: 9, mid: ['loot', 'crate', 'loot'], some: 9, small: ['rock', 'tuft', 'rock'], few: 50 },
+  warcamp: { big: ['hut', 'rock', 'hut', 'totem', 'rock'], most: 7, mid: ['fire', 'rock', 'crate'], some: 6, small: ['rock'], few: 42 },
 };
 // Scatters a place's things over any map. deep(x, y) says how far into the turret ground a point is, so nothing starts on the path.
 // Anything that still reaches over the path gets cut off there, because the path is painted afterwards. A new seed gives a new layout
@@ -8813,15 +9328,20 @@ ART.crater = (g, deep, at, color, seed, room = 2.8) => { // room: how far the or
     const l = face(g, [pt(p.a, p.q - .25), pt(q.a, q.q - .25), pt(q.a, q.crest), pt(p.a, p.crest)], -nx, -ny, X + nx * (room + .2), Y + ny * (room + .2), .52); rim(g, pt(p.a, p.crest), pt(q.a, q.crest), l, .05); }
   for (let i = 0; i < 16; i++) { const p = P[d() * n | 0]; if (!p) continue; const [x, y] = pt(p.a + (d() - .5) * .3, p.out + .2 + d() * 1.1); if (deep(x, y) > .25 && !ART.keep?.some(k => Math.hypot(x - k[0], y - k[1]) < k[2])) LAND.rock(g, { x, y, r: .07 + d() * .1, seed: 1 + (d() * 1e6 | 0) }); }
 };
+// The orc camp's fences: runs of sharpened logs along the road, set back a little, with wide gaps. Never at the orb's room
+const palisade = (g, rings, deep, seed) => { const d = dice(seed + 5), out = []; for (let i = 0; i < 3; i++) d();
+  for (const q of rings) { let at = 0, next = 0, run = 2 + d() * 3, gap = 0; for (let i = 1; i < q.length; i++) { const [ax, ay] = q[i - 1], [bx, by] = q[i], L = Math.hypot(bx - ax, by - ay) || 1e-6; while (next < at + L) { const k = (next - at) / L, x = ax + (bx - ax) * k, y = ay + (by - ay) * k; let nx = (by - ay) / L, ny = -(bx - ax) / L; if (deep(x + nx * .3, y + ny * .3) < deep(x - nx * .3, y - ny * .3)) { nx = -nx; ny = -ny; }
+    if (gap > 0) { gap -= .21; if (gap <= 0) run = 2 + d() * 3; } else { const X = x + nx * .3, Y = y + ny * .3; if (Math.hypot(x - sun[0], y - sun[1]) > 5.2 && deep(X, Y) > .15) out.push([X, Y, .5 + d() * .16, (d() - .5) * .07]); run -= .21; if (run <= 0) gap = 4 + d() * 5; } next += .21; } at += L; } }
+  out.sort((a, b) => a[1] - b[1]); for (const [x, y, h, k] of out) { const w = .105; face(g, [[x - w, y], [x, y + .05], [x + k, y - h + .05], [x - w + k, y - h]], -.6, .3, x, y, 1.6); face(g, [[x, y + .05], [x + w, y], [x + w + k, y - h], [x + k, y - h + .05]], .7, .3, x, y, 1.6); const l = face(g, [[x - w + k, y - h], [x + k, y - h + .05], [x + w + k, y - h], [x + k * 1.3, y - h - .2]], 0, 0, x, y, 2.8); rim(g, [x - w + k, y - h], [x + k * 1.3, y - h - .2], l + .1, .02); } };
 // what runs along the path's edge. ring: points along it, side(x, y): depth into the turret ground
 ART.border = (g, place, rings, deep, at, color, seed) => {
-  sun = at; col = color; if (place !== 'forest') return; const d = dice(seed + 5), step = place === 'forest' ? .15 : .4;
+  sun = at; col = color; if (place === 'warcamp') return palisade(g, rings, deep, seed); if (place !== 'forest') return; const d = dice(seed + 5), step = place === 'forest' ? .15 : .4;
   for (const q of rings) { let left = 0; for (let i = 1; i < q.length; i++) { const [ax, ay] = q[i - 1], [bx, by] = q[i], L = Math.hypot(bx - ax, by - ay) || 1e-6; while (left < L) { const x = ax + (bx - ax) * left / L, y = ay + (by - ay) * left / L; let nx = (by - ay) / L, ny = -(bx - ax) / L; if (deep(x + nx * .3, y + ny * .3) < deep(x - nx * .3, y - ny * .3)) { nx = -nx; ny = -ny; }
     if (place === 'forest') { const lean = (d() - .5) * 1.3, tx = -ny, ty = nx, h = .16 + d() * .26, b = .06, X = x + nx * .05, Y = y + ny * .05, tip = [X + nx * h + tx * lean * h, Y + ny * h + ty * lean * h], l = face(g, [[X - tx * b, Y - ty * b], tip, [X + tx * b, Y + ty * b]], -nx, -ny, x, y, 1.5); if (d() < .4) rim(g, [X - tx * b, Y - ty * b], tip, Math.max(.25, l), .022); }
     left += step * (.75 + d() * .5); } left -= L; } }
 };
 const MIX = { ant: ['rock', 'rock', 'eggs', 'rock', 'root'], squirrel: ['root', 'leaf', 'acorn', 'leaf', 'rock'], gnome: ['cap', 'rock', 'cap', 'lamp', 'root'] };
-ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = { bed: 0, daisy: 2, flowers: 3, sunflower: 4, hedge: 4, shroom: 5, root: 1, rock: 2, tuft: 2, leaf: 3, fern: 3, fence: 3, eggs: 4, acorn: 4, stump: 4, cap: 4, pumpkin: 4, house: 5, tent: 5, stakes: 5, loot: 5, crate: 4, lamp: 6 }; spots.map(s => ({ ...s, what: s.what || MIX[who][s.k % 5] })).sort((a, b) => order[a.what] - order[b.what]).forEach(s => LAND[s.what](g, s.what === 'lamp' ? { ...s, r: Math.min(.5, s.r) } : s.what === 'root' ? { ...s, r: s.r * (who === 'forest' ? 2 : 1.25) } : s)); };
+ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = { bed: 0, daisy: 2, flowers: 3, sunflower: 4, hedge: 4, shroom: 5, root: 1, rock: 2, tuft: 2, leaf: 3, fern: 3, fence: 3, eggs: 4, acorn: 4, stump: 4, cap: 4, pumpkin: 4, house: 5, tent: 5, stakes: 5, loot: 5, crate: 4, hut: 5, totem: 6, fire: 4, lamp: 6 }; spots.map(s => ({ ...s, what: s.what || MIX[who][s.k % 5] })).sort((a, b) => order[a.what] - order[b.what]).forEach(s => LAND[s.what](g, s.what === 'lamp' ? { ...s, r: Math.min(.5, s.r) } : s.what === 'root' ? { ...s, r: s.r * (who === 'forest' ? 2 : 1.25) } : s)); };
 }
 </script>
 <script>
@@ -8848,6 +9368,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     forest: { wall: [70, 235, 130], floor: '#0a0b08', rock: '#04140f', cloud: [20, 150, 190] },
     garden: { wall: [255, 92, 190], floor: '#0d0710', rock: '#110719', earth: [186, 58, 160], cloud: [90, 60, 255] },
     hideout: { wall: [186, 226, 66], floor: '#090a06', rock: '#0b0c10', earth: [112, 150, 44], cloud: [84, 70, 210] },
+    warcamp: { wall: [74, 214, 226], floor: '#05090b', rock: '#08131a', earth: [58, 120, 150], cloud: [255, 96, 60] },
   };
   N.place = (map, worn) => {
     const a = { place: 'nest', seed: 7, ...map.art, ...(worn ? map.skin?.art : null) };
@@ -8971,14 +9492,22 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       return o.filter(l => l && l.length > 8);
     };
     const edge = line(0),
-      floor = new Path2D();
-    for (const l of edge) l.forEach(([x, y], n) => (n ? floor.lineTo(x, y) : floor.moveTo(x, y)));
+      brink = new Path2D(), // the edge of the road, open where it leaves the map
+      floor = new Path2D(), // the road itself. Closed along the map's border, so a map can have gates on more than one side
+      lay = (to, lines) => lines.forEach(l => l.forEach(([x, y], n) => (n ? to.lineTo(x, y) : to.moveTo(x, y))));
+    lay(brink, edge);
+    const open = wob.slice();
+    for (let i = 0; i < cols; i++) wob[i] = wob[(rows - 1) * cols + i] = -4;
+    for (let j = 0; j < rows; j++) wob[j * cols] = wob[j * cols + cols - 1] = -4;
+    lay(floor, line(0));
+    wob.set(open);
     const rest = new Path2D();
     rest.rect(-M - 9, -M - 9, F.C + M * 2 + 18, F.R + M * 2 + 18);
     rest.addPath(floor);
     let strata;
     return (traced[key] = {
       edge,
+      brink,
       floor,
       rest,
       room,
@@ -9232,7 +9761,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     ]) {
       g.strokeStyle = rgb(earth, o);
       g.lineWidth = w;
-      g.stroke(P.floor);
+      g.stroke(P.brink);
     }
     const faces = scenery(g, F, P, all, A, R.keep);
     if (F.rock)
@@ -9261,7 +9790,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     ]) {
       g.strokeStyle = `rgba(0,0,0,${o})`;
       g.lineWidth = w;
-      g.stroke(P.floor);
+      g.stroke(P.brink);
     }
     g.restore();
     // the edge: brighter and hotter near the orb
@@ -9373,7 +9902,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     for (let row = 0; row < rows; row++)
       for (let f = 0; f < 6; f++) {
         g.setTransform(px, 0, 0, px, s * (f + 0.5), s * (row + 0.5));
-        ART.enemy(g, who, kind, f / 6, wide, false, row === rows - 1 ? pale : color, lives ? LIFE[row] ?? 1 : undefined);
+        ART.enemy(g, who, kind, f / 6, wide, false, row === rows - 1 ? pale : color, lives ? (LIFE[row] ?? 1) : undefined);
       }
     const A = { c, s, rows };
     if (!wantHalo) return A;
@@ -10783,6 +11312,26 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             pose(m, x, y, big, !!t.gang);
             stamp(g, A, m.mv || m.on || t.gang ? ((time * 12) | 0) % FR : 0);
           }
+      // the guards of the Orc Towers
+      if (S.towers.some(t => t.post)) {
+        base();
+        for (const t of S.towers) {
+          if (!t.post || !seen(...t.post)) continue;
+          g.save();
+          g.translate(...t.post);
+          g.scale(1.15, 1.15);
+          const back = t.down > 0 ? 1 - t.down / t.backs : null;
+          ART.guard(g, time, {
+            left: Math.max(0, t.hp),
+            swing: back == null && S.t - t.sw < 0.55 ? (S.t - t.sw) / 0.55 : 0,
+            back,
+            form: sim.fm.phalanx ? 'wall' : sim.fm.berserk ? 'berserk' : undefined,
+            rage: (t.held || 0) / 6,
+            face: t.face || 1,
+          });
+          g.restore();
+        }
+      }
       // flames
       if (S.hot > S.t) {
         const Z = this.flames,
@@ -11109,7 +11658,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (this.home) return this.home.dark(g, this.layer, glows && this.small);
       base();
       this.signs(g, sim);
-      if (sim.map.lanes?.turn) this.arrow(g, sim);
+      if (sim.map.lanes?.drums) this.drums(g, sim);
+      else if (sim.map.lanes?.turn) this.arrow(g, sim);
       if (this.pops.length) {
         n = 0;
         g.textAlign = 'center';
@@ -11302,6 +11852,26 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.fillText(t, ...at);
     }
     // where the big crowd goes next: an arrow by the way in that points down that road, and the wave it changes
+    drums(g, sim) {
+      const N = sim.map.lanes,
+        w = sim.S.wave,
+        at = this.prep || !w ? 0 : (Math.floor(w / N.turn) + 1) * N.turn,
+        next = sim.big(at),
+        soon = at && at - w <= 2,
+        every = soon ? 0.45 : 1.6; // seconds between beats
+      N.drums.forEach((d, i) => {
+        const to = d.roads[next],
+          calls = !!to;
+        g.save();
+        g.translate(d.x, d.y);
+        ART.drum(
+          g,
+          { beat: calls && !this.calm ? this.time % every : 9, soon: soon && calls, aim: calls ? Math.atan2(to[1] - d.y, to[0] - d.x) : null },
+          this.time,
+        );
+        g.restore();
+      });
+    }
     arrow(g, sim) {
       const N = sim.map.lanes,
         w = sim.S.wave,
@@ -12009,6 +12579,79 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         ],
       ],
     },
+    // the orc camp: a slow march in a dark mode, over war drums
+    {
+      id: 'orc',
+      name: 'Two Drums',
+      bpm: 104,
+      lead: 'horn',
+      critter: 'drums',
+      chords: [
+        [50, 57, 62, 65, 69],
+        [46, 53, 58, 62, 65],
+        [51, 58, 63, 67, 70],
+        [50, 57, 62, 65, 69],
+      ],
+      plan: [0, 1, -1, 0],
+      tunes: [
+        [
+          [0, 62, 1.5],
+          [1.5, 62, 0.5],
+          [2, 65, 1],
+          [3, 64, 1],
+          [4, 62, 2],
+          [7, 57, 1],
+          [8, 58, 1.5],
+          [9.5, 58, 0.5],
+          [10, 62, 1],
+          [11, 60, 1],
+          [12, 58, 2],
+          [15, 60, 1],
+          [16, 63, 1.5],
+          [17.5, 63, 0.5],
+          [18, 67, 1],
+          [19, 65, 1],
+          [20, 63, 2],
+          [23, 65, 1],
+          [24, 62, 1],
+          [25, 63, 0.5],
+          [25.5, 62, 0.5],
+          [26, 60, 1],
+          [27, 57, 1],
+          [28, 62, 3],
+        ],
+        [
+          [0, 69, 1],
+          [1, 69, 0.5],
+          [1.5, 70, 0.5],
+          [2, 69, 1],
+          [3, 65, 1],
+          [4, 67, 1],
+          [5, 65, 1],
+          [6, 62, 1.5],
+          [8, 70, 1],
+          [9, 70, 0.5],
+          [9.5, 72, 0.5],
+          [10, 70, 1],
+          [11, 65, 1],
+          [12, 69, 1],
+          [13, 67, 1],
+          [14, 65, 1.5],
+          [16, 67, 1],
+          [17, 70, 1],
+          [18, 69, 1],
+          [19, 67, 1],
+          [20, 63, 2],
+          [22, 65, 1],
+          [23, 67, 1],
+          [24, 69, 1.5],
+          [25.5, 67, 0.5],
+          [26, 65, 1],
+          [27, 63, 1],
+          [28, 62, 3],
+        ],
+      ],
+    },
   ];
   // a loop with its ring-out folded back over the start, so the repeat has no gap
   async function loop(n, play) {
@@ -12157,6 +12800,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         a.detune.value = off;
         b.detune.value = -off;
       },
+      horn: (m, at, long) => {
+        // a war horn far away: two low notes together that swell
+        depth.connect(note(c, soft, 'sawtooth', hz(m - 12), at, long * 0.85, 0.11, 0.06, 0.16).detune);
+        depth.connect(note(c, soft, 'triangle', hz(m), at, long * 0.85, 0.2, 0.05, 0.2).detune);
+        note(c, soft, 'triangle', hz(m - 5), at, long * 0.7, 0.05, 0.08, 0.2);
+      },
       box: (m, at) => {
         note(c, bright, 'sine', hz(m), at, 0.02, 0.2, 0.001, 0.9);
         note(c, bright, 'sine', hz(m) * 4.02, at, 0.01, 0.035, 0.001, 0.25);
@@ -12199,6 +12848,16 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           ])
             clink(at + b * beat, m, v);
           if (bar % 4 === 3) for (let i = 0; i < 6; i++) clink(at + (2.5 + i * 0.22 + rnd() * 0.05) * beat, 100 + Math.floor(rnd() * 9), 0.035);
+        } else if (song.critter === 'drums') {
+          const thump = (at, m, v) => note(c, out, 'sine', hz(m), at, 0.02, v, 0.002, 0.24).frequency.exponentialRampToValueAtTime(hz(m - 12), at + 0.12);
+          for (const [b, m, v] of [
+            [0, 41, 0.3],
+            [1.5, 46, 0.14],
+            [2, 41, 0.22],
+            [3, 46, 0.16],
+          ])
+            thump(at + b * beat, m, v);
+          if (bar % 4 === 3) for (let i = 0; i < 4; i++) thump(at + (3 + i * 0.25) * beat, 46, 0.1 + 0.03 * i);
         } else if (song.critter === 'bells') {
           for (const [b, m, v] of [
             [1.5, 96, 0.05],
@@ -12675,6 +13334,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       play: o => {
         o.tone('sine', [57, 72, 0.08], 0, 0.06, 0.16, 0.06);
         o.hiss([1500, 600], 0.03, 0.14, 0.06, 'bandpass');
+      },
+    },
+    orc: {
+      name: 'Orc Tower',
+      gap: 0.35,
+      kind: 'orc',
+      play: o => {
+        o.tone('triangle', [45, 33, 0.09], 0, 0.09, 0.14, 0.05);
+        o.hiss([700, 250], 0, 0.07, 0.05, 'bandpass');
       },
     },
     goblin: {
@@ -13701,7 +14369,8 @@ G.home = M => {
     // the numbers stand in line with the names beside them
     const low = there ? (0.7 * 1.15 - FLOOR + 0.11) * R.T + 11 * u : 31 * u;
     spot.low = (spot.low ?? low) + (low - (spot.low ?? low)) * e;
-    $('purse').style.transform = `translate(${spot.x.toFixed(1)}px,${(spot.y + spot.low).toFixed(1)}px) translate(-50%,-50%)`;
+    const px = Math.max(spot.x, $('purse').offsetWidth / 2 + 8 * u); // with three numbers it's wider than the tub
+    $('purse').style.transform = `translate(${px.toFixed(1)}px,${(spot.y + spot.low).toFixed(1)}px) translate(-50%,-50%)`;
     const tub = part => {
       fg.save();
       fg.translate(spot.x, spot.y);
@@ -14323,7 +14992,7 @@ G.makeWalls = M => {
       // a tab for each map. The next one shows how to get there
       const tabs = M.tiers(),
         soon = tabs.findIndex(c => !c.open), // the next map can be looked at, the ones after it can't
-        W = Math.min(230, 1200 / tabs.length - 12);
+        W = Math.min(230, 1040 / tabs.length - 12);
       if (tabs.length > 1)
         tabs.forEach((c, i) => {
           const need = c.soon ? c.soon.wave : c.by?.wave,
@@ -14331,7 +15000,7 @@ G.makeWalls = M => {
             how = need && where ? `Reach wave ${num(need)} in ${low(where)} to open it.` : c.soon?.after ? `Opens ${low(c.soon.after)}.` : 'Not open yet.',
             gifts = c.open ? G.waits(d, c.m).length : 0,
             peep = i === soon && !!c.m,
-            name = c.open || (peep && c.m === at) ? c.name : need && where ? `${i + 1}. Wave ${num(need)}` : `${i + 1}. Later`;
+            name = c.open || (peep && c.m === at) ? (tabs.length > 4 ? cap(c.name.replace(/^The /, '')) : c.name) : need && where ? `${i + 1}. Wave ${num(need)}` : `${i + 1}. Later`;
           plate('tab.' + (c.m || i), 640 + (i - (tabs.length - 1) / 2) * (W + 12), 82, W, 38, {
             col: c.open ? D.maps[c.m].colors.edge : GREY,
             cls: 'wide tab' + (c.m && c.m === at ? ' here' : c.open || peep ? '' : ' off'),
@@ -14389,17 +15058,17 @@ G.makeWalls = M => {
     maps() {
       const d = app.save,
         show = M.tiers(),
-        i0 = Math.max(0, Math.min(show.length - 4, show.findIndex(c => c.m === at) - 1)),
-        four = show.slice(i0, i0 + 4),
-        w = 278,
-        h = 168,
+        i0 = Math.max(0, Math.min(show.length - 5, show.findIndex(c => c.m === at) - 2)),
+        five = show.slice(i0, i0 + 5),
+        w = five.length > 4 ? 222 : 278,
+        h = five.length > 4 ? 140 : 168,
         y = 172,
-        X = i => 640 + (i - (four.length - 1) / 2) * 300,
+        X = i => 640 + (i - (five.length - 1) / 2) * (w + 22),
         here = at === d.map,
         W = D.maps[at];
       words(640, 34, 'Maps', 'head');
       if (G.back.rate(d)) words(640, 66, `Older maps earn ${num(G.back.rate(d) * app.pace * 3600)} coins an hour`, 'wm');
-      four.forEach((c, i) => {
+      five.forEach((c, i) => {
         const key = [c.m, c.open, app.scale, H.unit, devicePixelRatio].join(),
           need = c.soon ? c.soon.wave : c.by?.wave,
           where = c.soon ? c.soon.on && D.maps[c.soon.on].name : D.maps[c.by?.map || 'map1'].name,
@@ -15450,7 +16119,7 @@ G.makeAim = M => {
     NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders' };
   let at = 'orb';
   const level = () => G.labs.lv(app.save, 'target'),
-    shoots = k => k === 'orb' || k === 'lens' || (!!D.turret.kinds[k] && !D.towers[k].crew && !D.towers[k].plant && !D.towers[k].raid),
+    shoots = k => k === 'orb' || k === 'lens' || (!!D.turret.kinds[k] && !D.towers[k].crew && !D.towers[k].plant && !D.towers[k].raid && !D.towers[k].guard),
     glass = () => G.labs.lv(app.save, 'stand') > 0 && !!app.save.ults.lens, // the Magnifying Glass follows a choice of its own, never the orb's
     all = () => [...(level() ? ['orb', ...Object.keys(D.turret.kinds).filter(k => shoots(k) && app.save.got[k])] : []), ...(glass() ? ['lens'] : [])],
     met = () => Object.keys(D.enemies).filter(k => k === 'basic' || app.save.told['e.' + k]),
@@ -15797,7 +16466,7 @@ G.makeRoots = M => {
     }
   };
   const dollars = v => '$' + G.num(v); // cash is always written like this, coins have a coin
-  const times = m => (v => (v < 20 ? Math.round(v * 10) / 10 : Math.round(v)))(m.pay / (m.crowd || 1)); // what one enemy there pays, next to an ant
+  const times = m => (v => (v < 20 ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString('en-US'))(m.pay / (m.crowd || 1)); // what one enemy there pays, next to an ant
   const map = () => app.save.maps[app.save.map],
     here = () => (app.playing || app.arranging ? app.sim.map : D.maps[app.save.map]);
   const words = t => {
@@ -16644,7 +17313,12 @@ G.makeRoots = M => {
         add(u.wave, g.name, g.text, g.icon, D.towers[u.id] && u.id);
       }
     if (M.lanes?.turn)
-      add(M.lanes.turn, 'The big crowd changes roads', `Every ${M.lanes.turn} waves. The arrow by the way in shows where it goes next.`, 'swap');
+      add(
+        M.lanes.turn,
+        'The big crowd changes roads',
+        `Every ${M.lanes.turn} waves. ${M.lanes.drums ? 'The loud drum' : 'The arrow by the way in'} shows where it goes next.`,
+        'swap',
+      );
     else if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.', 'signpost');
     if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.', 'ultimates');
     for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.', 'looks');
@@ -17177,7 +17851,8 @@ G.makeRoots = M => {
       draw(t, on) {
         g.drawImage(still, 0, 0);
         g.globalAlpha = on ? 1 : 0.35;
-        g.fillStyle = M.look === 'squirrel' ? '#e0a065' : M.look === 'gnome' ? '#ffb27a' : M.look === 'goblin' ? '#b7e05a' : '#ff9a5c';
+        g.fillStyle =
+          M.look === 'squirrel' ? '#e0a065' : M.look === 'gnome' ? '#ffb27a' : M.look === 'goblin' ? '#b7e05a' : M.look === 'orc' ? '#ff9a5c' : '#ff9a5c';
         for (let i = 0; i < 44; i++) {
           const l = L[i % L.length],
             a = ((((i * 0.618) % 1) + t * 0.02) % 1) * (l.length - 2),
@@ -17390,6 +18065,7 @@ G.makeRoots = M => {
       'kind.squirrel': howMany,
       'kind.gnome': howMany,
       'kind.goblin': howMany,
+      'kind.orc': howMany,
       dmg: [one('dmg')],
       orbDmg: [one('orbDmg')],
       shots: [l => U.stat.shots(l), l => (l ? ' enemies at once' : ' enemy at a time')],
@@ -17427,6 +18103,8 @@ G.makeRoots = M => {
       hard: l => '+' + pct(U.form.hard(l) - 1) + ' damage each bounce',
       caps: l => 'Up to +' + pct(U.form.caps(l)) + ' damage after ' + D.form.capsTime + ' seconds',
       pick: l => x(U.form.pick(l)) + ' the cash when robbed',
+      phalanx: l => 'Holds ' + (D.towers.orc.most + moreLv('orc') + U.form.phalanx(l)) + ' enemies, back after ' + per(U.form.phalanxBack(l)) + ' seconds',
+      berserk: l => '+' + pct(U.form.berserk(l)) + ' damage for each enemy he holds',
       sabo: l => 'Hits your orb ' + pct(U.form.sabo(l)) + ' softer',
       acorn: l => 'Bursts for ' + pct(U.form.acorn(l)) + ' of its damage',
     };
@@ -17445,6 +18123,7 @@ G.makeRoots = M => {
     'more.squirrel': [own('squirrel'), ' enemies'],
     'more.gnome': [own('gnome'), ' enemies'],
     'more.goblin': [own('goblin'), ' goblins'],
+    'more.orc': [l => `Holds ${own('orc')(l)}, hits ${3 + Math.floor(l / 2)}`],
   });
   const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret);
   for (const k of TUP)
@@ -18390,7 +19069,7 @@ G.makeRoots = M => {
     $('tSell').hidden = t.type === 'pebble';
     $('tSell').textContent = t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
     if (!app.arranging) $('tSell').append(Object.assign(document.createElement('small'), { textContent: 'Pays nothing back' }));
-    if (t.type !== 'pebble' && !T.ult && app.save.told.dmgOld) once('dmgOrb', () => say("Damage for all turrets is in the orb's panel now.", 6));
+    if (t.type !== 'pebble' && !T.ult && app.save.told.dmgOld) once('dmgOrb', () => say("Damage for all turrets is behind the turret button now, bottom left.", 6));
     tUps();
   };
   // the Melting Pot's panel: what is inside, the room left, and the recipes found so far. Clicking one that's inside shows its own panel, where it can be taken out
@@ -18875,6 +19554,7 @@ G.makeRoots = M => {
       arc: 'storm',
       puff: 'gnome',
       rob: 'goblin',
+      club: 'orc',
       bite: 'ants',
       over: 'fall',
       place: 'place',
@@ -18995,7 +19675,7 @@ G.makeRoots = M => {
       else if (e.k === 'wave' && s.map.lanes?.turn && e.w === s.map.lanes.turn - 5)
         once('turn', () =>
           say(
-            `From wave ${s.map.lanes.turn}, most ${s.map.many} take the ${s.map.lanes.say[s.big(s.map.lanes.turn)]} road. The arrow by the way in always shows where they go next.`,
+            `From wave ${s.map.lanes.turn}, most ${s.map.many} take the ${s.map.lanes.say[s.big(s.map.lanes.turn)]} road. ${s.map.lanes.drums ? 'The loud drum' : 'The arrow by the way in'} always shows where they go next.`,
             9,
           ),
         );
