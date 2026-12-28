@@ -347,7 +347,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #wall{z-index:7;padding:0;display:block;background:rgba(5,6,16,.86);color:#eaf1ff;font-weight:800;font-size:max(12px,calc(17*var(--u)));line-height:1.2}#wall.cover[hidden]{display:none}
 #base.walled>:not(#homeFx){visibility:hidden!important}#base.walled #homeFx{opacity:0}#stage:has(#wall:not([hidden])) :is(#hint,#badge){display:none}
 #settings .off{display:none!important}#settings.part .row,#settings.part p{font-size:max(15px,calc(17*var(--u)))}
-.coin,.shard{display:inline-block;width:1.25em;height:1.25em;background:var(--coin) center/124% no-repeat;margin-right:.3em;vertical-align:-.25em}.shard{background:var(--shard) center/100% no-repeat}
+.coin,.shard{display:inline-block;width:1.25em;height:1.25em;background:var(--coin) center/124% no-repeat;margin-right:.3em;vertical-align:-.25em}.gem{display:inline-block;width:1.15em;height:1.15em;background:var(--gem) center/100% no-repeat;margin-right:.25em;vertical-align:-.2em}.shard{background:var(--shard) center/100% no-repeat}
 #wallX{left:calc(24*var(--u));top:calc(20*var(--u));width:calc(80*var(--u));height:calc(62*var(--u));--c:#a9c8ff}
 #wall svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}#wallX svg{font-size:calc(34*var(--u))}
 .wb{--c:#6f8dff;position:absolute;display:grid;place-items:center;align-content:center;gap:calc(4*var(--u));padding:0 calc(4*var(--u));color:#eaf1ff;font:inherit;line-height:1.1;text-align:center;border-radius:calc(16*var(--u));background:#080a18;border:max(2px,calc(3*var(--u))) solid var(--c);box-shadow:0 calc(7*var(--u)) 0 calc(-1*var(--u)) color-mix(in srgb,var(--c) 34%,#05060f),0 0 calc(18*var(--u)) color-mix(in srgb,var(--c) 38%,transparent),inset 0 0 calc(16*var(--u)) color-mix(in srgb,var(--c) 24%,transparent);transition:transform .07s,background .1s}
@@ -434,6 +434,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .room .stopx{font-style:normal;margin-left:auto;padding:.2em .6em;border-radius:.5em;border:1.5px solid #ff8d80;color:#ffb3a9;font-size:max(12px,calc(14*var(--u)));align-self:start}.wb.room:has(.stopx){grid-template-columns:auto 1fr auto;justify-content:stretch}.room.fast .stopx{position:absolute;right:calc(10*var(--u));bottom:calc(20*var(--u))}
 #purse>[hidden]{display:none}
 .wgain{display:flex;flex-wrap:wrap;line-height:1.15;row-gap:0!important;max-width:calc(86*var(--u));gap:.4em;justify-content:center;font-size:max(11px,calc(13*var(--u)));font-weight:800;color:#d9e4ff;white-space:nowrap}.wgain span,.sum span{display:inline-flex;align-items:center;gap:.15em}:is(.wgain,.sum) svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.sum{display:inline-flex;gap:.7em;vertical-align:middle}[data-g=turret]{color:#6fdcff}[data-g=orb]{color:#ff8d80}[data-g=hp]{color:#ff9cc0}[data-g=regen]{color:#7dff9e}[data-g=coin]{color:#ffd98a}[data-g=cash]{color:#7ef0c8}[data-g=bomb]{color:#ffb03b}[data-g=tap]{color:#5ef2ff}[data-g=back]{color:#ffc861}
+/* cards, money and quests */
+#wall:has(.pack) #winfo{display:none}.wb.card,.wb.pack{padding:0;border:0;background:none;box-shadow:none;overflow:visible}.wb.card:hover,.wb.pack:hover{background:none;translate:0 calc(-4*var(--u))}.wb.card.sel{filter:drop-shadow(0 0 calc(9*var(--u)) var(--c))}.wb.card.on::before{content:"";position:absolute;inset:calc(-3*var(--u)) calc(-1*var(--u));border-radius:calc(12*var(--u));box-shadow:0 0 calc(16*var(--u)) calc(3*var(--u)) #7dff9e;opacity:.75}.wb.card canvas{position:relative!important}.wb.card small{position:absolute;bottom:calc(-20*var(--u));left:50%;transform:translateX(-50%);font-size:max(11px,calc(13*var(--u)));font-weight:800;color:#7dff9e;white-space:nowrap}
+.wb.pack small{position:absolute;top:calc(100% - 12*var(--u));left:50%;transform:translateX(-50%);padding:.1em .7em;border-radius:1em;background:#080a18;border:2px solid var(--c);font-size:max(12px,calc(15*var(--u)));font-weight:800;white-space:nowrap}.wb.pack.up:is(.new,.level) canvas{animation:cardin .4s cubic-bezier(.2,1.6,.4,1)}.wb.pack.new small{background:#7dff9e;color:#06230f;border-color:#7dff9e}.wb.pack.level small{background:#ffe95c;color:#2a2200;border-color:#ffe95c}.wb.pack.up.epic{filter:drop-shadow(0 0 calc(18*var(--u)) #ff6cf0)}@keyframes cardin{from{scale:1.14}}
+.wb .two{display:grid;gap:.15em;text-align:left}.wb.wide .two .cost{font-size:1em}.wb.money{gap:calc(10*var(--u));padding:calc(12*var(--u))}.wb.money>b{font-size:calc(34*var(--u));font-weight:900}.wb.money>span{font-size:calc(20*var(--u));font-weight:800;color:var(--c)}.wb.money small{font-size:max(12px,calc(15*var(--u)));color:#b9c6ee;line-height:1.3}.wb.money .to{color:#fff;font-weight:800;border-top:2px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:.5em;width:80%}.coin.big{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
+#gemsN{color:#ff9cc8}#questsR{position:relative!important}#questsR::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:linear-gradient(90deg,#7dff9e calc(var(--f,0)*100%),#33406f 0)}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
+#missions{background:#070a18!important}#missions :is(.week,.quest){background:#0c1026;border:2px solid #34437c}#missions .quest{font:inherit;color:#fff;text-align:left}#missions .quest .pays{font-weight:800;color:#ff9cc8;font-size:15px}#missions .quest.can{border-color:#7dff9e;box-shadow:0 0 16px rgba(125,255,158,.35);cursor:pointer}#missions .quest.can .pays{color:#7dff9e}#missions .quest.got{opacity:.55}#missions .more{color:#aebcf0;font-size:14px;margin:10px 4px 16px}#missions .box{width:96px;margin-left:-48px;font-size:16px}#missions .road{margin-right:52px}
+#purse.three{font-size:max(13px,calc(21*var(--u)));gap:.55em}.wb.turn{font-size:calc(20*var(--u));font-weight:800}.wb.money .g svg{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -446,7 +453,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
-<div id="side"><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button></div>
+<div id="side"><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button><button id="questsR" class="panel" aria-label="Quests" hidden></button></div>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
 <button id="full" class="panel" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
@@ -462,7 +469,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div id="aims"><button id="goal" aria-label="See all milestones"><p></p><span><i></i></span></button><div class="pins"></div><p id="soon" hidden></p></div>
 <div id="tops"><button class="pl" id="missionsB" hidden>Missions</button><button class="pl" id="goalsB" hidden>Goals</button><button class="pl" id="looksB" hidden>Looks</button><button class="pl" id="milesB">Milestones</button><button class="pl" id="pastB">Past runs</button><button class="pl" id="mapsB" hidden>Maps</button><button class="pl" id="setB">Settings</button></div>
-<div id="purse"><span id="coinsNow"></span><b id="rare" hidden></b></div>
+<div id="purse"><span id="coinsNow"></span><b id="rare" hidden></b><b id="gemsN" hidden></b></div>
 <div id="homeP"><div id="homeI" hidden><span></span><div><p><b></b><small></small></p><p class="now"><span></span><em></em></p><p class="why"></p></div></div><button id="aimH" class="pl" hidden></button><button id="lotS" class="pl" aria-label="How many levels to buy at once" hidden></button></div>
 <div id="mapsW" class="panel" hidden><div id="maps"></div></div>
 <button class="pl" id="again"></button>
@@ -479,7 +486,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="backs" class="cover sheet" hidden><header><h2>Older maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="labs" class="cover sheet" hidden><header><h2>Research labs</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
-<section id="missions" class="cover sheet" hidden><header><h2>Missions</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="missions" class="cover sheet" hidden><header><h2>Quests</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="queen" class="cover sheet" hidden><header><h2>Feed the Queen</h2><p></p><button class="mid">Done</button></header><div class="list"></div></section>
 <section id="music" class="cover sheet" hidden><header><h2>Music</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="presets" class="cover sheet" hidden><header><h2>Presets</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -493,7 +500,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0624","v":"0.1.24.0","notes":"Every milestone gives its own bonus: damage, health, coins, cash and more. Orb Shards from wave 40 on map 1. Longer turret upgrades, in smaller steps. Longer breaks between big waves."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0639","v":"0.1.25.0","notes":"Gems and cards, from wave 50 on map 2. Daily quests. A chest with legs sometimes walks across the map: click it. Click your coins to see all your money. Turret upgrades cost less than in the last update."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -786,8 +793,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         short: 'Coins',
         blurb: 'Every beaten enemy pays more coins.',
         cost: 8,
-        ease: 12,
-        up: 1.21,
+        ease: 20,
+        up: 1.215,
         max: 100,
         run: [20, 1.1],
         after: 25,
@@ -1458,7 +1465,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
     presets: ['preset2', 'preset3', 'preset4'], // the first preset is free, and each of these unlocks opens one more
     // Weekly missions: every finished daily quest fills the bar, and a box pays Orb Shards at so many quests. They open with map number `map`.
-    // The quests below are an idea that isn't approved yet, so `on` stays false and players never see them.
+    // on: false hides the daily quests again. They open together with gems.
     // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, and at least `least`
     missions: {
       map: 4,
@@ -1468,7 +1475,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         { at: 18, pay: 15 },
       ],
       quests: {
-        on: false,
+        on: true,
         aDay: 3,
         wait: 3,
         minutes: 10,
@@ -1961,6 +1968,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         rest: true,
         goal: 'Restful nights',
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
+      },
+      {
+        id: 'gems',
+        map: 'map2',
+        wave: 50,
+        goal: 'gems and cards',
+        does: 'Daily quests and lucky finds pay gems. Gems buy cards that make every run better. Your first card is free.',
       },
       { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower' },
@@ -3403,14 +3417,73 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     tap: ['tap damage', 'tap'],
     back: ['pay from older maps', 'background'],
   };
+  // Gems. They open at wave 50 on the second map (the unlock 'gems'). Seconds are seconds of play, except for the free ones
+  D.gems = {
+    float: { pay: 2, every: [300, 660], stay: 25 },
+    free: { pay: 5, every: 1200 },
+    quest: 6, // for one daily quest
+    quests: 7, // more for all of a day's three
+    boxes: [10, 15, 25], // in the weekly boxes, with their Orb Shards
+    waves: { 50: 20, 100: 30, 250: 40, 500: 50, 1000: 60, 2000: 80, 3000: 100 }, // once on every map
+    more: 0.25, // a map pays this much more than the one before
+    // for each step of an achievement, by how many steps it has. about 3,000 in all
+    goals: {
+      Milestone: { 8: [10, 10, 20, 20, 40, 40, 80, 80], 7: [10, 10, 20, 20, 40, 40, 80], 5: [10, 10, 20, 40, 80], 3: [10, 20, 40], each: 20 },
+      Feat: { each: 40 },
+      Secret: { each: 20 },
+    },
+    queen: {
+      hands: 25,
+      ...{ frost: 50, fire: 50, ants: 50, squirrel: 50, gnome: 50, goblin: 50 },
+      ...{ arrow: 100, cannon: 100, storm: 100, armour: 100 },
+      ults: 150,
+    },
+    chest: { pay: 8, hits: 4, visits: [1, 4], every: [480, 1800], stay: 40, again: 900 }, // visits: how many a day
+  };
+  // Cards. copies: how many in all for each level. epicBy: an epic comes at the latest with this many cards. start: the first card, which is free, is one of these
+  D.deck = {
+    one: 20,
+    ten: 180,
+    odds: { common: 0.7, rare: 0.25, epic: 0.05 },
+    epicBy: 40,
+    start: ['heavyHitter', 'quickHands', 'thickShell', 'coinPurse'],
+    copies: [1, 5, 12, 23, 39, 61, 90],
+    slots: [50, 100, 200, 350, 550, 800, 1100, 1450, 1900], // the price of the second slot, the third...
+  };
+  // from, to: level 1 and level 7, even steps between. as: how the number is written (x: how many times, %, s: seconds, n: a whole number). map and wave: it joins the others there, and the first one is a reward
+  const card = (rare, name, from, to, as, text, o) => ({ rare, name, from, to, as, text, ...o });
+  D.cards = {
+    heavyHitter: card('common', 'Heavy Hitter', 1.06, 1.4, 'x', 'All damage #.'),
+    quickHands: card('common', 'Quick Hands', 1.03, 1.2, 'x', 'The orb and your turrets attack # as fast.'),
+    thickShell: card('common', 'Thick Shell', 1.06, 1.4, 'x', 'Orb health #.'),
+    greenThumb: card('common', 'Green Thumb', 1.1, 1.7, 'x', 'Orb Health Regen #.'),
+    longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Turret range #.'),
+    coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
+    pocketMoney: card('common', 'Pocket Money', 5, 35, 'n', 'Start with the cash of the first # waves.'),
+    loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.'),
+    brightStar: card('common', 'Bright Star', 1.1, 1.7, 'x', "Damage of the orb's own shots #.", { map: 'map2', wave: 150 }),
+    crowdControl: card('rare', 'Crowd Control', 0.1, 0.6, '%', 'The more enemies on the map, the more damage. Up to +# with 400.'),
+    bountyBoard: card('rare', 'Bounty Board', 1.2, 2.2, 'x', 'Special enemies pay # coins.'),
+    secondWind: card('rare', 'Second Wind', 0.1, 0.4, '%', 'Once a run, a deadly hit leaves # health, and nothing hurts the orb for 3 seconds.'),
+    luckyFind: card('rare', 'Lucky Find', 0.03, 0.15, '%', 'A # chance that something you buy with cash is free.'),
+    lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.'),
+    coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', 'Every 60 seconds all enemies freeze for #. Tanks half as long.'),
+    luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
+    waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', 'A # chance that the next wave comes as soon as only a tenth of this one is left.'),
+    biggerHorde: card('epic', 'Bigger Horde', 1.05, 1.35, 'x', 'Every wave brings # as many enemies.'),
+    understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One more turret of a kind you choose, above every limit. It hits with # of the damage.'),
+    lastStand: card('epic', 'Last Stand', 0.2, 0.8, '%', 'Turrets hit harder the more health the orb has lost, up to +#.'),
+    bubble: card('epic', 'Bubble', 3, 10, 's', 'Below half health nothing hurts the orb for #. Ready again 45 seconds later.', { map: 'map4', wave: 150 }),
+  };
+  D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, rush: 0.1, bubbleAt: 0.5, bubbleWait: 45 };
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
     kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000 },
     stats: {
-      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.025, max: 150, cost: 3, ease: 8, up: 1.19, run: [10, 1.108] },
-      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 10, up: 1.46, run: [10, 1.35] },
-      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 3, ease: 10, up: 1.46, run: [8, 1.173] },
+      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 3, ease: 20, up: 1.2, run: [10, 1.108] },
+      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 30, up: 1.5, run: [10, 1.35] },
+      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 3, ease: 30, up: 1.45, run: [8, 1.173] },
     },
   };
   // The special upgrade of each kind: coins only. add: what a level adds to the tower's own numbers. It shows after `needs` other upgrades of that kind
@@ -3513,6 +3586,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return { n, cost };
     },
     count: l => 1 + l,
+    card: (id, l) => {
+      const { from, to, as } = D.cards[id],
+        v = from + ((to - from) * (l - 1)) / (D.deck.copies.length - 1);
+      return as === 'n' ? Math.round(v) : v;
+    },
+    cardText: (id, l) => {
+      const v = G.rules.card(id, l),
+        as = D.cards[id].as;
+      return as === 'x'
+        ? '×' + v.toFixed(2)
+        : as === '%'
+          ? +(v * 100).toFixed(1) + '%'
+          : as === 's'
+            ? `${+v.toFixed(1)} ${v === 1 ? 'second' : 'seconds'}`
+            : String(v);
+    },
     // what a form does at level l
     form: {
       hunter: l => 1.15 + 0.08 * (l - 1),
@@ -3994,6 +4083,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         roots: (o.roots || []).filter(p => isFinite(p?.[0]) && isFinite(p[1])).map(p => [p[0], p[1]]), // the drawing for the Old Oak, points about a quarter tile apart
         aim: JSON.parse(JSON.stringify(o.aim || {})), // Target priority: for the orb and each kind of turret, which enemies come first
         menu: o.menu || 0,
+        cards: { ...(o.cards || {}) }, // cards in use: id -> level
+        under: o.under || '', // the kind of turret the Understudy doubles
       };
       // what the Queen ate: gone for this run, and the horde grows with every bite
       const fed = (this.S.fed ??= []),
@@ -4004,6 +4095,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.bite = Q.dmg ** fed.length;
       this.S.boost ??= { all: 0, coin: 0 };
       this.pay = (1 + Q.coin * fed.length) * (1 + (this.S.boost.map || 0));
+      this.S.cards ??= {};
+      this.cd = {}; // card in use -> its number
+      for (const k in this.S.cards) if (D.cards[k]) this.cd[k] = U.card(k, this.S.cards[k]);
       if (!o.state) this.S.hp = this.maxHp;
       const Z = this.S;
       Z.boost ??= { all: 0, coin: 0 };
@@ -4032,6 +4126,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (l) this.fm[id] = l;
       } // form in use -> its level
       this.mods = { dmg: 1, taken: 1 };
+      this.fury = [1, 1]; // Crowd Control for all damage, Last Stand for turrets. Brought up to date in step()
       this.tws = {};
       this.ev = [];
       this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
@@ -4042,6 +4137,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.head = new Int32Array(this.HW * this.HH);
       this.link = new Int32Array(1024);
       if (o.state) this.settleIn();
+      else if (this.cd.pocketMoney) {
+        for (let w = 1; w <= this.cd.pocketMoney; w++) this.S.cash += U.waveSize(w, this.map) * U.cash(w, this.map);
+        this.S.cash = Math.round(this.S.cash * this.stat('cash') * this.lab('cash') * this.gain('cash'));
+      }
     }
     // a run saved before its map changed: turrets and enemies that would be inside the rock step out of it
     settleIn() {
@@ -4099,14 +4198,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (!D.turret.kinds[type]) return T;
         const f = u => this.stat(`up.${type}.${u}`),
           hz = f('speed') * this.lab('haste');
-        const out = { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') },
+        const out = { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) },
           add = D.turret.more[type]?.add;
         for (const q in add) out[q] = (T[q] || 0) + add[q] * this.lv('more.' + type);
         return out;
       })(D.towers[type]));
     }
     get bombWait() {
-      return this.stat('bombWait');
+      return this.stat('bombWait') * (1 - (this.cd.loadedSpring || 0));
     }
     lab(k) {
       return 1 + (this.S.boost.lab?.[k] || 0);
@@ -4124,11 +4223,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return 1 + (this.S.boost.gain?.[k] || 0);
     }
     get maxHp() {
-      return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp');
+      return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp') * (this.cd.thickShell || 1);
     }
     // damage of turrets, the orb, taps and Bombs: a stat and a research each
     power(k) {
-      return (1 + this.S.boost.all) * this.gain(GAIN[k]) * this.lab(OWN[k]) * this.stat(k) * this.mods.dmg;
+      return (
+        (1 + this.S.boost.all) *
+        this.gain(GAIN[k]) *
+        this.lab(OWN[k]) *
+        this.stat(k) *
+        this.mods.dmg *
+        (this.cd.heavyHitter || 1) *
+        this.fury[0] *
+        (k === 'dmg' ? this.fury[1] : 1)
+      );
     }
     get dmg() {
       return this.power('dmg');
@@ -4154,7 +4262,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const { n, cost } = this.lot(k, want);
       if (!n || S.cash < cost) return false;
       const before = this.maxHp;
-      S.cash -= cost;
+      if (this.cd.luckyFind && this.rnd() < this.cd.luckyFind) this.ev.push({ k: 'lucky', what: k });
+      else S.cash -= cost;
       S.up[k] = (S.up[k] || 0) + n;
       S.buys = (S.buys || 0) + n;
       this.tws = {};
@@ -4230,10 +4339,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
     }
     limit(type) {
-      return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type));
+      return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)) + (type === this.double ? 1 : 0);
     }
     get slots() {
-      return U.count(this.lv('slots'));
+      return U.count(this.lv('slots')) + (this.double ? 1 : 0);
+    }
+    // the kind the Understudy card doubles, or ''. Its place is only for that kind
+    get double() {
+      return this.cd.understudy && this.S.got[this.S.under] ? this.S.under : '';
+    }
+    // marks the turret that stands above a limit, the last one of its kind
+    cast() {
+      if (!this.cd.understudy) return;
+      const k = this.double,
+        l = this.S.towers.filter(t => t.type === k);
+      for (const t of this.S.towers) delete t.under;
+      if (k && (l.length >= this.limit(k) || this.S.towers.length - this.ultCount >= this.slots) && l.length) l[l.length - 1].under = 1;
     }
     countOf(type) {
       let n = 0;
@@ -4306,6 +4427,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         t = { type, cd: 0.4, a: 0, paid: 0, free: false };
         S.towers.push(t);
       }
+      this.cast();
       Object.assign(t, { pot: 1, c: P.c, r: P.r });
       this.ev.push({ k: 'melt', x: P.c + 0.5, y: P.r + 0.5 });
       for (const k of this.recipes) if (!was.includes(k)) this.ev.push({ k: 'recipe', id: k, x: P.c + 0.5, y: P.r + 0.5 });
@@ -4320,9 +4442,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     twOf(t) {
       const T = this.tw(t.type),
         P = this.pot;
-      if (!P || T.ult) return T;
-      const near = !t.pot && (t.c - P.c) ** 2 + (t.r - P.r) ** 2 < D.ults.pot.range ** 2,
-        heat = t.pot ? 1 + (this.ult('pot', 1) - 1) * this.lab('ult') : near ? 1 + this.ult('pot', 3) / 100 : 1;
+      if ((!P && !t.under) || T.ult) return T;
+      const near = !t.pot && (t.c - P?.c) ** 2 + (t.r - P?.r) ** 2 < D.ults.pot.range ** 2,
+        weak = t.under ? this.cd.understudy || 1 : 1,
+        pot = !P ? 1 : t.pot ? 1 + (this.ult('pot', 1) - 1) * this.lab('ult') : near ? 1 + this.ult('pot', 3) / 100 : 1,
+        heat = pot * weak;
       if (heat === 1) return T;
       const k = `${t.type}|${heat}|${t.pot ? 1 : 0}`;
       return (this.tws[k] ??= {
@@ -4343,7 +4467,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (D.towers[type].ult) return !S.ults[type] ? 'locked' : this.countOf(type) || this.ultCount >= S.ultSlots ? 'slots' : S.cash < this.fee ? 'cash' : '';
       return !S.got[type]
         ? 'locked'
-        : S.towers.length - this.ultCount >= this.slots
+        : S.towers.length - this.ultCount >= this.slots - (this.double && type !== this.double && !this.countOf(this.double) ? 1 : 0)
           ? 'slots'
           : this.countOf(type) >= this.limit(type)
             ? 'kind'
@@ -4360,11 +4484,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     get fee() {
       return this.S.taken > 0 ? this.moveFee : 0;
     }
+    // moves that the card Light Feet still gives away
+    get freeMoves() {
+      return Math.max(0, (this.cd.lightFeet || 0) - (this.S.freed || 0));
+    }
+    payMove() {
+      const S = this.S;
+      if (this.freeMoves) S.freed = (S.freed || 0) + 1;
+      else {
+        S.cash -= this.moveFee;
+        S.moves = (S.moves || 0) + 1;
+      }
+    }
     payFee() {
       const S = this.S;
       if (!(S.taken > 0)) return;
-      S.cash -= this.moveFee;
-      S.moves = (S.moves || 0) + 1;
+      this.payMove();
       S.taken--;
     }
     // towers that could still be placed: free spots that some kind has room for
@@ -4381,6 +4516,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       i = S.towers.indexOf(t);
       S.taken = (S.taken || 0) + 1;
       S.towers.splice(i, 1);
+      this.cast();
       this.ev.push({ k: 'sold', x: t.c + 0.5, y: t.r + 0.5 });
     }
     grow() {
@@ -4576,11 +4712,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (!this.fits(type, c, r)) return null;
       const t = { type, c, r, cd: 0.4, a: 0, paid, free };
       this.S.towers.push(t);
+      this.cast();
       this.ev.push(c === SKY ? { k: 'place', x: this.F.ox, y: this.F.oy } : { k: 'place', x: c + 0.5, y: r + 0.5 });
       return t;
     }
     // one price for every tower: some waves' worth of cash, and each move of any tower doubles the next
     get moveFee() {
+      if (this.freeMoves) return 0;
       const S = this.S,
         w = Math.max(1, S.wave),
         pay = U.waveSize(w, this.map) * U.cash(w, this.map) * this.stat('cash') * this.lab('cash') * this.gain('cash');
@@ -4589,10 +4727,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     move(t, c, r, free) {
       if (!this.fits(t.type, c, r, t) || Math.hypot(t.c - c, t.r - r) < 0.05) return false;
       if (!free) {
-        const fee = this.moveFee;
-        if (this.S.cash < fee) return false;
-        this.S.cash -= fee;
-        this.S.moves = (this.S.moves || 0) + 1;
+        if (this.S.cash < this.moveFee) return false;
+        this.payMove();
       }
       if (t.type === 'pot') for (const q of this.inPot) Object.assign(q, { c, r });
       delete t.pot; // moving a melted turret takes it out
@@ -4685,6 +4821,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             this.stat('coin') *
             (1 + S.boost.all + S.boost.coin) *
             this.gain('coin') *
+            (this.cd.coinPurse || 1) *
+            (e.type === 'basic' ? 1 : this.cd.bountyBoard || 1) *
+            this.sevens(e) *
             this.pay *
             (e.glow ? 1 + this.tool('glow') : 1) *
             this.tolled(e);
@@ -4701,6 +4840,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins });
       }
     }
+    // Lucky Seven: every 7th wave pays more
+    sevens(e) {
+      return this.cd.luckySeven && e.w % D.card.seven === 0 ? this.cd.luckySeven : 1;
+    }
     // the cash one enemy carries
     purse(e) {
       return (
@@ -4710,6 +4853,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ringed(e) *
         this.stat('cash') *
         this.gain('cash') *
+        this.sevens(e) *
         this.lab('cash') *
         (e.glow ? 1 + this.tool('glow') : 1)
       );
@@ -4817,9 +4961,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           this.ev.push({ k: 'unlock', what: u.id });
         }
       if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp();
-      const f = U.waveSize(S.wave, this.map) + S.carry,
+      const f = U.waveSize(S.wave, this.map) * (this.cd.biggerHorde || 1) + S.carry,
         n = Math.floor(f + 1e-9);
       S.carry = f - n;
+      S.rush = this.cd.waveRush && this.rnd() < this.cd.waveRush ? n : 0;
       if (S.cells && (Math.imul(S.seed ^ S.wave, 2654435761) >>> 0) % D.labs.every === 0) S.lamp = 1; // now and then, one enemy of a wave carries Cells
       S.queue.push({ w: S.wave, n });
       S.calm = 0;
@@ -4962,7 +5107,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               this.mods.taken *
               (e.soft || 1) *
               this.stat('armour') *
-              (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1);
+              (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1) *
+              (S.safe > S.t ? 0 : 1);
             S.hp -= hit;
             S.took = (S.took || 0) + hit;
             S.last = e.type;
@@ -5215,13 +5361,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const S = this.S,
         F = this.F,
         O = D.orb,
-        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')); // what cash buys in a run is for the orb alone; every turret has its own
+        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')) * (this.cd.quickHands || 1); // what cash buys in a run is for the orb alone; every turret has its own
       S.orbCd -= DT;
       if (S.orbCd <= 0) {
         // one shot for each of the nearest enemies, never two at the same one
         const n = this.stat('shots'),
           jumps = this.stat('bounce'),
-          d = O.dmg * this.power('orbDmg'),
+          d = O.dmg * this.power('orbDmg') * (this.cd.brightStar || 1),
           first = this.order('orb'),
           to = n > 1 ? this.closest(F.ox, F.oy, O.range, n, first) : [this.nearest(F.ox, F.oy, O.range, first)].filter(Boolean);
         for (const e of to) {
@@ -5229,7 +5375,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
           if (jumps) Object.assign(S.shots[S.shots.length - 1], { left: jumps, seen: [e.id] });
         }
-        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed')) : 0;
+        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed') / (this.cd.quickHands || 1)) : 0;
       }
       this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
       const mix = this.pot ? this.recipes : [],
@@ -6340,6 +6486,36 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       Q.length = n;
     }
+    // what cards do as a run goes on
+    luck() {
+      const S = this.S,
+        C = this.cd,
+        N = D.card;
+      if (C.crowdControl) this.fury[0] = 1 + C.crowdControl * Math.min(1, S.enemies.length / N.crowd);
+      if (C.lastStand) this.fury[1] = 1 + C.lastStand * Math.max(0, Math.min(1, 1 - S.hp / this.maxHp));
+      if (C.coldSnap && (S.snap = (S.snap ?? N.snap) - DT) <= 0) {
+        S.snap += N.snap;
+        for (const e of S.enemies) e.frz = Math.max(e.frz || 0, S.t + C.coldSnap * (e.type === 'tank' ? 0.5 : 1));
+        this.ev.push({ k: 'snap' });
+      }
+      if (C.bubble && S.hp < this.maxHp * N.bubbleAt && S.hp > 0 && !(S.bubble > S.t) && !(S.safe > S.t)) {
+        S.safe = S.t + C.bubble;
+        S.bubble = S.safe + N.bubbleWait;
+        this.ev.push({ k: 'bubble' });
+      }
+      // Wave Rush: only a tenth of the newest wave is left, so the next one starts
+      if (S.rush && !S.queue.some(q => q.n > 0) && Math.round(S.t * 30) % 6 === 0) {
+        let n = 0;
+        for (const e of S.enemies) if (e.w === S.wave) n++;
+        if (n <= S.rush * N.rush) {
+          S.rush = 0;
+          if (S.next > DT) {
+            S.next = DT;
+            this.ev.push({ k: 'rush' });
+          }
+        }
+      }
+    }
     step() {
       const S = this.S;
       if (S.over) return;
@@ -6351,7 +6527,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         S.autoCd = 0.5;
         this.spend();
       }
-      const grow = this.stat('regen') * this.lab('regen') * this.gain('regen');
+      const grow = this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1);
       if (grow) {
         const was = S.hp;
         S.hp = Math.min(this.maxHp, S.hp + grow * DT);
@@ -6365,6 +6541,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         for (const c of S.craters) c.t -= DT;
         S.craters = S.craters.filter(c => c.t > 0);
       }
+      this.luck();
       if ((S.next -= DT) <= 0) {
         S.next += U.waveGap(S.wave + 1);
         this.waveStart();
@@ -6388,6 +6565,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.sweep();
       if (S.hp > 0 && S.hp < this.maxHp * 0.1) S.low = (S.low || 0) + DT;
       else S.low = 0;
+      if (S.hp <= 0 && this.cd.secondWind && !S.wind) {
+        S.wind = 1;
+        S.hp = this.maxHp * this.cd.secondWind;
+        S.safe = S.t + D.card.wind;
+        this.ev.push({ k: 'wind' });
+      }
       if (S.hp <= 0) {
         S.hp = 0;
         S.over = true;
@@ -6401,7 +6584,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 8,
+  const VERSION = 9,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -6451,11 +6634,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     ults: {},
     offer: [],
     swaps: 0,
+    gems: 0,
+    gemsEver: 0,
+    gem: {
+      seed: Math.floor(Math.random() * 4294967296),
+      n: {},
+      waves: {},
+      goals: {},
+      fed: {},
+      free: 0,
+      float: 0,
+      chest: { day: 0, left: 0, wait: 0, hold: 0 },
+    },
+    cards: { own: {}, on: [], slots: 1, dry: 0, under: 'arrow', gave: {}, first: 0 },
     labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0, rooms: 0, tab: 'general' },
     count: {},
     recent: [],
     week: { id: 0, n: 0, took: [] },
-    quests: { day: 0, list: [] },
+    quests: { day: 0, list: [], sum: 0 },
     backEver: 0,
     back: { share: 0, on: {}, visit: false, home: '', last: {} },
     map: 'map1',
@@ -6469,7 +6665,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps, 7: longTurrets };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps, 7: longTurrets, 8: sameDamage };
+  // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
+  function sameDamage(d) {
+    const now = (k, l) => (/^up\.\w+\.dmg$/.test(k) && l > 0 ? Math.floor((l * 0.025) / 0.029 + 1e-9) : l),
+      all = o => (isObj(o) ? Object.fromEntries(Object.keys(o).map(k => [k, now(k, o[k])])) : o),
+      extra = (s, o) => (isObj(o) ? Object.fromEntries(Object.keys(o).map(k => [k, now(k, (s?.[k] || 0) + o[k]) - now(k, s?.[k] || 0)])) : o),
+      old = d.stats;
+    d.stats = all(old);
+    for (const m of Object.values(isObj(d.maps) ? d.maps : {})) if (isObj(m)) m.topUp = extra(old, m.topUp);
+    if (isObj(d.run)) {
+      const p = d.run.perm;
+      d.run.perm = all(p);
+      d.run.up = extra(p, d.run.up);
+    }
+    return d;
+  }
   // 7 to 8 (v0.1.24.0): turret upgrades got more and smaller levels. Every level becomes the lowest new one that is at least as strong
   function longTurrets(d) {
     const by = { dmg: 0.029 / 0.025, speed: 0.0125 / 0.0075, range: 1.5 },
@@ -7209,8 +7420,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return Math.max(1, Math.round([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].reduce((a, b) => (Math.abs(b - q) < Math.abs(a - q) ? b : a)) * z));
   };
   const missions = (G.missions = {
-    open: d => !!(D.maps['map' + M.map] && d.got['map' + M.map]) || !!d.tryMissions,
-    asks: d => missions.open(d) && (MQ.on || !!d.tryQuests),
+    // the weekly boxes pay Orb Shards from map number `map` on, and gems since those are open
+    shards: d => !!d.got['map' + M.map] || !!d.tryMissions,
+    open: d => missions.shards(d) || G.cards.open(d),
+    asks: d => missions.open(d) && ((MQ.on && G.cards.open(d)) || !!d.tryQuests),
     add(d, k, n) {
       if (n > 0 && Number.isFinite(n)) d.count[k] = (d.count[k] || 0) + n;
     },
@@ -7236,14 +7449,36 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     has: (d, q) => Math.min(q.goal, Math.max(0, (d.count[q.kind || q.k] || 0) - q.from)),
     text: q => MQ.kinds[q.k].text.replace('#', G.num ? G.num(q.goal) : q.goal).replace('@', MQ.kinds[q.k].names?.[q.kind] || ''),
-    boxes: d => M.boxes.map((b, i) => ({ ...b, i, full: d.week.n >= b.at, took: !!d.week.took[i] })),
-    waiting: d => (missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length : 0),
+    boxes: d =>
+      M.boxes.map((b, i) => ({
+        ...b,
+        pay: missions.shards(d) ? b.pay : 0,
+        gems: G.cards.open(d) ? D.gems.boxes[i] : 0,
+        i,
+        full: d.week.n >= b.at,
+        took: !!d.week.took[i],
+      })),
+    waiting: d => (missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length + d.quests.list.filter(q => q.done && !q.got).length : 0),
+    // the gems of a finished quest, taken from the board. Every third one ends a day's worth, however long it waited, and pays more
+    collect(d, i) {
+      const q = d.quests.list[i];
+      if (!q?.done || q.got) return 0;
+      q.got = 1;
+      if (!G.cards.open(d)) return 0;
+      return G.cards.pay(d, D.gems.quest + (++d.quests.sum % MQ.aDay === 0 ? D.gems.quests : 0));
+    },
+    // the three notes on the board at home: how far (0 to 1), 2 done, 3 collected
+    notes(d) {
+      const l = d.quests.list.map(q => (q.got ? 3 : q.done ? 2 : missions.has(d, q) / q.goal));
+      return [...l.filter(n => n === 2), ...l.filter(n => n < 1), ...l.filter(n => n === 3 || n === 1), 3, 3, 3].slice(0, MQ.aDay);
+    },
     take(d, i) {
       const b = missions.boxes(d)[i];
       if (!b || !b.full || b.took) return 0;
       d.week.took[i] = 1;
       d.rare += b.pay;
       d.rareEver += b.pay;
+      G.cards.pay(d, b.gems);
       return b.pay;
     },
     left: now => {
@@ -7253,7 +7488,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }, // seconds until the week ends
     // brings everything up to date: a new week, new quests, finished quests. Gives back { paid: shards from boxes nobody opened, done: quests finished just now, fresh: new quests }
     look(d, S, now = Date.now()) {
-      const out = { paid: 0, done: [], fresh: 0 };
+      const out = { paid: 0, done: [], fresh: 0, gems: 0 };
       if (S) missions.tally(d, S);
       if (!missions.open(d)) return out;
       const day = dayOf(now),
@@ -7276,16 +7511,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (day > Z.day) {
         const days = Z.day ? Math.min(MQ.wait, day - Z.day) : 1;
         Z.day = day;
+        Z.list.forEach((q, i) => (out.gems += missions.collect(d, i))); // whatever was left on the board
         Z.list = Z.list.filter(q => !q.done);
         for (let i = 0; i < days && Z.list.length + MQ.aDay <= MQ.aDay * MQ.wait; i++) {
           const used = Z.list.map(q => q.k),
             mix = Object.keys(MQ.kinds)
-              .map(k => [used.filter(u => u === k).length + Math.random() * 0.9, k])
+              .map(k => [used.filter(u => u === k).length + G.cards.luck(d, 'quest') * 0.9, k])
               .sort((a, b) => a[0] - b[0])
               .slice(0, MQ.aDay); // the kinds that wait least often come first
           for (const [, k] of mix) {
             const can = k === 'special' ? MQ.special.filter(s => missions.goal(d, S, k, s) > MQ.kinds.special.least) : [],
-              kind = k === 'special' ? can[Math.floor(Math.random() * can.length)] || 'fast' : '';
+              kind = k === 'special' ? can[Math.floor(G.cards.luck(d, 'quest') * can.length)] || 'fast' : '';
             Z.list.push({ k, ...(kind && { kind }), goal: missions.goal(d, S, k, kind), from: d.count[kind || k] || 0 });
             out.fresh++;
           }
@@ -7550,6 +7786,204 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         less: most >= A.endless ? A.fades.filter(q => secs > q[0]).length : 0,
       };
     },
+  });
+})();
+</script>
+<script>
+// Gems and cards: where gems come from, drawing cards, slots. No drawing here, the screens are in deck.js. All numbers are D.gems, D.cards and D.deck in data.js.
+// The save keeps gems (how many), gem and cards:
+//   gem: { seed, n: how often each kind of luck was drawn, waves: { map: { wave: 1 } }, goals: { id: steps paid }, fed: { map: { food: 1 } }, free: when the free ones are ready, float: seconds until the next floating gem, chest: { day, left, wait, hold } }
+//   cards: { own: { id: copies }, on: the ones in use, slots, dry: cards since the last epic, under: the Understudy's kind of turret, gave: { id: 1 } wave rewards given, first: 1 once the free one was taken }
+(() => {
+  const G = globalThis.G,
+    D = G.data,
+    N = D.gems,
+    K = D.deck,
+    IDS = Object.keys(D.cards);
+  const tier = m => Object.keys(D.maps).indexOf(m) + 1,
+    more = m => 1 + N.more * (tier(m) - 1),
+    dayOf = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5);
+  // Luck that can't be rolled again by loading the page: everything follows from the player's own seed and how often that kind was drawn. Save before showing what came out
+  const luck = (d, kind) => {
+    const n = (d.gem.n[kind] = (d.gem.n[kind] || 0) + 1);
+    let h = d.gem.seed >>> 0;
+    for (const c of `${kind}.${n}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  };
+  const cards = (G.cards = {
+    luck,
+    open: d => !!d.got.gems,
+    pay(d, n) {
+      d.gems += n;
+      d.gemsEver += n;
+      return n;
+    },
+    waveGems: (w, m) => Math.round((N.waves[w] || 0) * more(m)),
+    goalGems: (id, i) => {
+      const g = D.goals[id];
+      return N.goals[g.kind]?.[g.steps.length]?.[i] ?? N.goals[g.kind]?.each ?? 0;
+    },
+    queenGems: (id, m) => Math.round((N.queen[id] || 0) * more(m)),
+    // pays everything that is owed by now: waves, achievements, the Queen's first wins, and cards that waves unlock. Gives back { gems, cards: [ids] }
+    settle(d) {
+      const out = { gems: 0, shown: 0, cards: [] }; // shown: without what the notes of achievements say already
+      if (!cards.open(d)) return out;
+      const P = d.gem;
+      for (const m in D.maps) {
+        const best = d.maps[m]?.best || 0;
+        for (const w in N.waves)
+          if (best >= w && !P.waves[m]?.[w]) {
+            (P.waves[m] ??= {})[w] = 1;
+            out.gems += cards.waveGems(w, m);
+          }
+        for (const id in d.maps[m]?.queen || {})
+          if (!P.fed[m]?.[id]) {
+            (P.fed[m] ??= {})[id] = 1;
+            out.gems += cards.queenGems(id, m);
+          }
+      }
+      out.shown = out.gems;
+      for (const id in D.goals)
+        while ((P.goals[id] || 0) < Math.min(d.ach[id] || 0, D.goals[id].steps.length)) {
+          out.gems += cards.goalGems(id, P.goals[id] || 0);
+          P.goals[id] = (P.goals[id] || 0) + 1;
+        }
+      if (out.gems) cards.pay(d, out.gems);
+      for (const id of IDS)
+        if (D.cards[id].map && cards.unlocked(d, id) && !d.cards.gave[id]) {
+          d.cards.gave[id] = 1;
+          d.cards.own[id] = (d.cards.own[id] || 0) + 1;
+          out.cards.push(id);
+        }
+      return out;
+    },
+    // ---- the free ones, every 20 minutes. Only one waits
+    freeIn: (d, now = Date.now()) => Math.max(0, Math.min(N.free.every, ((d.gem.free || 0) - now) / 1000)),
+    takeFree(d, now = Date.now()) {
+      if (!cards.open(d) || cards.freeIn(d, now) > 0) return 0;
+      d.gem.free = now + N.free.every * 1000;
+      return cards.pay(d, N.free.pay);
+    },
+    // ---- the floating gem and the Walking Chest. secs: seconds really played since the last call. Gives back 'float', 'chest' or ''
+    tick(d, secs, now = Date.now()) {
+      if (!cards.open(d) || !(secs > 0)) return '';
+      const P = d.gem,
+        C = N.chest,
+        day = dayOf(now),
+        between = ([a, b], kind) => a + (b - a) * luck(d, kind);
+      if (!(P.float > 0)) P.float = between(N.float.every, 'float');
+      P.chest ??= { day: 0, left: 0, wait: 0, hold: 0 };
+      const V = P.chest;
+      if (day > V.day || V.day > day + 1) {
+        V.day = day;
+        V.left = C.visits[0] + Math.floor(luck(d, 'chests') * (C.visits[1] - C.visits[0] + 1));
+        if (!(V.wait > 0)) V.wait = between(C.every, 'chest');
+      }
+      let out = '';
+      if ((P.float -= secs) <= 0) {
+        P.float = between(N.float.every, 'float');
+        out = 'float';
+      }
+      if (V.wait > 0 && (V.hold || V.left) && (V.wait -= secs) <= 0) {
+        if (!V.hold) {
+          V.left--;
+          V.hold = C.pay;
+        }
+        V.wait = 0; // it's out there now. chestGone sets the next wait
+        out = 'chest';
+      }
+      return out;
+    },
+    catch: d => cards.pay(d, N.float.pay),
+    // one click on the chest: what falls out. The last one empties it
+    knock(d) {
+      const V = d.gem.chest,
+        n = Math.min(V.hold, N.chest.pay / N.chest.hits);
+      V.hold -= n;
+      return cards.pay(d, n);
+    },
+    chestGone(d) {
+      const V = d.gem.chest;
+      V.wait = V.hold ? N.chest.again : N.chest.every[0] + (N.chest.every[1] - N.chest.every[0]) * luck(d, 'chest');
+    },
+    // ---- cards
+    unlocked: (d, id) => !D.cards[id].map || (d.maps[D.cards[id].map]?.best || 0) >= D.cards[id].wave,
+    level: (d, id) => K.copies.filter(n => (d.cards.own[id] || 0) >= n).length,
+    // copies in hand and needed for the next level: [2, 4], or null at the top
+    towards(d, id) {
+      const l = cards.level(d, id),
+        from = l ? K.copies[l - 1] : 0;
+      return l >= K.copies.length ? null : [(d.cards.own[id] || 0) - from, K.copies[l] - from];
+    },
+    full: (d, id) => (d.cards.own[id] || 0) >= K.copies.at(-1),
+    pool: d => IDS.filter(id => cards.unlocked(d, id) && !cards.full(d, id)),
+    room: d => cards.pool(d).reduce((n, id) => n + K.copies.at(-1) - (d.cards.own[id] || 0), 0),
+    price: (d, n) => (!d.cards.first ? 0 : n >= 10 ? K.ten : K.one * n),
+    // the chance of each rarity now: a full one's share goes to the others
+    odds(d) {
+      const has = new Set(cards.pool(d).map(id => D.cards[id].rare)),
+        sum = Object.keys(K.odds).reduce((a, r) => a + (has.has(r) ? K.odds[r] : 0), 0);
+      return Object.fromEntries(Object.keys(K.odds).map(r => [r, sum && has.has(r) ? K.odds[r] / sum : 0]));
+    },
+    draw(d) {
+      const C = d.cards;
+      let pool = cards.pool(d);
+      if (!pool.length) return null;
+      const u = luck(d, 'cards'),
+        v = luck(d, 'which');
+      if (!C.first) pool = K.start.filter(id => pool.includes(id));
+      else {
+        const o = cards.odds(d);
+        let rare = 'epic',
+          a = u;
+        if (!(o.epic && C.dry >= K.epicBy - 1)) for (const r in o) if (o[r] && (a -= o[(rare = r)]) < 0) break;
+        pool = pool.filter(id => D.cards[id].rare === rare);
+      }
+      const id = pool[Math.floor(v * pool.length)],
+        was = cards.level(d, id);
+      C.first = 1;
+      C.dry = D.cards[id].rare === 'epic' ? 0 : C.dry + 1;
+      C.own[id] = (C.own[id] || 0) + 1;
+      return { id, was, now: cards.level(d, id) };
+    },
+    // n cards for gems. Gives back what came: [{ id, was, now }], was and now are levels
+    buy(d, n) {
+      if (!cards.open(d)) return null;
+      if (!d.cards.first) n = 1;
+      const c = cards.price(d, n);
+      if (cards.room(d) < n || d.gems < c) return null;
+      d.gems -= c;
+      return Array.from({ length: n }, () => cards.draw(d));
+    },
+    slotPrice: d => K.slots[d.cards.slots - 1] || 0,
+    buySlot(d) {
+      const c = cards.slotPrice(d);
+      if (!c || d.gems < c) return false;
+      d.gems -= c;
+      d.cards.slots++;
+      return true;
+    },
+    // in use: { id: level }, only what is owned and has a slot
+    worn: d =>
+      cards.open(d)
+        ? Object.fromEntries(
+            d.cards.on
+              .filter(id => D.cards[id] && cards.level(d, id))
+              .slice(0, d.cards.slots)
+              .map(id => [id, cards.level(d, id)]),
+          )
+        : {},
+    swap(d, id) {
+      const on = (d.cards.on = Object.keys(cards.worn(d)));
+      if (on.includes(id)) on.splice(on.indexOf(id), 1);
+      else if (!cards.level(d, id) || on.length >= d.cards.slots) return false;
+      else on.push(id);
+      return true;
+    },
+    text: (id, l) => D.cards[id].text.replace('#', G.rules.cardText(id, l)),
+    dayOf,
   });
 })();
 </script>
@@ -8075,6 +8509,90 @@ A.mapPic = (c, map, f, state = 'open', t = 0) => {
   }
   g.restore();
   if (off) { g.save(); g.fillStyle = 'rgba(5,6,15,.45)'; g.fillRect(0, 0, W, H); g.translate(W / 2, H / 2); A.glyph(g, 'lock', '#aab6e8', H * .36, 1.8); g.restore(); }
+};
+}
+</script>
+<script>
+// Gems, cards, the Walking Chest and the quest board in the neon look. Load it after kit.js, creatures.js and menu.js. Everything draws around 0,0.
+//   ART.gem(g, t)                         about 0.9 wide. ART.GEM is its color
+//   ART.card(g, id, level, t)             a card's front, 1 wide and 1.4 high. id: a key of ART.CARDS. level 0: not owned yet
+//   ART.cardBack(g, t)                    the back, same size. ART.flip(g, q, front) turns one over: q 0..1, front: () => ART.card(...)
+//   ART.deck(g, n, t)                     the deck at home, about 1.6 wide. n: 0..1 how much of it glows
+//   ART.chest(g, t, { hits, walk, trip }) the Walking Chest, about 1.2 wide, faces right. hits: 0..4, 4 is open. trip: 1 just clicked .. 0
+//   ART.board(g, notes, t)                the quest board, about 1.8 wide. notes: [0..1 how far, or 2 for done and not collected, or 3 collected] times three
+{
+const TAU = Math.PI * 2, A = globalThis.ART, S = Math.sin, C = Math.cos, DARK = '#080a18';
+const pen = (g, col, w, fill = DARK) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.fillStyle = fill; }, both = g => { g.fill(); g.stroke(); }, dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+const line = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }, shape = (g, ...p) => { g.beginPath(); for (const q of p) g.lineTo(...q); g.closePath(); };
+const spark = (g, x, y, r, a = 0) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = a + i * TAU / 8, k = i % 2 ? r * .24 : r; g.lineTo(x + S(q) * k, y - C(q) * k); } g.closePath(); g.fill(); };
+const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 10${r * 2} 0a${r} ${r} 0 10${-r * 2} 0`;
+Object.assign(A.ICONS, {
+  gem: 'M7.500 3h9L22 9.500 12 21.500 2 9.500zM2 9.500h20M7.500 3l1 6.500L12 21.500l3.500-12 1-6.500', cards: 'M9 4.500l10.500 2.800-3.800 14-10.500-2.800zM6 6.500L3 7.300 5 15M12.800 10l2 4-4 1.500-1-3.500z', chest: 'M4 11V8a4 4 0 014-4h8a4 4 0 014 4v3zM4 11h16v7H4zM10 9.500h4v4h-4zM7.500 18v3.500M16.500 18v3.500',
+  hammer: 'M8 2.500h11.500v7.500H8zM8 4H5L3 6.200 5 8.500h3M12 10v11.500h3.500V10', quick: `${ring(13, 12.5, 8)}M13 8v4.500l3 2M1.500 8h3M1 12.500h2.500M1.500 17h3`, shell: 'M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM12 6.500l4.500 1.700v3.600c0 3-2 5.200-4.500 6.300-2.500-1.100-4.500-3.300-4.500-6.300V8.200z',
+  sprout: 'M12 21.500V11M12 13C12 8 8.500 5.500 3 5.500 3 10.500 6.500 13 12 13zM12 10.500c0-4.500 3-7.500 9-7.500 0 5-3.500 7.500-9 7.500zM6.500 21.500h11', eye: `M1.500 12C5 6.500 8.500 4.500 12 4.500S19 6.500 22.500 12c-3.500 5.500-7 7.500-10.500 7.500S5 17.500 1.500 12z${ring(12, 12, 3.6)}`,
+  purse: 'M8.500 7.500L6.500 3l3 1.200L12 2.500l2.500 1.700 3-1.200-2 4.500zM8.500 7.500C5 10.500 3 14 3 17c0 3 2 4.500 5 4.500h8c3 0 5-1.500 5-4.500 0-3-2-6.500-5.500-9.500zM12 11.500l1 2.300 2.300.9-2.300.9-1 2.400-1-2.400-2.300-.9 2.300-.9z', note: `M2 6h20v12H2z${ring(12, 12, 3)}M5.500 9.500v5M18.500 9.500v5`,
+  spring: 'M5 21.500h14M6 18.500l12-2.800M18 15.700L6 13M6 13l12-2.800M18 10.200L6 7.500M6 7.500L18 5M5 2.500h14', brightStar: `M12 1.500l2.600 7.900 7.900 2.600-7.900 2.600L12 22.500l-2.600-7.900L1.500 12l7.900-2.600z${ring(12, 12, 1.6)}M4 4l2 2M20 4l-2 2M4 20l2-2M20 20l-2-2`, bounty: 'M4.500 2.500h15v19l-2.500-1.500-2.500 1.500-2.500-1.500-2.500 1.500L7 20l-2.500 1.500zM8.500 12.500c-.8-.8-1-1.500-1-2.500a4.500 3.800 0 019 0c0 1-.2 1.700-1 2.500v2.500h-7zM10.500 10v.2M13.500 10v.2M7.500 17.500h9',
+  secondWind: 'M12 21C5.500 16 4 13.500 4 11a4 4 0 018-1.200A4 4 0 0120 11c0 2.500-1.500 5-8 10zM2 5.500h8.500a2 2 0 10-2-2M14 6h6.500a2 2 0 11-2 2', clover: 'M12 11.500C9 11 6.500 9 6.500 6.500a2.800 2.800 0 015.500-.8 2.800 2.800 0 015.500.8c0 2.500-2.500 4.500-5.500 5zM11.500 12C8 11 4.500 11 3.200 13.200a2.800 2.800 0 001.800 4.300 2.800 2.800 0 004.800 1C11 17 11.500 14.500 11.500 12zM12.500 12c3.500-1 7-1 8.300 1.200a2.800 2.800 0 01-1.800 4.300 2.800 2.800 0 01-4.800 1C13 17 12.500 14.500 12.500 12zM12 13c0 4 .5 7 2.500 9',
+  feather: 'M21 3C13 3 6.500 7.500 6.500 14.500v3h3C16.500 17.500 21 11 21 3zM3 21.500L15 9M8 12.500h5M11 9.500h5', flake: 'M12 1.500v21M2.900 6.750l18.200 10.500M21.100 6.750L2.900 17.250M9 3.500l3 3 3-3M9 20.500l3-3 3 3M3 11l4-1.200-1-4M21 13l-4 1.200 1 4M21 11l-4-1.200 1-4M3 13l4 1.200-1 4', seven: 'M5 7V3h14.500C14.500 9 12 14.500 11.500 21.500H7C7.500 15.500 9.500 11 13 7z',
+  rush: 'M1.500 9c2.500-4 5-4 7.500 0s5 4 7.500 0M1.500 16c2.500-4 5-4 7.500 0s5 4 7.500 0M17.500 6.500L22.500 12l-5 5.500', horde: 'M12 1.500l3 4-3 4-3-4zM5.500 7l2.700 3.700-2.700 3.700-2.700-3.700zM18.500 7l2.700 3.700-2.700 3.700-2.700-3.700zM12 22v-9.500M8 16.500l4-4 4 4M5.500 21v-3.500M18.500 21v-3.500', understudy: 'M2.500 4.500C6 6 9.500 6 13 4.500V10c0 4-2 6.500-5.200 8-3.300-1.500-5.300-4-5.300-8zM5.500 9h1M9 9h1M5.500 12.500c1.500 1.500 3 1.500 4.500 0M15.500 7.500c2 .5 4 .3 6-.5v5.500c0 4-2 6.500-5.300 8-1.500-.7-2.700-1.500-3.600-2.700M17 12h1.500',
+  lastStand: 'M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM13.500 3L10 8.500l4 3-3.500 4 2 5.500', bubble: `${ring(10.5, 13, 8)}${ring(20, 4.5, 2)}M5.500 13a5 5 0 015-5M14.500 1.800v.2`, drum: 'M3 8.500c0-2 4-3.500 9-3.500s9 1.500 9 3.500S17 12 12 12 3 10.500 3 8.500zM3 8.500v8.500c0 2 4 3.500 9 3.500s9-1.500 9-3.500V8.500M3 10l4.500 9.500L12 12l4.500 7.500L21 10M14 7l6-5M10 7L4 2',
+  quests: 'M3 4h18v13H3zM6 17l-1.500 5M18 17l1.500 5M6 7h3.500v5.500H6zM10.800 8h3v5.500h-3zM15 7h3.200v5H15z',
+});
+// ---------- the gem: round cut, seen from above ----------
+A.GEM = '#ff4f9a';
+A.gem = (g, t = 0) => {
+  const R = .43, P = (r, i, n = 8, o = 0) => [C(o + i * TAU / n) * r, S(o + i * TAU / n) * r], o = TAU / 16; g.save(); g.lineCap = g.lineJoin = 'round';
+  for (let i = 0; i < 8; i++) { const a = o + (i + .5) * TAU / 8, lit = .5 + .5 * C(a + 2.2 + S(t) * .3), c = k => `rgb(${150 + 105 * k | 0},${20 + 150 * k * k | 0},${95 + 125 * k | 0})`; g.fillStyle = c(lit); shape(g, P(R, i, 8, o), P(R, i + 1, 8, o), P(.23, i + 1, 8, o), P(.23, i, 8, o)); g.fill(); g.fillStyle = c(Math.min(1, lit * .7 + .3)); shape(g, P(R, i, 8, o), P(.33, i + .5, 8, o), P(.23, i, 8, o), P(.33, i - .5, 8, o)); g.fill(); }
+  g.fillStyle = '#ff9cc6'; shape(g, ...Array.from({ length: 8 }, (_, i) => P(.23, i, 8, o))); g.fill(); g.strokeStyle = 'rgba(255,226,240,.8)'; g.lineWidth = .02; g.stroke(); g.beginPath(); for (let i = 0; i < 8; i++) { g.moveTo(...P(R, i, 8, o)); g.lineTo(...P(.23, i, 8, o)); } g.stroke();
+  g.strokeStyle = '#ffd3e6'; g.lineWidth = .05; shape(g, ...Array.from({ length: 8 }, (_, i) => P(R, i, 8, o))); g.stroke(); g.fillStyle = 'rgba(255,255,255,.85)'; shape(g, [-.14, -.12], [.02, -.18], [-.05, -.02], [-.17, .03]); g.fill(); g.fillStyle = '#fff'; spark(g, .27, -.3, .16 + .03 * S(t * 3)); g.restore();
+};
+// ---------- cards ----------
+A.RARE = { common: '#8fc2ff', rare: '#ffc861', epic: '#ff6cf0' };
+// what each one shows: rarity, icon, the picture's color
+A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], pocketMoney: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'],
+  crowdControl: ['rare', 'crowd', '#ff9142'], bountyBoard: ['rare', 'bounty', '#ffd98a'], secondWind: ['rare', 'secondWind', '#ff7aa8'], luckyFind: ['rare', 'clover', '#7dff9e'], lightFeet: ['rare', 'feather', '#dfe8ff'], coldSnap: ['rare', 'flake', '#a9dcff'], luckySeven: ['rare', 'seven', '#ffe95c'], warDrum: ['rare', 'drum', '#ff8a5c'],
+  waveRush: ['epic', 'rush', '#5ef2ff'], biggerHorde: ['epic', 'horde', '#ff9142'], understudy: ['epic', 'understudy', '#d79bff'], lastStand: ['epic', 'lastStand', '#ff5e6e'], bubble: ['epic', 'bubble', '#79dcff'] };
+const plate = (g, w, h, c) => shape(g, [-w + c, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c], [-w, -h + c]);
+A.card = (g, id, level = 1, t = 0) => {
+  const [rare, icon, own] = A.CARDS[id], on = level > 0, col = on ? A.RARE[rare] : '#46507a', art = on ? own : '#5a668f', full = level >= 7; g.save(); pen(g, col, .035, '#0a0d20'); plate(g, .48, .68, .1); both(g);
+  // the picture: light from behind the sign, calm for common ones, louder for the rest
+  g.save(); g.translate(0, -.16); plate(g, .41, .43, .06); g.save(); g.clip(); const G = g.createRadialGradient(0, 0, 0, 0, 0, .6); G.addColorStop(0, art + (on ? '66' : '1c')); G.addColorStop(1, art + '08'); g.fillStyle = G; g.fillRect(-1, -1, 2, 2);
+  if (on) { g.strokeStyle = art; g.globalAlpha = .3; g.lineWidth = .014; if (rare === 'common') for (const r of [.33, .45, .57]) { dot(g, 0, 0, r); g.stroke(); } else { const n = rare === 'epic' ? 24 : 16; g.save(); g.rotate(t * .12); for (let i = 0; i < n; i++) { g.rotate(TAU / n); line(g, [.32 + (i % 2) * .05, 0], [.8, 0]); } g.restore(); } g.globalAlpha = 1; }
+  g.restore(); g.globalAlpha = .7; g.lineWidth = .018; plate(g, .41, .43, .06); g.stroke(); g.globalAlpha = 1;
+  if (on) { A.glyph(g, icon, art + '55', .56, 4.6); A.glyph(g, icon, art, .56, 2.1); A.glyph(g, icon, '#ffffffcc', .56, .7); } else A.glyph(g, icon, art, .5, 1.6); g.restore();
+  // corners say how rare it is, lights at the foot say its level. The name goes between them, at y .33 to .5
+  g.strokeStyle = g.fillStyle = col; g.lineWidth = .03; if (rare !== 'common') for (const x of [-1, 1]) for (const y of [-1, 1]) { g.save(); g.scale(x, y); line(g, [.38, .74], [.54, .74], [.54, .58]); if (rare === 'epic') { dot(g, .54, .74, .035); g.fill(); } g.restore(); }
+  for (let i = 0; i < 7; i++) { const x = (i - 3) * .105; g.lineWidth = .016; shape(g, [x, .55], [x + .035, .585], [x, .62], [x - .035, .585]); if (i < level) g.fill(); else { g.globalAlpha = .5; g.stroke(); g.globalAlpha = 1; } }
+  if (full) { g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) spark(g, [-.42, .44, .3][i], [-.5, -.3, .5][i], .08 + .03 * S(t * 3 + i * 2)); } g.restore();
+};
+A.cardBack = (g, t = 0) => {
+  const col = '#7f8cff'; g.save(); pen(g, col, .035, '#0b0f2c'); plate(g, .48, .68, .1); both(g); g.lineWidth = .016; g.globalAlpha = .8; plate(g, .41, .61, .07); g.stroke(); g.save(); g.clip(); g.globalAlpha = .28; for (let i = -6; i < 7; i++) { line(g, [i * .16 - .7, -.7], [i * .16 + .7, .7]); line(g, [i * .16 + .7, -.7], [i * .16 - .7, .7]); } g.restore();
+  g.globalAlpha = 1; g.fillStyle = '#0b0f2c'; dot(g, 0, 0, .27); g.fill(); g.lineWidth = .025; g.stroke(); g.scale(.27, .27); A.orb(g, 2, t); g.restore();
+};
+A.flip = (g, q, front, t = 0) => { g.save(); const k = Math.abs(C(q * Math.PI)); g.scale(Math.max(.02, k) * (1 + .12 * S(q * Math.PI)), 1 + .12 * S(q * Math.PI)); if (q < .5) A.cardBack(g, t); else front(); g.restore(); };
+A.deck = (g, n = 0, t = 0) => { g.save(); if (n) { const G = g.createRadialGradient(0, 0, .2, 0, 0, 1.1); G.addColorStop(0, `rgba(255,108,240,${.3 * n})`); G.addColorStop(1, 'rgba(255,108,240,0)'); g.fillStyle = G; dot(g, 0, 0, 1.1); g.fill(); }
+  // three cards fanned out behind the pile
+  for (const [a, id] of [[-.42, 'coinPurse'], [.42, 'waveRush'], [.2, 'coldSnap']]) { g.save(); g.translate(a * .9, -.08 + Math.abs(a) * .3); g.rotate(a); g.scale(.86, .86); A.card(g, id, 3, t); g.restore(); } for (let i = 3; i >= 0; i--) { g.save(); g.translate(-i * .025, .12 + i * .035); g.scale(.86, .86); A.cardBack(g, t); g.restore(); } g.restore(); };
+// ---------- the Walking Chest ----------
+A.chest = (g, t = 0, { hits = 0, walk = 1, trip = 0 } = {}) => {
+  const gold = '#ffc861', p = t * 9 * walk, open = hits > 3 ? 1 : hits * .13 + trip * .16, hop = Math.abs(S(p)) * .05 * walk; g.save(); g.lineCap = g.lineJoin = 'round'; g.rotate(S(p) * .05 * walk + trip * .3 * S(trip * 9)); g.translate(0, -hop);
+  pen(g, gold, .06); for (const [x, o] of [[-.3, 0], [-.1, 2.6], [.14, 1.2], [.34, 3.8]]) { const q = S(p + o) * .1 * walk, up = Math.max(0, C(p + o)) * .08 * walk; line(g, [x, .28], [x + q * .5 + .04, .42 - up], [x + q, .55 - up + hop], [x + q + .1, .55 - up + hop]); }
+  // the light and the gems inside
+  if (open > 0) { const G = g.createRadialGradient(0, -.2, 0, 0, -.25, .7); G.addColorStop(0, `rgba(255,120,180,${.35 + .5 * open})`); G.addColorStop(1, 'rgba(255,80,150,0)'); g.fillStyle = G; dot(g, 0, -.2, .7); g.fill(); }
+  g.save(); g.translate(-.46, -.12); g.rotate(-open * .95); pen(g, gold, .06, '#1a1020'); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -.14); g.quadraticCurveTo(.02, -.36, .24, -.37); g.lineTo(.68, -.37); g.quadraticCurveTo(.9, -.36, .92, -.14); g.lineTo(.92, 0); g.closePath(); both(g); g.lineWidth = .035; line(g, [.22, -.36], [.22, 0]); line(g, [.7, -.36], [.7, 0]); g.restore();
+  if (open > .25) for (const [x, y, k] of [[-.24, -.16, .3], [.02, -.22, .36], [.27, -.15, .3]]) { g.save(); g.translate(x, y); g.scale(k, k); A.gem(g, t); g.restore(); }
+  pen(g, gold, .06, '#1a1020'); shape(g, [-.47, -.1], [.47, -.1], [.43, .28], [-.43, .28]); both(g); g.lineWidth = .035; line(g, [-.24, -.1], [-.22, .28]); line(g, [.24, -.1], [.22, .28]); g.lineWidth = .045; shape(g, [-.09, -.17], [.09, -.17], [.09, .02], [0, .09], [-.09, .02]); both(g); g.fillStyle = A.GEM; dot(g, 0, -.05, .035); g.fill();
+  // cracks of light where it was knocked
+  if (hits && hits < 4) { g.strokeStyle = '#ffd3e6'; g.lineWidth = .025; for (let i = 0; i < hits; i++) { const x = [.32, -.34, .15][i]; line(g, [x, -.06], [x - .05, .04], [x + .04, .1], [x - .01, .2]); } } g.restore();
+};
+// ---------- the quest board ----------
+A.board = (g, notes = [0, 0, 0], t = 0) => {
+  const wood = '#d99a5b'; g.save(); pen(g, wood, .055, '#1a110c'); for (const s of [-1, 1]) line(g, [s * .62, .42], [s * .7, .82]); plate(g, .88, .5, .07); both(g); g.lineWidth = .02; g.globalAlpha = .5; line(g, [-.82, -.17], [.82, -.17]); line(g, [-.82, .17], [.82, .17]); g.globalAlpha = 1; g.lineWidth = .055; line(g, [-.97, -.55], [0, -.72], [.97, -.55]);
+  notes.forEach((n, i) => { const done = n === 2, gone = n >= 3, c = done ? '#ffe9a8' : gone ? '#6b7590' : '#cfe0ff'; g.save(); g.translate((i - 1) * .55, [.02, -.04, .03][i]); g.rotate([-.08, .04, .09][i] + (done ? S(t * 5) * .03 : 0));
+    if (done) { const G = g.createRadialGradient(0, 0, .1, 0, 0, .46); G.addColorStop(0, `rgba(255,220,110,${.45 + .15 * S(t * 4)})`); G.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = G; dot(g, 0, 0, .46); g.fill(); }
+    pen(g, c, .035, done ? '#4a3510' : '#121a38'); shape(g, [-.2, -.3], [.2, -.3], [.2, .2], [.1, .3], [-.2, .3]); both(g); g.lineWidth = .022; line(g, [.2, .2], [.1, .2], [.1, .3]);
+    if (done || gone) A.glyph(g, 'check', done ? '#ffe95c' : c, .28, 3); else { line(g, [-.12, -.14], [.12, -.14]); line(g, [-.12, -.03], [.06, -.03]); g.lineWidth = .05; g.globalAlpha = .35; line(g, [-.12, .12], [.05, .12]); g.globalAlpha = 1; if (n > 0) line(g, [-.12, .12], [-.12 + .17 * n, .12]); }
+    g.fillStyle = A.GEM; dot(g, 0, -.29, .045); g.fill(); g.restore(); }); g.restore();
 };
 }
 </script>
@@ -10289,9 +10807,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.translate(F.ox, F.oy);
         g.scale(z, z);
         N.orb(g, 1 + Math.min(4, Math.floor(power * 5)), time, hp, this.orbSkin?.body, k * z);
+        this.cardRing?.(g, S.cards, 1.35, 0.35);
         g.restore();
         g.globalCompositeOperation = 'lighter';
       }
+      if (!this.home && !this.boom) this.guests?.(g);
       // shots. Many at a time from the orb are drawn thinner
       const slim = Math.max(0.55, 1.05 - 0.05 * sim.stat('shots'));
       for (const s of S.shots) {
@@ -12359,12 +12879,14 @@ G.home = M => {
 
   // ---- where everything stands, in tiles
   const X0 = 18.8, // the left of the turret block
-    LAB = [19.1, 12.7],
-    BOMB = [21.7, 12.7],
-    VAULT = [24.3, 12.7],
-    TUB = [26.9, 12.7], // these four stand in one row, evenly spaced
+    BOARD = [16.95, 12.7],
+    LAB = [18.8, 12.7],
+    DECK = [20.65, 12.7],
+    BOMB = [22.45, 12.7],
+    VAULT = [24.5, 12.7],
+    TUB = [26.9, 12.7], // these stand in one row, evenly spaced
     FLOOR = 0.61, // how far under its middle each of them stands on the ground
-    KEEP = [[20.4, 5.4, 0.8], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
+    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
   for (const y of [6.7, 8.7, 10.7]) for (const x of [18.8, 20.4, 22]) KEEP.push([x, y, 1.1]);
   const yard = n => {
     const cols = n > 12 ? 5 : n > 9 ? 4 : 3,
@@ -12491,6 +13013,7 @@ G.home = M => {
           const z = 1 + R.orbKick * 0.06;
           g.scale(z, z);
           N.orb(g, 1 + Math.min(4, Math.floor(power * 5)), R.time, 1, R.orbSkin?.body, R.T * R.dpr * z);
+          R.cardRing?.(g, G.cards.worn(s), 1.55, 0.95);
         },
       },
       vault: {
@@ -12525,6 +13048,29 @@ G.home = M => {
     };
     if (G.labs.open(s))
       objs.lab = { x: LAB[0], y: LAB[1], r: 0.7, name: 'Labs', col: '#5ff0b0', go: () => app.labs(), can: () => G.labs.free(s) >= 0, draw: drawLab };
+    if (G.cards.open(s)) {
+      objs.deck = {
+        x: DECK[0],
+        y: DECK[1],
+        r: 0.7,
+        name: 'Cards',
+        col: '#ff7ab8',
+        go: () => app.wall.open('cards'),
+        can: () => !s.cards.first || (G.cards.room(s) > 0 && s.gems >= D.deck.one) || !G.cards.freeIn(s),
+        draw: g => (g.scale(0.72, 0.72), ART.deck(g, s.gems >= D.deck.one || !s.cards.first ? 1 : 0, R.time)),
+      };
+      if (app.roomy) objs.board = {
+        x: BOARD[0],
+        y: BOARD[1],
+        r: 0.7,
+        name: 'Quests',
+        col: '#7dff9e',
+        go: () => app.missions(),
+        can: () => G.missions.waiting(s) > 0,
+        draw: g => (g.translate(0, -0.06), g.scale(0.86, 0.86), ART.board(g, G.missions.notes(s), R.time)),
+      };
+    }
+    objs.tub = { x: TUB[0], y: TUB[1] - 0.12, r: 0.66, name: '', full: 'Your money', col: '#ffc861', go: () => app.wall.open('money'), draw: () => {} };
     for (const q in D.turret.kinds) {
       const forms = only(Object.keys(D.stats).filter(f => D.stats[f].form === q));
       if (!s.got[q] && !only(ups(q)).length) continue;
@@ -12728,8 +13274,14 @@ G.home = M => {
     g.translate(48, 48);
     g.scale(90, 90);
     ART.shard(g, 0);
+    const c2 = mk(96, 96),
+      g2 = c2.getContext('2d');
+    g2.translate(48, 48);
+    g2.scale(100, 100);
+    ART.gem(g2, 0);
     const css = document.documentElement.style;
     css.setProperty('--coin', `url(${coinUrl[1]})`);
+    css.setProperty('--gem', `url(${c2.toDataURL()})`);
     css.setProperty('--shard', `url(${c.toDataURL()})`);
   }
   // The pile is as big as what your coins can buy right now
@@ -13744,7 +14296,7 @@ G.makeWalls = M => {
             '',
             M.looks,
           ],
-          G.missions.open(d) && ['missions', 'missions', 'Missions', '#7dff9e', 'New ones every week.', '', M.missions],
+          G.missions.open(d) && !G.cards.open(d) && ['missions', 'missions', 'Missions', '#7dff9e', 'New ones every week.', '', M.missions],
         ].filter(Boolean);
       acts.forEach(([k, i, t, col, text, no, f, cost], n) =>
         plate('act.' + k, 640 + (n - (acts.length - 1) / 2) * 172, 516, 150, cost ? 104 : 84, {
@@ -14204,11 +14756,26 @@ G.makeWalls = M => {
     open,
     close,
     turn,
+    // other files add walls of their own (src/deck.js) with the same pieces
+    kit: {
+      plate,
+      words,
+      art,
+      svg,
+      el,
+      build: () => wall && build(),
+      flash,
+      no,
+      get ticks() {
+        return ticks;
+      },
+    },
+    add: (k, f) => (BUILD[k] = f),
     // something changed behind it: a lab finished, a list on top of it was closed, or the window has another size
     again: () => wall && build(),
     tick(done) {
-      if (wall !== 'labs') return;
-      if (done) build();
+      if (wall !== 'labs' && !ticks.length) return;
+      if (done && wall === 'labs') build();
       else for (const f of ticks) f();
     },
   };
@@ -15246,6 +15813,8 @@ G.makeRoots = M => {
     for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9));
     return o;
   };
+  // the cards in use, for a run
+  const hand = () => ({ cards: G.cards.worn(app.save), under: app.save.cards.under });
   app.newRun = () => {
     if (app.playing && !app.sim.S.over) app.finish();
     app.sim = new G.Sim({
@@ -15263,6 +15832,7 @@ G.makeRoots = M => {
       cells: G.labs.drops(app.save),
       fed: mealNow(),
       menu: G.queen.menu(app.save).length,
+      ...hand(),
     });
     app.sim.S.preset = app.save.presets.findIndex(p => p && sameAs(p));
     app.save.swaps = 0;
@@ -15653,7 +16223,7 @@ G.makeRoots = M => {
       b.onclick = () => backs();
       box.append(b);
     }
-    $('missionsB').hidden = !G.missions.open(app.save);
+    $('missionsB').hidden = !G.missions.open(app.save) || (G.cards.open(app.save) && app.roomy); // with gems it's a board at home
     $('missionsB').classList.toggle('wait', G.missions.waiting(app.save) > 0);
   }
   $('missionsB').onclick = () => app.missions();
@@ -15680,7 +16250,9 @@ G.makeRoots = M => {
     if (app.playing) hear('news');
     $('toast').innerHTML = '<b></b><span></span>';
     $('toast').firstChild.textContent = g.name;
-    $('toast').lastChild.textContent = gainText(D.gains[id][Math.max(0, G.goals.done(id, app.save) - 1)]);
+    $('toast').lastChild.textContent =
+      gainText(D.gains[id][Math.max(0, G.goals.done(id, app.save) - 1)]) +
+      (G.cards.open(app.save) ? `, +${G.cards.goalGems(id, Math.max(0, G.goals.done(id, app.save) - 1))} gems` : '');
     $('toast').hidden = false;
     toastT = setTimeout(() => {
       $('toast').hidden = true;
@@ -15740,8 +16312,9 @@ G.makeRoots = M => {
     // the step a goal is at, or its last one
     gainNow = id => D.gains[id][Math.min(D.gains[id].length - 1, G.goals.done(id, app.save))],
     gainAll = () => Object.fromEntries(Object.entries(G.goals.gains(app.save)).map(([k, v]) => [k, v * 100])),
-    gives = id =>
-      G.goals.done(id, app.save) > 1 && G.goals.done(id, app.save) === D.gains[id].length ? `Last one: ${gainText(gainNow(id))}` : gainText(gainNow(id));
+    gems = id =>
+      G.cards.open(app.save) && G.goals.done(id, app.save) < D.goals[id].steps.length ? `, ${G.cards.goalGems(id, G.goals.done(id, app.save))} gems` : '',
+    gives = id => (G.goals.done(id, app.save) > 1 && G.goals.done(id, app.save) === D.gains[id].length ? 'Last one: ' : '') + gainText(gainNow(id)) + gems(id);
   function goalList() {
     if (wide('milestones')) return;
     const d = app.save,
@@ -15817,6 +16390,7 @@ G.makeRoots = M => {
     queen: 'queen',
     rest: 'sleep',
     preset: 'presets',
+    gems: 'gem',
   };
   const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
     // an unlock in words: its name, what it does, and its picture
@@ -15843,6 +16417,12 @@ G.makeRoots = M => {
     for (const q of D.songs)
       if (q.map === m)
         add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`, 'music');
+    if (G.cards.open(app.save)) {
+      for (const w in D.gems.waves) add(w, `${G.cards.waveGems(w, m)} gems`, 'They are paid by themselves.', 'gem');
+      for (const id in D.cards)
+        if (D.cards[id].map === m)
+          add(D.cards[id].wave, 'New card: ' + D.cards[id].name, 'It joins the cards you can draw, and the first one is yours.', 'cards');
+    }
     for (const s of D.soon) if (s.on === m) add(s.wave, 'New map: ' + s.name.replace(/^The /, 'the '), 'Still being built.', 'maps');
     for (const w of new Set([...D.lumps.at, ...G.shardWaves(Object.keys(D.maps).indexOf(m) + 1)])) (at[w] ??= []).push({ gift: true });
     return Object.entries(at)
@@ -15864,7 +16444,8 @@ G.makeRoots = M => {
     const shut = cols.findIndex(c => !c.open);
     return shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
   }
-  const gave = g => [g.coins ? G.num(g.coins) + ' coins' : '', g.shards ? `${G.num(g.shards)} ${g.shards === 1 ? 'Orb Shard' : RNAME}` : ''].filter(Boolean).join(' and ');
+  const gave = g =>
+    [g.coins ? G.num(g.coins) + ' coins' : '', g.shards ? `${G.num(g.shards)} ${g.shards === 1 ? 'Orb Shard' : RNAME}` : ''].filter(Boolean).join(' and ');
   const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + G.waits(app.save, m).length, 0);
   const milesDot = () => {
     const n = waitingGifts();
@@ -16248,6 +16829,7 @@ G.makeRoots = M => {
       if (locked()) hint('Locked during a run. You can buy this when the run is over.');
       return locked();
     };
+  app.locked2 = locked;
   // the main menu on top of a run that goes on
   function peek() {
     cancel();
@@ -16672,7 +17254,8 @@ G.makeRoots = M => {
         s.offer = s.offer.filter(k => left.includes(k));
         while (s.offer.length < Math.min(D.ult.offer, left.length)) {
           const pool = left.filter(k => !s.offer.includes(k));
-          s.offer.push(pool[Math.floor(Math.random() * pool.length)]);
+          s.offer.push(pool[Math.floor(G.cards.luck(s, 'ults') * pool.length)]);
+          app.persist();
         }
       }
       return { cost, ready, list: s.offer };
@@ -16782,6 +17365,10 @@ G.makeRoots = M => {
     $('rare').hidden = !D.ultsReady || !s.rareEver;
     $('rare').innerHTML = `<i class="shard"></i>${s.rare}`;
     $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`);
+    $('gemsN').hidden = !G.cards.open(s);
+    $('purse').classList.toggle('three', G.cards.open(s) && !$('rare').hidden);
+    $('gemsN').innerHTML = `<i class="gem"></i>${G.num(s.gems)}`;
+    $('gemsN').setAttribute('aria-label', `${s.gems} gems`);
     H.show();
     for (const c of $('formsP').querySelectorAll('.form[data-k]')) {
       const k = c.dataset.k,
@@ -17184,6 +17771,7 @@ G.makeRoots = M => {
       roots: map().roots,
       boost: G.goals.boost(app.save),
       fed: mealNow(),
+      ...hand(),
     });
     R.reset();
     layOut();
@@ -17286,19 +17874,21 @@ G.makeRoots = M => {
   const snap = name => {
     const s = app.save,
       { on, ...auto } = s.auto;
-    return copy({ name, towers: { [s.map]: lay() }, roots: { [s.map]: map().roots || [] }, forms: s.forms, auto });
+    return copy({
+      name,
+      towers: { [s.map]: lay() },
+      roots: { [s.map]: map().roots || [] },
+      forms: s.forms,
+      auto,
+      cards: { on: Object.keys(G.cards.worn(s)), under: s.cards.under },
+    });
   };
   // only what the player still has room for, and what stands on free ground
   const allowed = list => {
-    const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere() });
+    const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere(), ...hand() });
     for (const t of m.fit(list)) {
       const T = D.towers[t.type];
-      if (
-        T &&
-        (T.ult
-          ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere()
-          : m.S.got[t.type] && m.countOf(t.type) < m.limit(t.type) && m.S.towers.length - m.ultCount < m.slots)
-      )
+      if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && ['', 'cash'].includes(m.why(t.type))))
         m.stand(t);
     }
     return m.S.towers.map(potted);
@@ -17322,6 +17912,7 @@ G.makeRoots = M => {
       s.spent += fee;
       for (const k of swapped(p)) useForm(k, p.forms[k]);
     }
+    if (p.cards) Object.assign(s.cards, copy(p.cards));
     if (p.auto) Object.assign(s.auto, copy(p.auto));
     app.persist();
     app.arrange(true);
@@ -17338,6 +17929,7 @@ G.makeRoots = M => {
       key(p.towers?.[app.save.map]) === key(now.towers[app.save.map]) &&
       (!p.roots?.[app.save.map] || JSON.stringify(p.roots[app.save.map]) === JSON.stringify(now.roots[app.save.map])) &&
       Object.keys(D.forms).every(k => (p.forms?.[k] || D.forms[k][0].id) === (now.forms[k] || D.forms[k][0].id)) &&
+      (!p.cards || p.cards.on.slice().sort().join() === now.cards.on.sort().join()) &&
       JSON.stringify(p.auto) === JSON.stringify(now.auto)
     );
   };
@@ -17353,7 +17945,8 @@ G.makeRoots = M => {
     hush();
     box.textContent = '';
     $('presets').hidden = false;
-    $('presets').querySelector('p').textContent = `Each one keeps your towers on this map, your tower forms and what Auto buys.`;
+    $('presets').querySelector('p').textContent =
+      `Each one keeps your towers on this map, your tower forms${G.cards.open(s) ? ', your cards' : ''} and what Auto buys.`;
     const room = 1 + D.presets.filter(k => s.got[k]).length,
       shut = D.unlocks
         .filter(u => D.presets.includes(u.id) && !s.got[u.id])
@@ -18371,6 +18964,7 @@ G.makeRoots = M => {
   // what pressing a spot on the map does, with a finger, a mouse, a key or a controller
   const press = (x, y) => {
     const s = app.sim;
+    if (app.guestAt?.(x, y)) return;
     if ($('bomb').classList.contains('armed')) {
       s.bomb(x, y);
       return arm(false);
@@ -19191,6 +19785,8 @@ G.makeRoots = M => {
       m = Math.ceil(s / 60) % 60;
     return d ? `${d} ${d === 1 ? 'day' : 'days'} ${h} h` : h ? `${h} h ${m} min` : `${Math.max(1, m)} min`;
   };
+  // what a box holds, in words
+  const says = b => [b.gems && `${b.gems} gems`, b.pay && `${b.pay} Orb Shards`].filter(Boolean).join(' and ');
   const top = D.missions.boxes.at(-1).at;
   let rows = [];
   const tell = () => {
@@ -19218,17 +19814,17 @@ G.makeRoots = M => {
       e.dataset.box = b.i;
       e.style.left = (b.at / top) * 100 + '%';
       e.append(
-        Object.assign(el('b'), { innerHTML: `<i class="shard"></i>${b.pay}` }),
-        el('small', '', can ? 'Tap to open' : b.took ? 'Opened' : `${b.at} quests`),
+        Object.assign(el('b'), { innerHTML: [b.gems && `<i class="gem"></i>${b.gems}`, b.pay && `<i class="shard"></i>${b.pay}`].filter(Boolean).join(' ') }),
+        el('small', '', can ? 'Open' : b.took ? 'Opened' : `${b.at} quests`),
       );
       if (can) {
-        e.setAttribute('aria-label', `Open the box with ${b.pay} Orb Shards`);
+        e.setAttribute('aria-label', `Open the box with ${says(b)}`);
         e.onclick = () => {
-          const got = M.take(d, b.i);
+          M.take(d, b.i);
           G.sound.play('gift');
           app.persist();
           paint();
-          sheet.querySelector('header p').textContent = `You got ${got} Orb Shards. You have ${G.num(d.rare)}.`;
+          sheet.querySelector('header p').textContent = `You got ${says(b)}.`;
         };
       }
       road.append(e);
@@ -19238,11 +19834,11 @@ G.makeRoots = M => {
       el('small', '', next ? `${next.at - d.week.n} more for the next box.` : 'Every box is full. Well done!'),
       road,
     );
-    box.append(week);
     if (M.asks(d)) {
       const list = el('div', 'bmaps');
-      for (const q of d.quests.list) {
-        const c = el('div', 'quest' + (q.done ? ' done' : '')),
+      for (const [n, q] of d.quests.list.entries()) {
+        const can = q.done && !q.got && G.cards.open(d),
+          c = el(can ? 'button' : 'div', 'quest' + (q.done ? ' done' : '') + (can ? ' can' : q.got ? ' got' : '')),
           head = el('div'),
           num = el('span'),
           line = el('div', 'bar'),
@@ -19251,19 +19847,50 @@ G.makeRoots = M => {
         head.append(el('b', '', M.text(q)), num);
         line.append(i);
         c.append(head, line);
+        if (G.cards.open(d)) c.append(Object.assign(el('div', 'pays'), { innerHTML: `<i class="gem"></i>${D.gems.quest}${can ? ' Collect' : ''}` }));
+        if (can)
+          c.onclick = () => {
+            const g = M.collect(d, n);
+            G.sound.play('gift');
+            app.persist();
+            paint();
+            sheet.querySelector('header p').textContent = `+${g} gems.`;
+          };
         list.append(c);
         rows.push(() => {
           const h = q.done ? q.goal : M.has(d, q);
-          num.textContent = q.done ? 'Done' : `${G.num(h)} / ${G.num(q.goal)}`;
+          num.textContent = q.got ? 'Collected' : q.done ? 'Done' : `${G.num(h)} / ${G.num(q.goal)}`;
           i.style.width = (h / q.goal) * 100 + '%';
         });
       }
-      box.append(el('h3', '', 'Daily quests'), list);
+      const sum = d.quests.sum % D.missions.quests.aDay,
+        gems = G.cards.open(d);
+      box.append(
+        el('h3', '', 'Daily quests'),
+        list,
+        Object.assign(el('p', 'more'), {
+          innerHTML: gems
+            ? `Every third one you collect pays <i class="gem"></i>${D.gems.quests} more (${sum} of ${D.missions.quests.aDay}). New ones come at midnight, and yours wait up to ${D.missions.quests.wait} days.`
+            : '',
+        }),
+      );
     }
+    box.append(week);
     tell();
     box.scrollTop = was;
   }
   app.missions = paint;
+  // the button in a run: its ring shows how many of the quests are done
+  const side = d => {
+    const b = $('questsR'),
+      l = d.quests.list,
+      n = l.filter(q => q.done).length;
+    b.hidden = !M.open(d);
+    b.style.setProperty('--f', l.length ? n / l.length : 0);
+    b.classList.toggle('wait', M.waiting(d) > 0);
+  };
+  $('questsR').innerHTML = app.home.svg('quests') + '<span>Quests</span>';
+  $('questsR').onclick = paint;
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;
     app.prices();
@@ -19279,14 +19906,15 @@ G.makeRoots = M => {
     const S = app.playing && !app.sim.S.over ? app.sim.S : null;
     if (S && !app.paused && !app.view.placing?.free) S.secs = (S.secs || 0) + secs;
     const r = M.look(d, S);
-    if (!r.paid && !r.done.length && !r.fresh) {
+    side(d);
+    if (!r.paid && !r.done.length && !r.fresh && !r.gems) {
       if (!sheet.hidden) tell();
       return;
     }
     app.persist();
     const t = [
-      ...(r.paid ? [`Last week's boxes opened: ${r.paid} Orb Shards.`] : []),
-      ...(r.done.length ? [`Quest done: ${r.done.map(M.text).join(', ')}.` + (M.waiting(d) ? ' A box is ready in Missions!' : '')] : []),
+      ...(r.paid ? [`Last week's boxes opened by themselves.`] : []),
+      ...(r.done.length ? [`Quest done: ${r.done.map(M.text).join(', ')}.` + (M.waiting(d) ? ' Collect it on the quest board.' : '')] : []),
     ].join(' ');
     if (t) {
       G.sound.play('gift');
@@ -19297,6 +19925,466 @@ G.makeRoots = M => {
     else app.prices();
   };
   setInterval(app.missionTick, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// Cards and money on their walls, the floating gem and the Walking Chest in a run, and the cards around the orb. The rules are G.cards in cards.js
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    ART = globalThis.ART,
+    D = G.data,
+    K = D.deck,
+    C = G.cards,
+    R = app.view,
+    W = app.wall,
+    { plate, words, art, svg, el, build, flash, no } = W.kit,
+    $ = id => document.getElementById(id),
+    GEM = '<i class="gem"></i>',
+    SHARD = '<i class="shard"></i>',
+    GREY = '#46507c',
+    num = G.num,
+    RARE = { common: 'Common', rare: 'Rare', epic: 'Epic' };
+  const many = (n, one) => `${num(n)} ${n === 1 ? one : one + 's'}`,
+    clock = s => (s > 90 ? `${Math.ceil(s / 60)} min` : `${Math.ceil(s)} s`);
+
+  // ---- a card as a picture, with its name on it. Painted once for each size and level
+  const face = (g, id, l) => {
+    ART.card(g, id, l, 0);
+    g.fillStyle = l ? '#fff' : '#7c88b8';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const w = D.cards[id].name.split(' ');
+    g.font = '800 1px "Ants Text",sans-serif';
+    const size = Math.min(0.135, ...w.map(t => 0.8 / g.measureText(t).width));
+    g.save();
+    g.scale(size, size);
+    w.forEach((t, i) => g.fillText(t, 0, (0.405 + (i - (w.length - 1) / 2) * size * 1.02) / size));
+    g.restore();
+  };
+  const small = {},
+    stamp = (id, l) =>
+      (small[id + l] ??= (() => {
+        const c = Object.assign(document.createElement('canvas'), { width: 80, height: 108 }),
+          g = c.getContext('2d');
+        g.translate(40, 54);
+        g.scale(70, 70);
+        ART.card(g, id, l, 0);
+        return c;
+      })());
+  // the cards in use float around the orb. l: { id: level }
+  R.cardRing = (g, l, r, a) => {
+    const ids = Object.keys(l || {});
+    if (!ids.length) return;
+    g.save();
+    g.globalCompositeOperation = 'source-over';
+    ids.forEach((id, i) => {
+      if (!D.cards[id]) return;
+      const t = (i / ids.length) * Math.PI * 2 + (R.calm ? 0 : R.time * 0.12) - Math.PI / 2;
+      g.globalAlpha = a;
+      g.drawImage(stamp(id, l[id]), Math.cos(t) * r - 0.257, Math.sin(t) * r - 0.347, 0.514, 0.694);
+    });
+    g.restore();
+  };
+
+  // ---- the wall with every card
+  let packs = null; // cards that were just drawn: [{ id, was, now, up }]
+  const cost = (n, t) => `<span>${t}</span><span class="cost">${n ? GEM + num(n) : 'Free'}</span>`;
+  function buy(n) {
+    const got = C.buy(app.save, n);
+    if (!got) return no(C.room(app.save) < n ? 'You have every card at its top.' : `You need ${many(C.price(app.save, n) - app.save.gems, 'more gem')}.`);
+    app.persist(); // before anything is shown, so loading the page again changes nothing
+    packs = got;
+    G.sound.play('tick');
+    build();
+  }
+  function flip(i, wait = 0) {
+    const p = packs?.[i];
+    if (!p || p.up) return;
+    p.up = 1;
+    const b = $('wall').querySelector(`[data-w="pack.${i}"]`),
+      c = b.querySelector('canvas'),
+      g = c.getContext('2d'),
+      mine = packs,
+      from = performance.now() + wait,
+      long = R.calm ? 1 : 320,
+      z = c.width / 1.2;
+    const go = now => {
+      if (packs !== mine || !c.isConnected) return;
+      const q = Math.max(0, Math.min(1, (now - from) / long));
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, c.width, c.height);
+      g.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
+      ART.flip(g, q, () => face(g, p.id, p.now), 0);
+      if (q < 1) return requestAnimationFrame(go);
+      b.classList.add('up', D.cards[p.id].rare, ...(p.was ? (p.now > p.was ? ['level'] : []) : ['new']));
+      b.append(el('small', '', !p.was ? 'New!' : p.now > p.was ? `Level ${p.now}` : (([a, n]) => `${a} of ${n}`)(C.towards(app.save, p.id) || ['Top', 'top'])));
+      G.sound.play(!p.was || D.cards[p.id].rare === 'epic' ? 'gift' : p.now > p.was ? 'big' : 'tick');
+      if (packs.every(p => p.up)) $('wall').querySelector('[data-w="all"] span').textContent = 'Done';
+    };
+    requestAnimationFrame(go);
+  }
+  function opened() {
+    const n = packs.length,
+      cols = n > 1 ? 5 : 1,
+      w = n > 1 ? 168 : 230,
+      h = w * 1.38;
+    words(640, 34, n > 1 ? 'Ten cards' : 'A new card', 'head');
+    packs.forEach((p, i) =>
+      plate('pack.' + i, 640 + ((i % cols) - (cols - 1) / 2) * (w + 26), n > 1 ? 190 + Math.floor(i / cols) * (h + 24) : 320, w, h, {
+        col: ART.RARE[D.cards[p.id].rare],
+        cls: 'pack',
+        name: 'A card',
+        icon: 'cards',
+        text: 'Click to turn it over.',
+        pic: art(w, h, (c, g) => {
+          g.translate(c.width / 2, c.height / 2);
+          g.scale(c.width / 1.2, c.width / 1.2);
+          ART.cardBack(g, 0);
+        }),
+        go: () => flip(i),
+      }),
+    );
+    plate('all', 640, 648, 220, 62, {
+      col: '#7dff9e',
+      cls: 'turn',
+      name: 'All',
+      icon: 'cards',
+      html: `<span>${n > 1 ? 'Turn all' : 'Turn over'}</span>`,
+      go: () => {
+        if (packs.every(p => p.up)) {
+          packs = null;
+          build();
+        } else packs.filter(p => !p.up).forEach((p, i) => flip(packs.indexOf(p), i * 120));
+      },
+    });
+    return 'all';
+  }
+  W.add('cards', () => {
+    if (packs) return opened();
+    const d = app.save,
+      on = C.worn(d),
+      used = Object.keys(on).length,
+      ids = Object.keys(D.cards),
+      cols = Math.ceil(ids.length / 2),
+      step = 1236 / cols,
+      w = Math.min(108, step - 6);
+    words(640, 34, `Cards <em class="sum"><span>${GEM}${num(d.gems)}</span><span>${used} of ${d.cards.slots} in use</span></em>`, 'head');
+    ids.forEach((id, i) => {
+      const q = D.cards[id],
+        l = C.level(d, id),
+        to = C.towards(d, id),
+        far = !C.unlocked(d, id),
+        row = Math.floor(i / cols),
+        wide = Math.min(cols, ids.length - row * cols);
+      const b = plate('card.' + id, 640 + ((i % cols) - (wide - 1) / 2) * step, 162 + row * 172, w, w * 1.4, {
+        col: l ? ART.RARE[q.rare] : GREY,
+        cls: 'card' + (on[id] ? ' on' : ''),
+        name: q.name,
+        note: l ? `${RARE[q.rare]}, level ${l}${to ? `, ${to[0]} of ${to[1]} for the next` : ', the top'}` : RARE[q.rare],
+        icon: ART.CARDS[id][1],
+        text: C.text(id, l || 1),
+        more: far
+          ? `Joins the others at wave ${q.wave} in ${D.maps[q.map].name.replace(/^The /, 'the ')}. The first one is yours then.`
+          : l
+            ? `${to ? `Next: ${C.text(id, l + 1)} ` : ''}${on[id] ? 'In use. Click to take it off.' : 'Click to use it.'}`
+            : 'You don’t have this one yet.',
+        data: { card: id },
+        pic: art(w, w * 1.4, (c, g) => {
+          g.translate(c.width / 2, c.height / 2);
+          g.scale(c.width / 1.1, c.width / 1.1);
+          face(g, id, l);
+        }),
+        go:
+          l &&
+          (() => {
+            if (app.locked2()) return no('After this run.');
+            if (!C.swap(d, id))
+              return no(C.slotPrice(d) ? 'Every slot is used. Take a card off, or buy a slot.' : 'Every slot is used. Take a card off first.');
+            G.sound.play('tick');
+            app.persist();
+            build();
+          }),
+      });
+      if (on[id]) b.append(el('small', '', 'In use'));
+    });
+    const full = !C.room(d),
+      odds = C.odds(d),
+      slot = C.slotPrice(d),
+      acts = [
+        [
+          'one',
+          'cards',
+          cost(C.price(d, 1), d.cards.first ? '1 card' : 'First card'),
+          full ? 'You have every card at its top.' : 'A card at random.',
+          () => buy(1),
+          !full && d.gems >= C.price(d, 1),
+        ],
+        d.cards.first && ['ten', 'cards', cost(K.ten, '10 cards'), 'Ten cards at random, a little cheaper.', () => buy(10), C.room(d) >= 10 && d.gems >= K.ten],
+        slot && [
+          'slot',
+          'full',
+          cost(slot, 'Slot ' + (d.cards.slots + 1)),
+          'Use one more card at the same time.',
+          () => {
+            if (!C.buySlot(d)) return no(`You need ${many(slot - d.gems, 'more gem')}.`);
+            G.sound.play('big');
+            app.persist();
+            build();
+          },
+          d.gems >= slot,
+        ],
+        on.understudy && [
+          'under',
+          'understudy',
+          `<span>Understudy</span><span class="cost">${(D.towers[d.cards.under] || D.towers.arrow).name}</span>`,
+          'Click to choose which kind of turret gets one more.',
+          () => {
+            if (app.locked2()) return no('After this run.');
+            const l = Object.keys(D.turret.kinds).filter(k => d.got[k]);
+            d.cards.under = l[(l.indexOf(d.cards.under) + 1) % l.length] || 'arrow';
+            G.sound.play('tick');
+            app.persist();
+            build();
+          },
+          true,
+        ],
+        freeOne(),
+      ].filter(Boolean);
+    acts.forEach(([k, i, html, text, go, can], n) =>
+      plate(k, 640 + (n - (acts.length - 1) / 2) * 222, 520, 206, 84, {
+        col: can ? '#ff7ab8' : GREY,
+        cls: 'wide' + (can ? '' : ' off'),
+        name: el('i', '', '').appendChild(Object.assign(el('b'), { innerHTML: html.replace(/<span class="cost">.*$/, '') })).textContent,
+        icon: i,
+        text,
+        more:
+          k === 'one' || k === 'ten'
+            ? `${Object.keys(K.odds)
+                .filter(r => odds[r])
+                .map(r => `${RARE[r]} ${+(odds[r] * 100).toFixed(1)}%`)
+                .join(', ')}. An epic comes within ${many(K.epicBy - d.cards.dry, 'card')} at the latest.`
+            : '',
+        html: `${svg(i)}<span class="two">${html}</span>`,
+        go,
+      }),
+    );
+    if (!d.gem.free || C.freeIn(d)) W.kit.ticks.push(() => { const e = $('wall').querySelector('[data-w="free"] .cost'); if (e) C.freeIn(d) > 0 ? (e.textContent = clock(C.freeIn(d))) : e.dataset.open || build(); }); // prettier-ignore
+    return acts[0][0];
+  });
+  // the free gems, on both walls
+  const freeOne = () => {
+    const d = app.save,
+      s = C.freeIn(d);
+    return [
+      'free',
+      'gem',
+      `<span>${D.gems.free.pay} gems</span><span class="cost"${s ? '' : ' data-open="1"'}>${s ? clock(s) : 'Free'}</span>`,
+      `Free gems, every ${D.gems.free.every / 60} minutes. They don't add up while they wait.`,
+      () => {
+        const n = C.takeFree(d);
+        if (!n) return no(`Ready in ${clock(C.freeIn(d))}.`);
+        G.sound.play('gift');
+        app.persist();
+        build();
+        flash(`+${n} gems.`);
+      },
+      !s,
+    ];
+  };
+
+  // ---- everything you can spend
+  W.add('money', () => {
+    const d = app.save,
+      labs = G.labs.open(d),
+      go = f => () => (W.close(), f());
+    words(640, 34, 'Your money', 'head');
+    const pic = f =>
+        art(120, 120, (c, g) => {
+          g.translate(c.width / 2, c.height / 2);
+          g.scale(c.width / 1.25, c.width / 1.25);
+          f(g);
+        }),
+      coin = '<i class="coin big"></i>',
+      l = [
+        ['coins', '#ffc861', 'Coins', num(Math.floor(d.coins)), coin, 'For permanent upgrades, labs, forms and older maps.', 'Enemies drop them, and milestones pay them.', go(() => app.home.enter('vault')), 'Vault'],
+        d.rareEver && ['shards', '#c79bff', 'Orb Shards', num(d.rare), pic(g => ART.shard(g, 0)), 'For ultimate turrets and their upgrades.', 'Purple milestones, the Queen and weekly boxes pay them.', go(() => app.home.enter('next')), 'Ultimates'],
+        C.open(d) && ['gems', '#ff7ab8', 'Gems', num(d.gems), pic(g => ART.gem(g, 0)), 'For cards and their slots.', 'Quests, waves, achievements, the Queen, free gems, and what you catch in a run.', () => W.open('cards'), 'Cards'],
+        labs && G.labs.drops(d) && ['cells', '#8dff9e', D.labs.cells, num(d.labs.cells), span(svg('labs')), 'They make research go faster.', 'Glowing enemies carry them.', go(() => app.labs()), 'Labs'],
+      ].filter(Boolean); // prettier-ignore
+    l.forEach(([k, col, name, n, p, use, from, f, where], i) => {
+      const o = {
+        col,
+        cls: 'money',
+        name,
+        note: n,
+        icon: k === 'coins' ? 'coins' : k === 'shards' ? 'shard' : k === 'gems' ? 'gem' : 'labs',
+        text: use,
+        more: from,
+        go: f,
+      };
+      if (typeof p === 'string') o.html = p;
+      else o.pic = p;
+      const b = plate(k, 640 + (i - (l.length - 1) / 2) * 280, 262, 250, 330, o);
+      b.append(el('b', '', n), el('span', '', name), el('small', '', use), el('small', 'to', where));
+    });
+    if (C.open(d)) {
+      const [k, i, html, text, f, can] = freeOne();
+      plate(k, 640, 516, 230, 78, { col: can ? '#ff7ab8' : GREY, cls: 'wide' + (can ? '' : ' off'), name: 'Free gems', icon: i, text, html: `${svg(i)}<span class="two">${html}</span>`, go: f }); // prettier-ignore
+      W.kit.ticks.push(() => { const e = $('wall').querySelector('[data-w="free"] .cost'); if (e) C.freeIn(d) > 0 ? (e.textContent = clock(C.freeIn(d))) : e.dataset.open || build(); }); // prettier-ignore
+    }
+    return l[0][0];
+  });
+  const span = html => Object.assign(el('span', 'g'), { innerHTML: html });
+
+  // ---- in a run: a gem that floats around the orb, and the Walking Chest
+  let float = null, // { a: where on its circle, t: seconds left }
+    chest = null, // { x, y, dir, t, hits, trip, open }
+    loose = [], // gems that fly out
+    mine = null,
+    last = 0;
+  const on = () => app.playing && !app.sim.S.over && !app.paused && !app.peeking;
+  const where = () => {
+    const F = app.sim.F;
+    return { x: F.ox + Math.cos(float.a) * 2.7, y: F.oy + Math.sin(float.a) * 2.2 };
+  };
+  const pop = (x, y, n) => {
+    for (let i = 0; i < n; i++) loose.push({ x, y, vx: (Math.random() - 0.5) * 3, vy: -2.5 - Math.random() * 1.5, t: 0 });
+    R.burst(x, y, ART.GEM, 10, 3, 0.08);
+  };
+  // a press at this place. true: it was for one of the two
+  app.guestAt = (x, y) => {
+    const d = app.save;
+    if (!on()) return false;
+    if (float) {
+      const p = where();
+      if (Math.hypot(p.x - x, p.y - y) < 0.75) {
+        float = null;
+        C.catch(d);
+        pop(p.x, p.y, D.gems.float.pay);
+        G.sound.play('gift');
+        app.persist();
+        return true;
+      }
+    }
+    if (chest && !chest.open && Math.abs(chest.x - x) < 0.95 && Math.abs(chest.y - y) < 0.9) {
+      const n = C.knock(d);
+      chest.hits++;
+      chest.trip = 1;
+      pop(chest.x, chest.y - 0.3, n);
+      if (!d.gem.chest.hold) {
+        chest.open = 1.6;
+        R.ring(chest.x, chest.y, 1.8, '255,122,184', 0.5, 0.2);
+        C.chestGone(d);
+      }
+      G.sound.play(chest.open ? 'gift' : 'tick');
+      app.persist();
+      return true;
+    }
+    return false;
+  };
+  R.guests = g => {
+    const now = performance.now(),
+      dt = Math.min(0.1, (now - last) / 1000) * (on() ? 1 : 0);
+    last = now;
+    if (!float && !chest && !loose.length) return;
+    g.save();
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    if (float) {
+      float.a += dt * 0.35;
+      if ((float.t -= dt) <= 0) float = null;
+      else {
+        const p = where();
+        g.save();
+        g.globalAlpha = Math.min(1, float.t, (D.gems.float.stay - float.t) * 2);
+        g.translate(p.x, p.y + Math.sin(R.time * 2) * 0.12);
+        g.rotate(Math.sin(R.time) * 0.2);
+        g.scale(0.85, 0.85);
+        ART.gem(g, R.time);
+        g.restore();
+      }
+    }
+    if (chest) {
+      const F = app.sim.F;
+      chest.trip = Math.max(0, chest.trip - dt / 0.4);
+      if (chest.open) chest.open -= dt;
+      else if (!chest.trip) chest.x += ((chest.dir * (F.C + 1)) / D.gems.chest.stay) * dt;
+      if (chest.open < 0 || (!chest.open && (chest.t -= dt) <= 0)) {
+        if (!chest.open) C.chestGone(app.save);
+        chest = null;
+      } else {
+        g.save();
+        g.globalAlpha = chest.open ? Math.min(1, chest.open * 2) : 1;
+        g.translate(chest.x, chest.y);
+        g.scale(chest.dir, 1);
+        ART.chest(g, R.time, { hits: chest.open ? 4 : Math.min(3, chest.hits), walk: chest.open || chest.trip ? 0 : 1, trip: chest.trip });
+        g.restore();
+      }
+    }
+    loose = loose.filter(p => {
+      if ((p.t += dt) > 1.1) return false;
+      p.vy += dt * 6;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      g.save();
+      g.globalAlpha = Math.min(1, (1.1 - p.t) * 3);
+      g.translate(p.x, p.y);
+      g.scale(0.36, 0.36);
+      ART.gem(g, p.t * 4);
+      g.restore();
+      return true;
+    });
+    g.restore();
+  };
+  // both can be called, for tests
+  app.guests = {
+    float: () => (float = { a: Math.random() * 6, t: D.gems.float.stay }),
+    chest() {
+      const F = app.sim.F,
+        dir = Math.random() < 0.5 ? 1 : -1;
+      if (!app.save.gem.chest.hold) app.save.gem.chest.hold = D.gems.chest.pay;
+      chest = { x: dir > 0 ? -0.5 : F.C + 0.5, y: 2 + Math.random() * (F.R - 5), dir, t: D.gems.chest.stay, hits: Math.round(((D.gems.chest.pay - app.save.gem.chest.hold) / D.gems.chest.pay) * D.gems.chest.hits), trip: 0, open: 0 }; // prettier-ignore
+      return chest;
+    },
+    get now() {
+      return { float: float && where(), chest };
+    },
+  };
+
+  // ---- once a second: what is owed is paid, and the two may come
+  let then = performance.now();
+  app.deckTick = () => {
+    const d = app.save,
+      now = performance.now(),
+      secs = Math.min(5, (now - then) / 1000);
+    then = now;
+    if (!d || app.locked || !C.open(d)) return;
+    if (mine !== d) {
+      mine = d;
+      float = chest = null;
+      if (d.gem.chest.day && !(d.gem.chest.wait > 0)) C.chestGone(d); // the page was closed while it was out
+    }
+    const got = C.settle(d);
+    if (got.gems || got.cards.length) {
+      app.persist();
+      const t = [got.shown && `+${many(got.shown, 'gem')}.`, ...got.cards.map(id => `New card: ${D.cards[id].name}!`)].filter(Boolean).join(' ');
+      if (t && app.playing) app.say(t, 4);
+      else if (!app.playing && !got.cards.length) app.hint(`+${many(got.gems, 'gem')}.`);
+      else if (t) app.hint(t);
+      if (!app.playing) app.home.refresh();
+      W.again();
+    }
+    if (on() && !document.hidden && !app.arranging) {
+      const k = C.tick(d, secs);
+      if (k === 'float') app.guests.float();
+      if (k === 'chest') app.guests.chest();
+    }
+  };
+  setInterval(() => {
+    app.deckTick();
+    if (W.now === 'cards' || W.now === 'money') W.tick();
+  }, 1000);
 })();
 });</script>
 <script>G.later(() => {
