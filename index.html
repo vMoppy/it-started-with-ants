@@ -433,6 +433,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wb.bead.far{border-style:dashed}.wb.bead.far :is(canvas,.g){opacity:.45;filter:grayscale(.7)}
 .room .stopx{font-style:normal;margin-left:auto;padding:.2em .6em;border-radius:.5em;border:1.5px solid #ff8d80;color:#ffb3a9;font-size:max(12px,calc(14*var(--u)));align-self:start}.wb.room:has(.stopx){grid-template-columns:auto 1fr auto;justify-content:stretch}.room.fast .stopx{position:absolute;right:calc(10*var(--u));bottom:calc(20*var(--u))}
 #purse>[hidden]{display:none}
+.wgain{display:flex;flex-wrap:wrap;line-height:1.15;row-gap:0!important;max-width:calc(86*var(--u));gap:.4em;justify-content:center;font-size:max(11px,calc(13*var(--u)));font-weight:800;color:#d9e4ff;white-space:nowrap}.wgain span,.sum span{display:inline-flex;align-items:center;gap:.15em}:is(.wgain,.sum) svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.sum{display:inline-flex;gap:.7em;vertical-align:middle}[data-g=turret]{color:#6fdcff}[data-g=orb]{color:#ff8d80}[data-g=hp]{color:#ff9cc0}[data-g=regen]{color:#7dff9e}[data-g=coin]{color:#ffd98a}[data-g=cash]{color:#7ef0c8}[data-g=bomb]{color:#ffb03b}[data-g=tap]{color:#5ef2ff}[data-g=back]{color:#ffc861}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -492,7 +493,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0617","v":"0.1.23.0","notes":"Results stay 3 minutes, with an auto-restart switch. Labs and main menu during a run, upgrades locked until it ends. Switch research. Past runs button. Look at the next map's milestones. Click cash or coins for per hour. Drag the map with the right mouse button, smoother zoom. New coins, vault and shard. Sound settings for background play."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0624","v":"0.1.24.0","notes":"Every milestone gives its own bonus: damage, health, coins, cash and more. Orb Shards from wave 40 on map 1. Longer turret upgrades, in smaller steps. Longer breaks between big waves."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -631,6 +632,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     waves: {
       every: 9.5, // seconds from one wave to the next
       flow: 7.5, // how many seconds of horde one wave brings
+      rest: 3, // more quiet seconds as the crowds grow, all of them from wave flatAt on
       gapMore: 6,
       gapFade: 20,
       soft: 0.8,
@@ -784,6 +786,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         short: 'Coins',
         blurb: 'Every beaten enemy pays more coins.',
         cost: 8,
+        ease: 12,
         up: 1.21,
         max: 100,
         run: [20, 1.1],
@@ -1870,7 +1873,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     // Orb Shards come only from these milestones (and the Queen's first wins), like The Tower's stones: rare, and worth chasing.
     // more: how much more each later map pays, rounded to 5s. extra: one more for that map number
-    shards: { at: { 250: 10, 500: 20, 1000: 30, 1500: 40, 2000: 50, 3000: 75, 4000: 100, 5000: 150 }, more: 0.25, extra: { 2: { 50: 5 } } },
+    // extra: waves of one map only. Map 1's five single shards buy the first ultimate at wave 150
+    shards: {
+      at: { 250: 5, 500: 15, 1000: 30, 1500: 40, 2000: 50, 3000: 75, 4000: 100, 5000: 150 },
+      more: 0.25,
+      extra: { 1: { 40: 1, 75: 1, 100: 1, 125: 1, 150: 1 }, 2: { 50: 5 } },
+    },
     // Feed the Queen: give things up for one run. Each one makes the horde stronger (multiplied) and adds to the coins (added up). at: the wave to reach without it, on map 1 and on every later map.
     // needs: how many of a tower kind must be allowed. first: more coins on that map for good, for each first win. shards: for each first win, on every map. Saves use the ids: only add
     queen: {
@@ -1990,8 +1998,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower' },
       { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower' },
     ],
-    // Achievements. Each step reached gives goalGain more coins, damage and orb health for good. '#' is the step's number.
-    goalGain: 0.005,
+    // Achievements. What each step gives for good is in D.gains below. '#' is the step's number.
     goals: {
       kills: { kind: 'Milestone', name: 'Pest Control', text: 'Beat # enemies', steps: [1e3, 1e5, 1e7, 1e9, 1e11] },
       map1: { kind: 'Milestone', name: 'It Started With Ants', text: 'Reach wave # in the ant nest', steps: [10, 50, 100, 250, 500, 1000, 2500, 5000] },
@@ -3338,14 +3345,72 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
   };
   const D = G.data;
+  // What each step of a goal gives, in percent, in the order of its steps. Everything of one sort is added up, then multiplied with the rest. A map has its own specialty (own)
+  D.own = { map1: 'orb', map2: 'hp', map3: 'turret', map4: 'coin' };
+  const each = (k, ...v) => v.map(x => ({ [k]: x })),
+    mapSteps = o => [
+      { hp: 1 },
+      { cash: 2 },
+      { [o]: 1.5 },
+      { coin: 1 },
+      { turret: 1.5 },
+      { [o]: 2 },
+      { hp: 1.5, turret: 1 },
+      { coin: 1.5, [o === 'coin' ? 'turret' : o]: 3 },
+    ];
+  D.gains = {
+    ...Object.fromEntries(Object.keys(D.own).map(m => [m, mapSteps(D.own[m])])),
+    kills: each('turret', 0.5, 1, 1, 1.5, 2),
+    spent: each('coin', 0.5, 0.5, 1, 1, 1, 1.5, 1.5),
+    towers: each('turret', 1, 1, 2),
+    bombs: each('bomb', 3, 4, 5),
+    tanks: each('hp', 1, 1, 2),
+    shapes: each('turret', 1, 1.5, 2),
+    passive: each('back', 2, 3, 5),
+    royal: each('coin', 0.5, 0.5, 1, 1, 1.5),
+    lone: each('orb', 3),
+    cold: each('turret', 1),
+    hands: each('hp', 2),
+    less: each('turret', 1.5),
+    full: each('coin', 1),
+    boom: each('bomb', 5),
+    thread: each('regen', 5),
+    prime: each('turret', 1),
+    tree: each('turret', 1),
+    civil: each('turret', 1),
+    nut: each('hp', 1),
+    blue: each('turret', 1),
+    dress: each('cash', 2),
+    meal: each('coin', 1),
+    feast: each('coin', 1.5),
+    miss: each('bomb', 1),
+    poke: each('tap', 3),
+    away: each('hp', 1),
+    wrong: each('cash', 1),
+    swaps: each('cash', 1),
+    landlord: each('back', 2),
+    spoilt: each('hp', 1),
+  };
+  // what they are called and which picture stands for them
+  D.gainNames = {
+    turret: ['turret damage', 'tower'],
+    orb: ['orb damage', 'dmg'],
+    hp: ['orb health', 'hp'],
+    regen: ['Orb Health Regen', 'regen'],
+    coin: ['coins', 'coin'],
+    cash: ['cash', 'cash'],
+    bomb: ['Bomb damage', 'bombPower'],
+    tap: ['tap damage', 'tap'],
+    back: ['pay from older maps', 'background'],
+  };
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
     kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000 },
     stats: {
-      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 80, cost: 3, up: 1.265, run: [10, 1.127] },
-      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0125, max: 20, cost: 6, up: 2.6, run: [10, 1.65] },
-      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.0165, max: 40, cost: 3, up: 1.612, run: [8, 1.27] },
+      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.025, max: 150, cost: 3, ease: 8, up: 1.19, run: [10, 1.108] },
+      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 10, up: 1.46, run: [10, 1.35] },
+      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 3, ease: 10, up: 1.46, run: [8, 1.173] },
     },
   };
   // The special upgrade of each kind: coins only. add: what a level adds to the tower's own numbers. It shows after `needs` other upgrades of that kind
@@ -3396,7 +3461,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // a bigger crowd (crowd on a map) is no stronger one: each enemy has less health, hits softer and pays less by the same share
     waveSize: (w, m) =>
       (many(m) * D.waves.cap * Math.min(1, Math.sqrt(w / D.waves.flatAt)) * (1 - D.waves.sparse * Math.exp(-w / 10)) * D.waves.flow) / D.waves.cross,
-    waveGap: w => D.waves.every + D.waves.gapMore * Math.exp(-w / D.waves.gapFade), // seconds from this wave to the next
+    waveGap: w => D.waves.every + D.waves.rest * Math.min(1, w / D.waves.flatAt) + D.waves.gapMore * Math.exp(-w / D.waves.gapFade), // seconds from this wave to the next
     enemyHp: (w, m) =>
       (6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep)) /
       many(m),
@@ -3874,6 +3939,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   const D = G.data,
     U = G.rules,
     DT = 1 / 30,
+    GAIN = { orbDmg: 'orb', dmg: 'turret', tap: 'tap', bombPower: 'bomb' }, // what goals call them
     OWN = { orbDmg: 'dmg', dmg: 'tower', tap: 'tap', bombPower: 'bomb' }, // the research behind each kind of damage
     SKY = -9; // the column and row of a tower that hangs in the sky
   const TUPS = Object.keys(D.stats).filter(k => D.stats[k].turret),
@@ -4053,12 +4119,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         f = v - n;
       return f > 1e-6 && this.rnd() < f ? n + 1 : n;
     } // 15.4 is 15 or 16, and 15.4 on average
+    // what the player's goals add
+    gain(k) {
+      return 1 + (this.S.boost.gain?.[k] || 0);
+    }
     get maxHp() {
-      return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.lab('hp');
+      return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp');
     }
     // damage of turrets, the orb, taps and Bombs: a stat and a research each
     power(k) {
-      return (1 + this.S.boost.all) * this.lab(OWN[k]) * this.stat(k) * this.mods.dmg;
+      return (1 + this.S.boost.all) * this.gain(GAIN[k]) * this.lab(OWN[k]) * this.stat(k) * this.mods.dmg;
     }
     get dmg() {
       return this.power('dmg');
@@ -4513,7 +4583,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     get moveFee() {
       const S = this.S,
         w = Math.max(1, S.wave),
-        pay = U.waveSize(w, this.map) * U.cash(w, this.map) * this.stat('cash') * this.lab('cash');
+        pay = U.waveSize(w, this.map) * U.cash(w, this.map) * this.stat('cash') * this.lab('cash') * this.gain('cash');
       return Math.max(D.moves.least, Math.round(D.moves.waves * pay)) * D.moves.grow ** (S.moves || 0);
     }
     move(t, c, r, free) {
@@ -4614,6 +4684,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             au *
             this.stat('coin') *
             (1 + S.boost.all + S.boost.coin) *
+            this.gain('coin') *
             this.pay *
             (e.glow ? 1 + this.tool('glow') : 1) *
             this.tolled(e);
@@ -4638,6 +4709,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         (e.au || 1) *
         this.ringed(e) *
         this.stat('cash') *
+        this.gain('cash') *
         this.lab('cash') *
         (e.glow ? 1 + this.tool('glow') : 1)
       );
@@ -6279,7 +6351,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         S.autoCd = 0.5;
         this.spend();
       }
-      const grow = this.stat('regen') * this.lab('regen');
+      const grow = this.stat('regen') * this.lab('regen') * this.gain('regen');
       if (grow) {
         const was = S.hp;
         S.hp = Math.min(this.maxHp, S.hp + grow * DT);
@@ -6329,7 +6401,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 7,
+  const VERSION = 8,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -6397,7 +6469,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps };
+  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps, 7: longTurrets };
+  // 7 to 8 (v0.1.24.0): turret upgrades got more and smaller levels. Every level becomes the lowest new one that is at least as strong
+  function longTurrets(d) {
+    const by = { dmg: 0.029 / 0.025, speed: 0.0125 / 0.0075, range: 1.5 },
+      now = (k, l) => {
+        const u = /^up\.\w+\.(\w+)$/.exec(k)?.[1];
+        return by[u] && l > 0 ? Math.ceil(l * by[u] - 1e-9) : l;
+      },
+      all = o => (isObj(o) ? Object.fromEntries(Object.keys(o).map(k => [k, now(k, o[k])])) : o),
+      // levels from cash or a Head start on top of the permanent ones, s: as they were
+      extra = (s, o) => (isObj(o) ? Object.fromEntries(Object.keys(o).map(k => [k, now(k, (s?.[k] || 0) + o[k]) - now(k, s?.[k] || 0)])) : o),
+      old = d.stats;
+    d.stats = all(old);
+    for (const m of Object.values(isObj(d.maps) ? d.maps : {})) if (isObj(m)) m.topUp = extra(old, m.topUp);
+    if (isObj(d.run)) {
+      const p = d.run.perm;
+      d.run.perm = all(p);
+      d.run.up = extra(p, d.run.up);
+    }
+    return d;
+  }
   // 6 to 7 (v0.1.19.0): places for background maps became a switch for each map. Whoever had n places has the first n maps for good. Their share starts at 5% instead of 10% now, so it gets the 5 levels between
   function ownMaps(d) {
     const B = isObj(d.back) ? d.back : (d.back = {}),
@@ -7024,7 +7116,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // coins per second of game time from one map
     pays: (d, m) => (d.maps[m]?.rate || 0) * back.share(d),
     working: d => back.maps(d).filter(m => d.back.on[m] && m !== d.map && !back.why(d, m)),
-    rate: d => back.working(d).reduce((n, m) => n + back.pays(d, m), 0),
+    rate: d => back.working(d).reduce((n, m) => n + back.pays(d, m), 0) * (1 + (G.goals.gains(d).back || 0)),
     buy(d, m, now = Date.now()) {
       const c = back.cost(m);
       if (!back.open(d) || d.back.on[m] || !d.maps[m] || !back.older(d, m) || back.why(d, m) || d.coins < c) return false;
@@ -7389,6 +7481,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       rest.sort((a, b) => near(b) - near(a));
       return o.concat(rest).slice(0, 3);
     },
+    // everything the reached steps give, added up: { turret: 0.03 }
+    gains(d) {
+      const o = {};
+      for (const id in D.gains) for (const s of D.gains[id].slice(0, d.ach[id] || 0)) for (const k in s) o[k] = (o[k] || 0) + s[k] / 100;
+      return o;
+    },
     // ---- skins: owned as soon as the best wave is there
     skins(d) {
       const o = [];
@@ -7398,7 +7496,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     songs: d => D.songs.filter(s => !s.map || (d.maps[s.map]?.best || 0) >= s.wave),
     owns: (d, m, kind) => (d.maps[m]?.best || 0) >= D.skins.find(k => k.id === kind).wave,
     boost: d => ({
-      all: D.goalGain * goals.count(d),
+      gain: goals.gains(d),
       coin: D.skinGain * goals.skins(d).length + D.songGain * goals.songs(d).filter(s => s.map).length + labs.of(d, 'coin'),
       lab: labs.boost(d),
       map: D.queen.first * Object.keys(d.maps[d.map]?.queen || {}).length,
@@ -12192,6 +12290,7 @@ G.home = M => {
     back: 'M11 5l-7 7 7 7M4 12h16',
     play: 'M7 4l13 8-13 8z',
     past: 'M4 5v5h5M4.500 10A8.500 8.500 0 1112 20.500 8.500 8.500 0 014 15M12 7.500V12l3.500 2',
+    tower: 'M6 21h12M8 21l1-8.500h6l1 8.500M6.500 12.500V5h2.800v2.300h1.400V5h2.600v2.300h1.400V5h2.800v7.500z',
     up: 'M12 20V5M5.500 11L12 4.500l6.500 6.500',
   };
   const svg = q => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[q] || ART.ICONS[q]}"/></svg>`;
@@ -12279,7 +12378,7 @@ G.home = M => {
     only = l => l.filter(q => M.open(q)),
     rank = q => {
       const n = lvl(`up.${q}.dmg`) + lvl(`up.${q}.speed`) + lvl(`up.${q}.range`);
-      return n >= 40 ? 3 : n >= 8 ? 2 : 1;
+      return n >= 60 ? 3 : n >= 12 ? 2 : 1;
     };
   function drawBomb(g) {
     const t = R.time,
@@ -13457,15 +13556,20 @@ G.makeWalls = M => {
     flash(`Collected ${M.gave(got)}.`);
   }
 
+  // what goals give, as small pictures with their share. g: in percent
+  const marks = g =>
+    Object.keys(g)
+      .map(k => `<span title="${D.gainNames[k][0]}" data-g="${k}">${svg(D.gainNames[k][1])}+${+g[k].toFixed(1)}%</span>`)
+      .join('');
   const BUILD = {
     milestones() {
       const d = app.save,
         n = G.goals.count(d),
         maps = M.mapsOpen(),
         waiting = maps.reduce((a, m) => a + G.waits(d, m).length, 0);
-      words(640, 34, `Milestones${n ? ` <em>${n} reached, ${M.gain(n)} bonus</em>` : ''}`, 'head');
+      words(640, 34, `Milestones${n ? ` <em class="sum">${marks(M.gainAll())}</em>` : ''}`, 'head');
       if (waiting > 1)
-        plate('all', 220, 40, 200, 50, {
+        plate('all', 220, 33, 200, 40, {
           col: '#7dff9e',
           cls: 'wide can',
           name: 'Collect all',
@@ -13530,10 +13634,11 @@ G.makeWalls = M => {
               goal: id,
               note: hid ? '' : (of > 1 ? `${n} of ${of}` : '') + (pin ? (of > 1 ? ', ' : '') + 'pinned' : ''),
               text: veil ? "You haven't been there yet." : hid ? 'You find these by doing odd things.' : G.goals.text(id, d),
-              more: hid ? '' : M.gives(all, of) + (all ? '.' : pin ? '. Click to unpin it.' : '. Click to pin it at home.'),
+              more: hid ? '' : M.gives(id) + (all ? '.' : pin ? '. Click to unpin it.' : '. Click to pin it at home.'),
               part: hid || all ? undefined : M.bar(id, d),
               go: !hid && !all && (() => pinUp(id, pin)),
             });
+            if (!hid) words(640 + (i - (list.length - 1) / 2) * step, y + size / 2 + 9, marks(M.gainNow(id)), 'wm wgain' + (n ? '' : ' dimmed'));
           });
         });
       return first;
@@ -14404,7 +14509,7 @@ G.makeAfter = M => {
           shards = G.gems(d, m).includes(w) ? U.shards(w, t) : 0;
         gifts.push([m, w]);
         if (coins) out.push([span('<i class="coin"></i>'), `${num(coins)} coins`, at(w)]);
-        if (shards) out.push([span(svg('shard')), `${num(shards)} Orb Shards`, at(w)]);
+        if (shards) out.push([span(svg('shard')), `${num(shards)} Orb Shard${shards === 1 ? '' : 's'}`, at(w)]);
       }
       for (const k of D.skins) if (got(k.wave)) out.push([span(svg('looks')), M.skin(m, k.id), 'New look. ' + at(k.wave)]);
       for (const s of D.songs)
@@ -15570,11 +15675,12 @@ G.makeRoots = M => {
     toastT = 0;
   const toast = () => {
     if (toastT || !toasts.length) return;
-    const g = D.goals[toasts.shift()];
+    const id = toasts.shift(),
+      g = D.goals[id];
     if (app.playing) hear('news');
     $('toast').innerHTML = '<b></b><span></span>';
     $('toast').firstChild.textContent = g.name;
-    $('toast').lastChild.textContent = '+0.5% coins, damage and orb health';
+    $('toast').lastChild.textContent = gainText(D.gains[id][Math.max(0, G.goals.done(id, app.save) - 1)]);
     $('toast').hidden = false;
     toastT = setTimeout(() => {
       $('toast').hidden = true;
@@ -15626,9 +15732,16 @@ G.makeRoots = M => {
       box.append(b);
     }
   }
-  // what a goal pays: the same for every step of every goal
-  const gain = n => `+${(n * D.goalGain * 100).toFixed(1).replace('.0', '')}%`,
-    gives = (all, n) => `${gain(all ? n : 1)} coins, damage, orb health`;
+  // what goals give. g: { turret: 1.5 }, in percent
+  const gainText = g =>
+      Object.keys(g)
+        .map(k => `+${+g[k].toFixed(1)}% ${D.gainNames[k][0]}`)
+        .join(', '),
+    // the step a goal is at, or its last one
+    gainNow = id => D.gains[id][Math.min(D.gains[id].length - 1, G.goals.done(id, app.save))],
+    gainAll = () => Object.fromEntries(Object.entries(G.goals.gains(app.save)).map(([k, v]) => [k, v * 100])),
+    gives = id =>
+      G.goals.done(id, app.save) > 1 && G.goals.done(id, app.save) === D.gains[id].length ? `Last one: ${gainText(gainNow(id))}` : gainText(gainNow(id));
   function goalList() {
     if (wide('milestones')) return;
     const d = app.save,
@@ -15637,7 +15750,7 @@ G.makeRoots = M => {
       n = G.goals.count(d);
     box.textContent = '';
     $('goals').querySelector('p').textContent = n
-      ? `${n} reached: ${gain(n)} coins, damage and orb health, for good. Tap up to three to pin them.`
+      ? `${n} reached: ${gainText(gainAll())}, for good. Tap up to three to pin them.`
       : 'What they give is yours for good. Tap up to three to pin them.';
     for (const kind of ['Milestone', 'Feat', 'Secret']) {
       const h = document.createElement('h3'),
@@ -15657,7 +15770,7 @@ G.makeRoots = M => {
         b.classList.toggle('on', pin);
         b.classList.toggle('full', all);
         b.innerHTML = '<b></b><small></small><span><i></i></span><em></em>';
-        b.children[3].textContent = gives(all, g.steps.length);
+        b.children[3].textContent = gives(id);
         b.children[0].textContent = hide ? '???' : g.name + (g.steps.length > 1 ? ` ${i}/${g.steps.length}` : '') + (all ? ' ✓' : pin ? ' (pinned)' : '');
         b.children[1].textContent = hide ? 'Find it yourself' : G.goals.text(id, d);
         b.querySelector('i').style.width = (hide ? 0 : bar(id, d) * 100) + '%';
@@ -15751,7 +15864,7 @@ G.makeRoots = M => {
     const shut = cols.findIndex(c => !c.open);
     return shut < 0 ? cols : cols.slice(0, shut + 2); // everything open, and up to two still to come
   }
-  const gave = g => [g.coins ? G.num(g.coins) + ' coins' : '', g.shards ? `${G.num(g.shards)} ${RNAME}` : ''].filter(Boolean).join(' and ');
+  const gave = g => [g.coins ? G.num(g.coins) + ' coins' : '', g.shards ? `${G.num(g.shards)} ${g.shards === 1 ? 'Orb Shard' : RNAME}` : ''].filter(Boolean).join(' and ');
   const waitingGifts = () => Object.keys(D.maps).reduce((n, m) => n + G.waits(app.save, m).length, 0);
   const milesDot = () => {
     const n = waitingGifts();
@@ -15862,7 +15975,7 @@ G.makeRoots = M => {
             rew.className = 'mrew';
             rew.disabled = true;
             rew.querySelector(':scope>small').textContent = 'Collected';
-            rew.append(el('span', 'burst', '+' + G.num(got.coins) + (got.shards ? ` and ${got.shards} ${RNAME}` : '')));
+            rew.append(el('span', 'burst', '+' + G.num(got.coins) + (got.shards ? ` and ${got.shards} ${got.shards === 1 ? 'Orb Shard' : RNAME}` : '')));
             row.classList.add('pop');
             tell();
           };
@@ -17655,7 +17768,9 @@ G.makeRoots = M => {
   // One level per stat: a run starts at the permanent level and cash carries on from there
   const upText = (k, l, max, by) =>
     k === 'hp'
-      ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q => G.num(Math.ceil(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all) * app.sim.lab('hp'))))
+      ? (f => (max ? f(l) : f(l) + ' › ' + f(l + (by || 1))))(q =>
+          G.num(Math.ceil(D.orb.hp * U.stat.hp(q) * (1 + app.sim.S.boost.all) * app.sim.gain('hp') * app.sim.lab('hp'))),
+        )
       : effect(k, l, max, by);
   // With more than four upgrades for sale they are sorted into tabs. The towers get a tab too when there is no room for them beside the upgrades.
   // what each upgrade makes stronger, as small pictures and in words
@@ -18447,7 +18562,8 @@ G.makeRoots = M => {
     U,
     steps,
     gave,
-    gain,
+    gainNow,
+    gainAll,
     gives,
     bar,
     times,
