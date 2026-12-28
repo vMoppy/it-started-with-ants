@@ -452,6 +452,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 :is(#stats,.log) h4{display:flex;justify-content:space-between;margin:14px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #2c3873;font-size:1.08em;font-weight:800}:is(#stats,.log) .fact{display:flex;justify-content:space-between;gap:1em;margin:0;padding:2px 0;color:#b9c6ee}:is(#stats,.log) .fact b{color:#eaf1ff}:is(#stats,.log) .src{display:grid;grid-template-columns:1fr auto 4.6em;gap:0 8px;margin-bottom:6px;text-align:left}:is(#stats,.log) .src small{color:#b9c6ee;text-align:right;font-size:1em}:is(#stats,.log) .src i{grid-column:1/-1;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)),#1b2140 0)}:is(#stats,.log) .foes{display:flex;flex-wrap:wrap;gap:6px 16px}:is(#stats,.log) .foes span{display:grid;justify-items:center}:is(#stats,.log) canvas{position:static}
 .log{--v:max(.72px,var(--u));position:absolute;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:calc(48*var(--u));align-content:start;text-align:left;font-size:max(12px,calc(16*var(--u)));font-weight:600;color:#eaf1ff}.log h4:first-child{margin-top:0}:is(#stats,.log) .maps .fact{display:grid;grid-template-columns:1fr 6em 6em;text-align:right}:is(#stats,.log) .maps .fact span{text-align:left}.log .since{display:block;margin-top:14px;color:#8a96cc}.log.list{display:flex;flex-direction:column;gap:calc(7*var(--u));overflow-y:auto;scrollbar-width:thin;padding-right:8px}.log .line{display:grid;grid-template-columns:calc(44*var(--u)) 1.1fr 1fr 1.1fr 1.3fr 1.2fr;align-items:center;gap:0 calc(14*var(--u));flex:none;height:calc(46*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));border:2px solid #26305e;background:#0a0d20;color:#b9c6ee;font:inherit;text-align:left}.log .line:hover,.log .line:focus-visible{border-color:#8fd0ff;color:#fff}.log .line b{color:#fff;font-weight:800;font-size:1.1em;display:flex;gap:.4em;align-items:center}.log .line .c{color:#ffd98a}.log .crown svg{width:1.2em;height:1.2em;fill:none;stroke:#ffd35c;stroke-width:2.2;display:block}#wall:has(.log) #winfo{display:none}
 #after .with{display:flex;flex-wrap:wrap;gap:.3em 1.1em;align-items:center;justify-content:center;max-width:calc(1180*var(--v));color:#b9c6ee;font-size:.92em}#after .with b{color:#eaf1ff}#after .with span{display:inline-flex;align-items:center;gap:.35em}#after .with small{font-size:1em}
+
+/* solo challenges */
+#arena{background:#070a18!important}#arena .list{margin-top:14px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:0 4px 16px}#arena b{color:#fff;font-weight:800}#arena small{color:#aebcf0;font-size:15px;display:block}
+#arena .top{display:flex;align-items:center;gap:18px;background:#0c1026;border:2px solid #34437c;border-radius:14px;padding:12px 20px}#arena .top canvas{position:static;inset:auto;width:72px;height:72px;flex:none}#arena .top b{font-size:22px}#arena .where{margin-left:auto;text-align:right}
+#arena .twists{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}#arena .twists>div{flex:0 1 340px;box-sizing:border-box;display:flex;align-items:center;gap:14px;background:#1a100c;border:2px solid #a85c34;border-radius:14px;padding:12px 16px}#arena .twists svg{width:38px;height:38px;fill:none;stroke:#ff9a5c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}#arena .twists b{font-size:18px}
+#arena .road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}#arena .goal{position:relative;background:#0c1026;border:2px solid #34437c;border-radius:14px;padding:12px;display:grid;justify-items:center;gap:4px}#arena .goal b{font-size:24px;display:flex;align-items:center;gap:6px}#arena .goal.done{border-color:#7dff9e;background:#0c2018}#arena .goal span{position:absolute;right:8px;top:8px}#arena .goal svg{width:20px;height:20px;fill:none;stroke:#7dff9e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#arena .go{align-self:center;flex:none;height:auto;display:grid;justify-items:center;gap:2px;min-width:300px;font:inherit;font-size:24px;font-weight:800;color:#fff;background:#0a1626;border:3px solid #ff9a5c;border-radius:16px;padding:12px 30px;cursor:pointer;box-shadow:0 0 18px rgba(255,154,92,.35)}#arena .go:disabled{border-color:#46507c;color:#8794c4;box-shadow:none;cursor:default}#arena .go small{font-weight:600}#arena .more{color:#aebcf0;font-size:15px;text-align:center}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -497,6 +504,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="looks" class="cover sheet" hidden><header><h2>Looks</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="backs" class="cover sheet" hidden><header><h2>Older maps</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="labs" class="cover sheet" hidden><header><h2>Research labs</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
+<section id="arena" class="cover sheet" hidden><header><h2>Challenge</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="missions" class="cover sheet" hidden><header><h2>Quests</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
 <section id="queen" class="cover sheet" hidden><header><h2>Feed the Queen</h2><p></p><button class="mid">Done</button></header><div class="list"></div></section>
 <section id="music" class="cover sheet" hidden><header><h2>Music</h2><p></p><button class="mid">Close</button></header><div class="list"></div></section>
@@ -511,7 +519,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0742","v":"0.1.28.0","notes":"Two new researches for the Melting Pot.\nCookbook: hints for recipes you haven't found.\nStirring: turrets in the pot shoot faster."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0753","v":"0.1.29.0","notes":"Challenges: three days a week, a tougher horde with a twist.\nThree tries a day. Five goals pay gems and Orb Shards.\nSix leagues. Look for the flag at home."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1506,6 +1514,38 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
     speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
     presets: ['preset2', 'preset3', 'preset4'], // the first preset is free, and each of these unlocks opens one more
+    // Solo challenges: three days a week, a run of its own with a tougher horde. off: true hides them, and what players won stays.
+    // days: Sunday is 0. A challenge wave n is as strong as normal wave start + step x n of map 1. goals: challenge waves to finish. Goals in `shard` places pay Orb Shards, the rest gems
+    duel: {
+      off: false,
+      days: [1, 3, 6],
+      tries: 3,
+      goals: [20, 35, 50, 65, 80],
+      shard: [2, 4],
+      up: 3, // passing this goal moves the player up a league from the next challenge day on
+      leagues: [
+        { name: 'Egg', start: 40, step: 2.5, twists: 1, pay: [1, 2, 1, 2, 1] },
+        { name: 'Larva', start: 150, step: 4.5, twists: 1, pay: [2, 3, 2, 3, 2] },
+        { name: 'Worker', start: 380, step: 8, twists: 2, pay: [3, 4, 3, 4, 3] },
+        { name: 'Soldier', start: 800, step: 14, twists: 2, pay: [4, 5, 4, 6, 5] },
+        { name: 'Major', start: 2400, step: 34, twists: 3, pay: [6, 6, 6, 8, 7] },
+        { name: 'Royal', start: 2400, step: 34, twists: 4, pay: [7, 8, 8, 10, 10], hp: 35, dmg: 8 },
+      ],
+      // by: what it changes, read by the rules of a run. never: twists that don't come on the same day
+      twists: {
+        feet: { name: 'Fast Feet', text: 'Enemies walk much faster.', by: 1.6 },
+        skin: { name: 'Thick Skin', text: 'Enemies have half again as much health.', by: 1.5 },
+        teeth: { name: 'Sharp Teeth', text: 'Enemies hit almost twice as hard.', by: 1.8, never: 'regen' },
+        tanks: { name: 'Big Ones', text: 'Twice as many special enemies.', by: 2, most: 0.7 },
+        rush: { name: 'No Rest', text: 'Waves come faster.', by: 0.75, never: 'few' },
+        sight: { name: 'Short Sight', text: 'Turrets see less far.', by: 0.7 },
+        few: { name: 'Small Army', text: 'Only half your turrets.', by: 0.5, never: 'rush' },
+        poor: { name: 'Empty Pockets', text: 'Much less cash.', by: 0.4 },
+        regen: { name: 'Slow Healing', text: 'Your orb heals half as fast.', by: 0.5, never: 'teeth' },
+        bomb: { name: 'No Bomb', text: "You can't use the Bomb.", by: 0 },
+        orb: { name: 'Sleepy Orb', text: "Your orb doesn't shoot.", by: 0 },
+      },
+    },
     // Weekly missions: every finished daily quest fills the bar, and a box pays Orb Shards at so many quests. They open with map number `map`.
     // on: false hides the daily quests again. They open together with gems.
     // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, and at least `least`
@@ -4530,6 +4570,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         boost: { all: 0, coin: 0, ...(o.boost || {}) },
         cells: o.cells || 0,
         fed: [...(o.fed || [])],
+        ...(o.duel && { duel: o.duel }), // a solo challenge: { n: wave, done, last, start, step, hp, dmg, tw, day, league }
         roots: (o.roots || []).filter(p => isFinite(p?.[0]) && isFinite(p[1])).map(p => [p[0], p[1]]), // the drawing for the Old Oak, points about a quarter tile apart
         aim: JSON.parse(JSON.stringify(o.aim || {})), // Target priority: for the orb and each kind of turret, which enemies come first
         menu: o.menu || 0,
@@ -4558,6 +4599,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         t.free ??= true;
       } // runs paused in an older version
       this.map = D.maps[this.S.map];
+      // a solo challenge: only the shape and the looks come from the map
+      const C = (this.duel = Z.duel || null);
+      this.tw1 = {}; // its twists -> what they change
+      if (C) {
+        for (const k of C.tw) if (D.duel.twists[k]) this.tw1[k] = D.duel.twists[k].by;
+        const T = this.tw1,
+          one = D.maps.map1;
+        this.map = Object.create(this.map, {
+          enemyHp: { value: one.enemyHp * (C.hp || 1) * (T.skin || 1) },
+          enemyDmg: { value: one.enemyDmg * (C.dmg || 1) * (T.teeth || 1) },
+          walk: { value: this.map.walk * (T.feet || 1) },
+          pay: { value: 1 },
+        });
+      }
       const crowd = this.map.crowd || 1;
       this.cap = Math.round(D.waves.cap * crowd);
       this.jam = Math.round(D.orb.maxAttackers * crowd);
@@ -4587,10 +4642,33 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       this.head = new Int32Array(this.HW * this.HH);
       this.link = new Int32Array(1024);
       if (o.state) this.settleIn();
+      else if (C) this.ready();
       else if (this.cd.pocketMoney) {
         for (let w = 1; w <= this.cd.pocketMoney; w++) this.S.cash += U.waveSize(w, this.map) * U.cash(w, this.map);
         this.S.cash = Math.round(this.S.cash * this.stat('cash') * this.lab('cash') * this.gain('cash'));
       }
+    }
+    // a challenge starts far into the waves, with the cash a run would have earned by then
+    ready() {
+      const S = this.S,
+        Q = this.duel;
+      let cash = 0;
+      for (let w = 1; w < Q.start; w++) cash += U.waveSize(w) * (1 + 2.1 * U.special(w)) * U.cash(w);
+      S.cash = Math.round(cash * this.stat('cash') * (this.tw1.poor || 1));
+      S.wave = Q.start;
+      if ('bomb' in this.tw1) delete S.got.bomb;
+      if (this.map.lanes?.wave <= S.wave) {
+        S.open = true;
+        this.F = G.field(S.map, true);
+      }
+    }
+    // the wave the player sees. In a challenge that is 1, 2, 3, while S.wave says how strong it is
+    get no() {
+      return this.duel ? this.duel.n : this.S.wave;
+    }
+    // the shown wave that stands for wave w of the map
+    asNo(w) {
+      return this.duel && w ? Math.max(1, Math.ceil((w - this.duel.start) / this.duel.step)) : w;
     }
     // a run saved before its map changed: turrets and enemies that would be inside the rock step out of it
     settleIn() {
@@ -4648,7 +4726,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (!D.turret.kinds[type]) return T;
         const f = u => this.stat(`up.${type}.${u}`),
           hz = f('speed') * this.lab('haste');
-        const out = { ...T, hz, dmg: T.dmg * f('dmg'), rate: T.rate * hz, range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) },
+        const out = {
+            ...T,
+            hz,
+            dmg: T.dmg * f('dmg'),
+            rate: T.rate * hz,
+            range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) * (this.tw1.sight || 1),
+          },
           add = D.turret.more[type]?.add;
         for (const q in add) out[q] = (T[q] || 0) + add[q] * this.lv('more.' + type);
         return out;
@@ -4792,6 +4876,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)) + (type === this.double ? 1 : 0);
     }
     get slots() {
+      if (this.duel?.most) return this.duel.most;
       return U.count(this.lv('slots')) + (this.double ? 1 : 0);
     }
     // the kind the Understudy card doubles, or ''. Its place is only for that kind
@@ -5286,22 +5371,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
         if (S.ults.turncoat) this.fallen(e);
         if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: e.cell });
-        S.coins += coins;
+        if (!this.duel) S.coins += coins;
         S.cash += pay;
         S.earned += pay;
         S.kills++;
         (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1;
         this.byId.delete(e.id);
-        this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins });
+        this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
       }
     }
     // Lucky Seven: every 7th wave pays more
     // War Drum: every 10th wave
     drum() {
-      return this.cd.warDrum && this.S.wave && this.S.wave % D.card.drum === 0 ? this.cd.warDrum : 1;
+      return this.cd.warDrum && this.no && this.no % D.card.drum === 0 ? this.cd.warDrum : 1;
     }
     sevens(e) {
-      return this.cd.luckySeven && e.w % D.card.seven === 0 ? this.cd.luckySeven : 1;
+      return this.cd.luckySeven && (this.duel ? this.no : e.w) % D.card.seven === 0 ? this.cd.luckySeven : 1;
     }
     // the cash one enemy carries
     purse(e) {
@@ -5314,7 +5399,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.gain('cash') *
         this.sevens(e) *
         this.lab('cash') *
-        (e.glow ? 1 + this.tool('glow') : 1)
+        (e.glow ? 1 + this.tool('glow') : 1) *
+        (this.tw1.poor || 1)
       );
     }
     sweep() {
@@ -5354,7 +5440,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return e;
     }
     kind(w) {
-      if (this.rnd() >= U.special(w)) return 'basic';
+      const part = this.tw1.tanks ? Math.min(D.duel.twists.tanks.most, U.special(w) * this.tw1.tanks) : U.special(w);
+      if (this.rnd() >= part) return 'basic';
       const pool = [];
       for (const k in D.enemies) if (k !== 'basic' && w >= D.enemies[k].from && this.mapNo >= (D.enemies[k].maps || 1)) pool.push(k);
       return pool[Math.floor(this.rnd() * pool.length)] || 'basic';
@@ -5369,7 +5456,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       return N.turn ? P.map((_, i) => P[(i - this.big() + P.length) % P.length]) : P;
     }
     // the road the big crowd takes in a wave
-    big(w = this.S.wave) {
+    big(w = this.no) {
       const N = this.map.lanes;
       return Math.floor(w / N.turn) % N.shut.length;
     }
@@ -5405,7 +5492,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     waveStart() {
       const S = this.S,
         l = S.log;
-      S.wave++;
+      const Q = this.duel;
+      if (Q) {
+        Q.done = Q.n;
+        if (Q.n >= Q.last) {
+          S.over = S.won = true;
+          this.ev.push({ k: 'over' });
+          return;
+        }
+        Q.n++;
+        S.wave = Math.round(Q.start + Q.step * Q.n);
+      } else S.wave++;
       if (S.wave > 1) {
         l.most = Math.max(l.most, S.towers.length);
         for (const t of S.towers) {
@@ -5413,12 +5510,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1;
         }
       }
-      for (const u of D.unlocks)
-        if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) {
-          S.got[u.id] = 1;
-          if (u.id === 'arrow') this.grow();
-          this.ev.push({ k: 'unlock', what: u.id });
-        }
+      if (!Q)
+        for (const u of D.unlocks)
+          if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) {
+            S.got[u.id] = 1;
+            if (u.id === 'arrow') this.grow();
+            this.ev.push({ k: 'unlock', what: u.id });
+          }
       if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp();
       const f = U.waveSize(S.wave, this.map) * (this.cd.biggerHorde || 1) + S.carry,
         n = Math.floor(f + 1e-9);
@@ -5446,7 +5544,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           e.mhp *= k;
           e.w = S.wave;
         } // a full map lets no more in, so as many of the oldest grow as tough as the new wave: a crowd can't be used to hide from the waves
-      this.ev.push({ k: 'wave', w: S.wave });
+      this.ev.push({ k: 'wave', w: this.no });
     }
     spawns() {
       const S = this.S,
@@ -5512,7 +5610,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }
     // health the orb grows back in a second
     get mend() {
-      return this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1);
+      return this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1);
     }
     // what one hit of an enemy takes away
     blow(e) {
@@ -5833,11 +5931,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       S.orbCd -= DT;
       if (S.orbCd <= 0) {
         // one shot for each of the nearest enemies, never two at the same one
-        const n = this.stat('shots'),
+        const n = 'orb' in this.tw1 ? 0 : this.stat('shots'),
           jumps = this.stat('bounce'),
           d = O.dmg * this.power('orbDmg') * (this.cd.brightStar || 1),
           first = this.order('orb'),
-          to = n > 1 ? this.closest(F.ox, F.oy, O.range, n, first) : [this.nearest(F.ox, F.oy, O.range, first)].filter(Boolean);
+          to = !n ? [] : n > 1 ? this.closest(F.ox, F.oy, O.range, n, first) : [this.nearest(F.ox, F.oy, O.range, first)].filter(Boolean);
         for (const e of to) {
           const a = Math.atan2(e.y - F.oy, e.x - F.ox);
           this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
@@ -7086,7 +7184,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       this.luck();
       if ((S.next -= DT) <= 0) {
-        S.next += U.waveGap(S.wave + 1);
+        S.next += U.waveGap(S.wave + 1) * (this.tw1.rush || 1);
         this.waveStart();
       }
       this.spawns();
@@ -7197,6 +7295,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     recent: [],
     week: { id: 0, n: 0, took: [] },
     quests: { day: 0, list: [], sum: 0 },
+    duel: { league: 0, day: 0, map: '', tw: [], tries: 0, best: 0, paid: 0, up: 0, was: '', run: null }, // the solo challenge (src/duel.js)
     backEver: 0,
     back: { share: 0, on: {}, visit: false, home: '', last: {} },
     map: 'map1',
@@ -7566,8 +7665,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   } // things this version doesn't know stay in the save untouched
   // A paused run that this version can't continue is ended, and its coins are paid
   function checkRun(d) {
+    const q = d.duel?.run;
+    if (q && !goodRun(q)) {
+      d.duel.run = null; // a challenge that can't go on gives its try back
+      d.duel.tries = Math.max(0, d.duel.tries - 1);
+    }
     const r = d.run;
     if (!r) return d;
+    if (!goodRun(r)) {
+      G.bank(d, r);
+      d.paidOut = true;
+    } else d.map = r.map;
+    return d;
+  }
+  function goodRun(r) {
     let ok = r.v === RUN && !r.over && G.data.maps[r.map];
     if (ok)
       try {
@@ -7581,11 +7692,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       } catch {
         ok = false;
       }
-    if (!ok) {
-      G.bank(d, r);
-      d.paidOut = true;
-    } else d.map = r.map;
-    return d;
+    return !!ok;
   }
   // Until v0.6.18 there were three times as many coin gifts, and Orb Shards for every 10 new best waves. What those rules still owed is paid once, and the new
   // path starts above each map's best wave, because the old one already paid more. Never change this step. It counts with waves the size they were then (every 8 seconds)
@@ -8550,6 +8657,113 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 })();
 </script>
 <script>
+// The rules of solo challenges: when one is open, its map and twists, the leagues, and what its goals pay. Numbers are in D.duel, a run with `duel` in it plays by them (src/sim.js), the screen is src/arena.js.
+// save.duel: league, day (the day everything else belongs to), map, tw (its twists), tries (used), best (wave), paid (goals), up (1: a league higher from the next day on), was (the map to go back to), run (a try that goes on)
+(() => {
+  const G = (globalThis.G ??= {}),
+    D = G.data,
+    N = D.duel,
+    dayOf = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5);
+  // the same numbers for everyone on the same date
+  const dice = day => {
+    let h = 2166136261;
+    for (const c of 'challenge' + day) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return () => {
+      let a = (h = (h + 0x6d2b79f5) | 0);
+      a = Math.imul(a ^ (a >>> 15), a | 1);
+      a ^= a + Math.imul(a ^ (a >>> 7), a | 61);
+      return ((a ^ (a >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  const midnight = (now, n) => {
+    const t = new Date(now);
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate() + n).getTime();
+  };
+  const duel = (G.duel = {
+    dayOf,
+    shown: d => !N.off && G.cards.open(d),
+    on: (d, now = Date.now()) => duel.shown(d) && (N.days.includes(new Date(now).getDay()) || !!d.duel.any),
+    left: (now = Date.now()) => (midnight(now, 1) - now) / 1000,
+    // seconds until the next one starts
+    next(now = Date.now()) {
+      for (let i = 1; i < 8; i++) if (N.days.includes(new Date(midnight(now, i)).getDay())) return (midnight(now, i) - now) / 1000;
+      return 0;
+    },
+    plan(day) {
+      const r = dice(day),
+        map = Math.floor(r() * Object.keys(D.maps).length),
+        pool = Object.keys(N.twists),
+        tw = [];
+      while (tw.length < N.leagues.at(-1).twists) {
+        const k = pool.splice(Math.floor(r() * pool.length), 1)[0];
+        if (!tw.some(q => N.twists[k].never === q)) tw.push(k);
+      }
+      return { map, tw };
+    },
+    // a new challenge day. A try that still goes on keeps its day until it ends
+    look(d, now = Date.now()) {
+      const Q = d.duel,
+        day = dayOf(now);
+      if (Q.run || !duel.on(d, now) || (Q.day >= day && Q.day <= day + 1)) return false;
+      if (Q.up) Q.league = Math.min(N.leagues.length - 1, Q.league + 1);
+      const p = duel.plan(day),
+        all = Object.keys(D.maps),
+        own = all.filter(m => m === 'map1' || d.got[m]);
+      Object.assign(Q, { day, tries: 0, best: 0, paid: 0, up: 0 });
+      Q.map = own.includes(all[p.map]) ? all[p.map] : own.at(-1);
+      Q.tw = p.tw.slice(0, duel.league(d).twists);
+      return true;
+    },
+    league: d => N.leagues[Math.min(N.leagues.length - 1, d.duel.league)],
+    tries: d => Math.max(0, N.tries - d.duel.tries),
+    // open today and still worth a look
+    waits: (d, now = Date.now()) => duel.on(d, now) && (d.duel.day !== dayOf(now) || (duel.tries(d) > 0 && d.duel.paid < N.goals.length)),
+    pays: (d, i) => ({ [N.shard.includes(i) ? 'shards' : 'gems']: duel.league(d).pay[i] }),
+    // uses up a try. Gives what the run needs, or null
+    begin(d, now = Date.now()) {
+      duel.look(d, now);
+      const Q = d.duel;
+      if (Q.run || !duel.on(d, now) || !duel.tries(d)) return null;
+      const L = duel.league(d);
+      Q.tries++;
+      return { n: 0, done: 0, last: N.goals.at(-1), start: L.start, step: L.step, hp: L.hp || 1, dmg: L.dmg || 1, tw: [...Q.tw], day: Q.day, league: Q.league };
+    },
+    // pays the goals this run has passed. Gives the ones that are new
+    goals(d, S) {
+      const Q = d.duel,
+        out = [];
+      Q.best = Math.max(Q.best, S.duel.n);
+      while (Q.paid < N.goals.length && S.duel.done >= N.goals[Q.paid]) {
+        const p = duel.pays(d, Q.paid);
+        if (p.gems) G.cards.pay(d, p.gems);
+        if (p.shards) {
+          d.rare += p.shards;
+          d.rareEver += p.shards;
+        }
+        if (Q.paid === N.up && Q.league < N.leagues.length - 1) Q.up = 1;
+        out.push({ i: Q.paid++, ...p });
+      }
+      return out;
+    },
+    // the run is over: nothing is paid but its goals, and it counts for the totals of all runs
+    end(d, S) {
+      const out = duel.goals(d, S),
+        Q = d.duel,
+        r3 = v => (Number.isFinite(v) ? +v.toPrecision(3) : 0),
+        L = (d.life ??= { since: Date.now() });
+      Q.run = null;
+      if (D.maps[Q.was]) d.map = Q.was;
+      Q.was = '';
+      d.totals.kills += S.kills || 0;
+      d.totals.tanks = (d.totals.tanks || 0) + (S.tanks || 0);
+      for (const k of ['dealt', 'kinds']) for (const q in S[k] || {}) if (S[k][q] > 0) (L[k] ??= {})[q] = (L[k][q] || 0) + S[k][q];
+      d.past = [...d.past, { duel: 1, at: Date.now(), map: S.map, wave: S.duel.n, league: S.duel.league, coins: 0, t: Math.round(S.t), secs: Math.round(S.secs || 0), cash: r3(S.earned) }].slice(-D.pastRuns); // prettier-ignore
+      return out;
+    },
+  });
+})();
+</script>
+<script>
 // It Started With Ants: the "Lit world" art set. Plain canvas drawing, no pictures to load.
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
 //   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
@@ -9170,6 +9384,12 @@ Object.assign(A.ICONS, {
   lastStand: 'M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM13.500 3L10 8.500l4 3-3.500 4 2 5.500', bubble: `${ring(10.5, 13, 8)}${ring(20, 4.5, 2)}M5.500 13a5 5 0 015-5M14.500 1.800v.2`, drum: 'M3 8.500c0-2 4-3.500 9-3.500s9 1.500 9 3.500S17 12 12 12 3 10.500 3 8.500zM3 8.500v8.500c0 2 4 3.500 9 3.500s9-1.500 9-3.500V8.500M3 10l4.500 9.500L12 12l4.500 7.500L21 10M14 7l6-5M10 7L4 2',
   quests: 'M3 4h18v13H3zM6 17l-1.500 5M18 17l1.500 5M6 7h3.500v5.500H6zM10.800 8h3v5.500h-3zM15 7h3.200v5H15z',
 });
+// ---------- the challenge flag: a pole with a swallow-tailed flag, one bar for each league. on: 0 hangs still, 1 waves ----------
+A.banner = (g, on, league = 0, t = 0) => {
+  const col = on ? '#ff9a5c' : '#8a93b8', w = on ? S(t * 3) * .05 : 0; g.save(); pen(g, col, .055, on ? '#2a140c' : '#10142a'); line(g, [-.5, -.86], [-.5, .84]); line(g, [-.74, .84], [-.26, .84]);
+  g.beginPath(); g.moveTo(-.5, -.78); g.quadraticCurveTo(0, -.88 + w * 3, .72, -.74 + w * 2); g.lineTo(.5, -.34 + w); g.lineTo(.72, .06 + w * 2); g.quadraticCurveTo(0, -.08 + w * 3, -.5, .06); g.closePath(); both(g);
+  g.lineWidth = .045; g.strokeStyle = on ? '#ffe0b8' : '#aeb7d8'; for (let i = 0; i <= league; i++) { const x = -.36 + i * .13; line(g, [x, -.6 + w], [x, -.14 + w]); } g.fillStyle = col; dot(g, -.5, -.9, .06); g.fill(); g.restore();
+};
 // ---------- the gem: round cut, seen from above ----------
 A.GEM = '#ff4f9a';
 A.gem = (g, t = 0) => {
@@ -11867,7 +12087,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const W = sim.map.lanes,
         at = sim.map.sign;
       if (!W || !at || sim.S.open || !(this.placing || this.prep)) return;
-      const t = 'Breaks at wave ' + W.wave;
+      const t = 'Breaks at wave ' + sim.asNo(W.wave);
       g.font = '700 .46px Ants Text, system-ui, sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
@@ -11881,7 +12101,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // where the big crowd goes next: an arrow by the way in that points down that road, and the wave it changes
     drums(g, sim) {
       const N = sim.map.lanes,
-        w = sim.S.wave,
+        w = sim.no,
         at = this.prep || !w ? 0 : (Math.floor(w / N.turn) + 1) * N.turn,
         next = sim.big(at),
         soon = at && at - w <= 2,
@@ -11901,7 +12121,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     arrow(g, sim) {
       const N = sim.map.lanes,
-        w = sim.S.wave,
+        w = sim.no,
         at = this.prep || !w ? 0 : (Math.floor(w / N.turn) + 1) * N.turn,
         l = sim.F.lines[sim.big(at)],
         a = l[14],
@@ -11944,9 +12164,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (sim.S.open) return;
       const setup = this.prep || this.placing;
       for (const t of sim.S.towers) {
-        const w = !t.pot && sim.breaks(t.c, t.r);
+        const w = !t.pot && sim.asNo(sim.breaks(t.c, t.r));
         if (!w) continue;
-        const left = Math.max(1, w - sim.S.wave);
+        const left = Math.max(1, w - sim.no);
         if (!setup && left > 15 && this.picked !== t) continue;
         const n = setup || left > 15 ? `Breaks at wave ${w}` : left === 1 ? 'Breaks next wave' : `Breaks in ${left} waves`,
           hot = !setup && left <= 5 && Math.sin(this.time * 6) > 0;
@@ -13760,7 +13980,7 @@ G.home = M => {
     VAULT = [24.5, 12.7],
     TUB = [26.9, 12.7], // these stand in one row, evenly spaced
     FLOOR = 0.61, // how far under its middle each of them stands on the ground
-    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.35, 9.8, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
+    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.35, 9.8, 1.1], [30.35, 7.35, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
   for (const y of [6.7, 8.7, 10.7]) for (const x of [18.8, 20.4, 22]) KEEP.push([x, y, 1.1]);
   const yard = n => {
     const cols = n > 12 ? 5 : n > 9 ? 4 : 3,
@@ -13945,6 +14165,17 @@ G.home = M => {
           draw: g => (g.translate(0, -0.06), g.scale(0.86, 0.86), ART.board(g, G.missions.notes(s), R.time)),
         };
     }
+    if (app.roomy && G.duel.shown(s))
+      objs.arena = {
+        x: 30.35,
+        y: 7.25,
+        r: 0.7,
+        name: 'Challenge',
+        col: '#ff9a5c',
+        go: () => app.arena(),
+        can: () => G.duel.waits(s),
+        draw: g => (g.scale(0.9, 0.9), ART.banner(g, G.duel.waits(s) ? 1 : 0, s.duel.league, R.time)),
+      };
     if (app.roomy && s.past.length)
       objs.log = {
         x: 30.35,
@@ -16062,7 +16293,7 @@ G.makeAfter = M => {
   // ---- past runs
   function list() {
     show('past');
-    const l = [...app.save.past].reverse(),
+    const l = app.save.past.filter(r => !r.duel).reverse(),
       t = el('div', 'rows');
     for (const r of l) {
       const b = button('', () => results(r, { past: true }), 'row1'),
@@ -16585,7 +16816,7 @@ G.makeRoots = M => {
   app.persist = () => {
     if (!app.save || app.locked) return;
     if (Date.now() - alive < LOST * 1000) app.save.seen = Date.now();
-    if (app.playing) app.save.run = app.sim.S.over ? null : app.sim.S;
+    if (app.playing) (app.sim.duel ? app.save.duel : app.save).run = app.sim.S.over ? null : app.sim.S;
     app.mark(); // on the title screen a waiting run stays as it is
     if (!V.write(app.key, app.save)) app.noStore = true;
     app.onSave?.();
@@ -16619,13 +16850,13 @@ G.makeRoots = M => {
   app.comeBack = m => {
     if (!m || !m.screen || m.screen === 'title') return;
     if (m.screen === 'run') {
-      if (!app.save.run) return (m.screen = 'title');
+      if (!app.save.run && !app.save.duel.run) return (m.screen = 'title');
       app.start();
       return autoOn() || app.pause(true);
     }
     if (m.screen === 'auto') {
       // between two automatic runs: the same results again, with the rest of the wait
-      const seen = app.save.past.at(-1);
+      const seen = app.save.past.filter(r => !r.duel).at(-1);
       if (app.save.run || !seen || !autoOn()) return app.start();
       $('title').hidden = true;
       result = { ...seen, seen, landed: true };
@@ -16662,6 +16893,7 @@ G.makeRoots = M => {
       'music',
       'labs',
       'missions',
+      'arena',
       'formsP',
     ])
       $(i).hidden = true;
@@ -16686,12 +16918,13 @@ G.makeRoots = M => {
     if (!app.demo) demo();
     $('title').hidden = false;
     const r = app.save.run;
-    $('play').textContent = r ? `Continue wave ${r.wave}` : 'Play';
+    $('play').textContent = app.save.duel.run ? 'Continue the challenge' : r ? `Continue wave ${r.wave}` : 'Play';
   }
   app.start = () => {
     $('title').hidden = true;
-    if (app.save.run) {
-      resumeRun(app.save.run);
+    const r = app.save.duel.run || app.save.run;
+    if (r) {
+      resumeRun(r);
       awayLine();
     } else if (app.save.runs) base();
     else app.arrange(true);
@@ -16786,8 +17019,70 @@ G.makeRoots = M => {
     for (const f of app.hooks) f('run');
     app.persist();
   };
+  // ---- a solo challenge: a run of its own. The usual run waits in the save as it is
+  app.duel = () => {
+    const d = app.save,
+      going = app.playing && !app.sim.S.over;
+    if (going && app.sim.duel) return;
+    const duel = G.duel.begin(d);
+    if (!duel) return;
+    if (going) d.run = app.sim.S;
+    cancel();
+    choose(null);
+    lull = null;
+    app.after.close();
+    app.wall?.close();
+    app.paused = app.waiting = app.peeking = app.playing = false;
+    $('over').classList.remove('on');
+    d.duel.was = d.map;
+    d.map = d.duel.map;
+    app.bar.reset();
+    app.sim = new G.Sim({
+      map: d.map,
+      seed: (Date.now() ^ (Math.random() * 4294967296)) >>> 0,
+      perm: d.stats,
+      got: d.got,
+      forms: d.forms,
+      ults: d.ults,
+      ultSlots: slotsHere(),
+      roots: map().roots,
+      aim: G.labs.lv(d, 'target') || G.labs.lv(d, 'stand') ? d.aim : {},
+      boost: G.goals.boost(d),
+      ...hand(),
+      duel,
+    });
+    app.sim.S.preset = -1;
+    enter();
+    layOut();
+    if (!app.sim.S.towers.length && !autoOn()) pick(null, starter(), true);
+    for (const f of app.hooks) f('run');
+    banner('Challenge');
+    say(duel.tw.map(k => D.duel.twists[k].text).join(' '), 8);
+    app.persist();
+  };
+  // from the screen after a try: back to the run that waited, or home
+  app.duelBack = () => {
+    result = null;
+    if (app.save.run) resumeRun(app.save.run);
+    else base();
+  };
+  function duelOver() {
+    const S = app.sim.S;
+    S.over = true;
+    app.playing = app.paused = app.peeking = false;
+    const got = G.duel.end(app.save, S);
+    app.persist();
+    hush();
+    held = null;
+    R.placing = R.aim = null;
+    choose(null);
+    $('bomb').classList.remove('armed');
+    $('over').classList.remove('on');
+    return { S, got };
+  }
   app.finish = () => {
     const S = app.sim.S;
+    if (S.duel) return app.arena(duelOver());
     S.over = true;
     app.playing = false;
     result = { lost: !S.got.stay && S.towers.some(t => !t.free), wave: S.wave, kills: S.kills, ...(check(), G.bank(app.save, S)) };
@@ -17204,7 +17499,8 @@ G.makeRoots = M => {
   // looks for goals just reached. quiet: when a save is opened, for goals added since
   const check = quiet => {
     if (!app.save || app.locked) return;
-    if (app.playing) {
+    const S = app.playing && !app.sim.duel ? app.sim.S : null; // a challenge counts for nothing here
+    if (S) {
       const w = G.queen.win(app.save, app.sim.S);
       if (w.length) {
         G.sound.play('gift');
@@ -17215,7 +17511,7 @@ G.makeRoots = M => {
         );
       }
     }
-    const n = G.goals.look(app.save, app.playing ? app.sim.S : null);
+    const n = G.goals.look(app.save, S);
     if (!n.length) return;
     if (!quiet || n.length < 3) toasts.push(...n);
     else
@@ -18070,7 +18366,8 @@ G.makeRoots = M => {
           ? `The orb stops after ${long(g.most)}. ${(app.save.stats.awayTime || 0) < D.stats.awayTime.max ? 'Away time in the vault' : 'Longer nights in the labs'} raises that.`
           : g.less
             ? `After 2 days your orb earned half${g.less > 1 ? ', after a week a quarter' : ''}.`
-            : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`),
+            : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`) +
+        (G.duel.waits(app.save) ? ' A challenge is open today.' : ''),
       true,
     );
   }
@@ -18623,6 +18920,7 @@ G.makeRoots = M => {
   // before towers stay, only the free one is remembered
   // towers the shortcut knocked out come back next run, if there is still room for them
   const keep = () => {
+    if (app.sim.duel) return; // moving things in a challenge changes nothing at home
     if (app.arranging) guests = app.save.got.stay ? [] : app.sim.S.towers.filter(t => !t.free);
     const s = app.sim,
       ult = t => D.towers[t.type].ult,
@@ -18656,13 +18954,19 @@ G.makeRoots = M => {
   const layOut = () => {
     const s = app.sim;
     s.moved = 0;
-    const L = lay(),
+    const duel = s.duel,
+      all = lay(duel ? [] : mealNow()),
+      L = duel && 'few' in s.tw1 ? all.slice(0, Math.ceil(all.length * s.tw1.few)) : all,
       spilled = L.some(t => t.pot) && !L.some(t => t.type === 'pot'); // the Queen ate the pot
     for (const t of s.fit(L)) s.stand(t);
-    for (const t of guests) t.pot ? s.melt(t.type) : s.buyTower(t.type, t.c, t.r);
-    if (app.playing) guests = [];
+    if (duel && 'few' in s.tw1) {
+      duel.most = Math.max(1, s.S.towers.length - s.ultCount);
+      s.S.ultSlots = s.ultCount;
+    }
+    if (!duel) for (const t of guests) t.pot ? s.melt(t.type) : s.buyTower(t.type, t.c, t.r);
+    if (app.playing && !duel) guests = [];
     s.ev.length = 0;
-    if (s.moved) {
+    if (s.moved && !duel) {
       keep();
       const n = s.moved,
         tell = k =>
@@ -19563,7 +19867,7 @@ G.makeRoots = M => {
     $('wave').style.setProperty('--p', part.toFixed(4));
     if ((hudT -= dt) > 0) return;
     hudT = 0.1;
-    $('wave').children[1].textContent = S.wave;
+    $('wave').children[1].textContent = s.no;
     $('wave').classList.toggle('calm', !!calm);
     $('hpnum').textContent = `${G.num(Math.max(0, Math.ceil(S.hp)))} / ${G.num(Math.ceil(s.maxHp))}`;
     const h = Math.max(0, S.hp / s.maxHp);
@@ -19694,7 +19998,7 @@ G.makeRoots = M => {
       danger = true;
       hear('low');
     } else if (left > 0.5) danger = false;
-    if (topped !== s && map().best >= 10 && s.S.wave > map().best) {
+    if (topped !== s && !s.duel && map().best >= 10 && s.S.wave > map().best) {
       topped = s;
       hear('best');
     }
@@ -19704,6 +20008,15 @@ G.makeRoots = M => {
       if (HEAR[e.k]) hear(HEAR[e.k]);
       else if (e.k === 'fire' && G.sound.RUN[e.kind]) hear(e.kind);
     }
+    if (s.duel && ev.some(e => e.k === 'wave'))
+      for (const g of G.duel.goals(app.save, s.S)) {
+        hear('best');
+        say(
+          `Goal ${g.i + 1} of ${D.duel.goals.length}: ${g.gems ? `+${g.gems} ${g.gems === 1 ? 'gem' : 'gems'}` : `+${g.shards} ${g.shards === 1 ? 'Orb Shard' : RNAME}`}.`,
+          5,
+        );
+        app.persist();
+      }
     if (!dark && !H.live) R.events(ev);
     let dead = false;
     for (const e of ev) {
@@ -19720,7 +20033,7 @@ G.makeRoots = M => {
             9,
           ),
         );
-      else if (e.k === 'wave' && e.w === s.map.lanes?.wave - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
+      else if (e.k === 'wave' && e.w === s.asNo(s.map.lanes?.wave) - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
         say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go.${s.S.got.stay ? ' They come back next run.' : ''}`, 9);
       else if (e.k === 'wave') {
         for (const k in D.enemies)
@@ -19754,7 +20067,8 @@ G.makeRoots = M => {
       } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
     }
     ev.length = 0;
-    if (dead) {
+    if (dead && s.duel) app.finish();
+    else if (dead) {
       app.finish();
       const mine = result;
       if (!autoOn())
@@ -20300,8 +20614,11 @@ G.makeRoots = M => {
     held = null;
     hush();
     $('pause').hidden = !on;
+    const duel = app.sim.duel;
     $('pauseText').textContent =
-      `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.` +
+      (duel
+        ? `Challenge wave ${duel.n} of ${duel.last}. ${duel.tw.map(k => D.duel.twists[k].name).join(', ')}. You can close the game, and this try will wait for you.`
+        : `Wave ${app.sim.S.wave}, ${G.num(app.sim.S.coins)} coins so far. You can close the game, and this run will wait for you.`) +
       (app.sim.S.fed.length
         ? ` The Queen ate: ${app.sim.S.fed
             .map(k =>
@@ -20312,7 +20629,7 @@ G.makeRoots = M => {
             )
             .join(', ')}.`
         : '');
-    $('endRun').textContent = 'End this run and keep the coins';
+    $('endRun').textContent = duel ? 'End this try' : 'End this run and keep the coins';
     if (on) app.persist();
   };
   $('pauseB').onclick = () => app.pause(true);
@@ -20326,12 +20643,13 @@ G.makeRoots = M => {
   $('resume').onclick = () => app.pause(false);
   $('endRun').onclick = e => {
     if (!/again/.test(e.target.textContent)) {
-      e.target.textContent = 'Tap again to end this run';
+      e.target.textContent = `Tap again to end this ${app.sim.duel ? 'try' : 'run'}`;
       return;
     }
-    app.finish();
     $('pause').hidden = true;
     app.paused = false;
+    if (app.sim.duel) return app.finish();
+    app.finish();
     app.after.run(result.seen, base);
   };
   let undo = null,
@@ -20905,6 +21223,14 @@ G.makeRoots = M => {
         }),
       );
     }
+    if (!app.roomy && G.duel.shown(d)) {
+      const b = el('button', 'mid', 'Challenge'); // on big screens it stands at home
+      b.onclick = () => {
+        sheet.hidden = true;
+        app.arena();
+      };
+      box.append(b);
+    }
     box.append(week);
     tell();
     box.scrollTop = was;
@@ -20935,7 +21261,7 @@ G.makeRoots = M => {
     if (!d || app.locked) return;
     const S = app.playing && !app.sim.S.over ? app.sim.S : null;
     if (S && !app.paused && !app.view.placing?.free) S.secs = (S.secs || 0) + secs;
-    const r = M.look(d, S);
+    const r = M.look(d, S?.duel ? null : S);
     side(d);
     if (!r.paid && !r.done.length && !r.fresh && !r.gems) {
       if (!sheet.hidden) tell();
@@ -20955,6 +21281,164 @@ G.makeRoots = M => {
     else app.prices();
   };
   setInterval(app.missionTick, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// The Challenge screen: today's map and twists, the goals and what they pay, and the same screen after a try. The rules are G.duel in duel.js, the run itself starts in main.js
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    D = G.data,
+    N = D.duel,
+    Q = G.duel,
+    ART = globalThis.ART,
+    $ = id => document.getElementById(id),
+    sheet = $('arena'),
+    box = sheet.querySelector('.list'),
+    ICON = {
+      feet: 'faster',
+      skin: 'shell',
+      teeth: 'skull',
+      tanks: 'horde',
+      rush: 'quick',
+      sight: 'eye',
+      few: 'crowd',
+      poor: 'purse',
+      regen: 'sprout',
+      bomb: 'bomb',
+      orb: 'sleep',
+    };
+  const el = (t, c, x) => {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    },
+    add = (to, ...l) => (to.append(...l.filter(Boolean)), to);
+  const time = s => {
+    const d = Math.floor(s / 86400),
+      h = Math.floor(s / 3600) % 24,
+      m = Math.ceil(s / 60) % 60;
+    return d ? `${d} ${d === 1 ? 'day' : 'days'} ${h} h` : h ? `${h} h ${m} min` : `${Math.max(1, m)} min`;
+  };
+  let end = null; // { S, got } right after a try
+  const tell = () => {
+    sheet.querySelector('header p').textContent = Q.on(app.save) ? `Closes in ${time(Q.left())}.` : `The next one starts in ${time(Q.next())}.`;
+  };
+  const flag = league => {
+    const c = el('canvas'),
+      g = ((c.width = c.height = 144), c.getContext('2d'));
+    g.translate(72, 72);
+    g.scale(72, 72);
+    ART.banner(g, 1, league, 0);
+    return c;
+  };
+  function paint() {
+    const d = app.save,
+      going = app.playing && app.sim.duel && !app.sim.S.over;
+    if (!end) Q.look(d);
+    const Z = d.duel,
+      on = Q.on(d),
+      L = Q.league(d),
+      left = Q.tries(d),
+      map = D.maps[Z.map];
+    sheet.hidden = false;
+    box.textContent = '';
+    sheet.querySelector('h2').textContent = end ? (end.S.won ? 'Every goal passed!' : `Wave ${end.S.duel.n}`) : 'Challenge';
+    sheet.querySelector('header .mid').textContent = end ? 'Back' : 'Close';
+    add(
+      box,
+      add(
+        el('div', 'top'),
+        flag(Z.league),
+        add(
+          el('div'),
+          el('b', '', `${L.name} league`),
+          el(
+            'small',
+            '',
+            Z.up
+              ? `You move up to ${N.leagues[Z.league + 1].name} on the next challenge day.`
+              : N.leagues[Z.league + 1]
+                ? `Pass goal ${N.up + 1} to move up to ${N.leagues[Z.league + 1].name}.`
+                : 'The highest one.',
+          ),
+        ),
+        (on || end) &&
+          map &&
+          add(
+            el('div', 'where'),
+            el(
+              'b',
+              '',
+              map.name.replace(/^The (.)/, (a, c) => c.toUpperCase()),
+            ),
+            el('small', '', Z.best ? `Best today: wave ${Z.best}` : 'Not played yet today'),
+          ),
+      ),
+    );
+    if (on || end) {
+      const tw = el('div', 'twists');
+      for (const k of Z.tw)
+        add(
+          tw,
+          add(
+            el('div'),
+            Object.assign(el('span'), { innerHTML: app.home.svg(ICON[k]) }),
+            add(el('div'), el('b', '', N.twists[k].name), el('small', '', N.twists[k].text)),
+          ),
+        );
+      box.append(tw);
+    }
+    const road = el('div', 'road');
+    N.goals.forEach((w, i) => {
+      const p = Q.pays(d, i),
+        done = (on || end) && i < Z.paid;
+      add(
+        road,
+        add(
+          el('div', 'goal' + (done ? ' done' : '')),
+          el('small', '', `Wave ${w}`),
+          Object.assign(el('b'), { innerHTML: p.gems ? `<i class="gem"></i>${p.gems}` : `<i class="shard"></i>${p.shards}` }),
+          Object.assign(el('span'), { innerHTML: done ? app.home.svg('check') : '' }),
+        ),
+      );
+    });
+    box.append(road);
+    const go = el('button', 'go', going ? 'Back to the challenge' : !on ? 'Closed today' : !left ? 'No tries left today' : end ? 'Try again' : 'Start');
+    go.disabled = !going && (!on || !left);
+    go.onclick = () => {
+      if (going) return shut();
+      sheet.hidden = true;
+      end = null;
+      app.duel();
+    };
+    if (on && !going) go.append(el('small', '', left ? `${left} of ${N.tries} tries left` : 'Come back next time'));
+    add(
+      box,
+      go,
+      el(
+        'p',
+        'more',
+        `Everything you own, against a much tougher horde. A challenge pays its goals and nothing else.${app.save.run || (app.playing && !going) ? ' Your run waits as it is.' : ''}`,
+      ),
+    );
+    tell();
+  }
+  function shut() {
+    sheet.hidden = true;
+    if (!end) return app.prices();
+    end = null;
+    app.duelBack();
+  }
+  // got: what a try that just ended gives over
+  app.arena = got => {
+    end = got || null;
+    paint();
+    if (end) G.sound.play(end.S.duel.done >= N.goals[0] ? 'gift' : 'tick');
+  };
+  sheet.querySelector('header .mid').onclick = shut;
+  setInterval(() => sheet.hidden || (Q.look(app.save) && !end ? paint() : tell()), 1000);
 })();
 });</script>
 <script>G.later(() => {
@@ -21273,7 +21757,7 @@ G.makeRoots = M => {
     loose = [], // gems that fly out
     mine = null,
     last = 0;
-  const on = () => app.playing && !app.sim.S.over && !app.paused && !app.peeking;
+  const on = () => app.playing && !app.sim.duel && !app.sim.S.over && !app.paused && !app.peeking;
   const where = () => {
     const F = app.sim.F;
     return { x: F.ox + Math.cos(float.a) * 2.7, y: F.oy + Math.sin(float.a) * 2.2 };
@@ -21471,7 +21955,7 @@ G.makeRoots = M => {
     for (const k of kinds) foes.append(Object.assign(add(el('span'), enemy(S.map, k, 34), el('b', '', num(S.kinds[k]))), { title: NAME[k] || k }));
     add(
       box,
-      add(el('h3', '', `Wave ${num(S.wave)}`), x),
+      add(el('h3', '', `Wave ${num(app.sim.no)}`), x),
       fact('Time', clock(S.t)),
       fact('Damage a second', S.t - t0 > 1 ? num((all - d0) / (S.t - t0)) : '0'),
       add(el('h4'), el('span', '', 'Damage'), el('b', '', num(all))),
@@ -21598,12 +22082,12 @@ G.makeRoots = M => {
     const d = app.save,
       best = {},
       l = d.past.filter(r => !only || r.map === only);
-    for (const r of d.past) if (r.wave > (best[r.map]?.wave || 0)) best[r.map] = r;
+    for (const r of d.past) if (!r.duel && r.wave > (best[r.map]?.wave || 0)) best[r.map] = r;
     b.classList.add('list');
     for (const r of l.reverse()) {
       const t = new Date(r.at),
-        q = el('button', 'line');
-      q.onclick = () => app.after.show(r, { past: 'log' });
+        q = el(r.duel ? 'div' : 'button', 'line');
+      if (!r.duel) q.onclick = () => app.after.show(r, { past: 'log' });
       add(
         q,
         enemy(r.map, 'basic', 34),
@@ -21611,8 +22095,8 @@ G.makeRoots = M => {
           el('b', '', `Wave ${num(r.wave)}`),
           best[r.map] === r && Object.assign(el('span', 'crown'), { innerHTML: svg('queen'), title: 'Your best of these' }),
         ),
-        el('span', 'c', `${num(r.coins)} coins`),
-        el('span', 'h', r.hour ? `${num(r.hour)} per hour` : ''),
+        el('span', 'c', r.duel ? 'Challenge' : `${num(r.coins)} coins`),
+        el('span', 'h', r.duel ? D.duel.leagues[r.league]?.name + ' league' : r.hour ? `${num(r.hour)} per hour` : ''),
         el('span', 'n', D.maps[r.map]?.name || ''),
         el(
           'span',
@@ -22363,7 +22847,7 @@ G.makeRoots = M => {
       wave = S.wave;
       low = over = false;
       add(
-        `run on ${S.map} from wave ${S.wave}, ${S.towers.length} towers, speed ${app.pace}x${S.auto ? ', Auto' : ''}${S.fed?.length ? ', fed ' + S.fed.join('+') : ''}`,
+        `${S.duel ? 'challenge' : 'run'} on ${S.map} from wave ${S.wave}, ${S.towers.length} towers, speed ${app.pace}x${S.auto ? ', Auto' : ''}${S.fed?.length ? ', fed ' + S.fed.join('+') : ''}`,
       );
     }
     if (Math.floor(S.wave / 10) > Math.floor(wave / 10))
