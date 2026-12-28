@@ -511,7 +511,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0738","v":"0.1.27.0","notes":"Map 5: the orc camp. Orcs from both sides, on four roads. Opens at wave 250 on map 4.\nOrc Tower: a guard who holds enemies on the road. Wave 250 on map 5. Two forms.\nNew card: War Drum.\nNew milestones, map look, orb skin and song.\nThe numbers under the tub no longer go off the screen."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0742","v":"0.1.28.0","notes":"Two new researches for the Melting Pot.\nCookbook: hints for recipes you haven't found.\nStirring: turrets in the pot shoot faster."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1379,6 +1379,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       giantHits: 6,
       giantEvery: 0.4,
       giantSize: 0.55,
+      cook: 0, // Cookbook: recipes that show one of their two turrets
+      stir: 0, // Stirring: how much faster turrets in the pot shoot
       timber: 0, // how much of a giant's strength falls on the crowd when its time is up
       timberHits: 30,
       warcry: 0, // how much more damage turrets do to enemies close to a giant
@@ -1789,6 +1791,30 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           grow: 1.7,
           p: [2e8, 2e10, 2e12],
           text: 'Tanks get washed # as far as others',
+        },
+        cook: {
+          ult: 'pot',
+          knob: 'cook',
+          to: 5,
+          name: 'Cookbook',
+          tab: 'ultimates',
+          max: 5,
+          secs: [3600, 6 * 3600, 86400, 2 * 86400, 4 * 86400],
+          cost: [2e8, 8e8, 3e9, 1.5e10, 6e10],
+          text: ['A hint for one recipe', 'Hints for 2 recipes', 'Hints for 3 recipes', 'Hints for 4 recipes', 'Hints for all 5 recipes'],
+        },
+        stir: {
+          ult: 'pot',
+          knob: 'stir',
+          to: 0.2,
+          show: 'pct',
+          name: 'Stirring',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Turrets in the pot shoot # faster',
         },
         timber: {
           ult: 'turncoat',
@@ -5831,20 +5857,21 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           continue;
         }
         t.cd -= DT;
+        const quick = t.pot ? fast * (1 + this.tool('stir')) : fast;
         if (T.crew) {
-          this.crew(t, T, fast);
+          this.crew(t, T, quick);
           continue;
         }
         if (T.plant) {
-          this.garden(t, T, fast);
+          this.garden(t, T, quick);
           continue;
         }
         if (T.guard) {
-          this.guard(t, T, fast);
+          this.guard(t, T, quick);
           continue;
         }
         if (T.raid) {
-          this.raid(t, T, fast);
+          this.raid(t, T, quick);
           continue;
         }
         if (t.cd > 0) continue;
@@ -5856,8 +5883,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           t.cd = 0;
           continue;
         }
-        t.cd += 1 / T.rate / fast;
-        if (t.cd < 0) t.cd = 1 / T.rate / fast;
+        t.cd += 1 / T.rate / quick;
+        if (t.cd < 0) t.cd = 1 / T.rate / quick;
         const spark = t.pot && t.type === 'arrow' && mix.includes('sparks');
         if (multi) {
           if (spark) for (const s of S.shots.slice(n0)) Object.assign(s, { left: this.about(R.sparks.jumps * spice), hop: R.sparks.hop, seen: [s.to] });
@@ -15000,7 +15027,14 @@ G.makeWalls = M => {
             how = need && where ? `Reach wave ${num(need)} in ${low(where)} to open it.` : c.soon?.after ? `Opens ${low(c.soon.after)}.` : 'Not open yet.',
             gifts = c.open ? G.waits(d, c.m).length : 0,
             peep = i === soon && !!c.m,
-            name = c.open || (peep && c.m === at) ? (tabs.length > 4 ? cap(c.name.replace(/^The /, '')) : c.name) : need && where ? `${i + 1}. Wave ${num(need)}` : `${i + 1}. Later`;
+            name =
+              c.open || (peep && c.m === at)
+                ? tabs.length > 4
+                  ? cap(c.name.replace(/^The /, ''))
+                  : c.name
+                : need && where
+                  ? `${i + 1}. Wave ${num(need)}`
+                  : `${i + 1}. Later`;
           plate('tab.' + (c.m || i), 640 + (i - (tabs.length - 1) / 2) * (W + 12), 82, W, 38, {
             col: c.open ? D.maps[c.m].colors.edge : GREY,
             cls: 'wide tab' + (c.m && c.m === at ? ' here' : c.open || peep ? '' : ' off'),
@@ -15451,6 +15485,8 @@ G.makeWalls = M => {
       glow: 'coin',
       stand: 'range',
       tideTank: 'tide',
+      cook: 'steam',
+      stir: 'speed',
     },
     COL = {
       dmg: '#ff6b5e',
@@ -19069,7 +19105,8 @@ G.makeRoots = M => {
     $('tSell').hidden = t.type === 'pebble';
     $('tSell').textContent = t.type === 'pot' && app.sim.inPot.length ? 'Remove all' : 'Remove';
     if (!app.arranging) $('tSell').append(Object.assign(document.createElement('small'), { textContent: 'Pays nothing back' }));
-    if (t.type !== 'pebble' && !T.ult && app.save.told.dmgOld) once('dmgOrb', () => say("Damage for all turrets is behind the turret button now, bottom left.", 6));
+    if (t.type !== 'pebble' && !T.ult && app.save.told.dmgOld)
+      once('dmgOrb', () => say('Damage for all turrets is behind the turret button now, bottom left.', 6));
     tUps();
   };
   // the Melting Pot's panel: what is inside, the room left, and the recipes found so far. Clicking one that's inside shows its own panel, where it can be taken out
@@ -19101,16 +19138,20 @@ G.makeRoots = M => {
     const book = document.createElement('div'),
       R = D.ult.recipes,
       B = app.save.book || {},
-      now = s.recipes;
+      now = s.recipes,
+      hints = Object.keys(R).slice(0, app.save.labs.lv.cook || 0); // the Cookbook shows one of the two turrets
     book.className = 'book';
     for (const k in R) {
       const line = B[k]
           ? `${R[k].name}: ${R[k].of.map(q => D.towers[q].short).join(' + ')}. ${R[k].text}`
-          : 'A recipe you have not found yet. Two of the right turrets make it.',
+          : hints.includes(k)
+            ? `A recipe you have not found yet. One half is ${D.towers[R[k].of[0]].short}.`
+            : 'A recipe you have not found yet. Two of the right turrets make it.',
         b = add(book, 'rec' + (now.includes(k) ? ' on' : B[k] ? '' : ' no'), () => (text.textContent = line));
       b.title = line;
       b.setAttribute('aria-label', line);
       if (B[k]) b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ART.ICONS[R[k].icon]}"/></svg>`;
+      else if (hints.includes(k)) b.append(icon(R[k].of[0]));
       else b.textContent = '?';
     }
     box.append(book);
@@ -20541,7 +20582,7 @@ G.makeRoots = M => {
     at = (k, l) => num(N.list[k], D.ult[N.list[k].knob] + L.per(k) * l);
   const does = (k, l, more) => {
     const q = N.list[k];
-    if (q.knob) return q.text.replace('#', at(k, l));
+    if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
     if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
