@@ -526,7 +526,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.0840","v":"0.1.30.0","notes":"Modules: parts for your orb. They open at wave 150 on the orc camp.\nFour slots, twelve special modules, chests for gems.\nSpecial enemies on the orc camp drop Stardust and Dice.\nNew badges and signs for challenges."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261228.2336","v":"0.1.31.0","notes":"Gems and cards are open from the start. The first card is free.\nDaily quests open at wave 35 in the ant nest."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -2149,6 +2149,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', does: 'Research makes things a little stronger for good, also while the game is closed.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', does: 'Buy a faster game speed in the vault and keep it for good.' },
       { id: 'shots', wave: 30, goal: 'More shots for the orb', does: 'The orb can shoot at several enemies at once. Buy it at the orb.' },
+      { id: 'quests', wave: 35, goal: 'daily quests', does: 'Three small goals a day. They pay gems.' },
       { id: 'cannon', wave: 40, goal: 'the Cannon' },
       { id: 'again.map1', wave: 50, goal: 'automatic runs', does: 'Press Auto at the top of a run, and the next one starts by itself.' },
       { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', does: 'Runs begin with 25% of the most levels you bought with cash in one run.' },
@@ -2186,13 +2187,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         goal: 'Restful nights',
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      {
-        id: 'gems',
-        map: 'map2',
-        wave: 50,
-        goal: 'gems and cards',
-        does: 'Daily quests and lucky finds pay gems. Gems buy cards that make every run better. Your first card is free.',
-      },
+      { id: 'duels', map: 'map2', wave: 50, goal: 'solo challenges', does: 'On challenge days, one tough run with special rules pays gems and Orb Shards.' },
       { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower' },
       { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
@@ -4017,7 +4012,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     tap: ['tap damage', 'tap'],
     back: ['pay from older maps', 'background'],
   };
-  // Gems. They open at wave 50 on the second map (the unlock 'gems'). Seconds are seconds of play, except for the free ones
+  // Gems. They and the cards are there from the start. Seconds are seconds of play, except for the free ones
   D.gems = {
     float: { pay: 2, every: [300, 660], stay: 25 },
     free: { pay: 5, every: 1200 },
@@ -4050,7 +4045,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     copies: [1, 5, 12, 23, 39, 61, 90],
     slots: [50, 100, 200, 350, 550, 800, 1100, 1450, 1900], // the price of the second slot, the third...
   };
-  // from, to: level 1 and level 7, even steps between. as: how the number is written (x: how many times, %, s: seconds, n: a whole number). map and wave: it joins the others there, and the first one is a reward
+  // from, to: level 1 and level 7, even steps between. as: how the number is written (x: how many times, %, s: seconds, n: a whole number). map and wave: it joins the others there, and the first one is a reward. got: it joins with that unlock, without a gift
   const card = (rare, name, from, to, as, text, o) => ({ rare, name, from, to, as, text, ...o });
   D.cards = {
     heavyHitter: card('common', 'Heavy Hitter', 1.06, 1.4, 'x', 'All damage #.'),
@@ -4060,19 +4055,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Turret range #.'),
     coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
     pocketMoney: card('common', 'Pocket Money', 5, 35, 'n', 'Start with the cash of the first # waves.'),
-    loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.'),
+    loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.', { got: 'bomb', by: 'the Bomb' }),
     brightStar: card('common', 'Bright Star', 1.1, 1.7, 'x', "Damage of the orb's own shots #.", { map: 'map2', wave: 150 }),
     crowdControl: card('rare', 'Crowd Control', 0.1, 0.6, '%', 'The more enemies on the map, the more damage. Up to +# with 400.'),
     bountyBoard: card('rare', 'Bounty Board', 1.2, 2.2, 'x', 'Special enemies pay # coins.'),
     secondWind: card('rare', 'Second Wind', 0.1, 0.4, '%', 'Once a run, a deadly hit leaves # health, and nothing hurts the orb for 3 seconds.'),
     luckyFind: card('rare', 'Lucky Find', 0.03, 0.15, '%', 'A # chance that something you buy with cash is free.'),
-    lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.'),
+    lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.', { got: 'stay', by: 'turrets that stay' }),
     coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', 'Every 60 seconds all enemies freeze for #. Tanks half as long.'),
     luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
     warDrum: card('rare', 'War Drum', 1.15, 1.6, 'x', 'On every 10th wave your turrets attack # as fast.', { map: 'map5', wave: 100 }),
     waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', 'A # chance that the next wave comes as soon as only a tenth of this one is left.'),
     biggerHorde: card('epic', 'Bigger Horde', 1.05, 1.35, 'x', 'Every wave brings # as many enemies.'),
-    understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One more turret of a kind you choose, above every limit. It hits with # of the damage.'),
+    understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One more turret of a kind you choose, above every limit. It hits with # of the damage.', {
+      got: 'arrow',
+      by: 'the Arrow Tower',
+    }),
     lastStand: card('epic', 'Last Stand', 0.2, 0.8, '%', 'Turrets hit harder the more health the orb has lost, up to +#.'),
     bubble: card('epic', 'Bubble', 3, 10, 's', 'Below half health nothing hurts the orb for #. Ready again 45 seconds later.', { map: 'map4', wave: 150 }),
   };
@@ -7877,6 +7875,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   // Everything best waves and finished runs have earned. Nothing is ever taken away here.
   function grants(d) {
     for (const u of G.data.unlocks) if (!d.got[u.id] && ((d.maps[u.map || 'map1']?.best || 0) >= u.wave || (u.orRuns && d.runs >= u.orRuns))) d.got[u.id] = 1;
+    // challenges and daily quests came with gems until v0.1.30.0: who had gems keeps both, and isn't told again
+    if (d.got.gems) for (const k of ['duels', 'quests']) d.got[k] = d.told['u.' + k] = 1;
     if (d.got.stay && d.run) (d.run.got ??= d.run.bombOn ? { bomb: 1 } : {}).stay = 1; // a run already going keeps its towers too
     if (d.got.arrow) {
       for (const m in d.maps) for (const t of d.maps[m].towers) if (t.type === 'pebble') t.type = 'arrow';
@@ -8335,10 +8335,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return Math.max(1, Math.round([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].reduce((a, b) => (Math.abs(b - q) < Math.abs(a - q) ? b : a)) * z));
   };
   const missions = (G.missions = {
-    // the weekly boxes pay Orb Shards from map number `map` on, and gems since those are open
+    // open with the daily quests. The weekly boxes pay Orb Shards too from map number `map` on
     shards: d => !!d.got['map' + M.map] || !!d.tryMissions,
-    open: d => missions.shards(d) || G.cards.open(d),
-    asks: d => missions.open(d) && ((MQ.on && G.cards.open(d)) || !!d.tryQuests),
+    open: d => missions.shards(d) || !!d.got.quests,
+    asks: d => missions.open(d) && ((MQ.on && !!d.got.quests) || !!d.tryQuests),
     add(d, k, n) {
       if (n > 0 && Number.isFinite(n)) d.count[k] = (d.count[k] || 0) + n;
     },
@@ -8368,7 +8368,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       M.boxes.map((b, i) => ({
         ...b,
         pay: missions.shards(d) ? b.pay : 0,
-        gems: G.cards.open(d) ? D.gems.boxes[i] : 0,
+        gems: D.gems.boxes[i],
         i,
         full: d.week.n >= b.at,
         took: !!d.week.took[i],
@@ -8379,7 +8379,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const q = d.quests.list[i];
       if (!q?.done || q.got) return 0;
       q.got = 1;
-      if (!G.cards.open(d)) return 0;
       const all = ++d.quests.sum % MQ.aDay === 0;
       if (G.mods?.open(d)) d.mods.dust += D.modules.dust.quest + (all ? D.modules.dust.quests : 0);
       return G.cards.pay(d, D.gems.quest + (all ? D.gems.quests : 0));
@@ -8731,7 +8730,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   };
   const cards = (G.cards = {
     luck,
-    open: d => !!d.got.gems,
     pay(d, n) {
       d.gems += n;
       d.gemsEver += n;
@@ -8746,7 +8744,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // pays everything that is owed by now: waves, achievements, the Queen's first wins, and cards that waves unlock. Gives back { gems, cards: [ids] }
     settle(d) {
       const out = { gems: 0, shown: 0, cards: [] }; // shown: without what the notes of achievements say already
-      if (!cards.open(d)) return out;
       const P = d.gem;
       for (const m in D.maps) {
         const best = d.maps[m]?.best || 0;
@@ -8779,13 +8776,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     // ---- the free ones, every 20 minutes. Only one waits
     freeIn: (d, now = Date.now()) => Math.max(0, Math.min(N.free.every, ((d.gem.free || 0) - now) / 1000)),
     takeFree(d, now = Date.now()) {
-      if (!cards.open(d) || cards.freeIn(d, now) > 0) return 0;
+      if (cards.freeIn(d, now) > 0) return 0;
       d.gem.free = now + N.free.every * 1000;
       return cards.pay(d, N.free.pay);
     },
     // ---- the floating gem and the Walking Chest. secs: seconds really played since the last call. Gives back 'float', 'chest' or ''
     tick(d, secs, now = Date.now()) {
-      if (!cards.open(d) || !(secs > 0)) return '';
+      if (!(secs > 0)) return '';
       const P = d.gem,
         C = N.chest,
         day = dayOf(now),
@@ -8826,7 +8823,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       V.wait = V.hold ? N.chest.again : N.chest.every[0] + (N.chest.every[1] - N.chest.every[0]) * luck(d, 'chest');
     },
     // ---- cards
-    unlocked: (d, id) => !D.cards[id].map || (d.maps[D.cards[id].map]?.best || 0) >= D.cards[id].wave,
+    unlocked: (d, id) => {
+      const c = D.cards[id];
+      return c.got ? !!d.got[c.got] : !c.map || (d.maps[c.map]?.best || 0) >= c.wave;
+    },
     level: (d, id) => K.copies.filter(n => (d.cards.own[id] || 0) >= n).length,
     // copies in hand and needed for the next level: [2, 4], or null at the top
     towards(d, id) {
@@ -8867,7 +8867,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     // n cards for gems. Gives back what came: [{ id, was, now }], was and now are levels
     buy(d, n) {
-      if (!cards.open(d)) return null;
       if (!d.cards.first) n = 1;
       const c = cards.price(d, n);
       if (cards.room(d) < n || d.gems < c) return null;
@@ -8884,14 +8883,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     },
     // in use: { id: level }, only what is owned and has a slot
     worn: d =>
-      cards.open(d)
-        ? Object.fromEntries(
-            d.cards.on
-              .filter(id => D.cards[id] && cards.level(d, id))
-              .slice(0, d.cards.slots)
-              .map(id => [id, cards.level(d, id)]),
-          )
-        : {},
+      Object.fromEntries(
+        d.cards.on
+          .filter(id => D.cards[id] && cards.level(d, id))
+          .slice(0, d.cards.slots)
+          .map(id => [id, cards.level(d, id)]),
+      ),
     swap(d, id) {
       const on = (d.cards.on = Object.keys(cards.worn(d)));
       if (on.includes(id)) on.splice(on.indexOf(id), 1);
@@ -9190,7 +9187,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   };
   const duel = (G.duel = {
     dayOf,
-    shown: d => !N.off && G.cards.open(d),
+    shown: d => !N.off && !!d.got.duels,
     on: (d, now = Date.now()) => duel.shown(d) && (N.days.includes(new Date(now).getDay()) || !!d.duel.any),
     left: (now = Date.now()) => (midnight(now, 1) - now) / 1000,
     // seconds until the next one starts
@@ -14761,7 +14758,7 @@ G.home = M => {
     };
     if (G.labs.open(s))
       objs.lab = { x: LAB[0], y: LAB[1], r: 0.7, name: 'Labs', col: '#5ff0b0', go: () => app.labs(), can: () => G.labs.free(s) >= 0, draw: drawLab };
-    if (G.cards.open(s)) {
+    {
       objs.deck = {
         x: DECK[0],
         y: DECK[1],
@@ -14772,7 +14769,7 @@ G.home = M => {
         can: () => !s.cards.first || (G.cards.room(s) > 0 && s.gems >= D.deck.one) || !G.cards.freeIn(s),
         draw: g => (g.scale(0.72, 0.72), ART.deck(g, s.gems >= D.deck.one || !s.cards.first ? 1 : 0, R.time)),
       };
-      if (app.roomy)
+      if (app.roomy && G.missions.open(s))
         objs.board = {
           x: BOARD[0],
           y: BOARD[1],
@@ -16064,7 +16061,6 @@ G.makeWalls = M => {
             '',
             M.looks,
           ],
-          G.missions.open(d) && !G.cards.open(d) && ['missions', 'missions', 'Missions', '#7dff9e', 'New ones every week.', '', M.missions],
         ].filter(Boolean);
       acts.forEach(([k, i, t, col, text, no, f, cost], n) =>
         plate('act.' + k, 640 + (n - (acts.length - 1) / 2) * 172, 516, 150, cost ? 104 : 84, {
@@ -16790,19 +16786,23 @@ G.makeAfter = M => {
   // ---- what a run unlocked
   const RANK = u => (D.maps[u.id] ? 0 : D.towers[u.id] ? 1 : u.lab ? 2 : /^(shots|bounce|backlash)$/.test(u.id) ? 3 : 4);
   const spotOf = u =>
-    /^mods/.test(u.id)
-      ? () => app.wall.open('mods')
-      : D.maps[u.id]
-        ? () => app.wall.open('maps')
-        : u.lab
-          ? () => app.labs()
-          : (o => o && (() => app.home.enter(o)))(
-              D.towers[u.id]
-                ? u.id === 'arrow'
-                  ? 'arrow'
-                  : u.id
-                : { shots: 'orb', bounce: 'orb', backlash: 'orb', bomb: 'bomb', auto: 'bomb', speeds: 'vault', rest: 'vault' }[u.id.replace(/\..*/, '')],
-            );
+    u.id === 'quests'
+      ? () => app.missions()
+      : u.id === 'duels'
+        ? () => app.arena()
+        : /^mods/.test(u.id)
+          ? () => app.wall.open('mods')
+          : D.maps[u.id]
+            ? () => app.wall.open('maps')
+            : u.lab
+              ? () => app.labs()
+              : (o => o && (() => app.home.enter(o)))(
+                  D.towers[u.id]
+                    ? u.id === 'arrow'
+                      ? 'arrow'
+                      : u.id
+                    : { shots: 'orb', bounce: 'orb', backlash: 'orb', bomb: 'bomb', auto: 'bomb', speeds: 'vault', rest: 'vault' }[u.id.replace(/\..*/, '')],
+                );
   const drawing = u => {
     const g = M.gain(u);
     if (D.towers[u.id]) return tower(u.id, 210);
@@ -17794,6 +17794,13 @@ G.makeRoots = M => {
         s.told[m] = 1;
       }
     if (app.awayGot) welcome(app.awayGot);
+    // after what the first run opened has been said
+    if (s.runs && !s.cards.first && !s.told.card)
+      later(() => {
+        if ($('base').hidden || s !== app.save || s.cards.first || s.told.card) return;
+        s.told.card = 1;
+        hint('Your first card is free. Click Cards.');
+      }, 6000);
     if (result?.lost && !s.got.stay)
       hint(`Towers you add leave when a run ends. Reach wave ${D.unlocks.find(u => u.id === 'stay').wave} and they stay for good.`);
     app.persist();
@@ -18108,7 +18115,7 @@ G.makeRoots = M => {
       b.onclick = () => backs();
       box.append(b);
     }
-    $('missionsB').hidden = !G.missions.open(app.save) || (G.cards.open(app.save) && app.roomy); // with gems it's a board at home
+    $('missionsB').hidden = !G.missions.open(app.save) || app.roomy; // a board at home on big screens
     $('missionsB').classList.toggle('wait', G.missions.waiting(app.save) > 0);
   }
   $('missionsB').onclick = () => app.missions();
@@ -18136,8 +18143,7 @@ G.makeRoots = M => {
     $('toast').innerHTML = '<b></b><span></span>';
     $('toast').firstChild.textContent = g.name;
     $('toast').lastChild.textContent =
-      gainText(D.gains[id][Math.max(0, G.goals.done(id, app.save) - 1)]) +
-      (G.cards.open(app.save) ? `, +${G.cards.goalGems(id, Math.max(0, G.goals.done(id, app.save) - 1))} gems` : '');
+      gainText(D.gains[id][Math.max(0, G.goals.done(id, app.save) - 1)]) + `, +${G.cards.goalGems(id, Math.max(0, G.goals.done(id, app.save) - 1))} gems`;
     $('toast').hidden = false;
     toastT = setTimeout(() => {
       $('toast').hidden = true;
@@ -18198,8 +18204,7 @@ G.makeRoots = M => {
     // the step a goal is at, or its last one
     gainNow = id => D.gains[id][Math.min(D.gains[id].length - 1, G.goals.done(id, app.save))],
     gainAll = () => Object.fromEntries(Object.entries(G.goals.gains(app.save)).map(([k, v]) => [k, v * 100])),
-    gems = id =>
-      G.cards.open(app.save) && G.goals.done(id, app.save) < D.goals[id].steps.length ? `, ${G.cards.goalGems(id, G.goals.done(id, app.save))} gems` : '',
+    gems = id => (G.goals.done(id, app.save) < D.goals[id].steps.length ? `, ${G.cards.goalGems(id, G.goals.done(id, app.save))} gems` : ''),
     gives = id => (G.goals.done(id, app.save) > 1 && G.goals.done(id, app.save) === D.gains[id].length ? 'Last one: ' : '') + gainText(gainNow(id)) + gems(id);
   function goalList() {
     if (wide('milestones')) return;
@@ -18276,7 +18281,8 @@ G.makeRoots = M => {
     queen: 'queen',
     rest: 'sleep',
     preset: 'presets',
-    gems: 'gem',
+    quests: 'missions',
+    duels: 'skull',
     mods: 'ultimates',
   };
   const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
@@ -18309,7 +18315,7 @@ G.makeRoots = M => {
     for (const q of D.songs)
       if (q.map === m)
         add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`, 'music');
-    if (G.cards.open(app.save)) {
+    {
       for (const w in D.gems.waves) add(w, `${G.cards.waveGems(w, m)} gems`, 'They are paid by themselves.', 'gem');
       for (const id in D.cards)
         if (D.cards[id].map === m)
@@ -19263,8 +19269,8 @@ G.makeRoots = M => {
     $('rare').hidden = !D.ultsReady || !s.rareEver;
     $('rare').innerHTML = `<i class="shard"></i>${s.rare}`;
     $('rare').setAttribute('aria-label', `${s.rare} ${RNAME}`);
-    $('gemsN').hidden = !G.cards.open(s);
-    $('purse').classList.toggle('three', G.cards.open(s) && !$('rare').hidden);
+    $('gemsN').hidden = false;
+    $('purse').classList.toggle('three', !$('rare').hidden);
     $('gemsN').innerHTML = `<i class="gem"></i>${G.num(s.gems)}`;
     $('gemsN').setAttribute('aria-label', `${s.gems} gems`);
     H.show();
@@ -19854,7 +19860,7 @@ G.makeRoots = M => {
     box.textContent = '';
     $('presets').hidden = false;
     $('presets').querySelector('p').textContent =
-      `Each one keeps your towers on this map, your tower forms${G.cards.open(s) ? ', your cards' : ''}${G.mods.open(s) ? ', your modules' : ''} and what Auto buys.`;
+      `Each one keeps your towers on this map, your tower forms, your cards${G.mods.open(s) ? ', your modules' : ''} and what Auto buys.`;
     const room = 1 + D.presets.filter(k => s.got[k]).length,
       shut = D.unlocks
         .filter(u => D.presets.includes(u.id) && !s.got[u.id])
@@ -20733,6 +20739,7 @@ G.makeRoots = M => {
       } else if (e.k === 'unlock') {
         const u = D.unlocks.find(u => u.id === e.what),
           d = app.save;
+        if (d.got[u.id] && d.told['u.' + u.id]) continue; // a run from before this unlock existed
         d.got[u.id] = d.told['u.' + u.id] = 1;
         d.news.got.push(u.id); // shown when the run is over
         keep();
@@ -21861,7 +21868,7 @@ G.makeRoots = M => {
     if (M.asks(d)) {
       const list = el('div', 'bmaps');
       for (const [n, q] of d.quests.list.entries()) {
-        const can = q.done && !q.got && G.cards.open(d),
+        const can = q.done && !q.got,
           c = el(can ? 'button' : 'div', 'quest' + (q.done ? ' done' : '') + (can ? ' can' : q.got ? ' got' : '')),
           head = el('div'),
           num = el('span'),
@@ -21871,12 +21878,11 @@ G.makeRoots = M => {
         head.append(el('b', '', M.text(q)), num);
         line.append(i);
         c.append(head, line);
-        if (G.cards.open(d))
-          c.append(
-            Object.assign(el('div', 'pays'), {
-              innerHTML: `<i class="gem"></i>${D.gems.quest}${G.mods.open(d) ? `, ${D.modules.dust.quest} Stardust` : ''}${can ? ' Collect' : ''}`,
-            }),
-          );
+        c.append(
+          Object.assign(el('div', 'pays'), {
+            innerHTML: `<i class="gem"></i>${D.gems.quest}${G.mods.open(d) ? `, ${D.modules.dust.quest} Stardust` : ''}${can ? ' Collect' : ''}`,
+          }),
+        );
         if (can)
           c.onclick = () => {
             const g = M.collect(d, n);
@@ -21892,15 +21898,12 @@ G.makeRoots = M => {
           i.style.width = (h / q.goal) * 100 + '%';
         });
       }
-      const sum = d.quests.sum % D.missions.quests.aDay,
-        gems = G.cards.open(d);
+      const sum = d.quests.sum % D.missions.quests.aDay;
       box.append(
         el('h3', '', 'Daily quests'),
         list,
         Object.assign(el('p', 'more'), {
-          innerHTML: gems
-            ? `Every third one you collect pays <i class="gem"></i>${D.gems.quests} ${G.mods.open(d) ? `and ${D.modules.dust.quests} Stardust ` : ''}more (${sum} of ${D.missions.quests.aDay}). New ones come at midnight, and yours wait up to ${D.missions.quests.wait} days.`
-            : '',
+          innerHTML: `Every third one you collect pays <i class="gem"></i>${D.gems.quests} ${G.mods.open(d) ? `and ${D.modules.dust.quests} Stardust ` : ''}more (${sum} of ${D.missions.quests.aDay}). New ones come at midnight, and yours wait up to ${D.missions.quests.wait} days.`,
         }),
       );
     }
@@ -22270,7 +22273,9 @@ G.makeRoots = M => {
         icon: ART.CARDS[id][1],
         text: C.text(id, l || 1),
         more: far
-          ? `Joins the others at wave ${q.wave} in ${D.maps[q.map].name.replace(/^The /, 'the ')}. The first one is yours then.`
+          ? q.got
+            ? `Comes with ${q.by}.`
+            : `Joins the others at wave ${q.wave} in ${D.maps[q.map].name.replace(/^The /, 'the ')}. The first one is yours then.`
           : l
             ? `${to ? `Next: ${C.text(id, l + 1)} ` : ''}${on[id] ? 'In use. Click to take it off.' : 'Click to use it.'}`
             : 'You don’t have this one yet.',
@@ -22394,7 +22399,7 @@ G.makeRoots = M => {
       l = [
         ['coins', '#ffc861', 'Coins', num(Math.floor(d.coins)), coin, 'For permanent upgrades, labs, forms and older maps.', 'Enemies drop them, and milestones pay them.', go(() => app.home.enter('vault')), 'Vault'],
         d.rareEver && ['shards', '#c79bff', 'Orb Shards', num(d.rare), pic(g => ART.shard(g, 0)), 'For ultimate turrets and their upgrades.', 'Purple milestones, the Queen and weekly boxes pay them.', go(() => app.home.enter('next')), 'Ultimates'],
-        C.open(d) && ['gems', '#ff7ab8', 'Gems', num(d.gems), pic(g => ART.gem(g, 0)), 'For cards and their slots.', 'Quests, waves, achievements, the Queen, free gems, and what you catch in a run.', () => W.open('cards'), 'Cards'],
+        ['gems', '#ff7ab8', 'Gems', num(d.gems), pic(g => ART.gem(g, 0)), 'For cards and their slots.', 'Quests, waves, achievements, the Queen, free gems, and what you catch in a run.', () => W.open('cards'), 'Cards'],
         labs && G.labs.drops(d) && ['cells', '#8dff9e', D.labs.cells, num(d.labs.cells), span(svg('labs')), 'They make research go faster.', 'Glowing enemies carry them.', go(() => app.labs()), 'Labs'],
       ].filter(Boolean); // prettier-ignore
     l.forEach(([k, col, name, n, p, use, from, f, where], i) => {
@@ -22413,7 +22418,7 @@ G.makeRoots = M => {
       const b = plate(k, 640 + (i - (l.length - 1) / 2) * 280, 262, 250, 330, o);
       b.append(el('b', '', n), el('span', '', name), el('small', '', use), el('small', 'to', where));
     });
-    if (C.open(d)) {
+    {
       const [k, i, html, text, f, can] = freeOne();
       plate(k, 640, 516, 230, 78, { col: can ? '#ff7ab8' : GREY, cls: 'wide' + (can ? '' : ' off'), name: 'Free gems', icon: i, text, html: `${svg(i)}<span class="two">${html}</span>`, go: f }); // prettier-ignore
       W.kit.ticks.push(() => { const e = $('wall').querySelector('[data-w="free"] .cost'); if (e) C.freeIn(d) > 0 ? (e.textContent = clock(C.freeIn(d))) : e.dataset.open || build(); }); // prettier-ignore
@@ -22544,7 +22549,7 @@ G.makeRoots = M => {
       now = performance.now(),
       secs = Math.min(5, (now - then) / 1000);
     then = now;
-    if (!d || app.locked || !C.open(d)) return;
+    if (!d || app.locked) return;
     if (mine !== d) {
       mine = d;
       float = chest = null;
@@ -22555,7 +22560,7 @@ G.makeRoots = M => {
       app.persist();
       const t = [got.shown && `+${many(got.shown, 'gem')}.`, ...got.cards.map(id => `New card: ${D.cards[id].name}!`)].filter(Boolean).join(' ');
       if (t && app.playing) app.say(t, 4);
-      else if (!app.playing && !got.cards.length) app.hint(`+${many(got.gems, 'gem')}.`);
+      else if (!app.playing && !got.cards.length) app.hint(`+${many(got.gems, 'gem')}.${d.cards.first ? '' : ' Your first card is free.'}`);
       else if (t) app.hint(t);
       if (!app.playing) app.home.refresh();
       W.again();
