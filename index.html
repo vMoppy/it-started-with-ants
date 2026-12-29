@@ -487,6 +487,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 #shapeB{display:none;top:0;right:300px;height:calc(var(--top) - 2px);padding:0 8px;border-color:transparent;background:none;color:#ffd35c;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;--top:40px;white-space:nowrap}#hud.arr #shapeB:not([hidden]){display:block}#stage:has(#queenB[hidden]) #shapeB{right:180px}@container (min-width:960px) and (min-height:560px){#shapeB,#shapeP{--top:64px}#shapeB{font-size:18px;right:340px}#stage:has(#queenB[hidden]) #shapeB{right:180px}}
 .shaping :is(#setup,#prep,#presetB,#queenB,#shapeB,#say,#pauseB){visibility:hidden}
 #wave b{transition:color .3s}#wave.boss b,#wave.boss small{color:#ff4f6d}
+#wall .pool{position:absolute;margin:0;text-align:center;font-size:17px;font-weight:600;color:#e7c6d8}
+#turretH small.xp{font-size:max(11px,calc(15*var(--u)));font-weight:800;color:#dfe6ff;margin-top:calc(-3*var(--u))}
+#side #labsR{position:relative}#labsR.idle::after{content:"";position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#ff4a55;box-shadow:0 0 6px #ff4a55}
+.wb.flip span{font-size:calc(14.5*var(--u));letter-spacing:-.01em}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -547,7 +551,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1720","v":"0.1.41.0","notes":"A boss every 10 waves: big, slow, pays well. The Walking Chest stays about 5 minutes, and comes back sooner after a missed one. New card Deep Pockets: more cash. Pocket Money is a research now."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1741","v":"0.1.42.0","notes":"Main menu runs much lighter, new setting: Moving main menu\nUp to 20 Walking Chests wait for you, a new one every 72 minutes. 2 gems each, 1 in 20 is golden with 15\nBosses pay more coins and cash\nTurret bar shows EXP numbers\nSecond lab costs 1M coins\nRed dot on Labs while a lab is free"},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1089,7 +1093,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         hp: 1,
         speed: 0.35,
         dmg: 4,
-        pay: 35,
+        pay: 12, // at least, see U.pay
         from: Infinity,
         r: 0.4,
         mass: 25,
@@ -1098,8 +1102,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         news: "A boss comes every 10 waves. It's slow, tough and pays well.",
       },
     },
-    // every: which waves bring a boss. share: its health is this part of the whole wave's, and at least `least` basic enemies'. hold: how long it stays frozen or held, pull: how far it is dragged, next to a basic one
-    boss: { every: 10, share: 0.3, least: 12, hold: 0.25, pull: 0.25 },
+    // every: which waves bring a boss. share: its health is this part of the whole wave's, and at least `least` basic enemies'. hold: how long it stays frozen or held, pull: how far it is dragged, next to a basic one. wave: how many whole waves it pays
+    boss: { every: 10, share: 0.3, least: 12, hold: 0.25, pull: 0.25, wave: 1 },
     special: { from: 8, most: 0.4, flatAt: 2000, power: 0.6 },
     towers: {
       pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.2, hits: 1, color: '#b9c4e6', speed: 8 },
@@ -1828,7 +1832,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     labs: {
       cell: 'Cell',
       cells: 'Cells',
-      prices: [3e6, 1e9, 5e10, 2e12],
+      prices: [1e6, 1e9, 5e10, 2e12],
       autoRooms: 2,
       ultRooms: 3,
       drops: [
@@ -4197,7 +4201,18 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ...{ arrow: 100, cannon: 100, storm: 100, armour: 100 },
       ults: 150,
     },
-    chest: { pay: 8, hits: 4, visits: [1, 4], every: [480, 1800], stay: [270, 330], speed: 0.5, again: [1140, 1260] }, // stay: seconds, again: until one that left with gems in it comes back, visits: how many a day
+    chest: {
+      most: 20,
+      join: 4320,
+      gap: 360,
+      spread: [0.7, 1.3],
+      stay: [270, 330],
+      speed: 0.5,
+      again: [1140, 1260],
+      pay: 2,
+      hits: 2,
+      gold: { one: 20, pay: 15, hits: 4 },
+    }, // most: how many wait, join: seconds until one more does, gap: seconds of play between two with a full pool, more when fewer wait. stay: how long each is out, again: until a missed one joins the others, gold: one in 20
   };
   // Cards. copies: how many in all for each level. epicBy: an epic comes at the latest with this many cards. start: the first card, which is free, is one of these
   D.deck = {
@@ -4350,6 +4365,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       (6.1 * Math.pow(1 + w / 10, 3.1) * (1 - D.waves.soft * Math.exp(-w / D.waves.softFade)) * m.enemyHp * Math.min(D.waves.deepMost, 1 + w / D.waves.deep)) /
       many(m),
     enemyDmg: (w, m) => (4 * Math.pow(1 + w / 45, 2.2) * m.enemyDmg) / many(m),
+    // what an enemy pays next to a basic one. A boss pays as much as its whole wave
+    pay: (type, w, map) =>
+      type === 'boss' ? Math.max(D.enemies.boss.pay, D.boss.wave * G.rules.waveSize(w, map) * (1 + 2.2 * G.rules.special(w))) : D.enemies[type].pay,
     special: w => (w < D.special.from ? 0 : D.special.most * Math.min(1, Math.pow(w / D.special.flatAt, D.special.power))),
     cash: (w, m) => (1 + w / 50) / many(m),
     // r: levels of it this run already has, z: how many one buy adds
@@ -4391,7 +4409,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const X = D.turret.xp,
         i = Object.keys(D.maps).indexOf(map),
         l = X.tiers.length;
-      return D.enemies[type].pay * au * (1 + w / X.wave) * (i < l ? X.tiers[Math.max(0, i)] : X.tiers[l - 1] * X.then ** (i - l + 1));
+      return G.rules.pay(type, w, D.maps[map]) * au * (1 + w / X.wave) * (i < l ? X.tiers[Math.max(0, i)] : X.tiers[l - 1] * X.then ** (i - l + 1));
     },
     statCost: (k, l) => {
       const s = D.stats[k],
@@ -6060,7 +6078,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     worth(e) {
       return (
         U.coins(e.w, this.map) *
-        D.enemies[e.type].pay *
+        U.pay(e.type, e.w, this.map) *
         this.stat('coin') *
         (1 + this.S.boost.all + this.S.boost.coin) *
         this.gain('coin') *
@@ -6077,7 +6095,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     purse(e) {
       return (
         U.cash(e.w, this.map) *
-        D.enemies[e.type].pay *
+        U.pay(e.type, e.w, this.map) *
         (e.au || 1) *
         this.ringed(e) *
         this.stat('cash') *
@@ -9386,7 +9404,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <script>
 // Gems and cards: where gems come from, drawing cards, slots. No drawing here, the screens are in deck.js. All numbers are D.gems, D.cards and D.deck in data.js.
 // The save keeps gems (how many), gem and cards:
-//   gem: { seed, n: how often each kind of luck was drawn, waves: { map: { wave: 1 } }, goals: { id: steps paid }, fed: { map: { food: 1 } }, free: when the free ones are ready, float: seconds until the next floating gem, chest: { day, left, wait, hold } }
+//   gem: { seed, n: how often each kind of luck was drawn, waves: { map: { wave: 1 } }, goals: { id: steps paid }, fed: { map: { food: 1 } }, free: when the free ones are ready, float: seconds until the next floating gem, chest: { pool: Walking Chests that wait, at: when the last one joined, back: when missed ones return, ran: seconds played since the last one, roll: its luck, out: 1 while one walks about, gold, hold: gems left in it } }
 //   cards: { own: { id: copies }, on: the ones in use, slots, dry: cards since the last epic, under: the Understudy's kind of turret, gave: { id: 1 } wave rewards given, first: 1 once the free one was taken }
 (() => {
   const G = globalThis.G,
@@ -9463,45 +9481,59 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     tick(d, secs, now = Date.now()) {
       if (!(secs > 0)) return '';
       const P = d.gem,
-        C = N.chest,
-        day = dayOf(now),
         slow = cards.more(d) ? 1 : N.float.slow,
         between = ([a, b], kind) => a + (b - a) * luck(d, kind);
       if (!(P.float > 0)) P.float = slow * between(N.float.every, 'float');
-      P.chest ??= { day: 0, left: 0, wait: 0, hold: 0 };
-      const V = P.chest;
-      if (cards.more(d) && (day > V.day || V.day > day + 1)) {
-        V.day = day;
-        V.left = C.visits[0] + Math.floor(luck(d, 'chests') * (C.visits[1] - C.visits[0] + 1));
-        if (!(V.wait > 0)) V.wait = between(C.every, 'chest');
-      }
       let out = '';
       if ((P.float -= secs) <= 0) {
         P.float = slow * between(N.float.every, 'float');
         out = 'float';
       }
-      if (cards.more(d) && V.wait > 0 && (V.hold || V.left) && (V.wait -= secs) <= 0) {
-        if (!V.hold) {
-          V.left--;
-          V.hold = C.pay;
-        }
-        V.wait = 0; // it's out there now. chestGone sets the next wait
+      if (!cards.more(d)) return out;
+      const V = cards.chests(d, now),
+        C = N.chest;
+      V.ran += secs;
+      if (!V.out && V.pool > 0 && V.ran >= C.gap * Math.sqrt(C.most / Math.min(C.most, V.pool)) * V.roll) {
+        V.pool--;
+        V.out = 1;
+        V.gold = luck(d, 'golden') < 1 / C.gold.one ? 1 : 0;
+        V.hold = (V.gold ? C.gold : C).pay;
         out = 'chest';
       }
       return out;
+    },
+    // the chests that wait, brought up to date: one joins every 72 minutes, and missed ones return. A changed clock never brings more than a full pool
+    chests(d, now = Date.now()) {
+      const V = (d.gem.chest ??= {}),
+        C = N.chest,
+        join = C.join * 1000;
+      if (V.pool === undefined) Object.assign(V, { pool: C.most, at: now, back: [], ran: 0, roll: 1, out: 0, gold: 0, hold: 0 }); // full at the start
+      if (V.at > now) V.at = now;
+      const n = Math.floor((now - V.at) / join);
+      V.at += n * join;
+      V.pool = Math.max(V.pool, Math.min(C.most, V.pool + n));
+      if (V.pool >= C.most) V.at = now;
+      const back = V.back.map(t => Math.min(t, now + C.again[1] * 1000)),
+        due = back.filter(t => t <= now).length;
+      V.back = back.filter(t => t > now);
+      V.pool = Math.min(C.most + 1, V.pool + due);
+      return V;
     },
     catch: d => cards.pay(d, N.float.pay),
     // one click on the chest: what falls out. The last one empties it
     knock(d) {
       const V = d.gem.chest,
-        n = Math.min(V.hold, N.chest.pay / N.chest.hits);
+        C = V.gold ? N.chest.gold : N.chest,
+        n = Math.min(V.hold, Math.ceil(C.pay / C.hits));
       V.hold -= n;
       return cards.pay(d, n);
     },
-    chestGone(d) {
-      const V = d.gem.chest;
-      const [a, b] = V.hold ? N.chest.again : N.chest.every;
-      V.wait = a + (b - a) * luck(d, 'chest');
+    // it was emptied, or walked off with gems in it
+    chestGone(d, now = Date.now()) {
+      const V = d.gem.chest,
+        between = ([a, b]) => a + (b - a) * luck(d, 'chest');
+      if (V.hold) V.back.push(now + between(N.chest.again) * 1000);
+      Object.assign(V, { out: 0, hold: 0, ran: 0, roll: between(N.chest.spread) });
     },
     // ---- cards
     unlocked: (d, id) => {
@@ -11256,8 +11288,8 @@ A.deck = (g, n = 0, t = 0) => { g.save(); if (n) { const G = g.createRadialGradi
   // three cards fanned out behind the pile
   for (const [a, id] of [[-.42, 'coinPurse'], [.42, 'waveRush'], [.2, 'coldSnap']]) { g.save(); g.translate(a * .9, -.08 + Math.abs(a) * .3); g.rotate(a); g.scale(.86, .86); A.card(g, id, 3, t); g.restore(); } for (let i = 3; i >= 0; i--) { g.save(); g.translate(-i * .025, .12 + i * .035); g.scale(.86, .86); A.cardBack(g, t); g.restore(); } g.restore(); };
 // ---------- the Walking Chest ----------
-A.chest = (g, t = 0, { hits = 0, walk = 1, trip = 0 } = {}) => {
-  const gold = '#ffc861', p = t * 9 * walk, open = hits > 3 ? 1 : hits * .13 + trip * .16, hop = Math.abs(S(p)) * .05 * walk; g.save(); g.lineCap = g.lineJoin = 'round'; g.rotate(S(p) * .05 * walk + trip * .3 * S(trip * 9)); g.translate(0, -hop);
+A.chest = (g, t = 0, { hits = 0, walk = 1, trip = 0, rich = 0 } = {}) => {
+  const gold = rich ? '#ffd75e' : '#d99a5b', p = t * 9 * walk, open = hits > 3 ? 1 : hits * .13 + trip * .16, hop = Math.abs(S(p)) * .05 * walk; g.save(); if (rich) { const G = g.createRadialGradient(0, 0, .2, 0, 0, 1.15); G.addColorStop(0, `rgba(255,205,80,${.5 + .15 * S(t * 4)})`); G.addColorStop(1, 'rgba(255,190,60,0)'); g.fillStyle = G; dot(g, 0, 0, 1.15); g.fill(); } g.lineCap = g.lineJoin = 'round'; g.rotate(S(p) * .05 * walk + trip * .3 * S(trip * 9)); g.translate(0, -hop);
   pen(g, gold, .06); for (const [x, o] of [[-.3, 0], [-.1, 2.6], [.14, 1.2], [.34, 3.8]]) { const q = S(p + o) * .1 * walk, up = Math.max(0, C(p + o)) * .08 * walk; line(g, [x, .28], [x + q * .5 + .04, .42 - up], [x + q, .55 - up + hop], [x + q + .1, .55 - up + hop]); }
   // the light and the gems inside
   if (open > 0) { const G = g.createRadialGradient(0, -.2, 0, 0, -.25, .7); G.addColorStop(0, `rgba(255,120,180,${.35 + .5 * open})`); G.addColorStop(1, 'rgba(255,80,150,0)'); g.fillStyle = G; dot(g, 0, -.2, .7); g.fill(); }
@@ -12093,7 +12125,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     const walls = mk(W, H),
       o = walls.getContext('2d');
     o.drawImage(lines, 0, 0);
-    N.bloom(o, lines, [0.55, 0.5, 0.5], [2, 4, 8, 20].map(n => mk(W / n, H / n))); // prettier-ignore
+    N.bloom(o, lines, [0.55, 0.5, 0.5], [2, 4, 8, 20].map(n => N.half(W / n, H / n))); // prettier-ignore
     return { bg, walls, P, A, faces, k, x: R.X * R.dpr, y: R.Y * R.dpr };
   };
   // the ground with the road cut out of it. Laid over the grid, it keeps the grid on the road: far cheaper than clipping every frame
@@ -12106,6 +12138,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     g.fill(Z.P.floor);
     return c;
   };
+  // A picture for the glow, w x h big (its .w and .h). Browsers keep tiny canvases out of the graphics card, and then every glow has to wait while the picture is carried back and forth, so the canvas itself is never tiny
+  N.half = (w, h) => {
+    w = Math.ceil(w);
+    h = Math.ceil(h);
+    return Object.assign(mk(Math.max(w, 320), Math.max(h, 320)), { w, h });
+  };
   // soft light: the picture shrunk a few times, the small ones added up, and laid back on top once
   N.bloom = (to, src, amt, small) => {
     let c = src;
@@ -12117,7 +12155,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.globalCompositeOperation = 'copy';
       g.globalAlpha = 1;
       g.imageSmoothingQuality = 'low';
-      g.drawImage(c, 0, 0, s.width, s.height);
+      g.drawImage(c, 0, 0, c.w || c.width, c.h || c.height, 0, 0, s.w, s.h);
       c = s;
     }
     const [, a, b, d] = small,
@@ -12126,7 +12164,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalCompositeOperation = 'lighter';
         g.globalAlpha = k;
         g.imageSmoothingQuality = 'low';
-        g.drawImage(from, 0, 0, into.width, into.height);
+        g.drawImage(from, 0, 0, from.w, from.h, 0, 0, into.w, into.h);
         g.globalAlpha = 1;
       };
     up(b, d, amt[2] / amt[1]);
@@ -12134,7 +12172,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     to.imageSmoothingEnabled = true;
     to.imageSmoothingQuality = 'low';
     to.globalAlpha = amt[0];
-    to.drawImage(a, 0, 0, to.canvas.width, to.canvas.height);
+    to.drawImage(a, 0, 0, a.w, a.h, 0, 0, to.canvas.width, to.canvas.height);
     to.restore();
   };
 
@@ -12448,7 +12486,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   // light spilling on the ground itself, added up small (canvas c, 1/8 size) and laid on once
   N.spill = (g, c, lamps, T, ox, oy) => {
     const W = g.canvas.width,
-      k = c.width / W,
+      k = c.w / W,
       q = c.getContext('2d');
     q.setTransform(1, 0, 0, 1, 0, 0);
     q.globalAlpha = 1;
@@ -12464,7 +12502,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalCompositeOperation = 'lighter';
-    g.drawImage(c, 0, 0, W, g.canvas.height);
+    g.drawImage(c, 0, 0, c.w, c.h, 0, 0, W, g.canvas.height);
     g.restore();
   };
   // the road's edge catches the light too
@@ -12661,7 +12699,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     paint(g);
     return c;
   };
-  G.fx = { light: 'Moving light', grid: 'Rippling grid', glow: 'Glow', sparks: 'Sparks', shake: 'Shaking and flashes' };
+  G.fx = { light: 'Moving light', grid: 'Rippling grid', glow: 'Glow', sparks: 'Sparks', shake: 'Shaking and flashes', menu: 'Moving main menu' };
   G.Renderer = class {
     constructor(canvas) {
       this.cv = canvas;
@@ -13242,18 +13280,50 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     glows() {
       return this.fx.glow && this.easy < 2;
     }
-    // at home the ground is painted up to 20 times a second while the camera rests, at most every third frame, and everything on it every frame
+    // at home the ground is painted at most 15 times a second while the camera rests, and in every second picture
     rest(g, dt, k, bx, by, see) {
       const { width: W, height: H } = this.cv,
         key = [W, H, k, bx, by, this.homeKey].join(),
         B = this.back?.key === key ? this.back : (this.back = { c: mk(W, H), key, age: 9, n: 9 });
       B.age += dt;
-      if (++B.n > 2 && B.age > 0.045) {
+      B.see = see;
+      if (++B.n > 1 && B.age > (this.home.pause > 0.02 ? 0.3 : 0.06)) {
         this.world(B.c.getContext('2d'), Math.min(B.age, 0.1), k, bx, by, see);
         B.age = B.n = 0;
         g.setTransform(1, 0, 0, 1, 0, 0);
       }
       g.drawImage(B.c, 0, 0);
+    }
+    // the ground's turn, in a frame that shows no new picture: two small jobs in two frames instead of one long one
+    ahead(dt) {
+      const B = this.back;
+      if (!B || !B.n || B.age + dt < 0.06 || this.home.dusk || this.home.behind) return;
+      const k = this.T * this.dpr;
+      this.world(B.c.getContext('2d'), Math.min(B.age + dt, 0.1), k, this.X * this.dpr, this.Y * this.dpr, B.see);
+      B.n = 0;
+      B.age = -dt; // the next picture counts this frame too
+    }
+    // the ground of the menu with its grid and walls in one picture, a bit smaller than the parts
+    flat(Z) {
+      const q = 0.8,
+        c = mk(Z.bg.width * q, Z.bg.height * q),
+        g = c.getContext('2d'),
+        base = () => g.setTransform(Z.t * q, 0, 0, Z.t * q, Z.pad * Z.t * q, Z.pad * Z.t * q),
+        lay = p => (g.setTransform(1, 0, 0, 1, 0, 0), g.drawImage(p, 0, 0, c.width, c.height)),
+        m = Object.assign({}, N.net(this.sim.F), { F: this.sim.F }),
+        all = [-9, -9, 99, 99];
+      g.fillStyle = Z.A.rock;
+      g.fillRect(0, 0, c.width, c.height);
+      lay(Z.bg);
+      if (this.fx.grid) {
+        base();
+        N.drawNet(g, m, Z.A.wall, all);
+      }
+      lay(Z.rest);
+      base();
+      if (this.fx.grid) N.wideNet(g, m, Z.A.wall, Z.t * q, Z.P.M);
+      lay(Z.walls);
+      return c;
     }
     // the world under the horde: ground, grids, moving light and the road's edge. see: the part of the map on the screen
     world(g, dt, k, bx, by, see) {
@@ -13299,6 +13369,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.still = now;
         }
         still = this.still;
+        // while the camera moves, everything comes from one flat picture: no waves, no moving light
+        if (!still && !this.home.dimmed) {
+          const A = (near.flat ??= this.flat(near)),
+            q = k / near.t;
+          g.setTransform(1, 0, 0, 1, 0, 0);
+          return g.drawImage(A, bx - near.pad * k, by - near.pad * k, near.bg.width * q, near.bg.height * q);
+        }
       }
       if (this.net?.F.C !== F.C || this.net.F.R !== F.R) this.net = N.net(F);
       const m = this.net;
@@ -13312,7 +13389,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           N.wave(m);
         }
       } else if (!m.still) Object.assign(m, N.net(F));
-      if (near || !sharp) {
+      if (!still && (near || !sharp)) {
         g.fillStyle = Z.A.rock;
         g.fillRect(0, 0, W, H);
       }
@@ -13377,7 +13454,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         seen = (x, y, m = 0.9) => !near || (x > see[0] - m && x < see[2] + m && y > see[1] - m && y < see[3] + m);
       if (this.layer?.width !== W || this.layer.height !== H) {
         this.layer = mk(W, H);
-        this.small = [2, 4, 8, 20].map(n => mk(W / n, H / n));
+        this.small = [2, 4, 8, 20].map(n => N.half(W / n, H / n));
       }
       if (this.home?.dusk && this.dusk?.of === this.home.dusk && this.dusk.key === [W, H, k, bx, by, this.homeKey].join()) {
         g.drawImage(this.dusk.c, 0, 0);
@@ -16537,6 +16614,20 @@ G.home = M => {
     else o.draw(g, o);
     g.restore();
   };
+  const GAIT = [0.012, 0.03, 0.045, 0.08, 0.15];
+  const PACE = G.saveKey + '.menu';
+  let gait = 0,
+    took = []; // the last frames' times
+  // the next visit starts one step better than where this one ended
+  const keepPace = n => {
+    try {
+      localStorage.setItem(PACE, n);
+    } catch {}
+  };
+  try {
+    gait = clamp((+localStorage.getItem(PACE) || 0) - 1, 0, GAIT.length - 1);
+    keepPace(gait);
+  } catch {}
   R.homeScene = {
     get art() {
       return art;
@@ -16553,6 +16644,25 @@ G.home = M => {
     // a wall stands in front, or only the opened thing is in the light: the world behind holds still and needs no new pictures
     get behind() {
       return k >= 1 && !!app.wall?.now;
+    },
+    // seconds from one picture of the resting menu to the next: fewer pictures on a slow computer, and hardly any with the moving menu switched off
+    // raw: how long the last frame took. A second in which many frames came late makes the menu take one step down. True while there are steps left, so a slow menu doesn't make the runs plainer
+    late(raw) {
+      if (k < 1 || app.wall?.now) return false;
+      took.push(raw);
+      if (took.length >= 50) {
+        const a = took.sort((x, y) => x - y),
+          usual = Math.min(21, Math.max(16.7, a[5])); // 60 a second, or what the screen can show
+        if (a.reduce((x, y) => x + y) / a.length > usual * 1.25 && gait < GAIT.length - 1) keepPace(++gait);
+        took = [];
+      }
+      return gait < GAIT.length - 1;
+    },
+    get pause() {
+      if (k < 1) return 0;
+      if (app.wall?.now) return 0.5;
+      if (Object.values(objs).some(o => o.kick > 0.05)) return Math.min(0.03, GAIT[gait]);
+      return R.fx.menu ? GAIT[gait] : 0.5;
     },
     get dusk() {
       return k >= 1 && !!at && dim > 0.98 && objs;
@@ -17146,7 +17256,7 @@ G.home = M => {
     E.style.top = app.h * MID + 100 * u + 'px';
     say(
       E,
-      `<em>${D.towers[q].name}</em><b>Level ${K.level(d, q)}</b><p><i style="width:${to ? Math.floor((to[0] / to[1]) * 1000) / 10 : 100}%"></i></p><button class="mid${K.can(d, q) ? ' can' : ''}">Skills${n ? `<small>${n} ${n === 1 ? 'point' : 'points'}</small>` : ''}</button><small>Beaten enemies pay this turret experience. Enemies it only hit pay half.</small>`,
+      `<em>${D.towers[q].name}</em><b>Level ${K.level(d, q)}</b><p><i style="width:${to ? Math.floor((to[0] / to[1]) * 1000) / 10 : 100}%"></i></p><small class="xp">${to ? `${G.num(Math.floor(to[0]))}/${G.num(Math.ceil(to[1]))} EXP` : 'Highest level'}</small><button class="mid${K.can(d, q) ? ' can' : ''}">Skills${n ? `<small>${n} ${n === 1 ? 'point' : 'points'}</small>` : ''}</button><small>Beaten enemies pay this turret experience. Enemies it only hit pay half.</small>`,
     );
     E.querySelector('button').onclick = () => app.skills(q);
   }
@@ -17712,6 +17822,7 @@ G.makeWalls = M => {
           glow: ['glow', 'The shine around everything bright.'],
           sparks: ['sparks', 'Bits that fly off when an enemy falls.'],
           shake: ['shake', 'Big hits shake the picture and flash.'],
+          menu: ['light', 'Turn this off if the main menu is slow.'],
         },
         flips = [
           ...Object.keys(G.fx).map(k => [
@@ -17736,7 +17847,7 @@ G.makeWalls = M => {
           ['backSounds', 'sound', 'Background sounds', 'Sounds play on while you use another window or tab.', S.backSounds, on => (S.backSounds = on)],
         ];
       flips.forEach(([k, i, t, text, on, set], n) =>
-        plate('flip.' + k, 640 + (n - (flips.length - 1) / 2) * 126, 262, 116, 104, {
+        plate('flip.' + k, 640 + (n - (flips.length - 1) / 2) * Math.min(126, 1236 / flips.length), 262, Math.min(116, 1236 / flips.length - 8), 104, {
           col: on ? '#ffe95c' : GREY,
           cls: 'flip' + (on ? ' on' : ''),
           name: t,
@@ -23070,15 +23181,15 @@ G.makeShape = M => {
     app.shape.check();
     app.slide?.(dt);
     if ($('whole').hidden === (!!R.zoom && !app.peeking && (app.playing || app.arranging))) $('whole').hidden = !$('whole').hidden;
-    // behind a wall the menu holds still. A look now and then shows what was changed
-    if (H.live && R.home?.behind && unseen + dt < 0.5) unseen += dt;
+    // the menu needs far fewer pictures than a run, and behind a wall hardly any. Between them the last one just stays on the screen
+    if (H.live && R.home && unseen + dt < R.home.pause) R.ahead((unseen += dt));
     else if (!app.paused) {
-      R.draw(moving ? Math.min(1, acc / G.DT) : 1, unseen ? 0 : dt);
+      R.draw(moving ? Math.min(1, acc / G.DT) : 1, H.live && R.home?.behind ? 0 : Math.min(0.1, unseen + dt));
       unseen = 0;
     }
     const t2 = performance.now();
     app.onFrame?.(raw, t1 - t0, t2 - t1);
-    if (raw < 200 && (live || (H.live && !document.hidden))) {
+    if (raw < 200 && (live || (H.live && !document.hidden && !(R.home && R.home.late(raw))))) {
       R.slow = raw > 21 ? R.slow + raw / 21 : Math.max(0, R.slow - 0.5); // the slower, the sooner
       if (R.slow > 90 && R.quality > 1 && Math.min(devicePixelRatio || 1, 2) * R.k > 1) {
         R.quality -= 0.5;
@@ -23439,6 +23550,7 @@ G.makeShape = M => {
   $('menuR').innerHTML = H.svg('home') + '<span>Menu</span>';
   $('labsR').innerHTML = H.svg('labs') + '<span>Labs</span>';
   $('labsR').onclick = () => app.labs();
+  setInterval(() => app.playing && $('labsR').classList.toggle('idle', G.labs.free(app.save) >= 0), 500); // a red dot while a lab has nothing to do
   $('resume').onclick = () => app.pause(false);
   $('endRun').onclick = e => {
     if (!/again/.test(e.target.textContent)) {
@@ -24567,6 +24679,11 @@ G.makeShape = M => {
       b.append(el('b', '', n), el('span', '', name), el('small', '', use), el('small', 'to', where));
     });
     if (C.more(d)) {
+      const line = el('p', 'pool');
+      const tell = () => (line.textContent = `Walking Chests: ${C.chests(d).pool} waiting. A new one joins every ${D.gems.chest.join / 60} minutes.`);
+      tell();
+      W.kit.put(line, 640, 450, 700, 26);
+      W.kit.ticks.push(tell);
       const [k, i, html, text, f, can] = freeOne();
       plate(k, 640, 516, 230, 78, { col: can ? '#ff7ab8' : GREY, cls: 'wide' + (can ? '' : ' off'), name: 'Free gems', icon: i, text, html: `${svg(i)}<span class="two">${html}</span>`, go: f }); // prettier-ignore
       W.kit.ticks.push(() => { const e = $('wall').querySelector('[data-w="free"] .cost'); if (e) C.freeIn(d) > 0 ? (e.textContent = clock(C.freeIn(d))) : e.dataset.open || build(); }); // prettier-ignore
@@ -24612,10 +24729,11 @@ G.makeShape = M => {
       pop(chest.x, chest.y - 0.3, n);
       if (!d.gem.chest.hold) {
         chest.open = 1.6;
-        R.ring(chest.x, chest.y, 1.8, '255,122,184', 0.5, 0.2);
+        R.ring(chest.x, chest.y, 1.8, chest.gold ? '255,214,94' : '255,122,184', 0.5, 0.2);
+        if (chest.gold) R.burst(chest.x, chest.y, '#ffe27a', 26, 4, 0.1);
         C.chestGone(d);
       }
-      G.sound.play(chest.open ? 'gift' : 'tick');
+      G.sound.play(chest.open ? (chest.gold ? 'big' : 'gift') : 'tick');
       app.persist();
       return true;
     }
@@ -24680,7 +24798,12 @@ G.makeShape = M => {
         g.globalAlpha = chest.open ? Math.min(1, chest.open * 2) : 1;
         g.translate(chest.x, chest.y);
         g.scale(chest.dir, 1);
-        ART.chest(g, R.time, { hits: chest.open ? 4 : Math.min(3, chest.hits), walk: chest.open || chest.trip || chest.rest > 0 ? 0 : 1, trip: chest.trip });
+        ART.chest(g, R.time, {
+          rich: chest.gold,
+          hits: chest.open ? 4 : Math.min(3, chest.hits),
+          walk: chest.open || chest.trip || chest.rest > 0 ? 0 : 1,
+          trip: chest.trip,
+        });
         g.restore();
       }
     }
@@ -24702,12 +24825,14 @@ G.makeShape = M => {
   // both can be called, for tests
   app.guests = {
     float: () => (float = { a: Math.random() * 6, t: D.gems.float.stay }),
-    chest() {
+    chest(gold) {
       const F = app.sim.F,
+        N = D.gems.chest,
+        V = C.chests(app.save),
         dir = Math.random() < 0.5 ? 1 : -1;
-      if (!app.save.gem.chest.hold) app.save.gem.chest.hold = D.gems.chest.pay;
-      chest = { x: dir > 0 ? -0.5 : F.C + 0.5, y: 2 + Math.random() * (F.R - 5), dir, t: D.gems.chest.stay[0] + Math.random() * (D.gems.chest.stay[1] - D.gems.chest.stay[0]), rest: 0, next: 4, to: 0, hits: Math.round(((D.gems.chest.pay - app.save.gem.chest.hold) / D.gems.chest.pay) * D.gems.chest.hits), trip: 0, open: 0 }; // prettier-ignore
-      return chest;
+      if (!V.out) Object.assign(V, { out: 1, gold: gold ? 1 : 0, hold: (gold ? N.gold : N).pay });
+      chest = { x: dir > 0 ? -0.5 : F.C + 0.5, y: 2 + Math.random() * (F.R - 5), dir, gold: V.gold, hits: 0, trip: 0, open: 0 };
+      return Object.assign(chest, { t: N.stay[0] + Math.random() * (N.stay[1] - N.stay[0]), rest: 0, next: 4, to: 0 });
     },
     get now() {
       return { float: float && where(), chest };
@@ -24725,7 +24850,7 @@ G.makeShape = M => {
     if (mine !== d) {
       mine = d;
       float = chest = null;
-      if (d.gem.chest.day && !(d.gem.chest.wait > 0)) C.chestGone(d); // the page was closed while it was out
+      if (d.gem.chest.out) C.chestGone(d); // the page was closed while it was out
     }
     const got = C.settle(d);
     if (got.gems || got.cards.length) {
