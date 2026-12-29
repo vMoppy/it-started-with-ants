@@ -531,7 +531,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0508","v":"0.1.35.0","notes":"Drawn cards show what they do and how many more you need. Cards you don't have yet are blurred. Clearer texts for Auto-buy, Away pay, Crater and your next unlock. Quest bars are easier to see. Small layout fixes."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0518","v":"0.1.36.0","notes":"Turret upgrades cost coins again. Everything you bought stays. Turret experience and critical hits are gone for now and come back in a new form."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -696,7 +696,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       turrets: {
         name: 'Turret upgrades',
         open: 'turret upgrades',
-        intro: 'New: turrets earn experience by beating enemies. Click one to spend it.',
+        intro: 'New: click a turret to make that kind stronger, faster and further reaching.',
         note: 'Each one counts for every tower of that kind, for good. In a run, tap a tower to add more levels with cash.',
       },
       forms: {
@@ -4089,9 +4089,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
-    kinds: { arrow: 1, cannon: 1, frost: 1, storm: 1, fire: 1, ants: 1, squirrel: 1, gnome: 1, goblin: 1, orc: 1 },
-    // experience: each kind earns its own by beating enemies, and pays for its upgrades with it
+    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000, orc: 80000 },
+    // experience: each kind earns its own by beating enemies. on: false counts it in the save, but shows and uses none of it (Moppy, 2026-12-29: coins stay the main way, a new use for it is being picked)
+    // prices: what the upgrades cost in experience when it is on, the same for every kind
     xp: {
+      on: false,
+      prices: { dmg: { cost: 20, ease: 14, up: 1.17 }, speed: { cost: 35, ease: 24, up: 1.415 }, range: { cost: 20, ease: 24, up: 1.375 } },
       wave: 50, // an enemy of wave w is worth 1 + w / wave times its pay
       tiers: [1, 2, 4, 8], // times this on each map
       then: 4, // and this many times more on every map after those
@@ -4104,31 +4107,34 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       more: { opens: 25, cost: 5e7, up: { 2: 30, 3: 10, 4: 6, 5: 4 } }, // the special upgrade. up: by how many levels it has
     },
     stats: {
-      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 20, ease: 14, up: 1.17, run: [10, 1.108] },
-      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 35, ease: 24, up: 1.415, run: [10, 1.35] },
-      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 20, ease: 24, up: 1.375, run: [8, 1.173] },
+      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 3, ease: 20, up: 1.2, run: [10, 1.108] },
+      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 30, up: 1.5, run: [10, 1.35] },
+      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 3, ease: 30, up: 1.45, run: [8, 1.173] },
     },
   };
-  // The special upgrade of each kind: experience only. add: what a level adds to the tower's own numbers. It opens at a turret level
+  // The special upgrade of each kind: never for cash. add: what a level adds to the tower's own numbers. It shows after `needs` other upgrades of that kind
+  D.turret.needs = 3;
+  const LEARN = D.turret.xp.on;
   D.turret.through = [1.5, 0.5]; // Piercing: how much further an arrow flies, and how far beside its line it still hits
   D.turret.more = {
-    arrow: { name: 'Piercing', blurb: 'Arrows fly on through whoever they hit.', max: 2, add: { pierce: 1 } },
-    cannon: { name: 'Bigger blast', blurb: 'Each blast is wider and hits more enemies.', max: 3, add: { hits: 1, splash: 0.2 / 3 } },
-    frost: { name: 'Deep chill', blurb: 'Slows enemies more.', max: 5, add: { slow: 0.02 } },
-    storm: { name: 'More jumps', blurb: 'Lightning jumps to more enemies.', max: 4, add: { hits: 1 } },
-    fire: { name: 'Spreading flames', blurb: 'Fire spreads to more enemies and burns longer.', max: 2, add: { spread: 1, burn: 1.5 } },
-    ants: { name: 'Bigger crew', blurb: 'More ants run out of each Ant Tower.', max: 3, add: { crew: 1 } },
-    squirrel: { name: 'Bouncier nuts', blurb: 'Nuts bounce to more enemies.', max: 3, add: { hits: 1 } },
-    gnome: { name: 'Bigger mushrooms', blurb: 'Each mushroom bursts wider and hits more enemies.', max: 5, add: { hits: 1, burst: 0.04 } },
-    goblin: { name: 'Bigger gang', blurb: 'More goblins run out together.', max: 3, add: { raid: 1 } },
-    orc: { name: 'Bigger club', blurb: 'Holds more enemies and hits more of them.', max: 4, add: { most: 1, hits: 0.5 } },
+    arrow: { name: 'Piercing', blurb: 'Arrows fly on through whoever they hit.', max: 2, cost: 3e10, up: 10, add: { pierce: 1 } },
+    cannon: { name: 'Bigger blast', blurb: 'Each blast is wider and hits more enemies.', max: 3, cost: 3e10, up: 4, add: { hits: 1, splash: 0.2 / 3 } },
+    frost: { name: 'Deep chill', blurb: 'Slows enemies more.', max: 5, cost: 1e10, up: 3, add: { slow: 0.02 } },
+    storm: { name: 'More jumps', blurb: 'Lightning jumps to more enemies.', max: 4, cost: 4e10, up: 3, add: { hits: 1 } },
+    fire: { name: 'Spreading flames', blurb: 'Fire spreads to more enemies and burns longer.', max: 2, cost: 3e10, up: 10, add: { spread: 1, burn: 1.5 } },
+    ants: { name: 'Bigger crew', blurb: 'More ants run out of each Ant Tower.', max: 3, cost: 6e10, up: 4, add: { crew: 1 } },
+    squirrel: { name: 'Bouncier nuts', blurb: 'Nuts bounce to more enemies.', max: 3, cost: 6e10, up: 4, add: { hits: 1 } },
+    gnome: { name: 'Bigger mushrooms', blurb: 'Each mushroom bursts wider and hits more enemies.', max: 5, cost: 3e10, up: 3, add: { hits: 1, burst: 0.04 } },
+    goblin: { name: 'Bigger gang', blurb: 'More goblins run out together.', max: 3, cost: 8e10, up: 4, add: { raid: 1 } },
+    orc: { name: 'Bigger club', blurb: 'Holds more enemies and hits more of them.', max: 4, cost: 8e10, up: 3, add: { most: 1, hits: 0.5 } },
   };
   for (const k in D.turret.more) {
-    const { name, blurb, max } = D.turret.more[k],
-      { cost, up, opens } = D.turret.xp.more;
-    D.stats['more.' + k] = { group: 'turrets', more: k, xp: k, opens, after: D.turret.after, name, short: name, blurb, max, cost, up: up[max], got: k };
+    const { name, blurb, max, cost, up } = D.turret.more[k],
+      X = D.turret.xp.more;
+    D.stats['more.' + k] = { group: 'turrets', more: k, name, short: name, blurb, max, cost, up, got: k };
+    if (LEARN) Object.assign(D.stats['more.' + k], { xp: k, opens: X.opens, after: D.turret.after, cost: X.cost, up: X.up[max] });
   }
-  for (const k in D.turret.kinds) {
+  for (const k in LEARN ? D.turret.kinds : {}) {
     const { opens, max, cost, ease, up } = D.turret.xp.crit;
     D.stats['crit.' + k] = { group: 'turrets', crit: k, xp: k, opens, after: D.turret.after, name: 'Critical hits', short: 'Critical hits', blurb: 'A chance to hit twice as hard.', max, cost, ease, up, got: k }; // prettier-ignore
   }
@@ -4144,9 +4150,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         turret: k,
         name: `${n} ${word}`,
         blurb: `Every ${n} ${blurb}.`,
-        xp: k,
+        cost: t.cost * D.turret.kinds[k],
         after: D.turret.after,
         got: k,
+        ...(LEARN && { xp: k, ...D.turret.xp.prices[u] }),
       };
     }
   for (const k in D.forms)
@@ -4891,13 +4898,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         const out = {
             ...T,
             hz,
-            dmg: T.dmg * f('dmg') * (1 + D.turret.xp.dmg * U.turretLevel(this.S.perm, type)) * (1 + (this.mo['kind.' + type] || 0)),
+            dmg: T.dmg * f('dmg') * (D.turret.xp.on ? 1 + D.turret.xp.dmg * U.turretLevel(this.S.perm, type) : 1) * (1 + (this.mo['kind.' + type] || 0)),
             rate: T.rate * hz,
             range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) * (this.tw1.sight || 1),
           },
           add = D.turret.more[type]?.add;
         for (const q in add) out[q] = (T[q] || 0) + add[q] * this.lv('more.' + type);
-        out.crit = U.stat['crit.' + type](this.lv('crit.' + type));
+        out.crit = D.turret.xp.on ? U.stat['crit.' + type](this.lv('crit.' + type)) : 0;
         return out;
       })(D.towers[type]));
     }
@@ -14767,7 +14774,7 @@ G.home = M => {
   };
 
   const lvl = q => app.save.stats[q] || 0,
-    only = l => l.filter(q => M.open(q)),
+    only = l => l.filter(q => D.stats[q] && M.open(q)),
     rank = q => {
       const n = lvl(`up.${q}.dmg`) + lvl(`up.${q}.speed`) + lvl(`up.${q}.range`);
       return n >= 60 ? 3 : n >= 12 ? 2 : 1;
@@ -16950,7 +16957,7 @@ G.makeAfter = M => {
       line('Extra coins from gold', r.gold ? num(r.gold) : ''),
     );
     // turret experience, a line for every kind that earned some
-    const xp = Object.keys(D.turret.kinds).filter(k => r.xp?.[k] >= 1 && app.save.got[k]);
+    const xp = Object.keys(D.turret.kinds).filter(k => D.turret.xp.on && r.xp?.[k] >= 1 && app.save.got[k]);
     if (xp.length) {
       const all = el('div', 'xps');
       for (const k of xp)
@@ -17598,7 +17605,7 @@ G.makeRoots = M => {
         short = Math.ceil(cost - purse(q)),
         low = tooLow(q);
       return {
-        name: t.xp ? `${D.towers[t.xp].name}: ${t.short.toLowerCase()}` : t.name,
+        name: t.turret || t.more || t.crit ? `${D.towers[t.turret || t.more || t.crit].name}: ${t.short.toLowerCase()}` : t.name,
         level: `level ${G.num(l)} of ${G.num(t.max)}`,
         now: effect(q, l, true),
         next: n ? effect(q, l + n, true) : '',
@@ -19287,7 +19294,7 @@ G.makeRoots = M => {
           : g.less
             ? `After 2 days your orb earned half${g.less > 1 ? ', after a week a quarter' : ''}.`
             : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`) +
-        (Object.keys(g.xp || {}).some(k => app.save.got[k]) ? ' Your turrets earned experience too.' : '') +
+        (D.turret.xp.on && Object.keys(g.xp || {}).some(k => app.save.got[k]) ? ' Your turrets earned experience too.' : '') +
         (G.duel.waits(app.save) ? ' A challenge is open today.' : ''),
       true,
     );
@@ -19379,7 +19386,7 @@ G.makeRoots = M => {
     'more.goblin': [own('goblin'), ' goblins'],
     'more.orc': [l => `Holds ${own('orc')(l)}, hits ${3 + Math.floor(l / 2)}`],
   });
-  for (const k in D.turret.kinds) show['crit.' + k] = [l => Math.round(U.stat['crit.' + k](l) * 1000) / 10 + '%', ' chance'];
+  for (const k in D.turret.xp.on ? D.turret.kinds : {}) show['crit.' + k] = [l => Math.round(U.stat['crit.' + k](l) * 1000) / 10 + '%', ' chance'];
   const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret);
   for (const k of TUP)
     show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
@@ -19487,12 +19494,13 @@ G.makeRoots = M => {
     const t = D.stats[k];
     return (
       app.save.stats[k] > 0 ||
-      ((!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) &&
+      ((!t.more || t.xp || Object.keys(D.turret.stats).reduce((n, u) => n + (app.save.stats[`up.${t.more}.${u}`] || 0), 0) >= D.turret.needs) &&
+        (!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) &&
         (bought() >= (t.after || 0) || app.save.told['group.' + t.group]) &&
         (!t.got || app.save.got[t.got]))
     );
   });
-  // turret upgrades are paid with the experience of that kind, everything else with coins
+  // what an upgrade is paid with: experience of that kind, or coins
   const purse = k => (D.stats[k].xp ? app.save.txp?.[D.stats[k].xp] || 0 : app.save.coins),
     tooLow = k => {
       const t = D.stats[k];
@@ -20337,7 +20345,7 @@ G.makeRoots = M => {
     const T = D.towers[t.type],
       fee = app.sim.moveFee;
     $('tower').querySelector('b').textContent = T.name;
-    if (D.turret.kinds[t.type])
+    if (D.turret.xp.on && D.turret.kinds[t.type])
       $('tower')
         .querySelector('b')
         .append(Object.assign(document.createElement('small'), { textContent: 'Level ' + U.turretLevel(app.save.stats, t.type) }));
