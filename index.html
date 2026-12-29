@@ -293,7 +293,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .spot::after{content:"";position:absolute;inset:0;border-radius:50%;border:max(2px,calc(3*var(--u))) solid var(--c);box-shadow:0 0 calc(22*var(--u)) var(--c),inset 0 0 calc(22*var(--u)) color-mix(in srgb,var(--c) 50%,transparent);opacity:0;transform:scale(1.18);transition:.14s}.spot:hover::after,.spot.hl::after{opacity:1;transform:none}
 .spot span{position:absolute;left:50%;top:100%;transform:translate(-50%,calc(-2*var(--u)));white-space:nowrap;text-shadow:0 0 5px #04050d,0 0 5px #04050d,0 0 9px #04050d,0 1px 3px #04050d}.spot small{display:block;font-size:max(12px,calc(14*var(--u)));color:#b9c6ee;text-align:center}
 .spot i{display:none;position:absolute;right:0;top:0;width:calc(25*var(--u));height:calc(25*var(--u));border-radius:50%;background:#7dff9e;color:#04240f;place-items:center;font-size:calc(16*var(--u));box-shadow:0 0 calc(16*var(--u)) #3dff93;animation:bob 1.6s ease-in-out infinite}.spot i svg{stroke-width:4!important}.spot.can i{display:grid}@keyframes bob{50%{transform:translateY(calc(-5*var(--u)))}}
-#base.tiny .spot span{font-size:max(9.5px,calc(17*var(--u)))}#base.tiny .spot small{display:none}#base.tiny #tops .pl{font-size:8px;width:calc(88*var(--u))}#base.tiny .spot i{font-size:10px;width:16px;height:16px}#homeS.some .spot[data-row]{font-size:max(11px,calc(13.5*var(--u)))}#homeS.many .spot[data-row]{font-size:max(11px,calc(12.5*var(--u)))}#homeS.many .spot[data-row] small{font-size:max(11px,calc(12*var(--u)))}
+#base.tiny .spot span{font-size:max(9.5px,calc(17*var(--u)))}#base.tiny .spot small{display:none}#base.tiny #tops .pl{font-size:8px;width:calc(88*var(--u))}#base.tiny .spot i{font-size:10px;width:16px;height:16px}#homeS.some .spot[data-row]{font-size:max(11px,calc(12.6*var(--u)))}#homeS.many .spot[data-row]{font-size:max(11px,calc(12.5*var(--u)))}#homeS.many .spot[data-row] small{font-size:max(11px,calc(12*var(--u)))}
 #yard{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(12*var(--u));color:#b9c6ee;font-size:calc(19*var(--u));text-shadow:0 0 6px #04050d,0 0 6px #04050d;transition:opacity .2s;pointer-events:none}#yard::before,#yard::after{content:"";flex:1;height:max(1.5px,calc(2*var(--u)));border-radius:2px;background:#5c80ff;opacity:.7;box-shadow:0 0 calc(8*var(--u)) #5c80ff}
 #shop .stat{position:absolute;z-index:4;width:0;height:0;transition:left .3s cubic-bezier(.2,1.5,.4,1),top .3s cubic-bezier(.2,1.5,.4,1)}
 #shop .pl{width:calc(142*var(--u));height:calc(118*var(--u));left:calc(-71*var(--u));top:calc(-59*var(--u));overflow:hidden;gap:calc(3*var(--u));--c:inherit;border-color:var(--c)}#shop .stat .pl{--c:unset}#shop .pl>svg{font-size:calc(42*var(--u));color:var(--c);filter:drop-shadow(0 0 calc(6*var(--u)) var(--c))}#shop .pl{font-size:max(9.5px,calc(17*var(--u)));white-space:nowrap}#shop .cost{font-size:1.12em}
@@ -500,6 +500,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 .wb.room.boosted{background:linear-gradient(#0c3a2a,#08121c)}.room.fast s{border-color:#5ff0b0;color:#c9ffe6;white-space:nowrap}
 .wb.room.fast{align-content:start;padding-top:calc(13*var(--u))}.room.fast b{white-space:nowrap;font-size:max(12px,calc(17*var(--u)))}.room.fast>svg{width:calc(26*var(--u));height:calc(26*var(--u))}.wb.room.fast{gap:calc(9*var(--u))}
 .room.fast u{left:calc(12*var(--u));right:auto;top:auto;bottom:calc(23*var(--u))}.room.fast .stopx{bottom:calc(23*var(--u));right:calc(12*var(--u))}
+#side #perksR{position:relative}#perksR.due{border-color:#ffe95c;color:#ffe95c;box-shadow:0 0 14px #ffe95c99}#perksR.due svg{stroke:#ffe95c}#perksR.due::after{content:attr(data-n);position:absolute;right:-6px;top:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffe95c;color:#1c1703;font-size:13px;font-weight:800;line-height:20px;text-align:center}#perksR.on{background:#2c3a78}
+#perksP{position:absolute;right:72px;top:calc(var(--top,64px) + 36px);width:min(46%,480px);max-height:calc(100% - var(--top,64px) - 160px);z-index:7;overflow-y:auto;scrollbar-width:thin;padding:12px 16px;font-size:14.5px;color:#eaf1ff;background:rgba(6,8,20,.95);border:2px solid #ffe95c88;border-radius:16px}#perksP[hidden]{display:none}#perksP.left{right:auto;left:12px;top:84px}#perksP header{display:flex;align-items:center;gap:10px;margin-bottom:8px}#perksP header b{font-size:21px}#perksP header span{flex:1;color:#ffe95c;font-weight:700}#stage #perksP .mid{height:32px;min-height:0;min-width:0;margin:0;padding:0 12px;font-size:14px}#perksP p{margin:4px 0;color:#c9d6ff}:is(#perksP,.perkW) h4{margin:10px 0 5px;font-size:15px;color:#ffe95c}
+#perksP .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}#perksP .perk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;border-radius:14px;background:#161d3c;border:2px solid #ffe95c;text-align:center}#perksP .perk b{font-size:17px}#perksP .perk .say{font-weight:500;color:#dbe5ff;line-height:1.35;flex:1}#perksP .perk small{color:#9fb0e6}#perksP .perk .pic svg{width:34px;height:34px}@media (hover:hover){#perksP .perk:hover{background:#26305f}}
+:is(#perksP,.perkW) .pic svg{width:20px;height:20px;display:block;fill:none;stroke:#ffe95c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#perksP .has{display:flex;flex-wrap:wrap;gap:6px 14px}#perksP .has>span{display:flex;align-items:center;gap:6px;font-weight:700}
+.wish{position:relative;margin-top:10px}.wish .switch{position:absolute;right:0;top:0}:is(#perksP,.perkW) .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}:is(#perksP,.perkW) .chips button{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;background:#161d3c;border:2px solid #34437c;color:#c9d6ff;font-weight:700}:is(#perksP,.perkW) .chips .on{border-color:#ffe95c;background:#2b2a1c;color:#fff}.chips button>b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ffe95c;color:#1c1703;font-size:13px}.perkW{position:absolute;text-align:left;font-size:16px;color:#dbe5ff;padding:18px 26px;border-radius:18px;background:rgba(8,11,26,.86);border:2px solid #34437c;overflow-y:auto}.perkW p{margin:0;color:#c9d6ff}.perkW h4{font-size:19px}.perkW .chips button{height:46px;font-size:16px}
+.wb.socket small{white-space:nowrap}.wb.tile q.plus{right:auto;left:calc(-3*var(--u));background:var(--c);color:#080a18;font-weight:900;padding:0 .3em}.wb.line.slim{white-space:nowrap;font-size:max(11px,calc(12.6*var(--u)));padding:0 calc(7*var(--u));gap:calc(6*var(--u))}.wt.gear.cen{text-align:center;transform:translateX(-50%)}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -512,7 +518,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
-<div id="side"><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button><button id="questsR" class="panel" aria-label="Quests" hidden></button><button id="statsR" class="panel" aria-label="Stats"></button></div><div id="foe" hidden></div><div id="facts"></div><div id="bossB" hidden><b></b><span><i></i><em></em></span></div><div id="stats" class="panel" hidden></div>
+<div id="side"><button id="perksR" class="panel" aria-label="Perks" hidden></button><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button><button id="questsR" class="panel" aria-label="Quests" hidden></button><button id="statsR" class="panel" aria-label="Stats"></button></div><div id="foe" hidden></div><div id="facts"></div><div id="bossB" hidden><b></b><span><i></i><em></em></span></div><div id="stats" class="panel" hidden></div><div id="perksP" class="panel" hidden></div>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
 <button id="full" class="panel" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
@@ -560,7 +566,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1807","v":"0.1.44.0","notes":"Speed up a lab with Cells: 1.5x to 4x, for 1 to 24 hours, and again by itself if you like. Glowing enemies carry Cells from your second lab on, more on every map."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1943","v":"0.1.45.0","notes":"Nothing new to see. Two bigger things are being prepared."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1669,6 +1675,21 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       metal: { dmg: 0.01, levels: 5 }, // what each metal gives its kind: damage, and more levels of the damage upgrade
     },
+    // Perks: picked during a run, gone when it ends. off: true hides everything about them (src/perks.js turns it on). Pick n is due at wave n * gap.
+    // A row's `does`: what it changes in the run. 'x' multiplies, '+' adds, once for each time it's picked: all, haste, crit, hp, regen, taken, coin, cash, bomb, bombHits, places, foeHp, foeSpeed, foeDmg, tankHp, tankSpeed, speed, gap and 'ult.ID'.
+    // most: how often it can be picked. ult: only with this ultimate on the map
+    perks: {
+      off: true,
+      from: 200,
+      gap: 200,
+      least: 75,
+      offers: 2,
+      list: {
+        rush: { name: 'Faster time', text: 'The game runs 1x faster, even above your top speed.', icon: 'pace', most: 1, does: { speed: ['+', 1] } },
+        soon: { name: 'Next one sooner', text: 'Perks come 25 waves sooner.', icon: 'bombWait', most: 3, does: { gap: ['+', -25] } },
+      },
+      unlock: { id: 'perks', any: true, wave: 200, goal: 'perks', does: 'Every 200 waves you pick a perk that lasts until the run ends.' },
+    },
     // Modules: four slots around the orb. Basic ones are plain, twelve unique ones grow with copies. off: true hides them and what they do, and what players own stays.
     // Rarities count from 0: Common, Rare, Epic, Legendary, Mythic. All shares are parts of 1
     modules: {
@@ -1736,34 +1757,34 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       spare: 60, // Stardust for a copy after the last star
       feed: 3, // basic ones of its own rarity that lift a unique one
       grades: [0.5, 0.3, 0.14, 0.05, 0.01],
-      // substats by type: [what it changes, words, by grade]. up: one stat of an ultimate the player owns, in levels. kind: one kind of turret
+      // substats by type: [what it changes, words, by grade; the sixth is Ancestral, only in the new kind of modules]. up: one stat of an ultimate the player owns, in levels. kind: one kind of turret
       subs: {
         atk: [
-          ['kind', '+# @ damage', [0.04, 0.07, 0.11, 0.16, 0.24]],
-          ['dmg', '+# orb damage', [0.02, 0.04, 0.07, 0.11, 0.16]],
-          ['haste', '+# turret attack speed', [0.01, 0.015, 0.02, 0.03, 0.04]],
-          ['reach', '+# turret range', [0.01, 0.015, 0.02, 0.03, 0.04]],
-          ['special', '+# damage to special enemies', [0.02, 0.03, 0.05, 0.08, 0.12]],
-          ['bomb', '+# Bomb damage', [0.05, 0.1, 0.18, 0.28, 0.4]],
-          ['tap', '+# click damage', [0.05, 0.1, 0.18, 0.28, 0.4]],
+          ['kind', '+# @ damage', [0.04, 0.07, 0.11, 0.16, 0.24, 0.36]],
+          ['dmg', '+# orb damage', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
+          ['haste', '+# turret attack speed', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
+          ['reach', '+# turret range', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
+          ['special', '+# damage to special enemies', [0.02, 0.03, 0.05, 0.08, 0.12, 0.18]],
+          ['bomb', '+# Bomb damage', [0.05, 0.1, 0.18, 0.28, 0.4, 0.6]],
+          ['tap', '+# click damage', [0.05, 0.1, 0.18, 0.28, 0.4, 0.6]],
         ],
         def: [
-          ['hp', '+# orb health', [0.02, 0.04, 0.07, 0.11, 0.16]],
-          ['regen', '+# orb regen', [0.03, 0.06, 0.1, 0.16, 0.24]],
-          ['back', '+# Backlash damage', [0.03, 0.06, 0.1, 0.16, 0.24]],
-          ['softS', '-# damage from specials', [0.01, 0.02, 0.03, 0.05, 0.07]],
-          ['soft', '-# damage from all enemies', [0.005, 0.01, 0.015, 0.02, 0.03]],
-          ['heal', 'Heals # every wave', [0.005, 0.01, 0.015, 0.02, 0.03]],
+          ['hp', '+# orb health', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
+          ['regen', '+# orb regen', [0.03, 0.06, 0.1, 0.16, 0.24, 0.36]],
+          ['back', '+# Backlash damage', [0.03, 0.06, 0.1, 0.16, 0.24, 0.36]],
+          ['softS', '-# damage from specials', [0.01, 0.02, 0.03, 0.05, 0.07, 0.1]],
+          ['soft', '-# damage from all enemies', [0.005, 0.01, 0.015, 0.02, 0.03, 0.045]],
+          ['heal', 'Heals # every wave', [0.005, 0.01, 0.015, 0.02, 0.03, 0.045]],
         ],
         eco: [
-          ['coin', '+# coins', [0.01, 0.015, 0.025, 0.04, 0.06]],
-          ['coinS', '+# coins from specials', [0.02, 0.04, 0.07, 0.11, 0.16]],
-          ['cash', '+# cash', [0.02, 0.04, 0.07, 0.11, 0.16]],
-          ['away', '+# coins while away', [0.02, 0.04, 0.07, 0.11, 0.16]],
-          ['cells', '+# Cells found', [0.03, 0.06, 0.1, 0.16, 0.24]],
-          ['cheap', '-# prices in a run', [0.005, 0.01, 0.015, 0.02, 0.03]],
+          ['coin', '+# coins', [0.01, 0.015, 0.025, 0.04, 0.06, 0.09]],
+          ['coinS', '+# coins from specials', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
+          ['cash', '+# cash', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
+          ['away', '+# coins while away', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
+          ['cells', '+# Cells found', [0.03, 0.06, 0.1, 0.16, 0.24, 0.36]],
+          ['cheap', '-# prices in a run', [0.005, 0.01, 0.015, 0.02, 0.03, 0.045]],
         ],
-        ult: [['up', '+# @', [1, 2, 3, 4, 5]]],
+        ult: [['up', '+# @', [1, 2, 3, 4, 5, 6]]],
       },
       reroll: { cost: 10, lock: 10 },
       dust: { one: 60, day: 40, quest: 6, melt: [4, 12, 40, 130] }, // one in 60 special enemies
@@ -1771,6 +1792,54 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       chest: { one: 20, ten: 180, odds: [0.68, 0.22, 0.04, 0.06], by: 30 }, // Common, Rare, Epic, unique. A unique with the 30th at the latest
       drop: { every: [5400, 9000], rare: 0.2 }, // seconds of play
       room: 200,
+      // Modules like The Tower's (src/mods2.js). false: everything above goes on as it is
+      v2: false,
+      two: {
+        rare: ['Common', 'Rare', 'Rare+', 'Epic', 'Epic+', 'Legendary', 'Legendary+', 'Mythic', 'Mythic+', 'Ancestral'],
+        cap: [20, 30, 40, 60, 80, 100, 120, 140, 160, 200], // slot levels each one can use
+        capStar: 20,
+        by: {
+          atk: [0.03, 0.06, 0.08, 0.1, 0.13, 0.16, 0.2, 0.24, 0.28, 0.34],
+          def: [0.05, 0.1, 0.14, 0.18, 0.24, 0.3, 0.37, 0.45, 0.53, 0.64],
+          eco: [0.02, 0.04, 0.05, 0.06, 0.08, 0.1, 0.125, 0.15, 0.18, 0.22],
+          ult: [0.05, 0.1, 0.14, 0.18, 0.24, 0.3, 0.37, 0.45, 0.53, 0.64],
+        },
+        star: { atk: 0.03, def: 0.06, eco: 0.02, ult: 0.06 },
+        // what each rarity eats for its next step. name: they have to be the same module. named: plain ones can't
+        merge: [
+          null,
+          { n: 2, r: 1 },
+          { n: 2, r: 2 },
+          { n: 1, r: 3, name: true },
+          { n: 2, r: 4 },
+          { n: 1, r: 4, name: true },
+          { n: 1, r: 6, named: true },
+          { n: 1, r: 6, named: true },
+          { n: 2, r: 4, name: true, named: true },
+          { n: 1, r: 4, name: true, named: true },
+        ],
+        lines: 2,
+        more: [41, 101, 141, 161, 201, 241], // slot levels that open one more line
+        grade: ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Ancestral'],
+        grades: [0.462, 0.4, 0.1, 0.025, 0.01, 0.003],
+        best: [0, 1, 1, 2, 2, 3, 3, 4, 4, 5], // the best grade by rarity
+        good: 3, // asks before a reroll loses one of these
+        reroll: [10, 40, 160, 500, 1000, 1600, 2250, 3000], // by locked lines
+        levels: 300,
+        coins: [
+          [1, 1e9],
+          [40, 1e11],
+          [100, 1e13],
+          [140, 1e14],
+          [200, 1e16],
+          [300, 1e20],
+        ],
+        grow: 1.35, // Stardust and dice for every map after the first one that has them
+        chest: [0.54, 0.4], // Common, Rare, and the rest is a named Epic
+        dropRare: 0.4,
+        melt: [4, 12, 36, 108, 216, 648, 864],
+        meltNamed: 150,
+      },
     },
     // Solo challenges: three days a week, a run of its own with a tougher horde. off: true hides them, and what players won stays.
     // days: Sunday is 0. A challenge wave n is as strong as normal wave start + step x n of map 1. goals: challenge waves to finish. Goals in `shard` places pay Orb Shards, the rest gems
@@ -1855,13 +1924,62 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       hours: [1, 6, 12, 24], // for how long a lab can be sped up at once
       wait: 48, // and how many hours can wait in one lab
-      tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates' },
+      tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates', perks: 'Perks' },
       // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
       // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
       // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. stat: the upgrade and the levels of it that come first. secs and cost: a time and a price for each level, for research with only a few. down: makes something smaller.
       // Research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level, and shows once a player owns that ultimate. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
       at: [1, 10, 25, 50, 100],
       list: {
+        // perks: shown while perks are on. count: what # counts
+        perkGap: {
+          tab: 'perks',
+          got: 'perks',
+          name: 'Fewer waves',
+          per: 1,
+          max: 50,
+          first: 1800,
+          grow: 1.6,
+          p: [1e7, 1e9, 1e11, 5e13],
+          count: 'wave',
+          text: 'Perks come # sooner',
+        },
+        perkFirst: {
+          tab: 'perks',
+          got: 'perks',
+          once: true,
+          name: 'First pick',
+          max: 1,
+          first: 28800,
+          grow: 0,
+          p: [1e9],
+          text: 'Choose the perk you get first in every run',
+        },
+        perkAuto: {
+          tab: 'perks',
+          got: 'perks',
+          once: true,
+          after: 'perkFirst',
+          name: 'Auto pick',
+          max: 1,
+          first: 86400,
+          grow: 0,
+          p: [2e10],
+          text: 'The game picks perks for you, in automatic runs too',
+        },
+        perkOrder: {
+          tab: 'perks',
+          got: 'perks',
+          after: 'perkAuto',
+          name: 'Priority slots',
+          per: 1,
+          max: 12,
+          first: 14400,
+          grow: 1.2,
+          p: [5e9, 5e12],
+          count: 'perk',
+          text: 'Put # in order for Auto pick',
+        },
         x10: { tab: 'general', once: true, name: 'Buy x10', max: 1, first: 60, grow: 0, p: [500], text: 'Buy 10 times with one press' },
         x100: {
           tab: 'general',
@@ -5088,6 +5206,73 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 })();
 </script>
 <script>
+// Perks: every so many waves the player picks one for the rest of the run. Numbers and `off` in D.perks, what they change in sim.js (pt, pp), the screen in src/pick.js.
+// In a run S.perks = { n: picks made, got: { id: count }, offer: [ids], seed, own: levels of Fewer waves, first, order, auto }
+(() => {
+  const G = globalThis.G,
+    D = G.data,
+    N = D.perks,
+    lv = (d, k) => d.labs?.lv?.[k] || 0;
+  // the same number for the same run and pick
+  const dice = (seed, n) => {
+    let a = (seed + Math.imul(n + 1, 0x9e3779b1)) >>> 0;
+    a = Math.imul(a ^ (a >>> 15), a | 1);
+    a ^= a + Math.imul(a ^ (a >>> 7), a | 61);
+    return ((a ^ (a >>> 14)) >>> 0) / 4294967296;
+  };
+  const left = S => Object.keys(N.list).filter(k => (S.perks.got[k] || 0) < N.list[k].most && (!N.list[k].ult || S.towers.some(t => t.type === N.list[k].ult)));
+  const perks = (G.perks = {
+    on: () => !N.off,
+    // switches everything on or off. An unlock belongs to it, and one place in the labs' list depends on how many perks there are
+    set(on) {
+      N.off = !on;
+      const i = D.unlocks.findIndex(u => u.id === 'perks');
+      if (on && i < 0) D.unlocks.push(N.unlock);
+      if (!on && i >= 0) D.unlocks.splice(i, 1);
+    },
+    open: d => !N.off && !!d.got.perks,
+    // for a new run: how picks are made
+    hand: d => (N.off ? null : { n: 0, got: {}, offer: [], seed: Math.floor(Math.random() * 4294967296), ...perks.rules(d) }),
+    rules: d => ({
+      own: lv(d, 'perkGap'),
+      first: lv(d, 'perkFirst') && N.list[d.perks.first] ? d.perks.first : '',
+      order: d.perks.order.filter(k => N.list[k]).slice(0, lv(d, 'perkOrder')),
+      auto: !!lv(d, 'perkAuto') && d.perks.auto,
+    }),
+    sums(P) {
+      const o = { x: {}, p: {} };
+      for (const k in P?.got || {})
+        for (const [w, [how, v]] of Object.entries(N.list[k]?.does || {}))
+          if (how === 'x') o.x[w] = (o.x[w] ?? 1) * v ** P.got[k];
+          else o.p[w] = (o.p[w] || 0) + v * P.got[k];
+      return o;
+    },
+    gap: S => Math.max(N.least, N.gap - S.perks.own + (perks.sums(S.perks).p.gap || 0)),
+    next: S => (left(S).length ? (S.perks.n + 1) * perks.gap(S) : 0), // the wave of the next pick, 0 when nothing is left
+    // picks that can be made now
+    waiting: S => (S.perks && left(S).length ? Math.max(0, Math.floor(S.wave / perks.gap(S)) - S.perks.n) : 0),
+    offer(S) {
+      const P = S.perks,
+        l = left(S),
+        out = P.n === 0 && l.includes(P.first) ? [P.first] : [];
+      for (let i = 0; out.length < Math.min(N.offers, l.length); i++) {
+        const free = l.filter(k => !out.includes(k));
+        out.push(free[Math.floor(dice(P.seed, P.n * 16 + i) * free.length)]);
+      }
+      return out.sort((a, b) => l.indexOf(a) - l.indexOf(b));
+    },
+    // what Auto pick takes from the offer
+    auto({ perks: P }) {
+      if (P.n === 0 && P.offer.includes(P.first)) return P.first;
+      return P.order.find(k => P.offer.includes(k)) || P.offer[Math.floor(dice(P.seed, P.n * 16 + 15) * P.offer.length)];
+    },
+    most: () => Math.min(D.labs.list.perkOrder.max, Object.keys(N.list).length),
+  });
+  D.labs.list.perkOrder.max = perks.most();
+  perks.set(!N.off);
+})();
+</script>
+<script>
 // The rules of a run. No drawing, no clock, no browser: it advances in fixed 1/30 second steps, so speed and frame rate can't change a result.
 // Everything that matters is in S, which is plain data and can be saved as text.
 (() => {
@@ -5158,6 +5343,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         ...(o.dig && { dig: 1 }), // special enemies may carry Stardust and Dice
         cards: { ...(o.cards || {}) }, // cards in use: id -> level
         skills: JSON.parse(JSON.stringify(o.skills || {})), // kind of turret -> its level and skills
+        ...(o.perks && { perks: JSON.parse(JSON.stringify(o.perks)) }), // picks of this run and how they're made (src/perks.js)
         under: o.under || '', // the kind of turret the Understudy doubles
       };
       // what the Queen ate: gone for this run, and the horde grows with every bite
@@ -5172,6 +5358,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       this.S.cards ??= {};
       this.mo = this.S.mod || {};
       this.umod = 1; // Twin Stars and Old Friends, brought up to date in step()
+      this.perked();
       this.sk = this.S.skills || {};
       this.weaks = Object.keys(this.sk).flatMap(k =>
         this.sk[k].weaken ? [[(1 << KINDS.indexOf(k)) | (k === 'arrow' ? 1 << KINDS.indexOf('pebble') : 0), this.sk[k].weaken]] : [],
@@ -5255,6 +5442,43 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     get no() {
       return this.duel ? this.duel.n : this.S.wave;
     }
+    // ---- perks: what the picked ones change, and the next pick. `pt` multiplies, `pp` adds
+    perked() {
+      this.pk = G.perks.sums(this.S.perks);
+      this.tws = {};
+    }
+    pt(k) {
+      return this.pk.x[k] ?? 1;
+    }
+    pp(k) {
+      return this.pk.p[k] || 0;
+    }
+    // makes the next offer once its wave is there, and takes one by itself with Auto pick
+    perkDue() {
+      const P = this.S.perks;
+      if (!P || this.duel) return;
+      while (G.perks.waiting(this.S) > 0) {
+        if (!P.offer.length) {
+          P.offer = G.perks.offer(this.S);
+          if (!P.auto) this.ev.push({ k: 'perk' });
+        }
+        if (!P.auto || !this.perk(G.perks.auto(this.S), true)) break;
+      }
+    }
+    perk(id, auto) {
+      const S = this.S,
+        P = S.perks;
+      if (!P?.offer.includes(id) || S.over) return false;
+      const was = this.maxHp;
+      P.n++;
+      P.got[id] = (P.got[id] || 0) + 1;
+      P.offer = [];
+      this.perked();
+      S.hp *= this.maxHp / was;
+      this.ev.push({ k: 'perked', id, auto: !!auto });
+      if (!auto) this.perkDue();
+      return true;
+    }
     // the shown wave that stands for wave w of the map
     asNo(w) {
       return this.duel && w ? Math.max(1, Math.ceil((w - this.duel.start) / this.duel.step)) : w;
@@ -5318,7 +5542,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (!D.turret.kinds[type]) return T;
         const f = u => this.stat(`up.${type}.${u}`),
           O = this.S.boost.mine || {}, // from the ant mine
-          hz = f('speed') * this.lab('haste') * (1 + (O.speed || 0));
+          hz = f('speed') * this.lab('haste') * this.pt('haste') * (1 + (O.speed || 0));
         const out = {
             ...T,
             hz,
@@ -5344,6 +5568,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     lab(k) {
       return (1 + (this.S.boost.lab?.[k] || 0)) * (1 + (this.mo[k] || 0)) * (k === 'ult' ? this.umod : 1);
     } // what research adds, and modules
+    // the strength of one Ultimate Tower: everything for all of them, and its own perk
+    might(id) {
+      return this.lab('ult') * this.pt('ult.' + id);
+    }
     tool(k) {
       return D.ult[k] + (this.S.boost.lab?.[k] || 0);
     } // a number of the ultimates, with its research
@@ -5357,7 +5585,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return 1 + (this.S.boost.gain?.[k] || 0);
     }
     get maxHp() {
-      return D.orb.hp * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp') * (this.cd.thickShell || 1);
+      return D.orb.hp * this.pt('hp') * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp') * (this.cd.thickShell || 1);
     }
     // damage of turrets, the orb, taps and Bombs: a stat and a research each
     power(k) {
@@ -5370,6 +5598,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         this.mods.dmg *
         (this.cd.heavyHitter || 1) *
         this.fury[0] *
+        this.pt('all') *
+        (k === 'bombPower' ? this.pt('bomb') : 1) *
         (k === 'dmg' ? this.fury[1] * (this.cd.sharpEdges || 1) : k === 'orbDmg' ? this.fury[1] : 1)
       );
     }
@@ -5481,7 +5711,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     }
     get slots() {
       if (this.duel?.most) return this.duel.most;
-      return U.count(this.lv('slots')) + (this.double ? 1 : 0);
+      return U.count(this.lv('slots')) + this.pp('places') + (this.double ? 1 : 0);
     }
     // the kind the Understudy card doubles, or ''. Its place is only for that kind
     get double() {
@@ -5506,7 +5736,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return n;
     }
     get goldPay() {
-      return 1 + (this.ult('midas', 1) / 100) * (1 + (this.lab('ult') - 1) * D.labs.list.ult.midas);
+      return 1 + (this.ult('midas', 1) / 100) * (1 + (this.might('midas') - 1) * D.labs.list.ult.midas);
     }
     get ring() {
       const r = D.ult.ring;
@@ -5584,7 +5814,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if ((!P && !t.under) || T.ult) return T;
       const near = !t.pot && (t.c - P?.c) ** 2 + (t.r - P?.r) ** 2 < D.ults.pot.range ** 2,
         weak = t.under ? this.cd.understudy || 1 : 1,
-        pot = !P ? 1 : t.pot ? 1 + (this.ult('pot', 1) - 1) * this.lab('ult') : near ? 1 + this.ult('pot', 3) / 100 : 1,
+        pot = !P ? 1 : t.pot ? 1 + (this.ult('pot', 1) - 1) * this.might('pot') : near ? 1 + this.ult('pot', 3) / 100 : 1,
         heat = pot * weak;
       if (heat === 1 && weak === 1) return T;
       const k = `${t.type}|${heat}|${weak}|${t.pot ? 1 : 0}`;
@@ -5925,7 +6155,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         d = D.orb.dmg * B.dmg * this.power('bombPower');
       let n = 0;
       for (const [far, e] of near) {
-        if (n++ < this.stat('bombHits')) this.hurt(e, d, 'bomb');
+        if (n++ < this.stat('bombHits') + this.pp('bombHits')) this.hurt(e, d, 'bomb');
         const p = (B.push * (1 - far / B.radius)) / D.enemies[e.type].mass;
         e.vx += ((e.x - b.x) / (far || 1)) * p;
         e.vy += ((e.y - b.y) / (far || 1)) * p;
@@ -5949,7 +6179,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (this.S.mod) d *= this.modHurt(e, by);
       const kind = D.towers[by] && !D.towers[by].ult,
         K = kind && (this.sk[by === 'pebble' ? 'arrow' : by] || null), // its skills
-        crit = ((kind && this.tw(by === 'pebble' ? 'arrow' : by).crit) || 0) + ((kind || by === 'orb') && this.cd.keenEye ? this.cd.keenEye : 0);
+        crit =
+          ((kind && this.tw(by === 'pebble' ? 'arrow' : by).crit) || 0) +
+          ((kind || by === 'orb') && this.cd.keenEye ? this.cd.keenEye : 0) +
+          (kind || by === 'orb' ? this.pp('crit') : 0);
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
       if (big) d *= D.turret.xp.times + (K?.power || 0) * D.turret.xp.skills.power.each;
@@ -6093,6 +6326,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         (this.cd.coinPurse || 1) *
         (e.type === 'basic' ? 1 : this.cd.bountyBoard || 1) *
         this.sevens(e) *
+        this.pt('coin') *
         this.pay
       );
     }
@@ -6108,6 +6342,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         this.ringed(e) *
         this.stat('cash') *
         this.gain('cash') *
+        this.pt('cash') *
         this.sevens(e) *
         this.lab('cash') *
         (this.cd.deepPockets || 1) *
@@ -6124,7 +6359,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     spawn(w, x, y, type = 'basic', lane) {
       const S = this.S,
         T = D.enemies[type],
-        hp = U.enemyHp(w, this.map) * T.hp * this.tough * (type === 'boss' ? Math.max(D.boss.least, D.boss.share * U.waveSize(w, this.map)) : 1);
+        hp =
+          U.enemyHp(w, this.map) *
+          T.hp *
+          this.tough *
+          this.pt('foeHp') *
+          (type === 'tank' ? this.pt('tankHp') : 1) *
+          (type === 'boss' ? Math.max(D.boss.least, D.boss.share * U.waveSize(w, this.map)) : 1);
       const e = {
         id: S.uid++,
         type,
@@ -6139,7 +6380,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         hp,
         mhp: hp,
         inc: 0,
-        spd: this.map.walk * T.speed * (0.92 + this.rnd() * 0.16),
+        spd: this.map.walk * T.speed * this.pt('foeSpeed') * (type === 'tank' ? this.pt('tankSpeed') : 1) * (0.92 + this.rnd() * 0.16),
         ph: this.rnd() * 6.28,
         tint: Math.floor(this.rnd() * T.colors.length),
         cd: -1,
@@ -6245,11 +6486,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       }
       if (!Q)
         for (const u of D.unlocks)
-          if ((u.map || 'map1') === S.map && S.wave >= u.wave && !S.got[u.id]) {
+          if ((u.any || (u.map || 'map1') === S.map) && S.wave >= u.wave && !S.got[u.id]) {
             S.got[u.id] = 1;
             if (u.id === 'arrow') this.grow();
             this.ev.push({ k: 'unlock', what: u.id });
           }
+      if (S.perks) this.perkDue();
       if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp();
       const f = U.waveSize(S.wave, this.map) * (1 + (this.cd.biggerHorde || 0)) + S.carry,
         n = Math.floor(f + 1e-9);
@@ -6357,7 +6599,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     }
     // health the orb grows back in a second
     get mend() {
-      return this.stat('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1);
+      return this.stat('regen') * this.pt('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1);
     }
     // Weaken: how much of an enemy's strength is left. Of the kinds that hit it only the strongest counts
     weak(e) {
@@ -6371,6 +6613,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         U.enemyDmg(e.w, this.map) *
         D.enemies[e.type].dmg *
         this.bite *
+        this.pt('foeDmg') *
+        this.pt('taken') *
         this.mods.taken *
         (e.soft || 1) *
         this.stat('armour') *
@@ -6733,7 +6977,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
       const mix = this.pot ? this.recipes : [],
         R = D.ult.recipes,
-        spice = mix.length ? (this.ult('pot', 2) / 100) * this.lab('ult') : 1;
+        spice = mix.length ? (this.ult('pot', 2) / 100) * this.might('pot') : 1;
       for (const t of S.towers) {
         const T = this.twOf(t),
           n0 = S.shots.length;
@@ -7148,7 +7392,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const S = this.S,
         R = D.ult.recipes,
         mix = this.recipes,
-        spice = (this.ult('pot', 2) / 100) * this.lab('ult'),
+        spice = (this.ult('pot', 2) / 100) * this.might('pot'),
         x = P.c + 0.5,
         y = P.r + 0.5,
         of = k => this.twOf(this.inPot.find(t => t.type === k));
@@ -7334,7 +7578,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           a: Math.PI,
           t: time,
           life: time,
-          rate: (t.sum * this.ult('turncoat', 1) * this.lab('ult')) / time,
+          rate: (t.sum * this.ult('turncoat', 1) * this.might('turncoat')) / time,
           bank: 0,
           cd: 0,
         });
@@ -7362,7 +7606,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (tide) {
           e.wash =
             this.ult('moon', 2) *
-            this.lab('ult') *
+            this.might('moon') *
             (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tideTank') : 1) *
             N.tideAgain ** (e.tides || 0) *
             (0.8 + 0.4 * this.rnd());
@@ -7422,7 +7666,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         b.y = e.y;
         if (!i) t.a = Math.atan2(e.y - y, e.x - x);
         b.heat = Math.min(D.ult.hottest, b.heat + (this.ult('lens', 1) / 100) * DT);
-        this.hurt(e, this.ult('lens', 0) * (i ? D.ult.sideBeam : 1) * b.heat * this.lab('ult') * Math.max(this.dmg, this.power('orbDmg')) * DT, 'lens');
+        this.hurt(e, this.ult('lens', 0) * (i ? D.ult.sideBeam : 1) * b.heat * this.might('lens') * Math.max(this.dmg, this.power('orbDmg')) * DT, 'lens');
       });
     }
     // ---- the Wall. t.w: how it's doing. up: seconds it still stands, gap: how open the road still is while it grows in, wait: until the next one, hp: 0 to 1, heal: healed so far
@@ -7461,7 +7705,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           this.ev.push({ k: 'wallup', x: w.x, y: w.y });
         }
       }
-      const max = (this.ult('wall', 2) / 100) * this.maxHp * this.lab('ult'),
+      const max = (this.ult('wall', 2) / 100) * this.maxHp * this.might('wall'),
         can = this.F.lanes && w.block.some(v => !v);
       let lost = 0;
       for (const e of S.enemies) {
@@ -7636,7 +7880,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
                 if ((c / 4 + 0.125 - p[0]) ** 2 + (r / 4 + 0.125 - p[1]) ** 2 < w * w) a[r * W + c] = 1;
         return a;
       })());
-      const d = this.ult('oak', 1) * this.dmg * this.lab('ult') * 0.2,
+      const d = this.ult('oak', 1) * this.dmg * this.might('oak') * 0.2,
         slow = this.ult('oak', 2) / 100;
       for (const e of S.enemies) {
         if (e.hp <= 0 || e.x < 0 || e.y < 0 || e.x >= this.F.C || !A[Math.floor(e.y * 4) * W + Math.floor(e.x * 4)]) continue;
@@ -7699,7 +7943,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const S = this.S,
         N = D.ult;
       if (S.balls.length) {
-        const d = this.ult('ballista', 3) * Math.max(this.dmg, this.power('orbDmg')) * this.lab('ult');
+        const d = this.ult('ballista', 3) * Math.max(this.dmg, this.power('orbDmg')) * this.might('ballista');
         for (const b of S.balls) {
           if (b.wait > 0) {
             if ((b.wait -= DT) <= 0) {
@@ -8064,6 +8308,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       repeat: false,
     },
     ach: {},
+    perks: { first: '', order: [], auto: true }, // First pick, Priority slots, and Auto pick's switch (src/perks.js)
     pins: [],
     wear: {},
     pace: 1,
@@ -8507,7 +8752,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
   };
   // Everything best waves and finished runs have earned. Nothing is ever taken away here.
   function grants(d) {
-    for (const u of G.data.unlocks) if (!d.got[u.id] && ((d.maps[u.map || 'map1']?.best || 0) >= u.wave || (u.orRuns && d.runs >= u.orRuns))) d.got[u.id] = 1;
+    for (const u of G.data.unlocks)
+      if (
+        !d.got[u.id] &&
+        ((u.any ? Math.max(...Object.values(d.maps).map(m => m.best || 0)) : d.maps[u.map || 'map1']?.best || 0) >= u.wave || (u.orRuns && d.runs >= u.orRuns))
+      )
+        d.got[u.id] = 1;
     // challenges and daily quests came with gems until v0.1.30.0: who had gems keeps both, and isn't told again
     if (d.got.gems) for (const k of ['duels', 'quests']) d.got[k] = d.told['u.' + k] = 1;
     if (d.got.stay && d.run) (d.run.got ??= d.run.bombOn ? { bomb: 1 } : {}).stay = 1; // a run already going keeps its towers too
@@ -8536,6 +8786,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.auto.none = 1;
     }
     fill(d, fresh());
+    if (G.data.modules.v2) G.mods2?.turn(d); // modules like The Tower's, once they're on
     if (old) oldGifts(d);
     if (!G.data.maps[d.map]) d.map = 'map1';
     return grants(d);
@@ -8758,7 +9009,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     for (const t of r.towers || []) set[t.type] = (set[t.type] || 0) + 1;
     const bought = {};
     for (const k in r.up || {}) if (r.up[k] > (r.head?.[k] || 0)) bought[k] = r.up[k] - (r.head?.[k] || 0);
-    Object.assign(seen, { towers: set, cards: { ...(r.cards || {}) }, bought });
+    Object.assign(seen, { towers: set, cards: { ...(r.cards || {}) }, bought, ...(Object.keys(r.perks?.got || {}).length && { perks: { ...r.perks.got } }) });
     if (seen.wave) d.past = [...(d.past || []), seen].slice(-G.data.pastRuns);
     // totals of all runs, for the log book. since: when they began
     const L = (d.life ??= { since: Date.now() });
@@ -9182,18 +9433,20 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       tabShut: (d, t) => t === 'ultimates' && labs.rooms(d) < N.ultRooms,
       // the headings with what is in them: running, how many work now; can, a lab is free and something can be paid
       tabs: d =>
-        Object.keys(N.tabs).map(id => {
-          const list = Object.keys(N.list).filter(k => N.list[k].tab === id && labs.shown(d, k)),
-            free = labs.free(d) >= 0;
-          return {
-            id,
-            name: N.tabs[id],
-            shut: labs.tabShut(d, id),
-            list,
-            running: d.labs.jobs.filter(j => j && N.list[j.k].tab === id).length,
-            can: free && list.some(k => !labs.why(d, k) && labs.cost(d, k, labs.lv(d, k) + 1) <= d.coins),
-          };
-        }),
+        Object.keys(N.tabs)
+          .filter(id => id !== 'perks' || G.perks.open(d))
+          .map(id => {
+            const list = Object.keys(N.list).filter(k => N.list[k].tab === id && labs.shown(d, k)),
+              free = labs.free(d) >= 0;
+            return {
+              id,
+              name: N.tabs[id],
+              shut: labs.tabShut(d, id),
+              list,
+              running: d.labs.jobs.filter(j => j && N.list[j.k].tab === id).length,
+              can: free && list.some(k => !labs.why(d, k) && labs.cost(d, k, labs.lv(d, k) + 1) <= d.coins),
+            };
+          }),
       open: d => labs.rooms(d) > 0,
       // Cells come with the second lab, more on every map
       drops: (d, m = d.map) => (labs.rooms(d) < N.autoRooms ? 0 : N.drops[Math.max(0, Object.keys(D.maps).indexOf(m))] || N.drops.at(-1)),
@@ -9206,7 +9459,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       },
       shown(d, k) {
         const q = N.list[k];
-        if (q.off || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
+        if (q.off || (q.tab === 'perks' && !G.perks.open(d)) || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
         if (q.stat && !labs.lv(d, k) && (d.stats[q.stat[0]] || 0) < q.stat[1]) return false;
         return !labs.tabShut(d, q.tab) && (!q.got || !!d.got[q.got]) && (!q.ult || !!d.ults[q.ult]);
       },
@@ -9696,6 +9949,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     row = (t, k) => N.subs[t].find(q => q[0] === k || (k.startsWith('kind.') && q[0] === 'kind') || (k.startsWith('up.') && q[0] === 'up')),
     pct = v => +(v * 100).toFixed(2) + '%';
   const mods = (G.mods = {
+    kit: { kinds, base, row, pct, pick, luck, dayOf }, // for src/mods2.js
+    names: N.rare,
     TYPES,
     kinds,
     pct,
@@ -9933,6 +10188,287 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return mods.give(d, pick(d, mods.types(d), 'drop'), luck(d, 'drop') < N.drop.rare ? 1 : 0);
     },
   });
+})();
+</script>
+<script>
+// Modules like The Tower's (balance/modules-2/BUILD.md), behind the switch D.modules.v2. Numbers in D.modules.two, the screen is src/gear2.js. Off: src/mods.js and src/gear.js go on as before.
+// Every module is one of its own in save.mods.list: { i: number, t: type, id: its name if it's a named one, r: rarity 0..9, st: stars 0..5, s: [[kind, grade]], lock, cap: slot levels it counts at least }. save.mods.on[type] is a number. save.mods.two = 1: the save has these
+(() => {
+  const G = globalThis.G,
+    D = G.data,
+    N = D.modules,
+    Z = N.two,
+    one = (G.mods1 = G.mods),
+    { kinds, base, row, pct, pick, luck, dayOf } = one.kit,
+    TYPES = one.TYPES,
+    clone = v => JSON.parse(JSON.stringify(v));
+  const two = (G.mods2 = {
+    TYPES,
+    kinds,
+    pct,
+    names: Z.rare,
+    price: one.price,
+    open: one.open,
+    types: one.types,
+    tick: one.tick,
+    digs: one.digs,
+    RARE: ['common', 'rare', 'rare', 'epic', 'epic', 'legendary', 'legendary', 'mythic', 'mythic', 'ancestral'], // as the drawings know them
+    art: one.art,
+    basic: (d, i) => d.mods.list.find(m => m.i === i),
+    // id is its number, kind the name of a named one
+    get(d, i) {
+      const m = two.basic(d, i);
+      return m && N.types[m.t] ? { id: i, kind: N.uni[m.id] ? m.id : '', uni: !!N.uni[m.id], t: m.t, m, r: m.r, s: m.s, lock: !!m.lock } : null;
+    },
+    on: (d, t) => two.get(d, d.mods.on[t]),
+    equipped: (d, i) => TYPES.some(t => d.mods.on[t] === i),
+    title: m => `${Z.rare[m.r]} ${N.uni[m.id]?.name || N.types[m.t].name}`,
+    // ---- what a module is worth
+    level: (d, t) => d.mods.lv[t] || 0,
+    cap: m => Math.max(m.cap || 0, Z.cap[m.r] + Z.capStar * (m.st || 0)),
+    // the slot levels it uses
+    used: (d, m) => Math.min(two.level(d, m.t), two.cap(m)),
+    base: m => Z.by[m.t][m.r] + Z.star[m.t] * (m.st || 0),
+    main: (d, m) => two.base(m) * (1 + two.used(d, m) * N.level.adds),
+    step: m => Math.max(0, Math.floor((m.r - 3) / 2)), // Epic 0, Legendary 1, Mythic 2, Ancestral 3
+    strength: (id, k) => N.uni[id].from + ((N.uni[id].to - N.uni[id].from) * k) / 3,
+    says: (id, k) => N.uni[id].text.replace('#', N.uni[id].x ? `x${+two.strength(id, k).toFixed(2)}` : pct(two.strength(id, k))),
+    value: (t, [k, g]) => row(t, k)?.[2][g] || 0,
+    line: one.line,
+    worn(d) {
+      const o = {},
+        plus = (k, v) => (o[k] = (o[k] || 0) + v);
+      for (const t of TYPES) {
+        const q = two.open(d, t) && two.on(d, t);
+        if (!q || q.t !== t) continue;
+        for (const k of N.types[t].main) plus(k, two.main(d, q.m));
+        for (const s of q.s) plus(s[0], two.value(t, s));
+        if (q.uni) o[q.kind] = two.strength(q.kind, two.step(q.m));
+      }
+      return o;
+    },
+    equip(d, i) {
+      const q = two.get(d, i);
+      if (!q || !two.open(d, q.t)) return false;
+      if (d.mods.on[q.t] === i) delete d.mods.on[q.t];
+      else d.mods.on[q.t] = i;
+      return true;
+    },
+    // ---- substats
+    best: r => Z.best[r],
+    odds: r => Z.grades.slice(0, Z.best[r]).concat(Z.grades.slice(Z.best[r]).reduce((a, b) => a + b, 0)),
+    grade(d, r, kind) {
+      let a = luck(d, kind);
+      for (let g = 0; g < Z.best[r]; g++) if ((a -= Z.grades[g]) < 0) return g;
+      return Z.best[r];
+    },
+    // how many lines are open: two, and one more at some levels of the slot
+    lines: (d, m) => (m.r ? Z.lines + Z.more.filter(l => l <= two.used(d, m)).length : 0),
+    // the slot level that opens the next one, 0 if this rarity doesn't count that far or there are no more kinds
+    nextLine(d, m) {
+      if (!m.r || two.free(d, m, m.s).length < 1) return 0;
+      const l = Z.more[Math.max(0, m.s.length - Z.lines)];
+      return l <= two.cap(m) ? l : 0;
+    },
+    free(d, m, s) {
+      const has = s.filter(Boolean).map(q => base(q[0]));
+      return kinds(d, m.t).filter(q => !has.includes(base(q[0])));
+    },
+    sub(d, m, s, kind) {
+      const l = two.free(d, m, s),
+        sets = [...new Set(l.map(q => base(q[0])))];
+      if (!sets.length) return null;
+      const b = pick(d, sets, kind),
+        k = pick(d, l.filter(q => base(q[0]) === b), kind)[0]; // prettier-ignore
+      return [k, two.grade(d, m.r, kind)];
+    },
+    fill(d, m) {
+      for (const n = two.lines(d, m); m.s.length < n; ) {
+        const q = two.sub(d, m, m.s, 'modSub');
+        if (!q) break;
+        m.s.push(q);
+      }
+      return m;
+    },
+    // ---- getting them. Each gives { id, r, t, kind, uni }
+    give(d, t, r, id) {
+      const m = { i: ++d.mods.n, t, r, ...(id && { id }), s: [] };
+      d.mods.list.push(two.fill(d, m));
+      return { id: m.i, t, r, kind: id || '', uni: !!id, ...(two.tidy(d) && { dust: 1 }) };
+    },
+    giveUni: (d, id) => two.give(d, N.uni[id].type, 3, id),
+    // the oldest unlocked Commons turn into Stardust when there are too many
+    tidy(d) {
+      let n = 0;
+      while (d.mods.list.length > N.room) {
+        const i = d.mods.list.findIndex(m => m.r === 0 && !m.lock && !two.equipped(d, m.i));
+        if (i < 0) break;
+        d.mods.list.splice(i, 1);
+        d.mods.dust += Z.melt[0];
+        n++;
+      }
+      return n;
+    },
+    first(d) {
+      if (!two.open(d) || d.mods.first) return null;
+      d.mods.first = 1;
+      const q = two.giveUni(d, luck(d, 'module') < 0.5 ? 'mixed' : 'over');
+      d.mods.on[q.t] ??= q.id;
+      return q;
+    },
+    pull(d) {
+      const t = pick(d, two.types(d), 'module'),
+        [c, r] = Z.chest;
+      let a = luck(d, 'module');
+      if (d.mods.dry >= N.chest.by - 1 || a >= c + r) {
+        d.mods.dry = 0;
+        return two.giveUni(d, pick(d, Object.keys(N.uni).filter(k => N.uni[k].type === t && !N.uni[k].off), 'module')); // prettier-ignore
+      }
+      d.mods.dry++;
+      return two.give(d, t, a < c ? 0 : 1);
+    },
+    chest(d, n) {
+      const c = two.price(n);
+      if (!two.open(d) || d.gems < c) return null;
+      d.gems -= c;
+      return Array.from({ length: n }, () => two.pull(d));
+    },
+    drop(d) {
+      d.mods.wait = 0;
+      return two.give(d, pick(d, two.types(d), 'drop'), luck(d, 'drop') < Z.dropRare ? 1 : 0);
+    },
+    // ---- merging: the first one stays with its substats, the others are used up
+    // what module m needs for its next step: { n, r: rarity, name: true if they have to be the same module }, or null at the top
+    recipe(m) {
+      const q = Z.merge[m.r];
+      if (!q || (q.named && !m.id) || (m.st || 0) >= 5) return null;
+      return { n: q.n, r: q.r, name: !!q.name };
+    },
+    // the ones that could go in, plain ones first
+    foods(d, m) {
+      const q = two.recipe(m);
+      if (!q) return [];
+      return d.mods.list
+        .filter(o => o !== m && o.t === m.t && o.r === q.r && !o.lock && !two.equipped(d, o.i) && (!q.name || (o.id || '') === (m.id || '')))
+        .sort((a, b) => !!a.id - !!b.id || a.i - b.i);
+    },
+    // the plain ones it may take without a click
+    plain: (d, m) => two.foods(d, m).filter(o => !o.id).slice(0, two.recipe(m)?.n || 0).map(o => o.i), // prettier-ignore
+    after: m => (m.r < 9 ? { ...m, r: m.r + 1 } : { ...m, st: (m.st || 0) + 1 }),
+    merge(d, i, ids) {
+      const m = two.basic(d, i),
+        q = m && two.recipe(m),
+        ok = q && two.foods(d, m).map(o => o.i),
+        set = [...new Set(ids)];
+      if (!q || set.length !== q.n || !set.every(k => ok.includes(k))) return null;
+      d.mods.list = d.mods.list.filter(o => !set.includes(o.i));
+      Object.assign(m, two.after(m));
+      two.fill(d, m);
+      return { id: i, t: m.t, r: m.r, st: m.st || 0, kind: m.id || '', uni: !!m.id };
+    },
+    // Rares and Rare+ only, plain ones, and none that's in use or locked. The one with the best small bonuses stays
+    loose: (d, t, r) => d.mods.list.filter(m => m.t === t && m.r === r && !m.id && !m.lock && !two.equipped(d, m.i)),
+    mergeAll(d) {
+      const out = [],
+        worth = m => m.s.reduce((a, q) => a + 3 ** q[1], 0);
+      for (const t of TYPES)
+        for (const r of [1, 2])
+          for (let l; (l = two.loose(d, t, r).sort((a, b) => worth(b) - worth(a) || a.i - b.i)).length > 2; )
+            out.push(two.merge(d, l[0].i, l.slice(-2).map(m => m.i))); // prettier-ignore
+      return out.filter((q, i) => two.basic(d, q.id) && !out.slice(i + 1).some(o => o.id === q.id));
+    },
+    merges: d => TYPES.reduce((n, t) => n + [1, 2].reduce((a, r) => a + Math.floor(two.loose(d, t, r).length / 3), 0), 0),
+    // Stardust for breaking it down
+    dust: m => (m.id ? Z.meltNamed : Z.melt[m.r] || 0),
+    melt(d, i) {
+      const m = two.basic(d, i);
+      if (!m || m.lock || two.equipped(d, i)) return 0;
+      d.mods.list = d.mods.list.filter(q => q !== m);
+      d.mods.dust += two.dust(m);
+      return two.dust(m);
+    },
+    // ---- levels of a slot: Stardust and coins
+    levelCost(d, t) {
+      const l = two.level(d, t);
+      if (l >= Z.levels) return null;
+      const C = Z.coins,
+        to = l + 1;
+      let i = 0;
+      while (i < C.length - 2 && to > C[i + 1][0]) i++;
+      const c = C[i][1] * (C[i + 1][1] / C[i][1]) ** ((to - C[i][0]) / (C[i + 1][0] - C[i][0])),
+        z = 10 ** Math.max(0, Math.floor(Math.log10(c)) - 1);
+      return { dust: Math.round(l <= 100 ? 10 + 2.2 * l : (10 + 2.2 * l) * 1.012 ** (l - 100)), coins: Math.round(c / z) * z };
+    },
+    can(d, t) {
+      const c = two.levelCost(d, t);
+      return !!c && d.mods.dust >= c.dust && d.coins >= c.coins;
+    },
+    levelUp(d, t) {
+      const c = two.levelCost(d, t);
+      if (!c || !two.open(d, t) || !two.can(d, t)) return false;
+      d.mods.dust -= c.dust;
+      d.coins -= c.coins;
+      d.spent += c.coins;
+      d.mods.lv[t] = two.level(d, t) + 1;
+      if (Z.more.includes(d.mods.lv[t])) for (const m of d.mods.list) if (m.t === t) two.fill(d, m);
+      return true;
+    },
+    // ---- rerolls. keep: the places of the lines that stay
+    rollCost: keep => Z.reroll[Math.min(keep.length, Z.reroll.length - 1)],
+    // a line worth asking about before it's lost
+    risks: (q, keep) => q.s.some((s, i) => s[1] >= Z.good && !keep.includes(i)),
+    reroll(d, i, keep = []) {
+      const q = two.get(d, i),
+        c = two.rollCost(keep);
+      if (!q || d.mods.dice < c || !q.s.length || keep.length >= q.s.length) return false;
+      d.mods.dice -= c;
+      const l = q.s.map((s, n) => (keep.includes(n) ? s : null));
+      l.forEach((s, n) => s || (l[n] = two.sub(d, q.m, l, 'reroll')));
+      q.m.s = l.filter(Boolean);
+      return true;
+    },
+    // ---- the rest
+    wants: d => two.types(d).some(t => (!two.on(d, t) && d.mods.list.some(m => m.t === t)) || two.can(d, t)),
+    // Stardust or dice from a run. More on every map, both for each find and for a day. Gives how many
+    found(d, k, now = Date.now()) {
+      const M = d.mods,
+        day = dayOf(now),
+        x = Z.grow ** Math.max(0, Object.keys(D.maps).indexOf(d.map) + 1 - N.from);
+      if (M.day !== day) Object.assign(M, { day, today: {} });
+      const n = Math.min(Math.round(x), Math.round(N[k].day * x) - (M.today[k] || 0));
+      if (n <= 0) return 0;
+      M.today[k] = (M.today[k] || 0) + n;
+      M[k] += n;
+      return n;
+    },
+    // ---- a save from before: every old module becomes one that's at least as good
+    turn(d) {
+      const M = d.mods;
+      if (M.two) return d;
+      const now = {},
+        kept = t => ((M.lv[t] || 0) > 0 ? M.lv[t] : 0),
+        put = m => (kept(m.t) > two.cap(m) && (m.cap = kept(m.t)), m);
+      M.list = M.list.filter(m => N.types[m.t]).map(m => put({ ...m, r: [0, 1, 3, 5, 7][m.r] ?? 0 }));
+      for (const id in M.own) {
+        const o = M.own[id],
+          t = N.uni[id]?.type;
+        if (!t || !o.n) continue;
+        const r = Math.max([3, 3, 5, 7, 9, 9][one.stars(o.n)], [3, 3, 3, 5, 7][o.r] ?? 3);
+        M.list.push(put({ i: ++M.n, t, id, r, s: clone(o.s) }));
+        now[id] = M.n;
+      }
+      const swap = on => {
+        for (const t in on || {}) if (typeof on[t] === 'string') now[on[t]] ? (on[t] = now[on[t]]) : delete on[t];
+      };
+      swap(M.on);
+      for (const p of d.presets || []) swap(p?.own?.mods);
+      M.own = {};
+      M.two = 1;
+      for (const m of M.list) two.fill(d, m);
+      return d;
+    },
+  });
+  Object.defineProperty(G, 'mods', { configurable: true, get: () => (N.v2 ? two : one) });
 })();
 </script>
 <script>
@@ -11391,10 +11927,10 @@ Object.assign(A.ICONS, {
   twinStars: 'M8 1.500l2 5.500 5.500 2L10 11l-2 5.500L6 11 .5 9 6 7zM17.500 12l1.300 4 4 1.300-4 1.400-1.300 4-1.300-4-4-1.400 4-1.300z', sharedSpark: `M13.500 1.500L6 12.500h5L9.500 22.500 18 10h-5z${ring(3, 19.500, 1.700)}${ring(21, 18.500, 1.700)}${ring(3.500, 5, 1.700)}`, oldFriends: `${ring(7.5, 15.5, 5.8)}${ring(16.5, 15.5, 5.8)}M12 7.500C9.500 5.600 8.500 4.500 8.500 3.300a1.800 1.800 0 013.500-.6 1.800 1.800 0 013.500.6c0 1.200-1 2.300-3.500 4.200z`,
   stardust: 'M10 2.500l1.900 6L18 10.500l-6.100 1.900-1.900 6-1.900-6L2 10.500l6.100-2zM19 14l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1zM19 2.500v4M17 4.500h4M5 18.500v3M3.500 20h3', dice: `M12 1.500l9 5v11l-9 5-9-5v-11zM3 6.500l9 5 9-5M12 11.500v11M12 6.400v.2M7.500 12.500v.2M6 16.500v.2M16.500 14.700v.2`,
 });
-A.RARE = { ...A.RARE, legendary: '#ff7a3c', mythic: '#6dffd9' };
+A.RARE = { ...A.RARE, legendary: '#ff7a3c', mythic: '#6dffd9', ancestral: '#b6ff5c' };
 // what each one shows: type, icon, the picture's color
 A.MODULES = { loneWolf: ['attack', '#a9c8ff'], mixedCompany: ['attack', '#ffe95c'], spillover: ['attack', '#ff7b5e'], homeGround: ['defence', '#79dcff'], overgrowth: ['defence', '#7dff9e'], spikyShell: ['defence', '#ff9a5c'], crowdMoney: ['economy', '#ffd35e'], earlyBird: ['economy', '#ffb35c'], piggyBank: ['economy', '#ff9cc6'], twinStars: ['ultimate', '#d79bff'], sharedSpark: ['ultimate', '#5ef2ff'], oldFriends: ['ultimate', '#ff7aa8'] };
-const TYPE = { attack: 'modAttack', defence: 'modDefence', economy: 'modEconomy', ultimate: 'modUltimate' }, ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic'];
+const TYPE = { attack: 'modAttack', defence: 'modDefence', economy: 'modEconomy', ultimate: 'modUltimate' }, ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'];
 // the outline tells the type: an arrowhead, a shield, a coin, a star. k: its size
 const outline = (g, type, k = 1) => {
   if (type === 'attack') return shape(g, ...[[0, -.96], [.68, -.36], [.68, .5], [.34, .78], [0, .6], [-.34, .78], [-.68, .5], [-.68, -.36]].map(p => p.map(v => v * k)));
@@ -11411,7 +11947,7 @@ A.module = (g, id, rarity, { stars = 0, t = 0 } = {}) => {
   if (!own) { A.glyph(g, TYPE[type], col, .72, 2); A.glyph(g, TYPE[type], '#ffffffaa', .72, .6); for (let i = 0; i <= n; i++) { g.fillStyle = col; dot(g, (i - n / 2) * .13, .5, .04); g.fill(); } }
   else { const y = stars ? -.08 : 0; g.translate(0, y); A.glyph(g, id, art + '55', .86, 4.4); A.glyph(g, id, art, .86, 2); A.glyph(g, id, '#ffffffcc', .86, .65); g.translate(0, -y);
     if (stars) for (let i = 0; i < 5; i++) { const x = (i - 2) * .3, Y = .93 - Math.abs(i - 2) * .07; five(g, x, Y, .14); g.fillStyle = i < stars ? '#ffe27a' : '#141a38'; g.strokeStyle = i < stars ? '#4a3208' : '#46507a'; g.lineWidth = .025; both(g); } }
-  if (n === 4) { g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) spark(g, [-.62, .66, .5][i], [-.62, -.3, .5][i], .11 + .04 * S(t * 3 + i * 2)); } g.restore();
+  if (n > 3) { g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) spark(g, [-.62, .66, .5][i], [-.62, -.3, .5][i], .11 + .04 * S(t * 3 + i * 2)); } g.restore();
 };
 // ---------- the case: a cut box whose lid slides up in two halves, a light on it for each type ----------
 A.crate = (g, open = 0, rarity = 'rare', t = 0) => {
@@ -16250,6 +16786,7 @@ G.home = M => {
     range: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8M12 1v5M12 18v5M1 12h5M18 12h5',
     more: 'M12 2.500a9.500 9.500 0 100 19 9.500 9.500 0 000-19M12 7.500v9M7.500 12h9',
     pace: ART.ICONS.faster,
+    perks: 'M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z',
     crit: 'M12 5.500a6.500 6.500 0 100 13 6.500 6.500 0 000-13M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6',
     pickaxe: 'M4 7.500C8 3.500 16 3.500 20 7.500M12 5v16.500M9.500 4.500l1 2.500h3l1-2.500',
     special: 'M12 2.500l2.900 6.200 6.600.900-4.800 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700-4.800-4.700 6.600-.900z',
@@ -16546,7 +17083,7 @@ G.home = M => {
             g.save();
             g.translate(i % 2 ? 0.52 : -0.52, i < 2 ? -0.46 : 0.46);
             g.scale(0.36, 0.36);
-            ART.module(g, G.mods.art(q ? q.id : t, t), q ? G.mods.RARE[q.r] : null, { t: R.time });
+            ART.module(g, G.mods.art(q ? q.kind || q.id : t, t), q ? G.mods.RARE[q.r] : null, { t: R.time });
             g.restore();
           });
         },
@@ -18131,7 +18668,7 @@ G.makeWalls = M => {
       fuel = -1;
       const tabs = L.tabs(d),
         at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0],
-        TW = 212;
+        TW = tabs.length > 5 ? 188 : 212;
       tabs.forEach((t, i) => {
         const here = t === at,
           b = plate('ltab.' + t.id, 640 + (i - (tabs.length - 1) / 2) * (TW + 12), 236, TW, 46, {
@@ -18148,7 +18685,8 @@ G.makeWalls = M => {
       });
       const list = at.list,
         auto = L.autoOpen(d) && at.id === 'general',
-        many = list.length + auto,
+        mine = at.id === 'perks' && L.lv(d, 'perkFirst') > 0, // the page where perks are chosen
+        many = list.length + auto + mine,
         per = many > 12 ? 8 : many > 6 && many < 9 ? 4 : 6,
         rowsN = Math.ceil(many / per),
         ph = 132,
@@ -18199,6 +18737,16 @@ G.makeWalls = M => {
             build();
           },
         });
+      if (mine)
+        plate('perks', ...spot(list.length), gx - 16, ph, {
+          col: '#ffe95c',
+          cls: 'res',
+          name: 'Your perks',
+          icon: 'perks',
+          text: L.lv(d, 'perkAuto') ? 'Choose your first perk, and what Auto pick takes.' : 'Choose the perk you get first in every run.',
+          html: `${svg('perks')}<span>Your perks</span><span class="cost">Choose</span>`,
+          go: () => app.wall.open('perks'),
+        });
       return d.labs.jobs.some(Boolean) ? 'room.0' : list.length ? 'lab.' + list[0] : 'ltab.' + at.id;
     },
   };
@@ -18225,6 +18773,10 @@ G.makeWalls = M => {
       stand: 'range',
       tideTank: 'tide',
       cook: 'steam',
+      perkGap: 'bombWait',
+      perkFirst: 'perks',
+      perkAuto: 'auto',
+      perkOrder: 'perks',
       stir: 'speed',
     },
     COL = {
@@ -18241,6 +18793,10 @@ G.makeWalls = M => {
       reach: '#6fdcff',
       tap: '#5ef2ff',
       cheaper: '#ffd98a',
+      perkGap: '#ffe95c',
+      perkFirst: '#ffe95c',
+      perkAuto: '#ffe95c',
+      perkOrder: '#ffe95c',
     };
   // the lab that makes room when all are busy: the one with the longest wait
   // one lab's speed: how fast, for how long, and what that costs
@@ -18666,6 +19222,14 @@ G.makeAfter = M => {
       line('Stardust found', r.dust ? num(r.dust) : ''),
       line('Dice found', r.dice ? num(r.dice) : ''),
       line('Extra coins from gold', r.gold ? num(r.gold) : ''),
+      line(
+        'Perks',
+        r.perks
+          ? Object.keys(r.perks)
+              .map(k => (D.perks.list[k]?.name || k) + (r.perks[k] > 1 ? ' ×' + r.perks[k] : ''))
+              .join(', ')
+          : '',
+      ),
     );
     // turret levels: a line for every kind that went up, and a small bar for the others that earned something
     const xp = Object.keys(D.turret.kinds).filter(k => D.turret.xp.on && r.xp?.[k] >= 1 && app.save.got[k]);
@@ -19367,7 +19931,7 @@ G.makePresets = M => {
       tell: (s, x) =>
         G.mods.TYPES.map(t => G.mods.get(s, x[t]))
           .filter(Boolean)
-          .map(q => (q.uni ? D.modules.uni[q.id].name : `${D.modules.rare[q.r]} ${D.modules.types[q.t].name}`))
+          .map(q => (q.uni ? D.modules.uni[q.kind || q.id].name : `${G.mods.names[q.r]} ${D.modules.types[q.t].name}`))
           .join(', ') || 'No modules',
     },
     auto: {
@@ -20207,7 +20771,13 @@ G.makeShape = M => {
     return o;
   };
   // the cards in use, for a run
-  const hand = () => ({ cards: G.cards.worn(app.save), under: app.save.cards.under, mod: G.mods.worn(app.save), skills: G.skills.worn(app.save) });
+  const hand = () => ({
+    cards: G.cards.worn(app.save),
+    under: app.save.cards.under,
+    mod: G.mods.worn(app.save),
+    skills: G.skills.worn(app.save),
+    perks: G.perks.hand(app.save),
+  });
   app.newRun = () => {
     if (app.playing && !app.sim.S.over) app.finish();
     app.bar.reset();
@@ -20861,6 +21431,7 @@ G.makeShape = M => {
     duels: 'skull',
     mods: 'ultimates',
     mine: 'pickaxe',
+    perks: 'perks',
   };
   const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
     // an unlock in words: its name, what it does, and its picture
@@ -21148,15 +21719,17 @@ G.makeShape = M => {
 
   // ---- game speeds: bought with coins between runs, picked in a run
   const paces = () => [1, ...D.speeds.list.slice(0, app.save.stats.pace || 0)];
-  const paceB = () => {
+  app.quick = () => app.pace + (app.sim?.pp?.('speed') || 0); // the chosen speed, and what a perk adds in this run
+  const paceB = (app.paceB = () => {
     const s = app.save,
       l = paces();
     if (!l.includes(s.pace)) s.pace = l.filter(v => v <= s.pace).pop() || 1;
     app.pace = s.pace;
-    $('pace').hidden = l.length < 2 && !s.got.speeds;
-    $('pace').textContent = app.pace + 'x';
-    $('pace').classList.toggle('on', app.pace > 1);
-  };
+    const v = app.playing ? app.quick() : app.pace;
+    $('pace').hidden = l.length < 2 && !s.got.speeds && v === app.pace;
+    $('pace').textContent = v + 'x';
+    $('pace').classList.toggle('on', v > 1);
+  });
   $('pace').onclick = () => speedPanel($('speedP').hidden);
   function speedPanel(on) {
     autoPanel(false);
@@ -21184,9 +21757,10 @@ G.makeShape = M => {
       };
       box.append(b);
     }
-    P.querySelector('p').textContent = n
-      ? `Next: ${n}x for ${G.num(U.statCost('pace', l.length - 1))} coins, in the vault between runs.`
-      : 'You own every speed.';
+    const plus = app.quick() - app.pace;
+    P.querySelector('p').textContent =
+      (plus ? `Your perk adds ${plus}x: ${app.quick()}x now. ` : '') +
+      (n ? `Next: ${n}x for ${G.num(U.statCost('pace', l.length - 1))} coins, in the vault between runs.` : 'You own every speed.');
   }
 
   // ---- automatic runs: the next run starts by itself and cash is spent for you. Earned on each map
@@ -23164,8 +23738,9 @@ G.makeShape = M => {
         s.S.found = (s.S.found || 0) + e.n;
         once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8));
       } else if (e.k === 'dust' || e.k === 'dice') {
-        if (G.mods.found(app.save, e.k)) {
-          s.S[e.k] = (s.S[e.k] || 0) + 1;
+        const n = +G.mods.found(app.save, e.k);
+        if (n) {
+          s.S[e.k] = (s.S[e.k] || 0) + n;
           R.pop?.('cell', e.x, e.y, 1);
           once('m.' + e.k, () =>
             say(
@@ -23178,7 +23753,7 @@ G.makeShape = M => {
         const q = G.mods.drop(app.save);
         app.persist();
         G.sound.play('gift');
-        say(`You found a module: ${D.modules.rare[q.r]}, ${D.modules.types[q.t].name}.`, 6);
+        say(`You found a module: ${G.mods.names[q.r]}, ${D.modules.types[q.t].name}.`, 6);
       } else if (e.k === 'pig') {
         G.sound.play('gift');
         say(`The pig breaks: ${dollars(e.n)}!`, 3);
@@ -23193,7 +23768,8 @@ G.makeShape = M => {
         if (u.now) ev.some(q => q.k === 'open') ? setTimeout(() => app.playing && say(u.now, 8), 6000) : say(u.now, 8);
         paceB();
         autoB();
-      } else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
+      } else if (e.k === 'perk' || e.k === 'perked') app.perks?.news(e);
+      else if (e.k === 'boom' && e.kills > 9) say(words(`${e.kills} ants in one Bomb!`), 2);
     }
     ev.length = 0;
     if (dead && s.duel) app.finish();
@@ -23335,7 +23911,7 @@ G.makeShape = M => {
       while (owed > 0 && live() && !app.sim.S.over) {
         const secs = Math.min(owed, 0.1);
         owed -= secs;
-        acc += secs * app.speed * app.pace;
+        acc += secs * app.speed * app.quick();
         while (acc >= G.DT && !app.sim.S.over) {
           app.sim.step();
           acc -= G.DT;
@@ -23384,8 +23960,8 @@ G.makeShape = M => {
       moving = live || (app.demo && !H.live);
     let steps = 0;
     if (moving) {
-      acc += dt * (app.demo ? 1 : app.speed * app.pace);
-      const max = Math.ceil(app.speed * app.pace * 3) + 1;
+      acc += dt * (app.demo ? 1 : app.speed * app.quick());
+      const max = Math.ceil(app.speed * app.quick() * 3) + 1;
       while (acc >= G.DT && steps < max && !app.sim.S.over && (steps < 2 || performance.now() - t0 < 18)) {
         app.sim.step();
         steps++;
@@ -24052,6 +24628,7 @@ G.makeShape = M => {
     if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
     if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
+    if (q.count) return q.text.replace('#', `${l} ${q.count}${l === 1 ? '' : 's'}`) + (more ? `, next ${l + 1}` : '');
     if (q.waves) return q.text.replace('#', l === 1 ? 'wave' : l + ' waves') + (more ? `, next ${l + 1}` : '');
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
@@ -25142,7 +25719,7 @@ G.makeShape = M => {
     ART = globalThis.ART,
     D = G.data,
     N = D.modules,
-    X = G.mods,
+    X = G.mods1,
     W = app.wall,
     { plate, words, put, art, svg, el, build, flash, no } = W.kit,
     GEM = '<i class="gem"></i>',
@@ -25381,7 +25958,8 @@ G.makeShape = M => {
       });
     }
   }
-  W.add('mods', () => {
+  // src/gear2.js shows this one while the new kind of modules is off
+  app.gear1 = () => {
     const d = app.save;
     if (got) return opened();
     if (!X.open(d, type)) type = 'atk';
@@ -25452,11 +26030,518 @@ G.makeShape = M => {
       plate(k, 640 + (n - 1.5) * 228, 582, 214, 46, { col: k === 'cards' ? '#6f8dff' : can ? '#ff7ab8' : GREY, cls: 'act', name: html.replace(/<.*?>/g, ' ').trim(), icon: i, text, more, html: svg(i) + html, go }),
     ); // prettier-ignore
     return chosen !== null ? 'm.' + chosen : 'one';
-  });
+  };
   // the gift that comes with the first slots
   setInterval(() => {
     const d = app.save;
-    if (!d || app.locked || app.playing || !X.open(d) || d.mods.first) return;
+    if (!d || app.locked || app.playing || N.v2 || !X.open(d) || d.mods.first) return;
+    const q = X.first(d);
+    app.persist();
+    got = { title: 'A gift: your first module', list: [q] };
+    app.home.refresh?.();
+  }, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// The Modules wall for modules like The Tower's: slots on the left, everything of the chosen type on the right, a page for merging. The rules are src/mods2.js. While D.modules.v2 is off it shows src/gear.js instead
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    ART = globalThis.ART,
+    D = G.data,
+    N = D.modules,
+    Z = N.two,
+    X = G.mods2,
+    W = app.wall,
+    { plate, words, put, art, svg, el, build, flash, no } = W.kit,
+    GEM = '<i class="gem"></i>',
+    COIN = '<i class="coin"></i>',
+    GREY = '#46507c',
+    GRADE = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'],
+    num = G.num,
+    PER = 24; // modules on one page
+  const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`,
+    tiny = (k, c) => `<i class="ic1 ${c}">${svg(k)}</i>`,
+    col = r => ART.RARE[X.RARE[r]] || GREY,
+    share = (v, n = 1) => +(v * 100).toFixed(n) + '%';
+  let type = 'atk',
+    chosen = null, // the module whose lines are shown
+    keep = [], // the lines a reroll leaves alone
+    page = 0,
+    mix = null, // merging: the numbers of the modules that go in
+    ask = '', // what the next click does for real
+    got = null; // what a chest or a merge just gave
+  // m: a module, or null for an empty socket
+  const pic = (size, m, t = m?.t) =>
+    art(size, size, (c, g) => {
+      g.translate(c.width / 2, c.height / 2);
+      g.scale(c.width / 2.5, c.width / 2.5);
+      ART.module(g, X.art(m?.id, t), m ? X.RARE[m.r] : null, { stars: m?.r === 9 ? m.st || 0 : 0 });
+    });
+  const name = m => X.title(m) + (m.st ? ` ${m.st}★` : ''),
+    own = m => (m.id ? X.says(m.id, X.step(m)) + ' ' : ''),
+    main = (d, m) => `+${share(X.main(d, m))} ${N.types[m.t].say}`,
+    about = (d, m) => `${own(m)}${main(d, m)}.${m.s.length ? ` ${m.s.map(s => X.line(m.t, s)).join(', ')}.` : ''}`,
+    save = sound => {
+      G.sound.play(sound);
+      app.persist();
+      build();
+    },
+    shut = () => app.locked2() && (no('After this run.'), true);
+  const choose = id => {
+    if (chosen !== id) keep = [];
+    chosen = id;
+    mix = null;
+    ask = '';
+  };
+  // a plus and the stars, in the corner of a small picture
+  const mark = (b, m) => {
+    if (Z.rare[m.r].endsWith('+')) b.append(el('q', 'plus', '+'));
+    else if (m.st) b.append(el('q', 'plus', m.st + '★'));
+  };
+  const mine = d =>
+    d.mods.list
+      .filter(m => m.t === type)
+      .sort((a, b) => X.equipped(d, b.i) - X.equipped(d, a.i) || b.r - a.r || (b.st || 0) - (a.st || 0) || !!b.id - !!a.id || b.i - a.i); // prettier-ignore
+  // what just came out
+  function opened() {
+    const d = app.save,
+      n = got.list.length,
+      cols = Math.min(5, n),
+      w = n > 1 ? 150 : 220;
+    words(640, 34, got.title, 'head');
+    got.list.slice(0, 10).forEach((q, i) => {
+      const m = X.basic(d, q.id) || { t: q.t, r: q.r, id: q.kind, s: [] },
+        b = plate('got.' + i, 640 + ((i % cols) - (cols - 1) / 2) * (w + 60), (n > 5 ? 190 : 320) + Math.floor(i / cols) * (w + 60), w, w, {
+          col: col(m.r),
+          cls: 'tile',
+          name: name(m),
+          icon: 'chest',
+          text: X.basic(d, q.id) ? about(d, m) : '',
+          pic: pic(w, m),
+          go: () => (((type = q.t), choose(q.id), (got = null)), build()),
+        });
+      b.append(el('small', '', name(m)));
+    });
+    if (n > 10) words(640, 545, `and ${n - 10} more`, 'wm');
+    plate('all', 640, 572, 220, 56, { col: '#7dff9e', cls: 'act', name: 'Done', icon: 'check', html: '<span>Done</span>', go: () => ((got = null), build()) });
+    return 'all';
+  }
+  function sockets(d) {
+    const orb = art(96, 96, (c, g) => {
+      g.translate(c.width / 2, c.height / 2);
+      g.scale(c.width / 3.4, c.width / 3.4);
+      G.neon.orb(g, 3, 1, 1, undefined, c.width / 3.4);
+    });
+    orb.style.position = 'absolute';
+    put(orb, 250, 244, 96, 96);
+    X.TYPES.forEach((t, i) => {
+      const T = N.types[t],
+        open = X.open(d, t),
+        m = open && X.on(d, t)?.m,
+        u = D.unlocks.find(u => u.id === T.open),
+        later = `Opens at wave ${u.wave} in ${D.maps[u.map].name.replace(/^The /, 'the ')}.`;
+      const b = plate('slot.' + t, i % 2 ? 390 : 110, i < 2 ? 166 : 322, 176, 146, {
+        col: m ? col(m.r) : GREY,
+        cls: 'socket' + (t === type ? ' here' : '') + (open ? '' : ' off'),
+        name: `${T.name} slot`,
+        note: open ? `level ${X.level(d, t)}` : '',
+        icon: 'mod' + T.name,
+        text: m ? about(d, m) : open ? 'Empty. Pick a module on the right.' : later,
+        more: m && X.used(d, m) < X.level(d, t) ? `${Z.rare[m.r]} uses the first ${X.cap(m)} levels of the slot.` : '',
+        pic: pic(90, m || null, t),
+        go: () => {
+          if (!open) return no(later);
+          type = t;
+          page = 0;
+          choose(m ? m.i : null);
+          G.sound.play('tick');
+          build();
+        },
+      });
+      b.append(
+        el('b', '', m ? N.uni[m.id]?.name || T.name : T.name),
+        el('small', '', open ? (m ? `${Z.rare[m.r]}${m.st ? ` ${m.st}★` : ''}, level ${X.level(d, t)}` : `Slot level ${X.level(d, t)}`) : `Wave ${u.wave}`),
+      );
+    });
+    const c = X.levelCost(d, type),
+      m = X.on(d, type)?.m,
+      T = N.types[type],
+      l = X.level(d, type),
+      full = m && l >= X.cap(m);
+    plate('level', 250, 440, 400, 58, {
+      col: X.can(d, type) ? '#7dff9e' : GREY,
+      cls: 'act',
+      name: `${T.name} slot, level ${l}`,
+      icon: 'up',
+      text: m
+        ? full
+          ? `Your ${Z.rare[m.r]} module can't use more than ${X.cap(m)} levels. A rarer one can.`
+          : `Main bonus: +${share(X.main(d, m))} ${T.say}. Next level: +${share(X.main(d, m) + X.base(m) * N.level.adds, 2)}.`
+        : `Each level makes the main bonus ${share(N.level.adds)} stronger.`,
+      more: 'The level belongs to the slot. Any module you put in gets it.',
+      html: `${svg('up')}<span>${c ? 'Level up' : 'Top level'}</span>${c ? `<span class="cost">${tiny('stardust', 'dust')}${num(c.dust)} &nbsp;${COIN}${num(c.coins)}</span>` : ''}`,
+      go: () => {
+        if (shut()) return;
+        if (X.levelUp(d, type)) return save('big');
+        no(
+          !c
+            ? 'This is the top level.'
+            : d.mods.dust < c.dust
+              ? `You need ${num(c.dust - d.mods.dust)} more Stardust.`
+              : `You need ${num(c.coins - d.coins)} more coins.`,
+        );
+      },
+    });
+    words(250, 482, m ? main(d, m) : '', 'wm');
+  }
+  // ---- rerolls. Holding "Again" goes on until something good comes or the dice run out
+  let hold = 0;
+  function roll(d, m) {
+    const c = X.rollCost(keep);
+    if (X.reroll(d, m.i, keep)) return true;
+    no(m.s.length ? `You need ${num(c - d.mods.dice)} more Dice. Special enemies drop them on map ${N.from} and later.` : 'Commons have no small bonuses.');
+    return false;
+  }
+  const good = m => X.risks({ s: m.s }, keep);
+  function rollOnce(d, m) {
+    if (shut()) return;
+    if (good(m) && d.mods.dice >= X.rollCost(keep) && ask !== 'roll') {
+      ask = 'roll';
+      build();
+      return no('A rare line would be lost. Lock it first? Click again to reroll anyway.');
+    }
+    ask = '';
+    if (roll(d, m)) save('big');
+  }
+  function holding(b, d, m) {
+    b.addEventListener('pointerdown', e => {
+      if (e.button > 0 || app.locked2() || good(m)) return;
+      clearTimeout(hold);
+      let went = false;
+      const stop = () => {
+          clearTimeout(hold);
+          removeEventListener('pointerup', stop, true);
+          removeEventListener('pointercancel', stop, true);
+          if (!went) return;
+          app.persist();
+          // the button was drawn anew under the pointer, so this click belongs to nothing
+          const eat = q => (q.stopPropagation(), q.preventDefault());
+          addEventListener('click', eat, { capture: true, once: true });
+          setTimeout(() => removeEventListener('click', eat, true), 60);
+        },
+        again = () => {
+          if (W.now !== 'mods' || chosen !== m.i || !X.basic(d, m.i)) return stop();
+          went = true;
+          const ok = roll(d, m);
+          if (ok) {
+            G.sound.play(good(m) ? 'gift' : 'tick');
+            build();
+          }
+          if (!ok || good(m)) return;
+          hold = setTimeout(again, 170);
+        };
+      addEventListener('pointerup', stop, true);
+      addEventListener('pointercancel', stop, true);
+      hold = setTimeout(again, 350);
+    });
+  }
+  function detail(d) {
+    const m = X.basic(d, chosen);
+    if (!m) return void words(545, 346, '<b>Pick a module</b><br>Click one above to see what it does.', 'gear');
+    const on = X.equipped(d, m.i),
+      need = X.recipe(m),
+      T = N.types[m.t];
+    words(545, 346, `<b style="color:${col(m.r)}">${name(m)}</b><br>${own(m)}${main(d, m)}, with ${X.used(d, m)} of up to ${X.cap(m)} slot levels.`, 'gear');
+    const next = X.nextLine(d, m);
+    m.s.forEach((s, i) => {
+      const k = keep.includes(i);
+      plate('line.' + i, 665 + (i % 2) * 244, 452 + Math.floor(i / 2) * 31, 238, 27, {
+        col: ART.RARE[GRADE[s[1]]],
+        cls: 'line slim' + (k ? ' kept' : ''),
+        name: X.line(m.t, s),
+        note: Z.grade[s[1]],
+        icon: 'lock',
+        text: k ? 'Locked: it stays when you reroll. Click to let it change.' : 'Click to lock it, so it stays when you reroll.',
+        html: `${svg('lock')}<span>${X.line(m.t, s)}</span>`,
+        go: () => {
+          if (k) keep = keep.filter(n => n !== i);
+          else if (keep.length >= m.s.length - 1) return no('At least one line has to change.');
+          else keep.push(i);
+          ask = '';
+          G.sound.play('tick');
+          build();
+        },
+      });
+    });
+    if (next)
+      plate('line.next', 665 + (m.s.length % 2) * 244, 452 + Math.floor(m.s.length / 2) * 31, 238, 27, {
+        col: GREY,
+        cls: 'line slim none',
+        name: 'One more small bonus',
+        icon: 'lock',
+        text: `Opens when the ${T.name} slot is at level ${next}.`,
+        html: `<span>Slot level ${next}</span>`,
+      });
+    const right = (id, x, y, w, o) => plate(id, 1142 + x, y, w, 37, { cls: 'act', ...o });
+    right('equip', 0, 382, 206, {
+      col: on ? '#7dff9e' : '#7fdcff',
+      name: on ? 'In use' : 'Equip',
+      icon: 'check',
+      text: on ? 'Click to take it out.' : 'Put it in its slot.',
+      html: `<span>${on ? 'Take out' : 'Equip'}</span>`,
+      go: () => shut() || (X.equip(d, m.i), save('tick')),
+    });
+    const n = X.foods(d, m).length;
+    right('merge', 0, 424, 206, {
+      col: need && n >= need.n ? '#7dff9e' : GREY,
+      name: 'Merge',
+      icon: 'merge',
+      text: need
+        ? `Takes ${wants(m, need)} and becomes ${Z.rare[X.after(m).r]}${m.r === 9 ? ` with ${many((m.st || 0) + 1, 'star')}` : ''}.`
+        : m.r === 0
+          ? 'Commons do not merge. Break them down for Stardust.'
+          : m.r >= 9
+            ? 'It has every star.'
+            : 'Only named modules go further than Legendary+.',
+      more: need ? `You have ${n} that fit. This one stays, with its small bonuses.` : '',
+      html: `<span>Merge</span>${need ? `<span class="cost">${Math.min(n, need.n)} of ${need.n}</span>` : ''}`,
+      go: () => {
+        if (!need) return no('This one is as far as it goes.');
+        mix = X.plain(d, m);
+        G.sound.play('tick');
+        build();
+      },
+    });
+    const c = X.rollCost(keep);
+    right('reroll', -34, 466, 138, {
+      col: d.mods.dice >= c && m.s.length ? '#ff9a7a' : GREY,
+      name: 'Reroll',
+      icon: 'dice',
+      text: `New small bonuses for every line that isn't locked, for ${num(c)} Dice.${keep.length < 7 ? ` With one more locked: ${num(X.rollCost([...keep, 0]))}.` : ''}`,
+      more: `Chances: ${X.odds(m.r).map((v, i) => `${Z.grade[i]} ${share(v)}`).join(', ')}.`, // prettier-ignore
+      html: `<span class="cost">${ask === 'roll' ? 'Sure?' : tiny('dice', 'die') + num(c)}</span>`,
+      go: () => rollOnce(d, m),
+    });
+    holding(
+      right('again', 71, 466, 64, {
+        col: d.mods.dice >= c && m.s.length ? '#ff9a7a' : GREY,
+        name: 'Reroll again and again',
+        icon: 'dice',
+        text: 'Hold it down to go on rerolling. It stops at a Legendary line or better.',
+        html: '<span>Hold</span>',
+        go: () => rollOnce(d, m),
+      }),
+      d,
+      m,
+    );
+    right('melt', -50, 508, 106, {
+      col: GREY,
+      name: 'Break down',
+      icon: 'sell',
+      text: `Turns it into ${X.dust(m)} Stardust.`,
+      html: `<span class="cost">${ask === 'melt' ? 'Sure?' : tiny('stardust', 'dust') + '+' + X.dust(m)}</span>`,
+      go: () => {
+        if (shut()) return;
+        if (m.lock || on) return no(on ? 'Take it out first.' : 'It is locked.');
+        if (m.id && ask !== 'melt') {
+          ask = 'melt';
+          build();
+          return no(`${name(m)} is a named module. Click again to break it down.`);
+        }
+        X.melt(d, m.i);
+        choose(null);
+        save('tick');
+      },
+    });
+    right('lock', 56, 508, 94, {
+      col: m.lock ? '#ffe95c' : GREY,
+      name: m.lock ? 'Locked' : 'Lock',
+      icon: 'lock',
+      text: m.lock ? 'Click to unlock it.' : 'A locked module is never merged into another one or broken down.',
+      html: svg('lock'),
+      go: () => {
+        m.lock = m.lock ? 0 : 1;
+        save('tick');
+      },
+    });
+  }
+  const wants = (m, q) =>
+    `${q.n} ${m.id && q.name ? `${Z.rare[q.r]} ${N.uni[m.id].name}` : q.name ? `plain ${Z.rare[q.r]} ${N.types[m.t].name}` : `${Z.rare[q.r]} ${N.types[m.t].name}`} ${q.n === 1 ? 'module' : 'modules'}`;
+  // ---- the page for merging: this one, the places it needs, what comes out, and below everything that fits
+  function merging(d) {
+    const m = X.basic(d, chosen),
+      q = X.recipe(m),
+      to = X.after(m),
+      all = X.foods(d, m),
+      PAGE = 8;
+    mix = mix.filter(i => all.some(o => o.i === i));
+    const ready = mix.length === q.n,
+      x0 = 640 - (q.n * 110 + 90) / 2;
+    words(640, 34, `Merge ${name(m)}`, 'head');
+    const show = (id, x, o, text) =>
+      plate(id, x, 180, 130, 130, { col: col(o.r), cls: 'tile', name: name(o), icon: 'merge', text, pic: pic(124, o) }).append(el('small', '', name(o)));
+    show('from', x0 - 60, m, `It stays and keeps its small bonuses: ${m.s.map(s => X.line(m.t, s)).join(', ')}.`);
+    for (let i = 0; i < q.n; i++) {
+      const o = X.basic(d, mix[i]),
+        x = x0 + 70 + i * 110;
+      const b = plate('in.' + i, x, 180, 92, 92, {
+        col: o ? col(o.r) : col(q.r),
+        cls: 'tile' + (o ? '' : ' none'),
+        name: o ? name(o) : 'An empty place',
+        icon: 'merge',
+        text: o ? 'It is used up. Click to take it back.' : `Pick ${wants(m, { ...q, n: 1 })} below.`,
+        pic: pic(86, o || null, m.t),
+        go: o && (() => ((mix = mix.filter(k => k !== o.i)), G.sound.play('tick'), build())),
+      });
+      if (o) mark(b, o);
+    }
+    words(x0 + 70 + q.n * 110 - 18, 162, '›', 'head');
+    show('to', x0 + 140 + q.n * 110, to, `${own(to)}${main(d, to)}.`);
+    const row = (a, b, t) => (a === b ? '' : `${t}: ${a} › <b>${b}</b><br>`);
+    words(
+      640,
+      268,
+      row(`+${share(X.main(d, m))}`, `+${share(X.main(d, to))}`, N.types[m.t].say[0].toUpperCase() + N.types[m.t].say.slice(1)) +
+        row(X.cap(m), X.cap(to), 'Slot levels it can use') +
+        (m.id && X.step(m) !== X.step(to) ? `${own(to)}<br>` : '') +
+        (X.best(to.r) !== X.best(m.r) ? `Rerolls can give ${Z.grade[X.best(to.r)]} lines<br>` : ''),
+      'gear cen',
+    );
+    const left = all.filter(o => !mix.includes(o.i)),
+      pages = Math.max(1, Math.ceil(left.length / PAGE));
+    page = Math.min(page, pages - 1);
+    words(640, 392, left.length ? 'These fit' : all.length ? 'Nothing else fits' : `You have none that fit. It takes ${wants(m, q)}.`, 'wm');
+    left.slice(page * PAGE, page * PAGE + PAGE).forEach((o, i, l) => {
+      const b = plate('fit.' + o.i, 640 + (i - (l.length - 1) / 2) * 92, 460, 84, 84, {
+        col: col(o.r),
+        cls: 'tile',
+        name: name(o),
+        note: o.id ? 'a named module' : '',
+        icon: 'merge',
+        text: o.id ? 'It is a named one, so it only goes in if you click it.' : 'Click to put it in.',
+        more: about(d, o),
+        pic: pic(78, o),
+        go: () => {
+          if (mix.length >= q.n) mix = mix.slice(1);
+          mix.push(o.i);
+          G.sound.play('tick');
+          build();
+        },
+      });
+      mark(b, o);
+    });
+    if (pages > 1)
+      for (const [k, x, t, by] of [
+        ['prev', 230, '‹', -1],
+        ['next', 1050, '›', 1],
+      ])
+        plate(k, x, 460, 34, 60, {
+          col: '#6f8dff',
+          cls: 'arrow',
+          name: by > 0 ? 'More' : 'Back',
+          icon: 'swap',
+          html: t,
+          text: `Page ${page + 1} of ${pages}.`,
+          go: () => ((page = (page + by + pages) % pages), build()),
+        });
+    plate('domerge', 740, 562, 220, 54, {
+      col: ready ? '#7dff9e' : GREY,
+      cls: 'act',
+      name: 'Merge',
+      icon: 'merge',
+      text: ready ? `Uses up ${many(q.n, 'module')}.` : `It takes ${wants(m, q)}.`,
+      html: `${svg('merge')}<span>Merge</span>`,
+      go: () => {
+        if (shut()) return;
+        const r = X.merge(d, m.i, mix);
+        if (!r) return no(`It takes ${wants(m, q)}.`);
+        mix = null;
+        page = 0;
+        got = { title: 'Merged', list: [r] };
+        save('gift');
+      },
+    });
+    plate('nomerge', 530, 562, 180, 54, { col: '#a9c8ff', cls: 'act', name: 'Back', icon: 'back', html: `${svg('back')}<span>Back</span>`, go: () => ((mix = null), (page = 0), build()) }); // prettier-ignore
+    return 'domerge';
+  }
+  function wall() {
+    const d = app.save;
+    if (got) return opened();
+    if (!X.open(d, type)) type = 'atk';
+    if (chosen !== null && X.basic(d, chosen)?.t !== type) choose(null);
+    if (chosen === null) choose(X.on(d, type)?.id ?? null);
+    if (mix && chosen !== null && X.recipe(X.basic(d, chosen))) return merging(d);
+    mix = null;
+    words(
+      640,
+      34,
+      `Modules <em class="sum"><span>${GEM}${num(d.gems)}</span><span>${tiny('stardust', 'dust')}${num(d.mods.dust)} Stardust</span><span>${tiny('dice', 'die')}${num(d.mods.dice)} Dice</span><span>${COIN}${num(d.coins)}</span></em>`,
+      'head',
+    );
+    sockets(d);
+    const all = mine(d),
+      pages = Math.max(1, Math.ceil(all.length / PER));
+    page = Math.min(page, pages - 1);
+    if (!all.length) words(880, 200, 'No modules of this type yet. Chests have them.', 'wm');
+    all.slice(page * PER, page * PER + PER).forEach((m, i) => {
+      const b = plate('m.' + m.i, 585 + (i % 8) * 84, 118 + Math.floor(i / 8) * 84, 78, 78, {
+        col: col(m.r),
+        cls: 'tile' + (X.equipped(d, m.i) ? ' on' : '') + (m.i === chosen ? ' picked' : ''),
+        name: name(m),
+        note: X.equipped(d, m.i) ? 'in use' : '',
+        icon: 'mod' + N.types[type].name,
+        text: about(d, m),
+        pic: pic(72, m),
+        go: () => {
+          choose(m.i);
+          G.sound.play('tick');
+          build();
+        },
+      });
+      mark(b, m);
+      if (m.lock) b.append(el('q', '', '🔒'));
+    });
+    if (pages > 1)
+      [
+        ['prev', 522, '‹', -1],
+        ['next', 1254, '›', 1],
+      ].forEach(([k, x, t, by]) =>
+        plate(k, x, 202, 34, 60, { col: '#6f8dff', cls: 'arrow', name: by > 0 ? 'More' : 'Back', icon: 'swap', html: t, text: `Page ${page + 1} of ${pages}.`, go: () => ((page = (page + by + pages) % pages), build()) }),
+      ); // prettier-ignore
+    detail(d);
+    const buy = n => () => {
+        const l = X.chest(d, n);
+        if (!l) return no(`You need ${many(X.price(n) - d.gems, 'more gem')}.`);
+        app.persist(); // before anything is shown, so loading the page again changes nothing
+        got = { title: n > 1 ? 'Ten modules' : 'A new module', list: l };
+        G.sound.play(l.some(q => q.uni) ? 'gift' : 'big');
+        build();
+      },
+      [c, r] = Z.chest,
+      odds = `Common ${share(c)}, Rare ${share(r)}, a named Epic ${share(1 - c - r)}. An Epic comes within ${many(N.chest.by - d.mods.dry, 'module')} at the latest.`,
+      n = X.merges(d);
+    [
+      ['one', 'chest', `<span>1 module</span><span class="cost">${GEM}${N.chest.one}</span>`, 'A module at random.', odds, buy(1), d.gems >= N.chest.one],
+      ['ten', 'chest', `<span>10 modules</span><span class="cost">${GEM}${N.chest.ten}</span>`, 'Ten modules at random, a little cheaper.', odds, buy(10), d.gems >= N.chest.ten],
+      ['mix', 'merge', `<span>Merge all</span><span class="cost">${n || ''}</span>`, 'Merges every three Rare and every three Rare+ of the same type.', 'Named ones, locked ones and those in use stay.', () => {
+        if (shut()) return;
+        const l = X.mergeAll(d);
+        if (!l.length) return no('Nothing to merge. It takes three Rares of the same type.');
+        got = { title: 'Merged', list: l };
+        save('gift');
+      }, n > 0],
+      ['cards', 'cards', '<span>Cards</span>', 'They cost gems too.', '', () => W.open('cards'), true],
+    ].forEach(([k, i, html, text, more, go, can], n) =>
+      plate(k, 640 + (n - 1.5) * 228, 582, 214, 46, { col: k === 'cards' ? '#6f8dff' : can ? '#ff7ab8' : GREY, cls: 'act', name: html.replace(/<.*?>/g, ' ').trim(), icon: i, text, more, html: svg(i) + html, go }),
+    ); // prettier-ignore
+    return chosen !== null ? 'm.' + chosen : 'one';
+  }
+  W.add('mods', () => (N.v2 ? wall() : app.gear1()));
+  // the gift that comes with the first slots
+  setInterval(() => {
+    const d = app.save;
+    if (!N.v2 || !d?.mods.two || app.locked || app.playing || !X.open(d) || d.mods.first) return;
     const q = X.first(d);
     app.persist();
     got = { title: 'A gift: your first module', list: [q] };
@@ -26245,6 +27330,202 @@ G.makeShape = M => {
 })();
 });</script>
 <script>G.later(() => {
+// Perks on the screen: the button and the panel in a run, and the page in the labs where the first pick and the order are chosen. Rules: src/perks.js
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    D = G.data,
+    N = D.perks,
+    P = G.perks,
+    $ = id => document.getElementById(id),
+    svg = app.home.svg,
+    box = $('perksP'),
+    b = $('perksR');
+  const el = (t, c, x) => {
+    const e = document.createElement(t);
+    if (c) e.className = c;
+    if (x !== undefined) e.textContent = x;
+    return e;
+  };
+  const icon = k => Object.assign(el('span', 'pic'), { innerHTML: svg(N.list[k].icon || 'perks') }),
+    lv = k => G.labs.lv(app.save, k),
+    run = () => (app.playing && !app.sim.S.over && app.sim.S.perks ? app.sim.S : null);
+  // a change in how perks are picked counts in the run that goes on, too
+  const changed = again => {
+    const S = run();
+    if (S) {
+      Object.assign(S.perks, P.rules(app.save));
+      app.sim.perkDue();
+    }
+    G.sound.play('tick');
+    app.persist();
+    again();
+  };
+  // First pick, Auto pick and the order, as far as they are researched
+  function wishes(to, again) {
+    const d = app.save,
+      ids = Object.keys(N.list),
+      row = (name, say) => {
+        const r = el('div', 'wish');
+        r.append(el('h4', '', name), el('p', '', say));
+        to.append(r);
+        return r;
+      };
+    const chips = (r, on, go) => {
+      const c = el('div', 'chips');
+      for (const k of ids) {
+        const q = el('button', on(k) ? 'on' : '');
+        q.append(icon(k), el('span', '', N.list[k].name));
+        if (typeof on(k) === 'number') q.append(el('b', '', on(k)));
+        q.title = N.list[k].text;
+        q.dataset.perk = k;
+        q.setAttribute('aria-pressed', !!on(k));
+        q.onclick = () => (go(k), changed(again));
+        c.append(q);
+      }
+      r.append(c);
+    };
+    if (lv('perkFirst'))
+      chips(
+        row('First pick', 'One of the two perks in your first offer is always this one.'),
+        k => d.perks.first === k,
+        k => (d.perks.first = d.perks.first === k ? '' : k),
+      );
+    if (lv('perkAuto')) {
+      const r = row('Auto pick', d.perks.auto ? 'Perks are picked for you.' : 'You pick every perk yourself.'),
+        s = el('button', 'switch' + (d.perks.auto ? ' on' : ''));
+      s.innerHTML = '<i></i><span></span>';
+      s.lastChild.textContent = d.perks.auto ? 'On' : 'Off';
+      s.setAttribute('role', 'switch');
+      s.setAttribute('aria-checked', d.perks.auto);
+      s.setAttribute('aria-label', 'Auto pick');
+      s.onclick = () => ((d.perks.auto = !d.perks.auto), changed(again));
+      r.prepend(s);
+    }
+    const most = lv('perkOrder');
+    if (most) {
+      const o = d.perks.order;
+      chips(
+        row('Order', `Auto pick takes number 1 first. You can put ${most} ${most === 1 ? 'perk' : 'perks'} in order.`),
+        k => o.indexOf(k) + 1 || false,
+        k => {
+          if (o.includes(k)) o.splice(o.indexOf(k), 1);
+          else {
+            if (o.length >= most) o.pop();
+            o.push(k);
+          }
+        },
+      );
+    }
+  }
+  function paint() {
+    const S = run();
+    if (!S) return toggle(false);
+    const Q = S.perks,
+      n = P.waiting(S),
+      next = P.next(S),
+      top = box.scrollTop,
+      head = el('header');
+    box.textContent = '';
+    head.append(el('b', '', n ? 'Pick a perk' : 'Perks'), el('span', '', n > 1 ? `${n} waiting` : ''));
+    const x = el('button', 'mid', 'Close');
+    x.onclick = () => toggle(false);
+    head.append(x);
+    box.append(head);
+    if (n) {
+      const o = el('div', 'offer');
+      for (const k of Q.offer) {
+        const T = N.list[k],
+          c = el('button', 'perk');
+        c.dataset.pick = k;
+        c.append(
+          icon(k),
+          el('b', '', T.name),
+          el('span', 'say', T.text),
+          el('small', '', T.most > 1 ? `${Q.got[k] || 0} of ${T.most} picked` : 'Once in a run'),
+        );
+        c.onclick = () => {
+          if (!app.sim.perk(k)) return;
+          G.sound.play('big');
+          app.persist();
+          P.waiting(S) ? paint() : toggle(false);
+        };
+        o.append(c);
+      }
+      box.append(o);
+    }
+    const got = Object.keys(Q.got);
+    if (got.length) {
+      box.append(el('h4', '', 'In this run'));
+      const l = el('div', 'has');
+      for (const k of got) {
+        const q = el('span');
+        q.append(icon(k), el('span', '', N.list[k].name + (Q.got[k] > 1 ? ` ×${Q.got[k]}` : '')));
+        q.title = N.list[k].text;
+        l.append(q);
+      }
+      box.append(l);
+    }
+    if (!n) box.append(el('p', '', next ? `Next perk at wave ${next.toLocaleString('en-US')}.` : 'You have every perk there is.'));
+    wishes(box, paint);
+    box.scrollTop = top;
+  }
+  function toggle(on = box.hidden) {
+    box.hidden = !on;
+    b.classList.toggle('on', on);
+    if (!on) return;
+    app.stats?.toggle(false);
+    box.classList.toggle('left', app.sim.F.ox > app.sim.F.C / 2); // on the side away from the orb
+    paint();
+  }
+  b.innerHTML = svg('perks') + '<span>Perks</span>';
+  b.onclick = () => toggle();
+  let seen = '';
+  function look() {
+    const S = run(),
+      n = S ? P.waiting(S) : 0,
+      on = !!S && P.open(app.save);
+    b.hidden = !on;
+    b.dataset.n = n || '';
+    b.classList.toggle('due', n > 0);
+    if (!box.hidden && !on) return toggle(false);
+    const key = on ? [n, S.perks.n, S.perks.offer, P.next(S)].join() : '';
+    if (!box.hidden && key !== seen) paint();
+    seen = key;
+  }
+  setInterval(() => app.save && app.sim && !document.hidden && look(), 250);
+  app.hooks.push(() => (toggle(false), look()));
+  app.perks = {
+    toggle,
+    news(e) {
+      app.paceB();
+      if (e.k === 'perk') G.sound.play('gift');
+      else if (e.auto) app.say(`Perk: ${N.list[e.id].name}.`, 4);
+      look();
+    },
+  };
+  // ---- the page behind the labs
+  const W = app.wall,
+    K = W.kit;
+  W.add('perks', () => {
+    K.words(640, 96, 'Your perks', 'head');
+    const e = el('div', 'perkW');
+    wishes(e, K.build);
+    K.put(e, 640, 350, 860, 400);
+    K.plate('perks.back', 640, 580, 200, 48, {
+      col: '#a9c8ff',
+      cls: 'wide',
+      name: 'Back to the labs',
+      icon: 'back',
+      text: 'This counts from the next offer on, also in a run that waits.',
+      html: `${svg('back')}<span>Labs</span>`,
+      go: () => W.open('labs'),
+    });
+    return 'perks.back';
+  });
+})();
+});</script>
+<script>G.later(() => {
 // Numbers to look at: a panel in a run (the Stats button or Tab), the little label on an enemy under the pointer, and the log book at home with totals and the last runs
 (() => {
   const G = globalThis.G,
@@ -26571,7 +27852,7 @@ G.makeShape = M => {
           z = n;
         }
       }
-    return best || ['autoP', 'speedP'].map($).find(p => !p.hidden) || ($('hud').hidden ? null : $('hud'));
+    return best || ['autoP', 'speedP', 'perksP'].map($).find(p => !p.hidden) || ($('hud').hidden ? null : $('hud'));
   };
   const field = l => l === $('hud') && (app.playing || app.arranging) && !app.paused && !app.sim.S.over,
     busy = () => R.placing || $('bomb').classList.contains('armed');
@@ -26778,6 +28059,10 @@ G.makeShape = M => {
     }
     if (l.id === 'autoP' || l.id === 'speedP') {
       K.panels();
+      return true;
+    }
+    if (l.id === 'perksP') {
+      app.perks.toggle(false);
       return true;
     }
     if (l !== $('hud')) return false;
