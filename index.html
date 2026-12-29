@@ -357,7 +357,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wt{position:absolute;white-space:nowrap;text-shadow:0 0 6px #04050d;pointer-events:none}.wt.wm{transform:translateX(-50%);text-align:center}.wt small{display:block;color:#b9c6ee;font-size:max(12px,calc(15*var(--u)))}.wt.dimmed{color:#8b96bd}.wt.can{color:#7dff9e}
 .wt.head{font-size:calc(34*var(--u));font-weight:900;transform:translate(-50%,-50%)}.wt.head em{font-style:normal;font-size:max(13px,.52em);font-weight:800;color:#b9c6ee;margin-left:.8em;vertical-align:.12em}
 .tube{position:absolute;border-radius:9px;background:#39436f}.tube i{position:relative;display:block;height:100%;border-radius:9px;background:color-mix(in srgb,#fff 35%,var(--c));box-shadow:0 0 calc(14*var(--u)) var(--c)}.tube .end::after{content:"";position:absolute;right:calc(-7*var(--u));top:50%;width:calc(14*var(--u));height:calc(14*var(--u));transform:translateY(-50%);border-radius:50%;background:#fff;box-shadow:0 0 calc(16*var(--u)) var(--c)}
-.wb.bead{border-radius:50%;padding:0;box-shadow:0 0 calc(16*var(--u)) color-mix(in srgb,var(--c) 45%,transparent)}.bead .g{font-size:calc(30*var(--u))}.bead:not(.have,.can) :is(canvas,.g){opacity:.75}.wb.bead.small{scale:.76}.wb.can{animation:wallcan 1.6s ease-in-out infinite;background:color-mix(in srgb,#7dff9e 18%,#080a18)}@keyframes wallcan{50%{box-shadow:0 0 calc(34*var(--u)) #7dff9e}}
+.wb.bead{border-radius:50%;padding:0;box-shadow:0 0 calc(16*var(--u)) color-mix(in srgb,var(--c) 45%,transparent)}.bead .g{font-size:calc(30*var(--u))}.bead:not(.have,.can) :is(canvas,.g){opacity:.75}.wb.bead.small{scale:.76}.wb.can::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 calc(34*var(--u)) #7dff9e;opacity:0;animation:wallcan 1.6s ease-in-out infinite}.wb.can{background:color-mix(in srgb,#7dff9e 18%,#080a18)}@keyframes wallcan{50%{opacity:1}}
 .wb.arrow{font-size:calc(38*var(--u));font-weight:900;padding:0 0 calc(6*var(--u));border-radius:calc(12*var(--u))}
 .wb.medal{border:0;background:none;box-shadow:none;padding:0;transition:transform .12s}.wb.medal:hover,.wb.medal.sel{transform:scale(1.18)}.wb.medal.sel{filter:drop-shadow(0 0 calc(9*var(--u)) var(--c))}.wb.pinned::after{content:"";position:absolute;right:4%;top:4%;width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;background:#7dff9e;box-shadow:0 0 calc(10*var(--u)) #7dff9e}
 .wb.mapcard{padding:0;overflow:hidden;opacity:.82}.wb.mapcard.here{opacity:1;border-width:max(3px,calc(5*var(--u)));box-shadow:0 0 calc(44*var(--u)) var(--c)}
@@ -526,7 +526,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0026","v":"0.1.32.0","notes":"Card slots: up to 15 now, with new prices.\nFewer gems before the second map: floating gems come half as often, and the free gems and the Walking Chest come with map 2."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0449","v":"0.1.33.0","notes":"The menu, the vault and the card and module screens run much smoother."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -11335,9 +11335,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         full = (F.C + P * 2) * (F.R + P * 2),
         t = Math.round(Math.max(40, Math.min(104, Math.sqrt(9e6 / full), this.home.tile * this.dpr))),
         light = this.orbSkin?.light?.[1] || '70,170,255',
-        key = [t, light, JSON.stringify(this.home.art)].join();
+        key = [light, JSON.stringify(this.home.art)].join();
       this.drawn = null; // the next run paints its own map
-      if (this.homeKey !== key) {
+      if (this.homeKey !== key || this.homeLand.t < t) {
+        // a bigger picture than needed is kept: painting it takes long
         const w = (F.C + P * 2) * t,
           h = (F.R + P * 2) * t,
           V = {
@@ -11807,6 +11808,19 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     glows() {
       return this.fx.glow && this.easy < 2;
     }
+    // at home the ground is painted up to 20 times a second while the camera rests, at most every third frame, and everything on it every frame
+    rest(g, dt, k, bx, by, see) {
+      const { width: W, height: H } = this.cv,
+        key = [W, H, k, bx, by, this.homeKey].join(),
+        B = this.back?.key === key ? this.back : (this.back = { c: mk(W, H), key, age: 9, n: 9 });
+      B.age += dt;
+      if (++B.n > 2 && B.age > 0.045) {
+        this.world(B.c.getContext('2d'), Math.min(B.age, 0.1), k, bx, by, see);
+        B.age = B.n = 0;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+      }
+      g.drawImage(B.c, 0, 0);
+    }
     // the world under the horde: ground, grids, moving light and the road's edge. see: the part of the map on the screen
     world(g, dt, k, bx, by, see) {
       const { sim, fx } = this,
@@ -11838,7 +11852,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       Z.rest ??= N.rest(Z);
       if (near) {
         // while the camera rests, the part of the big picture on the screen is kept at the right size
-        const key = [this.homeKey, k, bx, by, W, H].join(),
+        const key = [this.homeKey, near.t, k, bx, by, W, H].join(),
           same = this.stillKey === key;
         this.stillKey = key;
         if (!same) this.still = null;
@@ -11931,7 +11945,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         this.layer = mk(W, H);
         this.small = [2, 4, 8, 20].map(n => mk(W / n, H / n));
       }
-      this.world(g, dt, k, bx, by, see);
+      if (this.home?.dusk && this.dusk?.of === this.home.dusk && this.dusk.key === [W, H, k, bx, by, this.homeKey].join()) {
+        g.drawImage(this.dusk.c, 0, 0);
+        return this.home.lift(g, this.layer, this.glows() && this.small);
+      }
+      if (this.home?.rests && !sh) this.rest(g, dt, k, bx, by, see);
+      else {
+        this.back = null;
+        this.world(g, dt, k, bx, by, see);
+      }
       const hp = Math.min(1, S.hp / sim.maxHp),
         power = (this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('orbDmg'))) / 3));
       if (this.prep) {
@@ -12519,9 +12541,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
         g.drawImage(this.layer, 0, 0);
-        N.bloom(g, this.layer, [0.34, 0.26, 0.22], this.small);
+        if (!this.home?.dimmed) N.bloom(g, this.layer, [0.34, 0.26, 0.22], this.small);
       }
-      if (this.home) return this.home.dark(g, this.layer, glows && this.small);
+      if (this.home) {
+        this.home.shade(g);
+        if (this.home.dusk) {
+          const c = this.dusk?.c.width === W && this.dusk.c.height === H ? this.dusk.c : mk(W, H);
+          c.getContext('2d').drawImage(this.cv, 0, 0);
+          this.dusk = { c, of: this.home.dusk, key: [W, H, k, bx, by, this.homeKey].join() };
+        }
+        return this.home.lift(g, this.layer, glows && this.small);
+      }
       base();
       this.signs(g, sim);
       if (sim.map.lanes?.drums) this.drums(g, sim);
@@ -14730,6 +14760,7 @@ G.home = M => {
         },
       },
       vault: {
+        slow: 'vault',
         x: VAULT[0],
         y: VAULT[1],
         r: 0.7,
@@ -14763,6 +14794,7 @@ G.home = M => {
       objs.lab = { x: LAB[0], y: LAB[1], r: 0.7, name: 'Labs', col: '#5ff0b0', go: () => app.labs(), can: () => G.labs.free(s) >= 0, draw: drawLab };
     {
       objs.deck = {
+        slow: 'deck',
         x: DECK[0],
         y: DECK[1],
         r: 0.7,
@@ -14774,6 +14806,7 @@ G.home = M => {
       };
       if (app.roomy && G.missions.open(s))
         objs.board = {
+          slow: 'board',
           x: BOARD[0],
           y: BOARD[1],
           r: 0.7,
@@ -14789,6 +14822,7 @@ G.home = M => {
       SIDE = mods ? [6.85, 8.85, 10.85] : [7.25, 0, 9.7];
     if (mods)
       objs.mods = {
+        slow: 'mods',
         x: 30.35,
         y: app.roomy ? SIDE[1] : 9.7,
         r: 0.7,
@@ -14822,6 +14856,7 @@ G.home = M => {
       };
     if (app.roomy && s.past.length)
       objs.log = {
+        slow: 'log',
         x: 30.35,
         y: SIDE[2],
         r: mods ? 0.65 : 0.75,
@@ -14961,14 +14996,40 @@ G.home = M => {
   const screen = o => ({ x: R.X + o.x * R.T, y: R.Y + o.y * R.T });
 
   // ---- drawing on the map
-  const put = (g, o) => {
+  // Things with hundreds of lines are kept as pictures. A few times a second one gets a new one, never two in the same frame
+  const SLOW = 0.1, // seconds a picture lasts
+    HALF = 1.5, // tiles from its middle to its side
+    pics = {};
+  let drew = 0; // when the last one was made
+  const picture = o => {
+    const px = Math.ceil(HOME().T * R.dpr * HALF * 2),
+      p = (pics[o.slow] ??= { c: mk(1, 1), at: -9 }),
+      now = R.time;
+    if (p.of !== o || p.c.width !== px || now < p.at || (!R.calm && now - p.at > SLOW && drew !== now)) {
+      if (p.c.width !== px) p.c.width = p.c.height = px;
+      drew = p.at = now;
+      p.of = o;
+      const g = p.c.getContext('2d'),
+        q = px / HALF / 2;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, px, px);
+      g.setTransform(q, 0, 0, q, px / 2, px / 2);
+      g.lineCap = g.lineJoin = 'round';
+      g.save();
+      o.draw(g, o);
+      g.restore();
+    }
+    return p.c;
+  };
+  const put = (g, o, sharp) => {
     o.kick = (o.kick || 0) * 0.88;
     const z = (o.size || 1) * (1 + 0.16 * o.kick);
     g.save();
     g.lineCap = g.lineJoin = 'round';
     g.translate(o.x, o.y);
     g.scale(z, z);
-    o.draw(g, o);
+    if (o.slow && !sharp) g.drawImage(picture(o), -HALF, -HALF, HALF * 2, HALF * 2);
+    else o.draw(g, o);
     g.restore();
   };
   R.homeScene = {
@@ -14981,12 +15042,22 @@ G.home = M => {
     get dimmed() {
       return dim > 0.9;
     },
+    get rests() {
+      return k >= 1;
+    },
+    // a wall stands in front, or only the opened thing is in the light: the world behind holds still and needs no new pictures
+    get behind() {
+      return k >= 1 && !!app.wall?.now;
+    },
+    get dusk() {
+      return k >= 1 && !!at && dim > 0.98 && objs;
+    },
     keep: KEEP,
     draw(g) {
       for (const o of Object.values(objs)) if (o !== lifted || dim < 0.02) put(g, o);
     },
     // what is opened stands in the light, everything else goes dark
-    dark(g, layer, small) {
+    shade(g) {
       if (dim < 0.02 || !lifted) return;
       const { x, y } = screen(lifted),
         q = R.dpr,
@@ -14998,13 +15069,19 @@ G.home = M => {
       for (const [d, v] of [[0, 0.35], [0.3, 0.74], [1, 0.88]]) a.addColorStop(d, `rgba(3,4,12,${v * dim})`); // prettier-ignore
       g.fillStyle = a;
       g.fillRect(0, 0, W, H);
+    },
+    lift(g, layer, small) {
+      if (dim < 0.02 || !lifted) return;
+      const q = R.dpr,
+        W = R.cv.width,
+        H = R.cv.height;
       const l = layer.getContext('2d');
       l.setTransform(1, 0, 0, 1, 0, 0);
       l.globalAlpha = 1;
       l.globalCompositeOperation = 'source-over';
       l.clearRect(0, 0, W, H);
       l.setTransform(R.T * q, 0, 0, R.T * q, R.X * q, R.Y * q);
-      put(l, lifted);
+      put(l, lifted, true);
       g.drawImage(layer, 0, 0);
       if (small) N.bloom(g, layer, [0.16, 0.12, 0.1], small);
     },
@@ -15657,7 +15734,7 @@ G.home = M => {
         R.look();
         lay();
       }
-      for (left = Math.min(0.1, left + dt); left > G.DT; left -= G.DT) step();
+      for (left = Math.min(0.1, left + dt); left > G.DT; left -= G.DT) if (!R.homeScene.behind && !R.homeScene.dusk) step();
       const o = at && objs[at];
       if (o) lifted = o;
       dim += ((o ? 1 : 0) - dim) * Math.min(1, dt * 7);
@@ -20928,6 +21005,7 @@ G.makeRoots = M => {
   }
   // which version of the song plays, and when the next one starts
   const tune = live => G.sound.scene((live || app.waiting || (app.playing && app.sim.S.over)) && !app.peeking ? 'run' : 'menu');
+  let unseen = 0; // seconds since the last picture
   function loop(now) {
     requestAnimationFrame(loop);
     woke();
@@ -20976,7 +21054,12 @@ G.makeRoots = M => {
     app.roots.check();
     app.slide?.(dt);
     if ($('whole').hidden === (!!R.zoom && !app.peeking && (app.playing || app.arranging))) $('whole').hidden = !$('whole').hidden;
-    if (!app.paused) R.draw(moving ? Math.min(1, acc / G.DT) : 1, dt);
+    // behind a wall the menu holds still. A look now and then shows what was changed
+    if (H.live && R.home?.behind && unseen + dt < 0.5) unseen += dt;
+    else if (!app.paused) {
+      R.draw(moving ? Math.min(1, acc / G.DT) : 1, unseen ? 0 : dt);
+      unseen = 0;
+    }
     const t2 = performance.now();
     app.onFrame?.(raw, t1 - t0, t2 - t1);
     if (raw < 200 && (live || (H.live && !document.hidden))) {
