@@ -497,6 +497,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 @container (max-width:959.9px){#facts{display:none}#bossB{left:50%;top:52px;transform:translateX(-50%)}}
 #facts canvas{position:static;inset:auto}
 #missions .bmaps{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}#missions .quest.gone{opacity:.45;filter:grayscale(1)}#missions .quest.gone .pays{color:#fff}#facts .dot{width:11px;height:11px;border-radius:50%;background:#dff6ff;box-shadow:0 0 7px 2px #58c8ff;margin:0 3px}
+.wb.room.boosted{background:linear-gradient(#0c3a2a,#08121c)}.room.fast s{border-color:#5ff0b0;color:#c9ffe6;white-space:nowrap}
+.wb.room.fast{align-content:start;padding-top:calc(13*var(--u))}.room.fast b{white-space:nowrap;font-size:max(12px,calc(17*var(--u)))}.room.fast>svg{width:calc(26*var(--u));height:calc(26*var(--u))}.wb.room.fast{gap:calc(9*var(--u))}
+.room.fast u{left:calc(12*var(--u));right:auto;top:auto;bottom:calc(23*var(--u))}.room.fast .stopx{bottom:calc(23*var(--u));right:calc(12*var(--u))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -557,7 +560,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1758","v":"0.1.43.0","notes":"Zooming in no longer freezes the game. A boss has its health bar at the top. Under the orb's health: enemy health and attack, and damage per shot. Range counts the small squares of the path. Collected quests stay, with a timer."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1807","v":"0.1.44.0","notes":"Speed up a lab with Cells: 1.5x to 4x, for 1 to 24 hours, and again by itself if you like. Glowing enemies carry Cells from your second lab on, more on every map."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1619,7 +1622,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         glow: { name: 'Glowworms', text: 'You see 1 block further.', most: 3 },
         shop: { name: 'Workshop', text: 'Your ants dig 10% faster.', most: 12, by: 0.1 },
       },
-      chambers: [{ gems: 30 }, { card: 1 }, { cells: 10 }],
+      chambers: [{ gems: 30 }, { card: 1 }, { cells: 40 }],
       queen: { gems: 100, card: 1 },
       // what a level of each ore's upgrade adds for all turrets
       ores: [
@@ -1834,7 +1837,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         },
       },
     },
-    // Research labs. The first comes at wave 25 on map 1, the next ones cost coins (prices). cells and speeds open with the number of maps a player has: drops, how many Cells a carrier drops; speeds, with their price in Cells an hour.
+    // Research labs. The first comes at wave 25 on map 1, the next ones cost coins (prices). Cells come with the second one (autoRooms). drops: how many Cells a carrier drops. speeds: how fast a lab can work, with the price in Cells for each hour of one lab.
     // autoRooms: with this many labs the next level can start by itself. ultRooms: with this many the Ultimates tab opens
     labs: {
       cell: 'Cell',
@@ -1842,18 +1845,16 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       prices: [1e6, 1e9, 5e10, 2e12],
       autoRooms: 2,
       ultRooms: 3,
-      drops: [
-        [12, 3],
-        [8, 2],
-        [4, 1],
-      ],
+      drops: [2, 3, 4, 6, 8, 11, 15, 21, 30, 42, 58, 82, 115, 160], // on map 1, 2, 3...
       every: 40,
       speeds: [
-        { x: 1, cells: 0, maps: 0 },
-        { x: 2, cells: 2, maps: 4 },
-        { x: 3, cells: 6, maps: 7 },
-        { x: 4, cells: 18, maps: 10 },
+        { x: 1.5, cells: 2 },
+        { x: 2, cells: 8 },
+        { x: 3, cells: 40 },
+        { x: 4, cells: 160 },
       ],
+      hours: [1, 6, 12, 24], // for how long a lab can be sped up at once
+      wait: 48, // and how many hours can wait in one lab
       tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates' },
       // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
       // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
@@ -8023,7 +8024,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 12,
+  const VERSION = 13,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -8129,6 +8130,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     9: turretLevels,
     10: presetParts,
     11: deepPockets,
+    12: labBoosts,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -8143,6 +8145,14 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.44.0: labs are sped up for hours at a time, at about 4 times the price in Cells
+  function labBoosts(d) {
+    const L = d.labs;
+    if (!isObj(L)) return d;
+    L.cells = (L.cells || 0) * 4;
+    L.boost = (Array.isArray(L.jobs) ? L.jobs : []).map(j => (isObj(j) && j.x > 1 ? { x: j.x, left: 3600, hours: 1, again: true } : null));
     return d;
   }
   // v0.1.41.0: the card Pocket Money became Deep Pockets. Copies and places stay, and Pocket Money is a research now
@@ -9154,7 +9164,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
   });
   // ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
-  // cells, rooms (how many labs, the first comes with its unlock), tab (the open heading), at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
+  // boost (one place per lab, or null: { x: how fast, left: seconds of work it lasts, hours: how many the last purchase had, again: buy it once more when it runs out }), cells, rooms (how many labs, the first comes with its unlock), tab (the open heading), at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
   const N = D.labs,
     labs = (G.labs = {
       maps: d => Math.max(back.maps(d).length, d.labs.as || 0),
@@ -9185,8 +9195,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           };
         }),
       open: d => labs.rooms(d) > 0,
-      drops: d => N.drops.find(q => q[0] <= labs.maps(d))?.[1] || 0,
-      speeds: d => N.speeds.filter(q => q.maps <= labs.maps(d)),
+      // Cells come with the second lab, more on every map
+      drops: (d, m = d.map) => (labs.rooms(d) < N.autoRooms ? 0 : N.drops[Math.max(0, Object.keys(D.maps).indexOf(m))] || N.drops.at(-1)),
       autoOpen: d => labs.rooms(d) >= N.autoRooms,
       lv: (d, k) => d.labs.lv[k] || 0,
       of: (d, k) => labs.per(k) * labs.lv(d, k),
@@ -9228,9 +9238,44 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k)),
           ].map(k => [N.list[k].knob || k, labs.of(d, k)]),
         ),
-      // how fast a lab works right now: its own speed while there are Cells to pay for it, and Research speed
-      rate: (d, j) => (d.labs.cells > 0 ? j.x : 1) * (1 + labs.of(d, 'faster')),
-      burn: j => (N.speeds.find(q => q.x === j.x)?.cells || 0) / 3600,
+      // ---- speeding a lab up. It belongs to the lab, and its time only runs while the lab works
+      fuel: (d, i) => (d.labs.boost?.[i]?.left > 0 ? d.labs.boost[i] : null),
+      toll: (x, h) => (N.speeds.find(q => q.x === x)?.cells || 0) * h,
+      // Cells that come back when another speed takes the place of this one
+      back: (d, i, x) => {
+        const b = labs.fuel(d, i);
+        return b && b.x !== x ? Math.floor(labs.toll(b.x, b.left / 3600) + 1e-9) : 0;
+      },
+      // what is in the way of buying this: 'cells', 'full' or nothing
+      stop(d, i, x, h) {
+        const b = labs.fuel(d, i);
+        if (b?.x === x && b.left / 3600 + h > N.wait + 1e-6) return 'full';
+        return d.labs.cells + labs.back(d, i, x) + 1e-9 < labs.toll(x, h) ? 'cells' : '';
+      },
+      push(d, i, x, h) {
+        if (labs.rooms(d) < N.autoRooms || i >= labs.rooms(d) || !labs.toll(x, h) || labs.stop(d, i, x, h)) return false;
+        const L = d.labs,
+          b = labs.fuel(d, i);
+        L.cells += labs.back(d, i, x) - labs.toll(x, h);
+        if (L.cells < 1e-9) L.cells = 0;
+        (L.boost ??= [])[i] = { x, left: (b?.x === x ? b.left : 0) + h * 3600, hours: h, again: !!L.boost[i]?.again };
+        return true;
+      },
+      again(d, i, on, x, h) {
+        const L = (d.labs.boost ??= []);
+        L[i] ??= { x, left: 0, hours: h, again: false };
+        if (!(L[i].left > 0)) Object.assign(L[i], { x, hours: h });
+        L[i].again = on;
+      },
+      // how fast a lab works right now: what it was sped up to, and Research speed
+      rate: (d, j) => (labs.fuel(d, d.labs.jobs.indexOf(j))?.x || 1) * (1 + labs.of(d, 'faster')),
+      // seconds until this level is done, with the time the lab is sped up now
+      eta(d, j) {
+        const b = labs.fuel(d, d.labs.jobs.indexOf(j)),
+          f = 1 + labs.of(d, 'faster'),
+          n = labs.left(d, j) / f;
+        return !b ? n : b.again || n <= b.left * b.x ? n / b.x : b.left + n - b.left * b.x;
+      },
       left: (d, j) => Math.max(0, labs.secs(j.k, labs.lv(d, j.k) + 1) - j.done),
       why(d, k) {
         return labs.lv(d, k) >= N.list[k].max ? 'max' : d.labs.jobs.some(j => j?.k === k) ? 'on' : '';
@@ -9239,12 +9284,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         for (let i = 0; i < labs.rooms(d); i++) if (!d.labs.jobs[i]) return i;
         return -1;
       },
-      begin(d, i, k, x = 1) {
+      begin(d, i, k) {
         const l = labs.lv(d, k) + 1,
           c = labs.cost(d, k, l);
         if (i < 0 || i >= labs.rooms(d) || !labs.shown(d, k) || d.labs.jobs[i] || labs.why(d, k) || d.coins < c) return false;
         d.coins -= c;
-        d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x };
+        d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x: 1 };
         delete d.labs.part[k];
         return true;
       },
@@ -9257,13 +9302,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         d.labs.jobs[i] = null;
         return true;
       },
-      speed(d, i, x) {
-        const j = d.labs.jobs[i];
-        if (!j || !labs.speeds(d).some(q => q.x === x)) return false;
-        j.x = x;
-        return true;
-      },
-      // works until now, one event at a time: a level is done, or the Cells run out. Gives the levels that were finished
+      // works until now, one event at a time: a level is done, or the time a lab is sped up runs out and is bought again. Gives the levels that were finished
       advance(d, now = Date.now()) {
         const L = d.labs,
           out = [];
@@ -9272,17 +9311,20 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         for (let n = 0; n < 5000; n++) {
           const on = L.jobs.filter(Boolean);
           if (!on.length) break;
-          const burn = L.cells > 0 ? on.reduce((a, j) => a + labs.burn(j), 0) : 0;
-          let step = burn ? Math.min(t, L.cells / burn) : t;
-          for (const j of on) step = Math.min(step, labs.left(d, j) / labs.rate(d, j));
+          L.jobs.forEach((j, i) => {
+            const b = L.boost?.[i];
+            if (j && b?.again && !(b.left > 0)) labs.push(d, i, b.x, b.hours);
+          });
+          let step = t;
+          const fuel = on.map(j => labs.fuel(d, L.jobs.indexOf(j)));
+          on.forEach((j, i) => {
+            step = Math.min(step, labs.left(d, j) / labs.rate(d, j), fuel[i] ? fuel[i].left : Infinity);
+          });
           const rates = on.map(j => labs.rate(d, j));
           on.forEach((j, i) => {
             j.done += step * rates[i];
           });
-          if (burn) {
-            L.cells -= step * burn;
-            if (L.cells < 1e-9) L.cells = 0;
-          }
+          for (const b of fuel) if (b && (b.left -= step) < 1e-6) b.left = 0;
           t -= step;
           let any = false;
           L.jobs.forEach((j, i) => {
@@ -9292,7 +9334,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             d.spent += j.paid;
             out.push({ k: j.k, l: L.lv[j.k] });
             L.jobs[i] = null;
-            if (L.auto && labs.autoOpen(d)) labs.begin(d, i, j.k, j.x);
+            if (L.auto && labs.autoOpen(d)) labs.begin(d, i, j.k);
           });
           if (t <= 1e-9 && !any) break;
         }
@@ -17530,6 +17572,8 @@ G.makeWalls = M => {
     at = 'map1', // the map being looked at
     from = {}, // how far each map's road was moved along
     sure = '',
+    fuel = -1, // the lab whose speed is being picked
+    pick = [1.5, 1], // the speed and the hours
     items = {},
     ticks = [];
 
@@ -17995,9 +18039,9 @@ G.makeWalls = M => {
       const d = app.save,
         T = G.labWords,
         rooms = L.rooms(d),
-        speeds = L.speeds(d),
         cells = L.drops(d),
-        shut = L.price(d) > 0;
+        shut = L.price(d) > 0,
+        high = cells > 0; // room for the speed
       const head = words(640, 34, 'Labs <em></em>', 'head').lastChild;
       ticks.push(() => {
         const h = price(d.coins) + (cells ? ` &nbsp; ${num(Math.floor(d.labs.cells))} ${D.labs.cells}` : '');
@@ -18010,7 +18054,7 @@ G.makeWalls = M => {
           q = j && D.labs.list[j.k],
           x = 640 + (i - (n - 1) / 2) * (w + 22);
         if (i >= rooms) {
-          const next = plate('room.' + i, x, 124, w, 92, {
+          const next = plate('room.' + i, x, high ? 138 : 124, w, high ? 116 : 92, {
             col: d.coins < L.price(d) ? GREY : '#ffd98a',
             cls: 'room empty next',
             name: T.NTH[rooms] + ' lab',
@@ -18023,13 +18067,15 @@ G.makeWalls = M => {
               G.sound.play('gift');
               app.persist();
               build();
+              if (L.rooms(d) === D.labs.autoRooms) flash(`Glowing enemies now carry ${D.labs.cells}. Spend them to speed up your labs.`);
+              if (app.playing) app.sim.S.cells = L.drops(d, app.sim.S.map);
             },
           });
           ticks.push(() => next.classList.toggle('poor', d.coins < L.price(d)));
           continue;
         }
         if (!j) {
-          plate('room.' + i, x, 124, w, 92, {
+          plate('room.' + i, x, high ? 138 : 124, w, high ? 116 : 92, {
             col: '#7dff9e',
             cls: 'room empty',
             name: 'Free lab',
@@ -18043,19 +18089,19 @@ G.makeWalls = M => {
         const l = L.lv(d, j.k) + 1,
           o = {
             col: '#5ff0b0',
-            cls: 'room' + (speeds.length > 1 ? ' fast' : ''),
+            cls: 'room' + (cells ? ' fast' : '') + (L.fuel(d, i) ? ' boosted' : ''),
             name: q.name + (q.once ? '' : ` ${l}`),
             icon: ICON[j.k] || 'labs',
             text: sure === 'room.' + i ? 'Click again to stop it.' : 'Click to stop it. You get the coins back, and the work done so far is kept.',
             data: { lab: i },
-            html: `${svg(ICON[j.k] || 'labs')}<span><b>${q.name}${q.once ? '' : ' ' + l}</b><small></small></span><em class="stopx">${sure === 'room.' + i ? 'Sure?' : 'Stop'}</em>${speeds.length > 1 ? `<u>${speeds.map(s => `<s data-v="${s.x}" class="${s.x === j.x ? 'on' : ''}">${s.x}x</s>`).join('')}</u>` : ''}<i class="wbar"></i>`,
+            html: `${svg(ICON[j.k] || 'labs')}<span><b>${q.name}${q.once ? '' : ' ' + l}</b><small></small></span><em class="stopx">${sure === 'room.' + i ? 'Sure?' : 'Stop'}</em>${cells ? '<u><s data-v="9"></s></u>' : ''}<i class="wbar"></i>`,
             go: v => {
               if (v) {
-                L.speed(d, i, v);
-                app.persist();
-                build();
-                const s = speeds.find(s => s.x === v);
-                return flash(s.cells ? `${v} times as fast, for ${num(s.cells)} ${D.labs.cells} an hour.` : 'Normal speed, free.');
+                fuel = fuel === i ? -1 : i;
+                const b = d.labs.boost?.[i];
+                pick = [b?.x || pick[0], b?.hours || pick[1]];
+                sure = '';
+                return build();
               }
               if (sure !== 'room.' + i) {
                 sure = 'room.' + i;
@@ -18068,13 +18114,21 @@ G.makeWalls = M => {
               build();
             },
           },
-          b = plate('room.' + i, x, 124, w, 92, o);
+          b = plate('room.' + i, x, high ? 138 : 124, w, high ? 116 : 92, o);
         ticks.push(() => {
           if (d.labs.jobs[i] !== j) return;
-          b.querySelector('small').textContent = T.time(L.left(d, j) / L.rate(d, j)) + ' left';
+          b.querySelector('small').textContent = T.time(L.eta(d, j)) + ' left';
+          const on = L.fuel(d, i),
+            put = (q, t) => {
+              const e = b.querySelector(q);
+              if (e && e.textContent !== t) e.textContent = t;
+            };
+          put('s', on ? T.pace(d, i) + (on.again ? ' ↻' : '') : 'Speed up');
           b.querySelector('.wbar').style.setProperty('--f', Math.min(1, j.done / L.secs(j.k, l)));
         });
       }
+      if (fuel >= 0 && cells && d.labs.jobs[fuel]) return speedUp(d, fuel);
+      fuel = -1;
       const tabs = L.tabs(d),
         at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0],
         TW = 212;
@@ -18189,9 +18243,96 @@ G.makeWalls = M => {
       cheaper: '#ffd98a',
     };
   // the lab that makes room when all are busy: the one with the longest wait
+  // one lab's speed: how fast, for how long, and what that costs
+  function speedUp(d, i) {
+    const N = D.labs,
+      T = G.labWords,
+      [x, h] = pick,
+      cost = L.toll(x, h),
+      back = L.back(d, i, x),
+      now = L.fuel(d, i),
+      again = !!d.labs.boost?.[i]?.again,
+      set = (a, b) => () => ((pick = [a, b]), G.sound.play('tick'), build()),
+      buy = () => {
+        const why = L.stop(d, i, ...pick);
+        if (why)
+          return no(
+            why === 'full' ? `No more than ${N.wait} hours can wait in one lab.` : `You need ${num(Math.ceil(cost - back - d.labs.cells))} more ${N.cells}.`,
+          );
+        L.push(d, i, ...pick);
+        G.sound.play('big');
+        app.persist();
+        build();
+      };
+    words(640, 226, `Speed up lab ${i + 1}`, 'head');
+    N.speeds.forEach((s, n) =>
+      plate('fast.' + s.x, 640 + (n - 1.5) * 196, 288, 180, 76, {
+        col: s.x === x ? '#5ff0b0' : '#3d8f78',
+        cls: 'flip' + (s.x === x ? ' on' : ''),
+        name: `${s.x} times as fast`,
+        icon: 'labs',
+        text: `Costs ${num(s.cells)} ${N.cells} for each hour.`,
+        data: { fast: s.x },
+        html: `<span><b>${s.x}x</b><br>${num(s.cells)} an hour</span>`,
+        go: set(s.x, h),
+      }),
+    );
+    N.hours.forEach((q, n) =>
+      plate('hours.' + q, 640 + (n - 1.5) * 196, 376, 180, 76, {
+        col: q === h ? '#5ff0b0' : '#3d8f78',
+        cls: 'flip' + (q === h ? ' on' : ''),
+        name: `${q} ${q === 1 ? 'hour' : 'hours'}`,
+        icon: 'pace',
+        text: 'The time only runs while the lab is researching, also while the game is closed.',
+        data: { hours: q },
+        html: `<span><b>${q} h</b><br>${num(L.toll(x, q))} ${N.cells}</span>`,
+        go: set(x, q),
+      }),
+    );
+    const b = plate('fuel.buy', 542, 472, 376, 76, {
+      col: '#ffe95c',
+      cls: 'flip on',
+      name: `${x}x for ${q2(h)}`,
+      icon: 'labs',
+      note: `${num(cost)} ${N.cells}`,
+      text:
+        now && now.x !== x
+          ? `It takes the place of ${T.pace(d, i)}. ${num(back)} ${N.cells} come back.`
+          : now
+            ? `Adds to the ${T.time(now.left)} that are left.`
+            : 'It belongs to the lab and goes on with the next research.',
+      html: `<span><b>Buy ${x}x for ${q2(h)}</b><br>${num(cost)} ${N.cells}</span>`,
+      go: buy,
+    });
+    ticks.push(() => b.classList.toggle('poor', !!L.stop(d, i, ...pick)));
+    plate('fuel.again', 836, 472, 180, 76, {
+      col: again ? '#ffe95c' : GREY,
+      cls: 'flip' + (again ? ' on' : ''),
+      name: 'Again when it runs out',
+      note: again ? 'On' : 'Off',
+      icon: 'auto',
+      text: `Buys the same again by itself. Without enough ${N.cells} the lab works at 1x until you have them.`,
+      html: `${svg('auto')}<span>Again: ${again ? 'on' : 'off'}</span>`,
+      go: () => {
+        L.again(d, i, !again, x, h);
+        app.persist();
+        build();
+      },
+    });
+    plate('fuel.done', 640, 550, 180, 48, {
+      col: '#a9c8ff',
+      cls: 'wide',
+      name: 'Back to research',
+      icon: 'back',
+      html: `${svg('back')}<span>Back</span>`,
+      go: () => ((fuel = -1), build()),
+    });
+    return 'fuel.buy';
+  }
+  const q2 = h => `${h} ${h === 1 ? 'hour' : 'hours'}`;
   const swap = () => {
     const d = app.save,
-      wait = d.labs.jobs.map(j => (j ? L.left(d, j) / L.rate(d, j) : -1));
+      wait = d.labs.jobs.map(j => (j ? L.eta(d, j) : -1));
     return wait.indexOf(Math.max(...wait));
   };
   function begin(k, cost) {
@@ -18303,6 +18444,7 @@ G.makeWalls = M => {
     wall = k;
     sel = null;
     sure = '';
+    fuel = -1;
     from = {};
     at = app.save.map;
     box.hidden = false;
@@ -23915,22 +24057,27 @@ G.makeShape = M => {
   };
   // strength is always a multiplier: ×1.015
   const times = (k, l, part = 1) => '×' + (1 + (N.list[k].down ? -1 : 1) * (N.list[k].per || 0) * l * part).toFixed(3);
+  // how fast a lab is now and for how long: "2x, 5 h 12 min"
+  const pace = (d, i) => {
+    const b = L.fuel(d, i);
+    return b ? `${b.x}x, ${time(b.left)}` : '';
+  };
   const NTH = ['First', 'Second', 'Third', 'Fourth', 'Fifth'],
     SHUT = `Opens with your ${NTH[N.ultRooms - 1].toLowerCase()} lab`,
     // what the next lab brings, when there are n now
     more = n =>
       'One more research at the same time.' +
-      (n + 1 === N.autoRooms ? ' Labs can then go on with the next level by themselves.' : n + 1 === N.ultRooms ? ' Opens the Ultimates tab.' : '');
+      (n + 1 === N.autoRooms
+        ? ' Labs can then go on with the next level by themselves, and Cells speed them up.'
+        : n + 1 === N.ultRooms
+          ? ' Opens the Ultimates tab.'
+          : '');
   let rows = [];
   function tell() {
-    const d = app.save,
-      burn = d.labs.jobs.reduce((a, j) => a + (j ? L.burn(j) * 3600 : 0), 0);
+    const d = app.save;
     let t = `You have ${G.num(d.coins)} coins`;
-    if (L.drops(d))
-      t +=
-        ` and ${G.num(Math.floor(d.labs.cells))} ${N.cells}` +
-        (burn ? (d.labs.cells > 0 ? `, enough for ${time((d.labs.cells / burn) * 3600)}` : '. Without any, labs work at 1x') : '');
-    sheet.querySelector('header p').textContent = t + '.' + (burn ? '' : ' Research goes on while the game is closed.');
+    if (L.drops(d)) t += ` and ${G.num(Math.floor(d.labs.cells))} ${N.cells}`;
+    sheet.querySelector('header p').textContent = t + '. Research goes on while the game is closed.';
     for (const r of rows) r();
   }
   function paint() {
@@ -23965,21 +24112,28 @@ G.makeShape = M => {
       bar.append(fill);
       c.append(head, bar);
       rows.push(() => {
-        left.textContent = time(L.left(d, j) / L.rate(d, j)) + ' left';
+        left.textContent = time(L.eta(d, j)) + ' left' + (L.fuel(d, i) ? `, ${pace(d, i)}` : '');
         fill.style.width = Math.min(100, (j.done / all) * 100) + '%';
       });
-      const row = el('div', 'pair'),
-        S = L.speeds(d);
-      if (S.length > 1)
-        for (const q of S) {
-          const b = el('button', 'sp' + (q.x === j.x ? ' on' : ''));
+      const row = el('div', 'pair');
+      // small screens sell one hour at a time. The Labs wall has them all
+      if (L.drops(d)) {
+        for (const q of N.speeds) {
+          const b = el('button', 'sp' + (q.x === L.fuel(d, i)?.x ? ' on' : ''));
           b.dataset.x = q.x;
-          b.append(el('b', '', q.x + 'x'), el('small', '', q.cells ? `${q.cells} an hour` : 'free'));
-          b.setAttribute('aria-pressed', q.x === j.x);
-          b.setAttribute('aria-label', `${q.x} times as fast${q.cells ? `, ${q.cells} ${N.cells} an hour` : ''}`);
-          b.onclick = act(() => L.speed(d, i, q.x));
+          b.append(el('b', '', q.x + 'x'), el('small', '', `${q.cells} for 1 h`));
+          b.setAttribute('aria-label', `${q.x} times as fast for an hour, ${q.cells} ${N.cells}`);
+          b.onclick = act(() => G.sound.play(L.push(d, i, q.x, 1) ? 'big' : 'no'));
           row.append(b);
         }
+        const on = !!d.labs.boost?.[i]?.again,
+          b = el('button', 'sp' + (on ? ' on' : ''));
+        b.dataset.again = i;
+        b.append(el('b', '', 'Again'), el('small', '', on ? 'on' : 'off'));
+        b.setAttribute('aria-label', 'Buy it again when it runs out');
+        b.onclick = act(() => L.again(d, i, !on, N.speeds[0].x, 1));
+        row.append(b);
+      }
       const stop = el('button', 'mid stop', 'Cancel');
       let sure = false;
       stop.onclick = () => {
@@ -24088,7 +24242,7 @@ G.makeShape = M => {
     if (q.last && l === q.max - 1) return q.last;
     return l ? does(k, l, true) : does(k, 1);
   };
-  G.labWords = { time, next, more, NTH, SHUT };
+  G.labWords = { pace, time, next, more, NTH, SHUT };
   app.labs = () => (app.roomy ? app.wall.open('labs') : paint());
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;

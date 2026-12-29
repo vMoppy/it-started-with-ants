@@ -1,1 +1,1 @@
-{"id":"20261229.1758","v":"0.1.43.0","notes":"Zooming in no longer freezes the game. A boss has its health bar at the top. Under the orb's health: enemy health and attack, and damage per shot. Range counts the small squares of the path. Collected quests stay, with a timer."}
+{"id":"20261229.1807","v":"0.1.44.0","notes":"Speed up a lab with Cells: 1.5x to 4x, for 1 to 24 hours, and again by itself if you like. Glowing enemies carry Cells from your second lab on, more on every map."}
