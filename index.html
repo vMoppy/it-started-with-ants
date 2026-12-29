@@ -471,6 +471,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 #shop .shut .cost{font-size:max(9px,calc(14*var(--u)));white-space:normal;text-align:center;line-height:1.05}#tower b small{font-size:.75em;font-weight:700;color:#b9c6ee;margin-left:.6em}#after .xpt{margin-top:calc(26*var(--v))}#after .xps{text-align:left}#after .xps .fact{padding:0}#after .xps .fact{align-items:center;gap:calc(8*var(--v))}#after .xps span{flex:1;text-align:left}
 @container (max-width:959.9px) or (max-height:559.9px){#tower b small{display:none}}
 .wb.card.veiled canvas{filter:blur(calc(5*var(--u))) brightness(1.9)}.wt.told{width:calc(226*var(--u));margin-left:calc(-113*var(--u));transform:none;white-space:normal;text-align:center;display:grid;gap:calc(3*var(--u));font-size:max(11px,calc(14*var(--u)));line-height:1.2;color:#cdd8fb}.wt.told b{color:#fff;font-size:1.1em}.wt.told em{font-style:normal;color:#7dff9e}.wt.told.one{width:calc(520*var(--u));margin-left:calc(-260*var(--u));font-size:max(13px,calc(20*var(--u)))}
+#wall canvas.nest{position:absolute;border-radius:calc(12*var(--u));box-shadow:0 0 0 calc(2.5*var(--u)) #4a55a8,0 0 calc(22*var(--u)) #4a55a866;cursor:pointer;touch-action:none}img.ore{width:1.5em;height:1.5em;vertical-align:-.42em;margin-right:.15em}#winfo span img.ore{font-size:calc(38*var(--u))}.wt.more{display:flex;align-items:center;gap:calc(6*var(--u))}.wt.more small{display:inline}.wt.more b{color:#fff}.wt.head2{font-size:calc(30*var(--u));font-weight:900;transform:translate(-50%,-50%);top:0}.wt.mhead{font-size:calc(23*var(--u));font-weight:900;color:#fff;transform:translate(-50%,-50%)}.wt.msay{color:#b9c6ee;font-size:max(12px,calc(15*var(--u)));line-height:1.35}.wt.mgot{display:grid;gap:calc(9*var(--u));font-size:calc(21*var(--u));color:#ffd98a}.wt.mgot b{color:#fff}.wt.mgot small{white-space:normal;width:calc(250*var(--u))}.wt.maway{color:#ffd98a;transform:translate(-50%,-50%);font-size:max(12px,calc(15*var(--u)))}.cnt{display:inline!important;color:#9fb0e6;font-size:.82em!important}.wb.metal{gap:calc(3*var(--u));align-content:center}.wb.metal canvas{margin:0 auto}.wb.metal small{color:#b9c6ee}.wb.ob{padding:0 calc(6*var(--u));font-size:max(10px,calc(14.5*var(--u)));line-height:1.12}.wb.ob img.ore{width:1.25em;height:1.25em;vertical-align:-.27em}.wb.ob .two{gap:calc(1*var(--u))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -531,7 +532,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0518","v":"0.1.36.0","notes":"Turret upgrades cost coins again. Everything you bought stays. Turret experience and critical hits are gone for now and come back in a new form."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0525","v":"0.1.37.0","notes":"New: the ant mine, from wave 50 on map 5. Your own ants dig for ore, also while the game is closed. Build rooms, buy ore upgrades and turn turrets into metal."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1526,6 +1527,80 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
     speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
     presets: ['preset2', 'preset3', 'preset4'], // the first preset is free, and each of these unlocks opens one more
+    // The ant mine (src/mine.js): times are seconds for one ant, prices are in ore and grow with the layer the ore comes from. off: true hides it and what it does, what players own stays
+    mine: {
+      off: false,
+      wide: 24, // blocks from side to side
+      door: 12, // where the way in is
+      rows: 30, // in the first layer, and `more` in every one after it
+      more: 10,
+      work: 600,
+      veins: 0.9, // for each row
+      amount: 100, // ore in a block
+      caves: 2, // in each layer
+      sight: 3,
+      same: 3, // ants on one block at most
+      flags: 3,
+      deeper: 0.02, // they go one row down when nothing they see is worth more than this part of it
+      away: 8, // hours they dig with the game closed
+      long: 300, // seconds away before the mine says what was dug
+      most: 10, // levels of picks and of each ore's upgrade
+      pick: { cost: 40, up: 1.15, by: 0.05 },
+      up: { cost: 140, up: 1.25 },
+      room: 300,
+      rooms: {
+        nursery: { name: 'Nursery', text: 'One more ant.', most: 7 },
+        pantry: { name: 'Pantry', text: 'Your ants dig 4 hours longer while the game is closed.', most: 4, by: 4 },
+        glow: { name: 'Glowworms', text: 'You see 1 block further.', most: 3 },
+        shop: { name: 'Workshop', text: 'Your ants dig 10% faster.', most: 12, by: 0.1 },
+      },
+      chambers: [{ gems: 30 }, { card: 1 }, { cells: 10 }],
+      queen: { gems: 100, card: 1 },
+      // what a level of each ore's upgrade adds for all turrets
+      ores: [
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'speed', by: 0.0015 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'tank', by: 0.01 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'range', by: 0.001 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'shielder', by: 0.01 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'full', by: 0.01 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'crit', by: 0.001 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'ranger', by: 0.01 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'fast', by: 0.01 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'speed', by: 0.0015 },
+        { gives: 'dmg', by: 0.0025 },
+        { gives: 'near', by: 0.01 },
+      ],
+      says: {
+        dmg: 'turret damage',
+        speed: 'turret attack speed',
+        range: 'turret range',
+        crit: 'critical hit chance for all turrets',
+        tank: 'turret damage to tanks',
+        ranger: 'turret damage to enemies that shoot',
+        shielder: 'turret damage to enemies with shields',
+        fast: 'turret damage to fast enemies',
+        full: 'turret damage to enemies at full health',
+        near: 'turret damage close to the orb',
+      },
+      near: 5, // tiles from the orb
+      metals: [
+        { name: 'Tin', price: { 1: 1200 } },
+        { name: 'Bronze', price: { 1: 600, 2: 600 } },
+        { name: 'Iron', price: { 3: 1200 } },
+        { name: 'Gold', price: { 5: 1200 } },
+        { name: 'Diamond', price: { 15: 1200 } },
+      ],
+      metal: { dmg: 0.01, levels: 5 }, // what each metal gives its kind: damage, and more levels of the damage upgrade
+    },
     // Modules: four slots around the orb. Basic ones are plain, twelve unique ones grow with copies. off: true hides them and what they do, and what players own stays.
     // Rarities count from 0: Common, Rare, Epic, Legendary, Mythic. All shares are parts of 1
     modules: {
@@ -2248,6 +2323,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         wave: 150,
         goal: 'modules',
         does: 'Special parts for your orb, one for attack and one for defence. Your first one is a gift.',
+      },
+      {
+        id: 'mine',
+        map: 'map5',
+        wave: 50,
+        goal: 'the ant mine',
+        does: 'Your own ants dig for ore, also while the game is closed. Ore makes all turrets stronger.',
       },
       { id: 'mods2', map: 'map5', wave: 350, goal: 'two more module slots', does: 'One for coins and cash, one for your Ultimate Towers.' },
       { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower' },
@@ -4202,6 +4284,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     }, // two round digits
     // ---- turret experience
     turretUps: (s, k) => ['dmg', 'speed', 'range'].reduce((n, u) => n + (s[`up.${k}.${u}`] || 0), (s['crit.' + k] || 0) + (s['more.' + k] || 0)),
+    // the highest level of a stat. metal: kind -> how many metals it has, each opens more damage levels
+    most: (k, metal) =>
+      (D.stats[k].max || 1e9) + (metal && D.stats[k].turret && k.endsWith('.dmg') ? (metal[D.stats[k].turret] || 0) * D.mine.metal.levels : 0),
     turretLevel: (s, k) => Math.min(D.turret.xp.most, Math.floor(G.rules.turretUps(s, k) / D.turret.xp.each)),
     // what an enemy is worth. au: a golden one
     xp: (type, w, map, au = 1) => {
@@ -4880,7 +4965,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     lvl(k) {
       const t = D.stats[k];
       if (this.noStat.has(k)) return 0;
-      return t?.run ? Math.min(t.max, this.lv(k) + (this.S.up[k] || 0)) : this.lv(k);
+      return t?.run ? Math.min(this.most(k), this.lv(k) + (this.S.up[k] || 0)) : this.lv(k);
+    }
+    most(k) {
+      return U.most(k, this.S.boost.mine?.metal);
     }
     stat(k) {
       return U.stat[k](this.lvl(k === 'tapHits' || k === 'tapRadius' ? 'tap' : k === 'bombHits' ? 'bombPower' : k));
@@ -4894,17 +4982,24 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return (this.tws[type] ??= (T => {
         if (!D.turret.kinds[type]) return T;
         const f = u => this.stat(`up.${type}.${u}`),
-          hz = f('speed') * this.lab('haste');
+          O = this.S.boost.mine || {}, // from the ant mine
+          hz = f('speed') * this.lab('haste') * (1 + (O.speed || 0));
         const out = {
             ...T,
             hz,
-            dmg: T.dmg * f('dmg') * (D.turret.xp.on ? 1 + D.turret.xp.dmg * U.turretLevel(this.S.perm, type) : 1) * (1 + (this.mo['kind.' + type] || 0)),
+            dmg:
+              T.dmg *
+              f('dmg') *
+              (D.turret.xp.on ? 1 + D.turret.xp.dmg * U.turretLevel(this.S.perm, type) : 1) *
+              (1 + (O.dmg || 0)) *
+              (1 + D.mine.metal.dmg * (O.metal?.[type] || 0)) *
+              (1 + (this.mo['kind.' + type] || 0)),
             rate: T.rate * hz,
-            range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) * (this.tw1.sight || 1),
+            range: T.range * f('range') * this.lab('reach') * (1 + (O.range || 0)) * (this.cd.longSight || 1) * (this.tw1.sight || 1),
           },
           add = D.turret.more[type]?.add;
         for (const q in add) out[q] = (T[q] || 0) + add[q] * this.lv('more.' + type);
-        out.crit = D.turret.xp.on ? U.stat['crit.' + type](this.lv('crit.' + type)) : 0;
+        out.crit = (D.turret.xp.on ? U.stat['crit.' + type](this.lv('crit.' + type)) : 0) + (O.crit || 0);
         return out;
       })(D.towers[type]));
     }
@@ -4960,7 +5055,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     // want: how many buys, or 'max'. n: the levels they add. The last buy before the top adds what is left
     lot(k, want = 1) {
       const z = this.bulk(k),
-        room = D.stats[k].max - this.lvl(k),
+        room = this.most(k) - this.lvl(k),
         { n, cost } = U.lot(i => this.off(U.runCost(k, (this.S.up[k] || 0) + i * z, z)), 0, Math.ceil(room / z), want, this.S.cash);
       return { n: Math.min(room, n * z), cost };
     }
@@ -4985,7 +5080,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       let b = null,
         m = Infinity;
       for (const q of k === 'turrets' ? TUPS : [k])
-        if (this.opened(q) && this.lvl(q) < D.stats[q].max && (q === k || this.countOf(D.stats[q].turret))) {
+        if (this.opened(q) && this.lvl(q) < this.most(q) && (q === k || this.countOf(D.stats[q].turret))) {
           const c = this.cost(q);
           if (c < m) {
             m = c;
@@ -5521,6 +5616,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
       if (big) d *= D.turret.xp.crit.times;
+      const O = kind && this.S.boost.mine;
+      if (O)
+        d *=
+          (1 + (O[e.type] || 0)) *
+          (O.full && e.hp >= e.mhp ? 1 + O.full : 1) *
+          (O.near && (e.x - this.F.ox) ** 2 + (e.y - this.F.oy) ** 2 < D.mine.near ** 2 ? 1 + O.near : 1);
       const off = Math.min(d, e.hp),
         sum = (this.S.dealt ??= {});
       sum[by] = (sum[by] || 0) + off; // what each thing did in this run, for its results
@@ -7603,6 +7704,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     duel: { league: 0, day: 0, map: '', tw: [], tries: 0, best: 0, paid: 0, up: 0, was: '', run: null }, // the solo challenge (src/duel.js)
     // modules (src/mods.js). list: basic ones, own: unique ones, on: what is in each slot, lv: slot levels, dry: modules since the last unique one, wait: seconds of play until the next one drops
     mods: { list: [], own: {}, on: {}, lv: {}, dust: 0, dice: 0, dry: 0, n: 0, first: 0, day: 0, today: {}, wait: 0 },
+    // the ant mine (src/mine.js)
+    mine: { seed: 0, dug: [], part: {}, on: [], flags: [], rooms: {}, took: {}, ore: {}, pick: {}, up: {}, metal: {}, at: 0, blocks: 0, away: null },
     backEver: 0,
     back: { share: 0, on: {}, visit: false, home: '', last: {} },
     map: 'map1',
@@ -8736,6 +8839,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       coin: D.skinGain * goals.skins(d).length + D.songGain * goals.songs(d).filter(s => s.map).length + labs.of(d, 'coin'),
       lab: labs.boost(d),
       map: D.queen.first * Object.keys(d.maps[d.map]?.queen || {}).length,
+      ...(G.mine?.open(d) && { mine: G.mine.boost(d) }),
     }),
     // ---- time away: a share of your best recent pace, up to a limit. awayNew: this save has been open since the limits became upgrades
     // the share of the pace at level l of Away speed, with what Restful nights add
@@ -9254,6 +9358,410 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 })();
 </script>
 <script>
+// The ant mine: your own ants dig a nest, find ore, and the ore makes every turret stronger. Numbers: D.mine in data.js. The screen is src/nest.js. No drawing here
+// The nest is made from the save's seed, one layer at a time. A save only keeps the seed and what was dug: save.mine =
+//   { seed, dug: a number for each row, a bit for each open block, part: { block: seconds done }, on: the block each ant works on, flags: blocks, rooms: { block: kind }, took: { block: 1 } chambers that were opened,
+//     ore: { n: amount }, pick: { n: level }, up: { n: level }, metal: { kind: step }, at: when it was last brought up to date, blocks: how many were dug, away: what was dug while the game was closed }
+// A block is row * 24 + column
+(() => {
+  const G = globalThis.G,
+    D = G.data,
+    N = D.mine,
+    W = N.wide;
+  const rows = L => N.rows + N.more * (L - 1),
+    top = L => N.rows * (L - 1) + (N.more * (L - 1) * (L - 2)) / 2,
+    layers = [],
+    layer = r => {
+      if (layers[r]) return layers[r];
+      let L = 1;
+      while (top(L + 1) <= r) L++;
+      return (layers[r] = L);
+    },
+    work = r => {
+      const L = layer(r),
+        x = N.work * L ** 1.8 * 1.5 ** (L - 1);
+      return L === 1 ? Math.min(x, 30 * (1 + r / 2) ** 1.3) : x * (1 + (0.3 * (r - top(L))) / rows(L));
+    };
+  const luck = s => () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // ---- what lies in a layer, always the same for a seed: block -> { ore } or { cave } or { room } (a chamber, 1 or 2 for an old queen's)
+  let nest = null;
+  const inside = d => {
+    if (nest?.seed !== d.mine.seed) nest = { seed: d.mine.seed, made: [], at: new Map() };
+    return nest;
+  };
+  function make(d, L) {
+    const T = inside(d);
+    if (T.made[L]) return;
+    T.made[L] = 1;
+    const R = luck((d.mine.seed ^ Math.imul(L, 2654435761)) | 0),
+      r0 = top(L),
+      n = rows(L),
+      put = (r, c, o) => T.at.set(r * W + c, o),
+      free = (r, c) => {
+        const o = T.at.get(r * W + c);
+        return !(o?.cave || o?.room) && (r > 0 || c !== N.door);
+      };
+    for (let i = 0; i < N.veins * n; i++) {
+      let r = r0 + Math.floor(R() * n),
+        c = Math.floor(R() * W);
+      const x = R(),
+        y = R(),
+        ore = L > N.ores.length ? 1 + Math.floor(x * N.ores.length) : L === 1 || x < 0.6 ? L : x < 0.85 ? L - 1 : 1 + Math.floor(y * (L - 1));
+      for (let k = 2 + Math.floor(R() * 3); k > 0; k--) {
+        if (free(r, c)) put(r, c, { ore });
+        const q = Math.floor(R() * 4);
+        r = Math.max(r0, Math.min(r0 + n - 1, r + (q === 0) - (q === 1)));
+        c = Math.max(0, Math.min(W - 1, c + (q === 2) - (q === 3)));
+      }
+    }
+    for (let i = 0; i < N.caves; ) {
+      const near = L === 1 && !i, // the first one is close to the way in
+        r = near ? 2 + Math.floor(R() * 3) : r0 + 4 + Math.floor(R() * (n - 6)),
+        c = near ? N.door - 2 + Math.floor(R() * 4) : 1 + Math.floor(R() * (W - 3));
+      if (free(r, c)) (put(r, c, { cave: 1 }), i++);
+    }
+    for (let ok = 0; !ok; ) {
+      const r = r0 + Math.floor(n * (0.5 + 0.45 * R())),
+        c = 2 + Math.floor(R() * (W - 4));
+      if (free(r, c)) (put(r, c, { room: L % 4 ? 1 : 2 }), (ok = 1));
+    }
+  }
+  const block = (d, k) => (make(d, layer(Math.floor(k / W))), inside(d).at.get(k) || null),
+    dug = (d, k) => !!((d.mine.dug[Math.floor(k / W)] || 0) & (1 << k % W)),
+    around = k => {
+      const c = k % W;
+      return [k - W, k + W, ...(c ? [k - 1] : []), ...(c < W - 1 ? [k + 1] : [])].filter(q => q >= 0);
+    };
+  // ---- what is lit: everything close to a tunnel
+  let light = null;
+  const lit = d => {
+    const M = d.mine,
+      far = mine.sight(d);
+    if (light?.M !== M || light.seed !== M.seed || light.far !== far) {
+      light = { M, seed: M.seed, far, on: new Set() };
+      M.dug.forEach((b, r) => {
+        for (let c = 0; c < W; c++) if (b & (1 << c)) shine(r * W + c);
+      });
+    }
+    return light.on;
+  };
+  function shine(k) {
+    const { far, on } = light,
+      r = Math.floor(k / W),
+      c = k % W;
+    for (let y = -far; y <= far; y++)
+      for (let x = -far; x <= far; x++) if (y * y + x * x <= far * far + 1 && r + y >= 0 && c + x >= 0 && c + x < W) on.add(k + y * W + x);
+  }
+  // ---- the least work from the tunnels to every block around the deepest part: { far: block -> seconds, from: block -> the one before }. to: a block it must reach
+  function ways(d, to = 0) {
+    const M = d.mine,
+      deep = M.dug.length - 1,
+      lo = Math.max(0, Math.min(deep, Math.floor(to / W)) - 60),
+      hi = Math.max(deep + 8, Math.floor(to / W) + 1),
+      far = new Map(),
+      from = new Map(),
+      H = [];
+    const push = (v, k) => {
+      let i = H.push([v, k]) - 1;
+      while (i) {
+        const p = (i - 1) >> 1;
+        if (H[p][0] <= H[i][0]) break;
+        [H[p], H[i]] = [H[i], H[p]];
+        i = p;
+      }
+    };
+    const pop = () => {
+      const a = H[0],
+        b = H.pop();
+      if (H.length) {
+        H[0] = b;
+        for (let i = 0; ; ) {
+          let j = 2 * i + 1;
+          if (j >= H.length) break;
+          if (j + 1 < H.length && H[j + 1][0] < H[j][0]) j++;
+          if (H[i][0] <= H[j][0]) break;
+          [H[i], H[j]] = [H[j], H[i]];
+          i = j;
+        }
+      }
+      return a;
+    };
+    for (let r = lo; r <= deep; r++)
+      for (let c = 0; c < W; c++)
+        if (dug(d, r * W + c)) {
+          far.set(r * W + c, 0);
+          push(0, r * W + c);
+        }
+    while (H.length) {
+      const [v, k] = pop();
+      if (v > far.get(k)) continue;
+      for (const q of around(k)) {
+        const r = Math.floor(q / W);
+        if (r < lo || r > hi) continue;
+        const n = v + (dug(d, q) ? 0 : work(r));
+        if (n < (far.get(q) ?? Infinity)) {
+          far.set(q, n);
+          from.set(q, k);
+          push(n, q);
+        }
+      }
+    }
+    return { far, from, lo, hi };
+  }
+  // the first block to dig on the way to k
+  const first = (d, w, k) => {
+    let q = k;
+    for (let p = w.from.get(q); p !== undefined && !dug(d, p); p = w.from.get(q)) q = p;
+    return q;
+  };
+  // which block each ant without work digs next. taken: block -> how many are on it
+  function send(d) {
+    const M = d.mine,
+      n = mine.ants(d);
+    M.on.length = Math.min(M.on.length, n);
+    M.flags = M.flags.filter(k => !dug(d, k));
+    const taken = {};
+    for (let i = 0; i < n; i++) {
+      if (M.on[i] === undefined || M.on[i] === null || dug(d, M.on[i])) M.on[i] = null;
+      else taken[M.on[i]] = (taken[M.on[i]] || 0) + 1;
+    }
+    let left = [];
+    for (let i = 0; i < n; i++) if (M.on[i] === null) left.push(i);
+    if (!left.length) return;
+    // the first flag comes before everything
+    if (M.flags.length) {
+      const k = first(d, ways(d, M.flags[0]), M.flags[0]);
+      while (left.length && (taken[k] || 0) < N.same) {
+        M.on[left.shift()] = k;
+        taken[k] = (taken[k] || 0) + 1;
+      }
+    }
+    if (!left.length) return;
+    const w = ways(d),
+      see = lit(d),
+      deep = M.dug.length,
+      L = layer(deep),
+      best = [];
+    for (const [k, v] of w.far) {
+      if (!v || !see.has(k)) continue;
+      const o = block(d, k);
+      if (o) best.push([(o.ore ? (2 ** o.ore * mine.gives(k, o.ore)) / N.amount : 4 * 2 ** layer(Math.floor(k / W))) / v, k]);
+    }
+    best.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    const down = [];
+    for (let c = 0; c < W; c++) down.push([w.far.get(deep * W + c), deep * W + c]);
+    down.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const least = (2 ** L * N.deeper) / down[0][0];
+    for (const i of left) {
+      let k = null;
+      for (const [v, q] of best) {
+        if (v < least) break;
+        const f = first(d, w, q);
+        if (!taken[f]) {
+          k = f;
+          break;
+        }
+      }
+      if (k === null)
+        for (const [, q] of down) {
+          const f = first(d, w, q);
+          if (!taken[f]) {
+            k = f;
+            break;
+          }
+        }
+      k ??= first(d, w, down[0][1]);
+      M.on[i] = k;
+      taken[k] = (taken[k] || 0) + 1;
+    }
+  }
+  function open(d, k, sum) {
+    const M = d.mine,
+      r = Math.floor(k / W),
+      o = block(d, k);
+    while (M.dug.length <= r) M.dug.push(0);
+    M.dug[r] |= 1 << k % W;
+    delete M.part[k];
+    M.blocks++;
+    lit(d);
+    shine(k);
+    sum.blocks++;
+    if (o?.ore) {
+      const n = mine.gives(k, o.ore);
+      M.ore[o.ore] = (M.ore[o.ore] || 0) + n;
+      sum.ore[o.ore] = (sum.ore[o.ore] || 0) + n;
+    }
+    if (o?.cave) sum.caves++;
+    if (o?.room) sum.rooms++;
+  }
+
+  const mine = (G.mine = {
+    W,
+    rows,
+    top,
+    layer,
+    work,
+    block,
+    dug,
+    lit,
+    around,
+    open: d => !N.off && !!d.got.mine,
+    deepest: d => layer(d.mine.dug.length - 1),
+    gives: (k, ore) => N.amount * (1 + 0.5 * Math.max(0, layer(Math.floor(k / W)) - ore)),
+    has: (d, kind) => Object.values(d.mine.rooms).filter(k => k === kind).length,
+    ants: d => 1 + mine.has(d, 'nursery'),
+    sight: d => N.sight + mine.has(d, 'glow'),
+    hours: d => N.away + N.rooms.pantry.by * mine.has(d, 'pantry'),
+    speed: d => Object.values(d.mine.pick).reduce((a, l) => a * (1 + N.pick.by * l), 1) * (1 + N.rooms.shop.by * mine.has(d, 'shop')),
+    // seconds until a block is through, with the ants that are on it now
+    left: (d, k) => (work(Math.floor(k / W)) - (d.mine.part[k] || 0)) / (mine.speed(d) * Math.max(1, d.mine.on.filter(q => q === k).length)),
+    start(d) {
+      const M = d.mine;
+      if (!M.dug.length) {
+        M.seed = Math.floor(Math.random() * 4294967296);
+        M.dug = [1 << N.door];
+        M.at = Date.now();
+      }
+      return M;
+    },
+    // digs for this many seconds. Gives back what came out
+    dig(d, secs) {
+      const M = mine.start(d),
+        sum = { blocks: 0, ore: {}, caves: 0, rooms: 0 };
+      for (let i = 0; i < 20000 && secs > 1e-6; i++) {
+        send(d);
+        const v = mine.speed(d),
+          n = {};
+        for (const k of M.on) n[k] = (n[k] || 0) + 1;
+        let t = secs;
+        for (const k in n) t = Math.min(t, Math.max(0, work(Math.floor(k / W)) - (M.part[k] || 0)) / (n[k] * v));
+        secs -= t;
+        for (const k in n) {
+          M.part[k] = (M.part[k] || 0) + t * n[k] * v;
+          if (M.part[k] >= work(Math.floor(k / W)) - 1e-6) open(d, +k, sum);
+        }
+      }
+      send(d);
+      return sum;
+    },
+    // up to now, in real time. Closed for longer than the pantries last, the ants stop
+    now(d, now = Date.now()) {
+      if (!mine.open(d)) return null;
+      const M = mine.start(d),
+        secs = Math.max(0, (now - M.at) / 1000);
+      M.at = now;
+      const s = mine.dig(d, Math.min(secs, mine.hours(d) * 3600));
+      if (secs > N.long && s.blocks) {
+        const A = (M.away ??= { blocks: 0, ore: {} });
+        A.blocks += s.blocks;
+        for (const n in s.ore) A.ore[n] = (A.ore[n] || 0) + s.ore[n];
+      }
+      return s;
+    },
+    // ---- flags
+    flag(d, k) {
+      const F = d.mine.flags,
+        i = F.indexOf(k);
+      if (i >= 0) F.splice(i, 1);
+      else if (dug(d, k) || F.length >= N.flags) return false;
+      else F.push(k);
+      d.mine.on = [];
+      send(d);
+      return true;
+    },
+    // ---- rooms in the caves
+    caves: d => {
+      const l = [];
+      for (let L = 1; L <= mine.deepest(d); L++) make(d, L);
+      for (const [k, o] of inside(d).at) if (o.cave && dug(d, k)) l.push(k);
+      return l.sort((a, b) => a - b);
+    },
+    roomOre: d => Math.min(N.ores.length, Math.max(1, mine.deepest(d) - 1)),
+    roomCost: d => N.room * scale(mine.roomOre(d)),
+    build(d, k, kind) {
+      const M = d.mine,
+        m = mine.roomOre(d),
+        c = mine.roomCost(d);
+      if (!N.rooms[kind] || !dug(d, k) || !block(d, k)?.cave || M.rooms[k] === kind || mine.has(d, kind) >= N.rooms[kind].most || (M.ore[m] || 0) < c)
+        return false;
+      M.ore[m] -= c;
+      M.rooms[k] = kind;
+      M.on.length = Math.min(M.on.length, mine.ants(d));
+      send(d);
+      return true;
+    },
+    // ---- chambers: found ones wait until you open them
+    chambers: d => {
+      const l = [];
+      for (let L = 1; L <= mine.deepest(d); L++) make(d, L);
+      for (const [k, o] of inside(d).at) if (o.room && dug(d, k)) l.push(k);
+      return l;
+    },
+    holds: k => {
+      const L = layer(Math.floor(k / W));
+      return L % 4 ? N.chambers[(L - 1 - Math.floor(L / 4)) % 3] : N.queen;
+    },
+    take(d, k) {
+      if (d.mine.took[k] || !dug(d, k) || !block(d, k)?.room) return null;
+      d.mine.took[k] = 1;
+      const q = mine.holds(k),
+        got = { gems: q.gems || 0, cells: q.cells || 0, card: null };
+      if (q.card) {
+        if (G.cards.room(d)) got.card = G.cards.draw(d);
+        else got.gems += D.deck.one;
+      }
+      if (got.gems) G.cards.pay(d, got.gems);
+      d.labs.cells += got.cells;
+      return got;
+    },
+    // ---- what ore buys. what: 'pick' or 'up'
+    cost: (d, what, n) => N[what].cost * N[what].up ** (d.mine[what][n] || 0) * scale(n),
+    buy(d, what, n) {
+      const M = d.mine,
+        c = mine.cost(d, what, n);
+      if ((M[what][n] || 0) >= N.most || (M.ore[n] || 0) < c) return false;
+      M.ore[n] -= c;
+      M[what][n] = (M[what][n] || 0) + 1;
+      return true;
+    },
+    // ---- metal turrets
+    step: (d, kind) => N.metals[d.mine?.metal[kind] || 0],
+    metalCost: q => Object.fromEntries(Object.entries(q.price).map(([n, c]) => [n, c * scale(+n)])),
+    can: (d, cost) => Object.entries(cost).every(([n, c]) => (d.mine.ore[n] || 0) >= c),
+    forge(d, kind) {
+      const q = mine.step(d, kind);
+      if (!q || !d.got[kind] || !D.turret.kinds[kind]) return false;
+      const c = mine.metalCost(q);
+      if (!mine.can(d, c)) return false;
+      for (const n in c) d.mine.ore[n] -= c[n];
+      d.mine.metal[kind] = (d.mine.metal[kind] || 0) + 1;
+      return true;
+    },
+    // something waits inside: an empty cave you can pay a room for, or a chamber
+    wants: d =>
+      !!d.mine?.dug.length &&
+      (mine.chambers(d).some(k => !d.mine.took[k]) || (mine.caves(d).some(k => !d.mine.rooms[k]) && (d.mine.ore[mine.roomOre(d)] || 0) >= mine.roomCost(d))),
+    // for a run: what each ore's upgrade gives, added up, and the metal of each kind
+    boost(d) {
+      const o = {};
+      if (!mine.open(d) || !d.mine?.dug.length) return o;
+      N.ores.forEach((q, i) => {
+        const l = d.mine.up[i + 1] || 0;
+        if (l) o[q.gives] = (o[q.gives] || 0) + q.by * l;
+      });
+      if (Object.keys(d.mine.metal).length) o.metal = { ...d.mine.metal };
+      return o;
+    },
+  });
+  const scale = n => rows(n) / N.rows;
+})();
+</script>
+<script>
 // The rules of solo challenges: when one is open, its map and twists, the leagues, and what its goals pay. Numbers are in D.duel, a run with `duel` in it plays by them (src/sim.js), the screen is src/arena.js.
 // save.duel: league, day (the day everything else belongs to), map, tw (its twists), tries (used), best (wave), paid (goals), up (1: a league higher from the next day on), was (the map to go back to), run (a try that goes on)
 (() => {
@@ -9364,7 +9872,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 // It Started With Ants: the "Lit world" art set. Plain canvas drawing, no pictures to load.
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
 //   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
-//   ART.turret(g, type, level, t, aim, rank) level 1..3: its power in this run | t: seconds | aim: angle | rank 0..5: one for every 10 of its permanent levels
+//   ART.turret(g, type, level, t, aim, rank, metal) level 1..3: its power in this run | t: seconds | aim: angle | rank 0..5: one for every 10 of its permanent levels | metal 0..5: none tin bronze iron gold diamond
 //   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat lens pot; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom, beam, moon, moonlight, tide, pot, snowball, steam, cling, antboom
 //   ART.orb(g, level, t, health)       level 1..5 | health 0..1
 //   ART.coin(g, tier, t)               tier 0..7, one for every 1,000x
@@ -9461,18 +9969,29 @@ const TRIM = {
   orc(g, two, back) { if (back) return; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * .24, -.13); g.quadraticCurveTo(s * .46, -.1, s * .5, -.32); g.quadraticCurveTo(s * .3, -.2, s * .16, -.17); g.closePath(); both(g); if (two) { g.beginPath(); g.moveTo(s * .2, .24); g.quadraticCurveTo(s * .4, .3, s * .4, .06); g.stroke(); dot(g, s * .15, .09, .028); g.stroke(); } } },
 };
 const GOLD = '#ffe2a0', tints = {}, tint = (type, k) => tints[type + k] ??= blend(DARK, A.TOWER[type], k);
-A.turret = (g, type, level = 1, t = 0, aim = 0, rank = 0) => {
-  const col = A.TOWER[type], own = TRIM[type]; g.save();
+// The metal is the ring the weapon sits in: rim, collar and band. The weapon keeps the kind's own color, so a kind stays easy to find
+A.METAL = [null, '#c9d6e2', '#d68145', '#7f8fa8', '#ffc928', '#c4f6ff'];
+const band = (g, metal, t) => {
+  const c = A.METAL[metal], arc = (a, b, k, w, r = .69) => { g.strokeStyle = blend(c, k > 0 ? '#ffffff' : '#05060f', Math.abs(k)); g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, a, b); g.stroke(); }; g.lineCap = 'butt';
+  arc(0, TAU, -.62, .18); arc(2.9, 5, -.3, .18); arc(3.5, 4.4, metal > 3 ? .35 : .1, .18); arc(.5, 1.2, -.4, .18); // light from the upper left
+  if (metal === 2) { g.fillStyle = blend(c, '#ffffff', .25); for (let i = 0; i < 14; i++) { dot(g, C(i * TAU / 14) * .69, S(i * TAU / 14) * .69, .028); g.fill(); } } // hammered
+  if (metal === 3) for (let i = 0; i < 6; i++) { const a = i * TAU / 6; line(g, [C(a) * .61, S(a) * .61], [C(a) * .77, S(a) * .77]); pen(g, '#dfe7f5', .02, '#39445a'); dot(g, C(a + TAU / 12) * .69, S(a + TAU / 12) * .69, .045); both(g); } // plates and rivets
+  if (metal === 4) { arc(t % TAU, t % TAU + .5, .75, .1); arc(0, TAU, .45, .022, .61); } // a shine that goes round
+  if (metal === 5) { for (let i = 0; i < 12; i++) { const a = i * TAU / 12, b = a + TAU / 24, e = a + TAU / 12; g.fillStyle = blend('#4fb4e6', '#ffffff', .15 + .75 * Math.max(0, C(a + 2.2 - S(t) * .4))); g.beginPath(); g.moveTo(C(a) * .78, S(a) * .78); g.lineTo(C(b) * .6, S(b) * .6); g.lineTo(C(e) * .78, S(e) * .78); g.fill(); } g.fillStyle = '#fff'; for (let i = 0; i < 2; i++) { const a = -2.2 + i * 2.9, k = .1 + .05 * S(t * 3 + i * 2); g.beginPath(); for (let q = 0; q < 8; q++) { const b = q * TAU / 8, z = q % 2 ? k * .25 : k; g.lineTo(C(a) * .72 + S(b) * z, S(a) * .72 - C(b) * z); } g.closePath(); g.fill(); } } // cut faces
+  g.lineCap = 'round';
+};
+A.turret = (g, type, level = 1, t = 0, aim = 0, rank = 0, metal = 0) => {
+  const own = TRIM[type]; let col = A.TOWER[type]; const kind = col; if (metal) col = A.METAL[metal]; g.save();
   if (rank > 4) { const G = g.createRadialGradient(0, 0, .7, 0, 0, 1.2); G.addColorStop(0, tint(type, 1).replace(')', ',.6)').replace('rgb', 'rgba')); G.addColorStop(1, tint(type, 1).replace(')', ',0)').replace('rgb', 'rgba')); g.fillStyle = G; g.globalAlpha = .85 + .15 * S(t * 2); dot(g, 0, 0, 1.2); g.fill(); g.globalAlpha = 1; } // light all round it
   pen(g, col, .05);
   if (level > 2) { g.save(); g.rotate(t * .25); for (let i = 0; i < 6; i++) { g.rotate(TAU / 6); g.beginPath(); g.moveTo(.86, -.12); g.lineTo(1, 0); g.lineTo(.86, .12); g.closePath(); both(g); } g.restore(); }
   if (rank > 1) { g.save(); g.rotate(TAU / 24); for (let i = 0; i < 12; i++) { g.rotate(TAU / 12); g.lineWidth = .05; g.strokeStyle = rank > 3 ? GOLD : col; line(g, [.8, -.07], [.88, -.05], [.88, .05], [.8, .07]); } g.restore(); g.strokeStyle = col; } // a toothed collar
   if (rank) g.fillStyle = tint(type, [0, .1, .13, .16, .19, .26][rank]);
-  g.lineWidth = rank > 1 ? .065 : .05; dot(g, 0, 0, .78); both(g); if (level > 1) { g.lineWidth = .035; dot(g, 0, 0, .69); g.stroke(); g.fillStyle = col; for (let i = 0; i < 6; i++) { dot(g, C(i * TAU / 6 + TAU / 12) * .78, S(i * TAU / 6 + TAU / 12) * .78, .065); g.fill(); } }
+  g.lineWidth = rank > 1 ? .065 : .05; dot(g, 0, 0, .78); both(g); if (metal) { band(g, metal, t); pen(g, blend(col, '#ffffff', .3), rank > 1 ? .055 : .045, DARK); dot(g, 0, 0, .78); g.stroke(); g.strokeStyle = kind; g.lineWidth = .03; dot(g, 0, 0, .595); g.stroke(); g.strokeStyle = col; } if (level > 1) { if (!metal) { g.lineWidth = .035; dot(g, 0, 0, .69); g.stroke(); } g.fillStyle = metal ? kind : col; for (let i = 0; i < 6; i++) { dot(g, C(i * TAU / 6 + TAU / 12) * .78, S(i * TAU / 6 + TAU / 12) * .78, .065); g.fill(); } }
   if (rank > 3) { g.strokeStyle = GOLD; g.lineWidth = .03; dot(g, 0, 0, .735); g.stroke(); g.strokeStyle = col; }
-  g.lineWidth = .028; g.setLineDash([.2, .12]); dot(g, 0, 0, .6); g.lineDashOffset = -t * .3; g.stroke(); g.setLineDash([]);
+  g.strokeStyle = kind; g.lineWidth = .028; g.setLineDash([.2, .12]); dot(g, 0, 0, metal ? .53 : .6); g.lineDashOffset = -t * .3; g.stroke(); g.setLineDash([]);
   if (AIMS[type]) g.rotate(aim); const trim = back => { if (!rank || !own) return; pen(g, rank > 2 ? GOLD : blendTo(type), .045, tint(type, .2)); own(g, rank > 2, back, t); };
-  trim(true); pen(g, col, .06, rank > 4 ? tint(type, .42) : rank > 2 ? tint(type, .22) : DARK); GUN[type](g, level, t); trim(false); g.restore();
+  trim(true); pen(g, kind, .06, rank > 4 ? tint(type, .42) : rank > 2 ? tint(type, .22) : DARK); GUN[type](g, level, t); trim(false); g.restore();
   if (rank > 4) { g.save(); g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const a = t * .7 + i * TAU / 3, k = .1 + .04 * S(t * 5 + i * 2), x = C(a) * .88, y = S(a) * .88; g.beginPath(); for (let q = 0; q < 8; q++) { const b = q * TAU / 8, z = q % 2 ? k * .25 : k; g.lineTo(x + S(b) * z, y - C(b) * z); } g.closePath(); g.fill(); } g.restore(); }
 };
 const pale = {}, blendTo = type => pale[type] ??= blend(A.TOWER[type], '#ffffff', .45);
@@ -10170,6 +10689,136 @@ A.dice = (g, t = 0, roll = 0) => {
   // pips lie flat on each face: 1 on top, 3 on the left, 2 on the right, others after a throw
   const pip = (o, a, b, u, v) => { g.save(); g.transform(a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1], o[0], o[1]); g.fillStyle = '#fff'; dot(g, u, v, .115); g.fill(); g.restore(); }; const at = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.23, .23], [.5, .5], [.77, .77]] };
   for (const p of at[1]) pip(T, R, L, ...p); for (const p of at[3]) pip(L, M, LB, ...p); for (const p of at[2]) pip(M, R, B, ...p); g.strokeStyle = '#ffd9cc'; g.lineWidth = .035; shape(g, T, R, RB, B, LB, L); g.stroke(); g.restore(); };
+}
+</script>
+<script>
+// The ant mine in the neon look. Load it after kit.js, creatures.js and menu.js. Everything is one block (1 wide) around 0,0, but the ant hill.
+//   ART.ground(g, layer, seed)            an undug block. Give neighbors different seeds
+//   ART.tunnel(g, mask, layer)            a dug block. mask: open sides 1 up 2 right 4 down 8 left, and if you know them the open corners 16 up right 32 down right 64 down left 128 up left
+//   ART.ore(g, n, seed, icon)             ore 1..20 lying in a block. icon: true draws one big piece instead, for the money. ART.ORE[n] = { name, color }
+//   ART.cave(g, kind, t)                  '' nursery pantry glow shop
+//   ART.chamber(g, kind, open, t)         1 a hidden chamber, 2 an old queen's
+//   ART.digger(g, t, busy, angle)         an ant of yours, .6 long. angle 0 walks right
+//   ART.mineFlag(g, n, t)                 flag 1..3
+//   ART.anthill(g, t, news)               the hill at home, 1.6 wide, its foot at y .55. news: true when something waits inside
+//   ART.layerColor(layer, light)          a layer's color as text, light 0..1
+{
+const TAU = Math.PI * 2, A = globalThis.ART, S = Math.sin, C = Math.cos;
+const dice = s => { let v = (Math.abs(s | 0) * 48271 + 12345) % 2147483647 || 1; const r = () => (v = v * 16807 % 2147483647) / 2147483647; r(); r(); r(); return r; };
+const pen = (g, col, w, fill = '#080a18') => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.fillStyle = fill; }, both = g => { g.fill(); g.stroke(); }, dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }, oval = (g, x, y, a, b, q = 0) => { g.beginPath(); g.ellipse(x, y, a, b, q, 0, TAU); };
+const line = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }, shape = (g, ...p) => { g.beginPath(); for (const q of p) g.lineTo(...q); g.closePath(); };
+const spark = (g, x, y, r) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i * TAU / 8, k = i % 2 ? r * .22 : r; g.lineTo(x + S(q) * k, y - C(q) * k); } g.closePath(); g.fill(); };
+const glow = (g, x, y, r, c, a) => { const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, rgba(c, a)); G.addColorStop(1, rgba(c, 0)); g.fillStyle = G; dot(g, x, y, r); g.fill(); };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), rgba = (c, a) => `rgba(${hex(c).join()},${a})`;
+const tone = (c, k) => { const v = hex(c); return `rgb(${v.map(q => Math.round(k < 1 ? q * k : q + (255 - q) * (k - 1))).join()})`; }; // k: 0 black, 1 the color, 2 white
+
+// ---------- the nest ----------
+const hue = L => (228 + (L - 1) * 17) % 360;
+A.layerColor = (L, light = .68) => `hsl(${hue(L)},85%,${light * 100}%)`;
+A.ground = (g, L, seed) => {
+  const d = dice(seed), h = hue(L), x = (d() - .5) * .5, y = (d() - .5) * .5, e = .505, P = [[-e, -e], [(d() - .5) * .5, -e], [e, -e], [e, (d() - .5) * .5], [e, e], [(d() - .5) * .5, e], [-e, e], [-e, (d() - .5) * .5]], from = d() * 2 | 0;
+  for (let i = from; i < 8 + from; i += 2) { const a = P[i % 8], b = P[(i + 1) % 8], c = P[(i + 2) % 8]; const lit = 9.5 + d() * 5; g.fillStyle = g.strokeStyle = `hsl(${h + d() * 8},38%,${lit}%)`; g.lineWidth = .012; shape(g, a, b, c, [x, y]); both(g); }
+  if (d() < .3) { const q = (d() - .5) * .6, r = (d() - .5) * .6, s = .05 + d() * .06; g.fillStyle = `hsl(${h},40%,19%)`; shape(g, [q - s, r], [q - s * .2, r - s * .8], [q + s, r - s * .1], [q + s * .3, r + s * .7]); g.fill(); }
+};
+A.tunnel = (g, mask, L) => {
+  const e = .505, i = .44, r = .2, up = mask & 1, ri = mask & 2, dn = mask & 4, le = mask & 8, h = hue(L); g.save();
+  // the ground behind it, so the round corners have something to sit in
+  g.fillStyle = `hsl(${h},38%,12%)`; g.fillRect(-e, -e, e * 2, e * 2);
+  const X0 = le ? -e : -i, X1 = ri ? e : i, Y0 = up ? -e : -i, Y1 = dn ? e : i, c = (a, b) => a || b ? 0 : r; g.beginPath(); g.roundRect(X0, Y0, X1 - X0, Y1 - Y0, [c(up, le), c(up, ri), c(dn, ri), c(dn, le)]); g.fillStyle = `hsl(${h},45%,3.6%)`; g.fill();
+  const walls = () => { g.beginPath(); // clockwise from the top
+    if (!up) { g.moveTo(le ? -e : -i + r, -i); g.lineTo(ri ? e : i - r, -i); if (!ri) g.quadraticCurveTo(i, -i, i, -i + r); } if (!ri) { g.moveTo(i, up ? -e : -i + r); g.lineTo(i, dn ? e : i - r); if (!dn) g.quadraticCurveTo(i, i, i - r, i); }
+    if (!dn) { g.moveTo(ri ? e : i - r, i); g.lineTo(le ? -e : -i + r, i); if (!le) g.quadraticCurveTo(-i, i, -i, i - r); } if (!le) { g.moveTo(-i, dn ? e : i - r); g.lineTo(-i, up ? -e : -i + r); if (!up) g.quadraticCurveTo(-i, -i, -i + r, -i); }
+    for (const [a, b, bit, x, y] of [[up, ri, 16, 1, -1], [dn, ri, 32, 1, 1], [dn, le, 64, -1, 1], [up, le, 128, -1, -1]]) if (a && b && !(mask & bit)) { g.moveTo(x * i, y * e); g.quadraticCurveTo(x * i, y * i, x * e, y * i); } };
+  for (const [a, b, x, y, bit] of [[up, ri, 1, -1, 16], [dn, ri, 1, 1, 32], [dn, le, -1, 1, 64], [up, le, -1, -1, 128]]) if (a && b && !(mask & bit)) { g.fillStyle = `hsl(${h},38%,12%)`; g.beginPath(); g.moveTo(x * e, y * e); g.lineTo(x * i, y * e); g.quadraticCurveTo(x * i, y * i, x * e, y * i); g.fill(); }
+  g.lineCap = 'butt'; g.lineJoin = 'round'; for (const [w, a, l] of [[.17, .1, 60], [.09, .22, 60], [.035, .95, 66]]) { g.strokeStyle = `hsla(${h},80%,${l}%,${a})`; g.lineWidth = w; walls(); g.stroke(); } g.restore();
+};
+
+// ---------- the ores ----------
+// a solid with flat faces, lit from the upper left. p: its outline, k: how big the flat top is, at: where the top sits
+const solid = (g, p, col, { k = .5, at = [-.06, -.08], w = .022, edge = 1.6, dark = .32, top = 1.15 } = {}) => {
+  let cx = 0, cy = 0; for (const [x, y] of p) { cx += x / p.length; cy += y / p.length; } const R = Math.max(...p.map(([x, y]) => Math.hypot(x - cx, y - cy))), q = p.map(([x, y]) => [cx + (x - cx) * k + at[0] * R, cy + (y - cy) * k + at[1] * R]); g.lineJoin = 'round';
+  for (let i = 0; i < p.length; i++) { const j = (i + 1) % p.length, a = Math.atan2((p[i][1] + p[j][1]) / 2 - cy, (p[i][0] + p[j][0]) / 2 - cx), l = .5 + .5 * C(a + 2.2); g.fillStyle = g.strokeStyle = tone(col, dark + l * l * .85); g.lineWidth = .008; shape(g, p[i], p[j], q[j], q[i]); both(g); }
+  g.fillStyle = tone(col, top); shape(g, ...q); g.fill(); g.strokeStyle = tone(col, edge); g.lineWidth = w; shape(g, ...p); g.stroke(); return q;
+};
+const round = (n, r, d, rough = 0, sy = 1, a = 0) => Array.from({ length: n }, (_, i) => { const q = a + (i + (d() - .5) * rough) * TAU / n, R = r * (1 - d() * rough * .4); return [C(q) * R, S(q) * R * sy]; });
+const prism = (w, h) => [[0, -h], [w, -h + w * 1.3], [w, h * .55], [w * .4, h * .72], [-w * .5, h * .66], [-w, h * .5], [-w, -h + w * 1.5]];
+const crystals = (g, col, r, list, o) => { for (const [a, l, w] of list) { g.save(); g.translate(0, r * .5); g.rotate(a); g.translate(0, -l * r * .62); solid(g, prism(w * r, l * r), col, { k: .42, at: [-.12, -.05], w: r * .06, ...o }); g.restore(); } };
+const cube = (g, r, col) => { const u = r * .87, h = r * .5; for (const [k, ...p] of [[1.35, [0, -r], [u, -h], [0, 0], [-u, -h]], [.85, [-u, -h], [0, 0], [0, r], [-u, h]], [.42, [0, 0], [u, -h], [u, h], [0, r]]]) { g.fillStyle = tone(col, k); shape(g, ...p); g.fill(); } g.strokeStyle = tone(col, 1.6); g.lineWidth = r * .07; g.lineJoin = 'round'; shape(g, [0, -r], [u, -h], [u, h], [0, r], [-u, h], [-u, -h]); g.stroke(); };
+const lump = (n, rough, o) => (g, r, d, c) => solid(g, round(n, r, d, rough, .86, d() * 6), c, { w: r * .08, ...o });
+const shine = (g, x, y, r) => { g.fillStyle = '#fff'; spark(g, x, y, r); };
+const ORES = [null,
+  ['Tin', '#b4cadb', (g, r, d, c) => { for (const [x, y, k] of [[-.4, .28, .52], [.42, .3, .5], [0, -.22, .66]]) { g.save(); g.translate(x * r, y * r); solid(g, round(8, r * k, d, .2, .9), c, { k: .45, at: [-.16, -.2], w: r * .07 }); g.restore(); } }],
+  ['Copper', '#ff8a4a', (g, r, d, c) => { lump(7, .7)(g, r * .92, d, c); g.fillStyle = '#54e0b0'; for (const [x, y, k] of [[.3, .34, .16], [.5, .06, .1], [-.42, .4, .1]]) { dot(g, x * r, y * r, k * r); g.fill(); } }],
+  ['Iron', '#d9604e', (g, r, d, c) => { g.save(); g.translate(-r * .3, r * .22); cube(g, r * .66, c); g.restore(); g.save(); g.translate(r * .4, -r * .22); cube(g, r * .58, '#a9b0c4'); g.restore(); }],
+  ['Silver', '#e6eefc', (g, r, d, c) => { for (const [a, k] of [[-.95, .8], [.95, .8], [0, 1]]) { g.save(); g.translate(0, r * .55); g.rotate(a); solid(g, [[0, -1.45 * k * r], [.26 * r, -.5 * r], [.16 * r, .14 * r], [-.16 * r, .14 * r], [-.26 * r, -.5 * r]], c, { k: .3, at: [-.05, 0], w: r * .06, dark: .4 }); g.restore(); } }],
+  ['Gold', '#ffc928', (g, r, d, c) => { g.save(); g.translate(r * .34, r * .3); lump(7, .5)(g, r * .6, d, c); g.restore(); g.save(); g.translate(-r * .22, -r * .12); lump(8, .5, { top: 1.4 })(g, r * .76, d, c); g.restore(); shine(g, -r * .5, -r * .5, r * .32); }],
+  ['Cobalt', '#3f6dff', (g, r, d, c) => { for (const [x, y, k] of [[-.42, .3, .5], [.42, .3, .5], [0, -.4, .5]]) { g.save(); g.translate(x * r, y * r); solid(g, round(6, r * k, d, 0, 1, TAU / 12), c, { k: .5, at: [0, 0], w: r * .08 }); g.restore(); } }],
+  ['Titanium', '#5fc3cc', (g, r, d, c) => { for (const y of [.5, 0, -.5]) { g.save(); g.translate((y * .3) * r, y * r); g.rotate(-.12); solid(g, [[-.85, -.2], [.75, -.2], [.92, 0], [.8, .24], [-.8, .24], [-.95, .04]].map(([a, b]) => [a * r, b * r]), c, { k: .62, at: [0, -.05], w: r * .06 }); g.restore(); } }],
+  ['Platinum', '#cfc8ff', (g, r, d, c) => { solid(g, [[0, -1], [.32, -.32], [1, 0], [.32, .32], [0, 1], [-.32, .32], [-1, 0], [-.32, -.32]].map(([a, b]) => [a * r, b * r]), c, { k: .42, at: [0, 0], w: r * .07, top: 1.6 }); }],
+  ['Amber', '#ff9f1c', (g, r, d, c) => { g.beginPath(); g.moveTo(0, -r); g.bezierCurveTo(r * .35, -r * .5, r * .8, -r * .1, r * .74, r * .35); g.bezierCurveTo(r * .66, r * 1.05, -r * .66, r * 1.05, -r * .74, r * .35); g.bezierCurveTo(-r * .8, -r * .1, -r * .35, -r * .5, 0, -r); const G = g.createRadialGradient(-r * .2, 0, 0, 0, r * .2, r); G.addColorStop(0, tone(c, 1.45)); G.addColorStop(.55, c); G.addColorStop(1, tone(c, .5)); pen(g, tone(c, 1.6), r * .08, G); both(g); g.save(); g.translate(0, r * .3); g.rotate(-.7); pen(g, '#4a1c02', r * .07, '#4a1c02'); for (const [x, q] of [[-.24, .19], [.04, .11], [.26, .14]]) { oval(g, x * r, 0, q * r, q * r * .75); g.fill(); } for (const x of [-.06, .04, .14]) line(g, [(x - .08) * r, -.3 * r], [x * r, 0], [(x - .08) * r, .3 * r]); g.restore(); g.fillStyle = 'rgba(255,255,255,.8)'; oval(g, -r * .36, -r * .02, r * .09, r * .2, .4); g.fill(); }],
+  ['Jade', '#46c987', (g, r, d, c) => { const G = g.createLinearGradient(-r, -r, r, r); G.addColorStop(0, tone(c, 1.5)); G.addColorStop(.5, c); G.addColorStop(1, tone(c, .35)); g.fillStyle = G; g.beginPath(); g.arc(0, 0, r * .92, 0, TAU); g.arc(0, 0, r * .34, 0, TAU, true); g.fill(); g.strokeStyle = tone(c, 1.65); g.lineWidth = r * .08; dot(g, 0, 0, r * .92); g.stroke(); dot(g, 0, 0, r * .34); g.stroke(); g.lineWidth = r * .05; g.globalAlpha = .6; g.beginPath(); g.arc(0, 0, r * .64, 2.6, 4.6); g.stroke(); g.globalAlpha = 1; }],
+  ['Amethyst', '#a655ff', (g, r, d, c) => crystals(g, c, r, [[-.85, .72, .2], [.85, .7, .2], [-.42, .95, .22], [.44, .9, .22], [0, 1.12, .26]])],
+  ['Sapphire', '#2f7dff', (g, r, d, c) => { solid(g, round(12, r * .95, d, 0, .76, TAU / 24), c, { k: .56, at: [0, -.04], w: r * .08, top: 1.3 }); shine(g, -r * .4, -r * .36, r * .24); }],
+  ['Ruby', '#ff2f55', (g, r, d, c) => { solid(g, [[-.5, -.78], [.5, -.78], [.95, -.2], [0, .95], [-.95, -.2]].map(([a, b]) => [a * r, b * r]), c, { k: .5, at: [0, -.12], w: r * .08, top: 1.35 }); shine(g, -r * .42, -r * .44, r * .24); }],
+  ['Emerald', '#12d56c', (g, r, d, c) => { const p = k => [[-.38, -.95], [.38, -.95], [.7, -.62], [.7, .62], [.38, .95], [-.38, .95], [-.7, .62], [-.7, -.62]].map(([a, b]) => [a * r * k, b * r * k]); solid(g, p(1), c, { k: .74, at: [0, 0], w: r * .08 }); solid(g, p(.72), c, { k: .62, at: [0, 0], w: r * .04, top: 1.4 }); }],
+  ['Diamond', '#b8f3ff', (g, r) => { const P = [[-.6, -.62], [-.2, -.62], [.2, -.62], [.6, -.62], [1, -.16], [.4, -.16], [-.4, -.16], [-1, -.16], [0, .9]].map(([a, b]) => [a * r, b * r]); for (const [k, ...n] of [['#e9fdff', 0, 1, 6, 7], ['#fff', 1, 2, 5, 6], ['#a6ecff', 2, 3, 4, 5], ['#8fe3ff', 7, 6, 8], ['#d8f9ff', 6, 5, 8], ['#4fb4e6', 5, 4, 8]]) { g.fillStyle = k; shape(g, ...n.map(i => P[i])); g.fill(); } pen(g, '#fff', r * .05); g.lineWidth = r * .04; line(g, P[7], P[4]); line(g, P[1], P[6], P[8], P[5], P[2]); g.lineWidth = r * .08; shape(g, P[0], P[3], P[4], P[8], P[7]); g.stroke(); shine(g, r * .66, -r * .66, r * .34); }],
+  ['Obsidian', '#8c78d8', (g, r, d, c) => { solid(g, [[-.75, .7], [-.9, 0], [-.3, -1], [.05, -.2], [-.05, .75]].map(([a, b]) => [a * r, b * r]), c, { k: .3, dark: .06, top: .16, w: r * .08, edge: 1.2 }); solid(g, [[-.1, .8], [.05, -.1], [.62, -.7], [.95, .2], [.7, .75]].map(([a, b]) => [a * r, b * r]), c, { k: .3, dark: .06, top: .24, w: r * .08, edge: 1.2 }); }],
+  ['Moonstone', '#c4d6ff', (g, r, d, c) => { const G = g.createRadialGradient(-r * .3, -r * .3, 0, 0, 0, r); G.addColorStop(0, '#fff'); G.addColorStop(.5, tone(c, .8)); G.addColorStop(1, '#3a4a9a'); pen(g, '#eef3ff', r * .08, G); dot(g, 0, 0, r * .88); both(g); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(0, 0, r * .6, -2.2, 1.1); g.arc(-r * .2, r * .06, r * .5, .95, -1.95, true); g.closePath(); g.fill(); }],
+  ['Sunstone', '#ff7a1f', (g, r, d, c) => { g.fillStyle = '#ffd23f'; for (let i = 0; i < 10; i++) { const a = i * TAU / 10; shape(g, [C(a - .2) * r * .68, S(a - .2) * r * .68], [C(a) * r * 1.04, S(a) * r * 1.04], [C(a + .2) * r * .68, S(a + .2) * r * .68]); g.fill(); } solid(g, round(10, r * .68, d, 0, 1), c, { k: .5, at: [0, 0], w: r * .08, top: 1.55 }); }],
+  ['Star iron', '#8e9cff', (g, r, d, c) => { lump(7, .6, { dark: .15, top: .5, k: .62 })(g, r * .98, d, c); g.strokeStyle = '#dfe4ff'; g.lineWidth = r * .05; for (const [a, b, e, f] of [[-.5, .1, .1, -.5], [-.3, .4, .4, -.3], [-.4, -.3, .3, .4]]) line(g, [a * r, b * r], [e * r, f * r]); shine(g, r * .05, -r * .02, r * .62); }],
+  ['Void glass', '#ff4fe0', (g, r, d, c) => { shape(g, ...[[-.2, -1], [.42, -.72], [.72, .1], [.3, .95], [-.35, .72], [-.75, -.05]].map(([a, b]) => [a * r, b * r])); pen(g, c, r * .1, '#05010c'); both(g); g.save(); g.clip(); glow(g, 0, 0, r * .8, '#8a2bff', .75); for (const [k, q] of [['#ff8ff0', 0], ['#8ff0ff', Math.PI]]) { g.strokeStyle = k; g.lineWidth = r * .07; g.beginPath(); for (let i = 0; i < 16; i++) { const a = q + i * .32, z = r * (.12 + i * .036); g.lineTo(C(a) * z, S(a) * z); } g.stroke(); } g.fillStyle = '#000'; dot(g, 0, 0, r * .16); g.fill(); g.restore(); }],
+];
+A.ORE = ORES.map(o => o && { name: o[0], color: o[1] });
+A.ore = (g, n, seed = 1, icon = false) => {
+  const [, col, draw] = ORES[n], d = dice(seed * 7 + n); g.save(); g.lineCap = g.lineJoin = 'round'; if (icon) { draw(g, .44, dice(n * 13), col); g.restore(); return; }
+  glow(g, 0, 0, .55, col, .26); const flip = d() < .5 ? -1 : 1, tilt = (d() - .5) * .3; for (const [x, y, r] of [[.27, -.27, .13], [.29, .25, .1], [-.1, .06, .27]]) { g.save(); g.translate(x * flip, y + (d() - .5) * .06); g.rotate(tilt + (r < .2 ? (d() - .5) * .8 : 0)); draw(g, r, d, col); g.restore(); } g.restore();
+};
+
+// ---------- caves and chambers ----------
+const hollow = (g, col, dash) => { pen(g, rgba(col, .2), .12, '#070810'); g.beginPath(); g.roundRect(-.42, -.42, .84, .84, .24); both(g); if (dash) g.setLineDash([.09, .085]); g.strokeStyle = col; g.lineWidth = .035; g.stroke(); g.setLineDash([]); };
+A.cave = (g, kind, t = 0) => {
+  g.save(); if (!kind) { hollow(g, '#8fa4ff', true); const k = .5 + .5 * S(t * 2.5); g.globalAlpha = .55 + .45 * k; pen(g, '#dfe6ff', .06); line(g, [-.13, 0], [.13, 0]); line(g, [0, -.13], [0, .13]); }
+  if (kind === 'nursery') { const c = '#ff9cc6'; hollow(g, c); glow(g, 0, .1, .4, c, .3); for (const [x, y, a] of [[-.2, .02, -.2], [.18, .0, .25], [0, -.1, 0], [-.1, .17, -.1], [.1, .18, .12]]) { g.save(); g.translate(x, y); g.rotate(a + S(t * 2 + x * 20) * .05); pen(g, c, .028, '#4a2038'); oval(g, 0, 0, .09, .125); both(g); g.fillStyle = 'rgba(255,255,255,.7)'; oval(g, -.03, -.04, .018, .035); g.fill(); g.restore(); } }
+  if (kind === 'pantry') { const c = '#ffc861'; hollow(g, c); glow(g, 0, 0, .4, c, .22); pen(g, c, .028, '#4a3208'); line(g, [-.33, -.02], [.33, -.02]); for (const [x, y] of [[-.2, -.13], [0, -.13], [.2, -.13]]) { g.beginPath(); g.roundRect(x - .07, y - .08, .14, .17, .04); both(g); line(g, [x - .055, y - .115], [x + .055, y - .115]); g.fillStyle = '#ffb03b'; g.fillRect(x - .045, y - .01, .09, .07); g.fillStyle = '#4a3208'; } for (const [x, k] of [[-.17, 1], [.03, .9], [.21, .8]]) { g.save(); g.translate(x, .19); g.scale(k, k); g.beginPath(); g.moveTo(-.08, -.02); g.quadraticCurveTo(-.07, .11, 0, .13); g.quadraticCurveTo(.07, .11, .08, -.02); g.closePath(); both(g); g.beginPath(); g.moveTo(-.1, -.02); g.quadraticCurveTo(0, -.15, .1, -.02); g.closePath(); both(g); g.restore(); } }
+  if (kind === 'glow') { const c = '#6dffd9'; hollow(g, c); [[-.25, .2], [-.12, .38], [.02, .26], [.15, .44], [.27, .18]].forEach(([x, l], i) => { const w = S(t * 1.4 + i * 1.7) * .02, y = -.36 + l, k = .75 + .25 * S(t * 2.2 + i * 2.1); g.strokeStyle = rgba(c, .5); g.lineWidth = .016; g.beginPath(); g.moveTo(x, -.4); g.quadraticCurveTo(x, y - l * .4, x + w, y); g.stroke(); glow(g, x + w, y + .03, .17, c, .5 * k); pen(g, c, .02, '#e6fff8'); oval(g, x + w, y + .03, .032, .055); both(g); }); g.strokeStyle = rgba(c, .35); g.lineWidth = .03; line(g, [-.25, .33], [.25, .33]); }
+  if (kind === 'shop') { const c = '#ff9a5c', b = (t * 1.1) % 1, a = b < .75 ? -.25 - b * .9 : -.92 + (b - .75) * 4 * .95, hit = b < .15 ? 1 - b / .15 : 0; hollow(g, c); glow(g, 0, .1, .4, c, .22 + .3 * hit); pen(g, c, .03, '#4a2412'); shape(g, [-.27, .04], [.22, .04], [.2, .13], [.08, .16], [.07, .24], [.17, .32], [-.15, .32], [-.05, .24], [-.07, .16], [-.2, .13]); both(g); g.save(); g.translate(.3, -.02); g.rotate(a); pen(g, '#ffe0c4', .035, '#6a4a38'); line(g, [0, 0], [-.27, 0]); g.beginPath(); g.rect(-.34, -.1, .13, .18); both(g); g.restore(); if (hit) { g.fillStyle = '#fff3c4'; for (let i = 0; i < 4; i++) { const q = -2.6 + i * .7, r = .08 + (1 - hit) * .2; dot(g, -.03 + C(q) * r, .02 + S(q) * r, .02); g.fill(); } } }
+  g.restore();
+};
+A.chamber = (g, kind = 1, open = false, t = 0) => {
+  const old = kind === 2, c = old ? '#ffcf3f' : '#d79bff'; g.save();
+  if (open) { hollow(g, c, true); g.globalAlpha = .55; pen(g, c, .03, '#141024'); shape(g, [-.2, .34], [-.13, .2], [.13, .2], [.2, .34]); both(g); if (old) shape(g, [-.13, .16], [-.16, -.04], [-.06, .05], [0, -.08], [.06, .05], [.16, -.04], [.13, .16]); else shape(g, [-.09, .1], [0, 0], [.09, .1], [0, .17]); g.stroke(); g.restore(); return; }
+  glow(g, 0, 0, .6, c, .3 + .12 * S(t * 2)); pen(g, c, .04, '#15102a'); g.beginPath(); g.roundRect(-.42, -.42, .84, .84, .2); both(g); g.lineWidth = .02; dot(g, 0, 0, .33); g.stroke(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + TAU / 16; line(g, [C(a) * .33, S(a) * .33], [C(a) * .4, S(a) * .4]); }
+  if (old) { pen(g, '#fff0b0', .032, '#5a4208'); shape(g, [-.19, .15], [-.24, -.13], [-.1, -.01], [0, -.21], [.1, -.01], [.24, -.13], [.19, .15]); both(g); g.fillStyle = A.GEM || '#ff4f9a'; for (const x of [-.09, 0, .09]) { dot(g, x, .075, .026); g.fill(); } } // the queen's crown
+  else { pen(g, '#f0dcff', .03, '#3a2060'); shape(g, [0, -.2], [.15, -.04], [0, .2], [-.15, -.04]); both(g); g.lineWidth = .016; line(g, [-.15, -.04], [.15, -.04]); }
+  g.fillStyle = '#fff'; spark(g, .28, -.27, .07 + .03 * S(t * 4)); spark(g, -.27, .25, .05 + .03 * S(t * 4 + 2)); g.restore();
+};
+
+// ---------- your ants and their flags ----------
+A.digger = (g, t = 0, busy = false, angle = 0) => {
+  g.save(); g.rotate(angle); const bite = busy ? Math.max(0, S(t * 13)) : 0; if (Math.abs(angle % TAU) > TAU / 4 && Math.abs(angle % TAU) < TAU * .75) g.scale(1, -1); g.translate(bite * .035, 0);
+  const G = g.createRadialGradient(.2, 0, 0, .2, 0, .5); G.addColorStop(0, 'rgba(255,240,190,.34)'); G.addColorStop(1, 'rgba(255,230,160,0)'); g.fillStyle = G; g.beginPath(); g.moveTo(.2, 0); g.arc(.2, 0, .5, -.5, .5); g.closePath(); g.fill(); // its lamp
+  g.save(); g.scale(.345, .345); A.enemy(g, 'ant', 'basic', busy ? t * .8 % 1 : t * 2 % 1, .07, false, '#8fdcff'); g.restore(); g.fillStyle = '#fff6d0'; dot(g, .205, 0, .032); g.fill();
+  if (busy) for (let i = 0; i < 4; i++) { const k = (t * 2.1 + i * .25) % 1, a = Math.PI + (i - 1.5) * .7; g.fillStyle = `rgba(255,226,170,${1 - k})`; dot(g, .33 + C(a) * k * .24, S(a) * k * .3, .024 * (1 - k * .5)); g.fill(); } g.restore();
+};
+A.mineFlag = (g, n = 1, t = 0) => {
+  const c = ['#7dff9e', '#ffe95c', '#ff8fd0'][n - 1], w = f => S(t * 4 + f) * .02; g.save(); g.fillStyle = 'rgba(3,2,10,.55)'; oval(g, -.16, .38, .15, .05); g.fill(); pen(g, '#e8eeff', .045, '#0b1020'); line(g, [-.16, .38], [-.16, -.4]);
+  pen(g, c, .04, tone(c, .28)); g.beginPath(); g.moveTo(-.16, -.38); g.quadraticCurveTo(.06, -.42 + w(0), .32, -.34 + w(1)); g.lineTo(.23, -.17 + w(1)); g.lineTo(.32, 0 + w(1)); g.quadraticCurveTo(.06, -.07 + w(0), -.16, -.03); g.closePath(); both(g);
+  g.fillStyle = '#fff'; for (let i = 0; i < n; i++) { dot(g, .035 + (i - (n - 1) / 2) * .105, -.205 + w(.3), .036); g.fill(); } g.restore();
+};
+
+// ---------- the ant hill at home ----------
+A.anthill = (g, t = 0, news = false) => {
+  const c = '#ff9a5c', d = dice(5); g.save(); g.lineJoin = g.lineCap = 'round'; g.fillStyle = 'rgba(3,2,10,.5)'; oval(g, 0, .56, .84, .12); g.fill();
+  const rows = [[.8, .55], [.62, .22], [.42, -.12], [.2, -.42]], n = 6, ptAt = (r, i) => { const [w, y] = rows[r], u = i / n * 2 - 1; return [u * w, y + (1 - u * u) * .08 * (r ? 1 : .5) + (i % n ? (d() - .5) * .05 : 0)]; }, P = rows.map((_, r) => Array.from({ length: n + 1 }, (_, i) => ptAt(r, i)));
+  for (let r = 0; r < 3; r++) for (let i = 0; i < n; i++) { const u = (i + .5) / n * 2 - 1, l = .13 + .2 * Math.max(0, 1 - Math.abs(u + .35)) + r * .035 + d() * .05; g.fillStyle = g.strokeStyle = tone(c, l); g.lineWidth = .01; const [a, b, e, f] = [P[r][i], P[r][i + 1], P[r + 1][i + 1], P[r + 1][i]]; if ((i + r) % 2) { shape(g, a, b, e); both(g); g.fillStyle = g.strokeStyle = tone(c, l + .05); shape(g, a, e, f); both(g); } else { shape(g, a, b, f); both(g); g.fillStyle = g.strokeStyle = tone(c, l + .05); shape(g, b, e, f); both(g); } }
+  pen(g, c, .05, 'transparent'); g.beginPath(); P.forEach((p, i) => i ? g.lineTo(...p[0]) : g.moveTo(...p[0])); g.moveTo(...P[0][n]); for (let r = 1; r < 4; r++) g.lineTo(...P[r][n]); g.stroke(); g.lineWidth = .03; g.beginPath(); P[0].forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+  pen(g, c, .045, '#140805'); oval(g, 0, -.41, .2, .07); both(g); // the hole on top
+  // the way in, with light coming out
+  glow(g, 0, .36, .5, '#ffc861', .4 + .08 * S(t * 2)); pen(g, '#ffe0a8', .045, '#ffb648'); g.beginPath(); g.moveTo(-.17, .6); g.lineTo(-.17, .4); g.quadraticCurveTo(-.15, .2, 0, .2); g.quadraticCurveTo(.15, .2, .17, .4); g.lineTo(.17, .6); g.closePath(); both(g); g.fillStyle = '#3a1606'; g.beginPath(); g.moveTo(-.1, .6); g.lineTo(-.1, .42); g.quadraticCurveTo(-.08, .29, 0, .29); g.quadraticCurveTo(.08, .29, .1, .42); g.lineTo(.1, .6); g.fill();
+  // two ants on their way, one up and one down
+  for (const [o, s] of [[0, 1], [.5, -1]]) { const k = (t * .1 + o) % 1, q = s > 0 ? k : 1 - k, z = q * 2.999, r = z | 0, f = z - r, i = s > 0 ? 5 : 1, [a, b] = P[r][i], [x, y] = P[r + 1][i]; g.save(); g.globalAlpha = Math.min(1, k * 8, (1 - k) * 8); g.translate(a + (x - a) * f, b + (y - b) * f); g.rotate(Math.atan2((y - b) * s, (x - a) * s)); g.scale(.13, .13); A.enemy(g, 'ant', 'basic', t * 1.5 % 1, .13, false, '#8fdcff'); g.restore(); }
+  if (news) { const y = -.72 + S(t * 4) * .03; pen(g, '#fff', .035, '#ff4f9a'); dot(g, .5, y + .1, .13); both(g); g.strokeStyle = '#fff'; g.lineWidth = .045; line(g, [.5, y + .04], [.5, y + .11]); dot(g, .5, y + .165, .012); g.stroke(); } g.restore();
+};
 }
 </script>
 <script>
@@ -11321,7 +11970,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     return { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, T };
   };
   // a turret as it looks everywhere: on the map, in your hand and on buttons. One tile wide, around 0,0
-  G.drawTower = (g, type, level = 1, t = 0, aim = 0, rank = G.turretRank?.(type) || 0) => {
+  G.drawTower = (g, type, level = 1, t = 0, aim = 0, rank = G.turretRank?.(type) || 0, metal = G.turretMetal?.(type) || 0) => {
     const ult = D.towers[type].ult,
       z = ult ? 0.5 : 0.66;
     g.save();
@@ -11330,7 +11979,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.scale(1.75, 1.75);
       ART.moon(g, level, t);
     } else if (ult) ART.ultimate(g, type, level, t, aim, 0.6);
-    else ART.turret(g, type, level, t, aim, rank);
+    else ART.turret(g, type, level, t, aim, rank, metal);
     g.restore();
   };
   const usedRows = m => {
@@ -14678,6 +15327,7 @@ G.home = M => {
     more: 'M12 2.500a9.500 9.500 0 100 19 9.500 9.500 0 000-19M12 7.500v9M7.500 12h9',
     pace: ART.ICONS.faster,
     crit: 'M12 5.500a6.500 6.500 0 100 13 6.500 6.500 0 000-13M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6',
+    pickaxe: 'M4 7.500C8 3.500 16 3.500 20 7.500M12 5v16.500M9.500 4.500l1 2.500h3l1-2.500',
     special: 'M12 2.500l2.900 6.200 6.600.900-4.800 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700-4.800-4.700 6.600-.900z',
     form: ART.ICONS.forms,
     ult: ART.ICONS.ultimates,
@@ -14757,13 +15407,14 @@ G.home = M => {
   // ---- where everything stands, in tiles
   const X0 = 18.8, // the left of the turret block
     BOARD = [16.95, 12.7],
+    MINE = [16.95, 10.45],
     LAB = [18.8, 12.7],
     DECK = [20.65, 12.7],
     BOMB = [22.45, 12.7],
     VAULT = [24.5, 12.7],
     TUB = [26.9, 12.7], // these stand in one row, evenly spaced
     FLOOR = 0.61, // how far under its middle each of them stands on the ground
-    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.85, 9.8, 1.1], [30.85, 7.35, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
+    KEEP = [[20.4, 5.4, 0.8], [MINE[0], 10.5, 1.1], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.85, 9.8, 1.1], [30.85, 7.35, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
   for (const y of [6.7, 8.7, 10.7]) for (const x of [18.8, 20.4, 22]) KEEP.push([x, y, 1.1]);
   const yard = n => {
     const cols = n > 12 ? 5 : n > 9 ? 4 : 3,
@@ -14977,6 +15628,18 @@ G.home = M => {
             g.restore();
           });
         },
+      };
+    if (G.mine.open(s))
+      objs.mine = {
+        slow: 'mine',
+        x: MINE[0],
+        y: MINE[1],
+        r: 0.75,
+        name: 'Ant mine',
+        col: '#ffb06a',
+        go: () => app.mine(),
+        can: () => G.mine.wants(s),
+        draw: g => (g.translate(0, 0.02), g.scale(0.92, 0.92), ART.anthill(g, R.time)),
       };
     if (app.roomy && G.duel.shown(s))
       objs.arena = {
@@ -15269,7 +15932,7 @@ G.home = M => {
     setHalf = () => {
       const p = Object.values(objs)
         .flatMap(o => o.stats || [])
-        .filter(q => D.stats[q] && lvl(q) < (D.stats[q].max || 1e9))
+        .filter(q => D.stats[q] && lvl(q) < U.most(q, app.save.mine?.metal))
         .map(q => U.statCost(q, lvl(q)))
         .sort((a, b) => a - b);
       half = p[Math.floor(p.length * 0.35)] || 1;
@@ -15742,7 +16405,7 @@ G.home = M => {
       c.style.setProperty('--f', low ? 0 : n ? clamp(have / v, 0, 1) : 1);
       {
         const [, id, i] = q.split('.');
-        b.lastChild.textContent = ult ? `${s.ults[id][+i]}/${D.ult.levels}` : `${G.num(lvl(q))}/${G.num(D.stats[q].max)}`;
+        b.lastChild.textContent = ult ? `${s.ults[id][+i]}/${D.ult.levels}` : `${G.num(lvl(q))}/${G.num(U.most(q, app.save.mine?.metal))}`;
       }
       say(cost, !n ? 'Full' : low ? 'Turret level ' + low : ult ? SHARD + v : D.stats[q].xp ? XP + G.num(Math.ceil(v)) : price(v));
       b.setAttribute(
@@ -17044,19 +17707,21 @@ G.makeAfter = M => {
       ? () => app.missions()
       : u.id === 'duels'
         ? () => app.arena()
-        : /^mods/.test(u.id)
-          ? () => app.wall.open('mods')
-          : D.maps[u.id]
-            ? () => app.wall.open('maps')
-            : u.lab
-              ? () => app.labs()
-              : (o => o && (() => app.home.enter(o)))(
-                  D.towers[u.id]
-                    ? u.id === 'arrow'
-                      ? 'arrow'
-                      : u.id
-                    : { shots: 'orb', bounce: 'orb', backlash: 'orb', bomb: 'bomb', auto: 'bomb', speeds: 'vault', rest: 'vault' }[u.id.replace(/\..*/, '')],
-                );
+        : u.id === 'mine'
+          ? () => app.mine()
+          : /^mods/.test(u.id)
+            ? () => app.wall.open('mods')
+            : D.maps[u.id]
+              ? () => app.wall.open('maps')
+              : u.lab
+                ? () => app.labs()
+                : (o => o && (() => app.home.enter(o)))(
+                    D.towers[u.id]
+                      ? u.id === 'arrow'
+                        ? 'arrow'
+                        : u.id
+                      : { shots: 'orb', bounce: 'orb', backlash: 'orb', bomb: 'bomb', auto: 'bomb', speeds: 'vault', rest: 'vault' }[u.id.replace(/\..*/, '')],
+                  );
   const drawing = u => {
     const g = M.gain(u);
     if (D.towers[u.id]) return tower(u.id, 210);
@@ -17606,7 +18271,7 @@ G.makeRoots = M => {
         low = tooLow(q);
       return {
         name: t.turret || t.more || t.crit ? `${D.towers[t.turret || t.more || t.crit].name}: ${t.short.toLowerCase()}` : t.name,
-        level: `level ${G.num(l)} of ${G.num(t.max)}`,
+        level: `level ${G.num(l)} of ${G.num(top(q))}`,
         now: effect(q, l, true),
         next: n ? effect(q, l + n, true) : '',
         why:
@@ -17895,7 +18560,7 @@ G.makeRoots = M => {
   const headStart = () => {
     const h = U.headStart(app.save.got),
       o = {};
-    for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(D.stats[k].max - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9));
+    for (const k in D.stats) if (D.stats[k].run) o[k] = Math.min(top(k) - (app.save.stats[k] || 0), Math.floor((map().topUp[k] || 0) * h + 1e-9));
     return o;
   };
   // the cards in use, for a run
@@ -18550,6 +19215,7 @@ G.makeRoots = M => {
     quests: 'missions',
     duels: 'skull',
     mods: 'ultimates',
+    mine: 'pickaxe',
   };
   const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
     // an unlock in words: its name, what it does, and its picture
@@ -19500,12 +20166,14 @@ G.makeRoots = M => {
         (!t.got || app.save.got[t.got]))
     );
   });
+  const top = k => U.most(k, app.save.mine?.metal);
   // what an upgrade is paid with: experience of that kind, or coins
   const purse = k => (D.stats[k].xp ? app.save.txp?.[D.stats[k].xp] || 0 : app.save.coins),
     tooLow = k => {
       const t = D.stats[k];
       return t.opens && U.turretLevel(app.save.stats, t.xp) < t.opens ? t.opens : 0; // the turret level it opens at
     };
+  G.turretMetal = k => (G.mine.open(app.save || { got: {} }) && app.save.mine.metal[k]) || 0;
   G.turretRank = k => (D.turret.kinds[k] && app.save ? Math.floor(U.turretLevel(app.save.stats, k) / D.turret.xp.look) : 0); // how grand a kind looks
   let hintT = 0,
     hintKeep = false;
@@ -19670,7 +20338,7 @@ G.makeRoots = M => {
     const s = app.save,
       t = D.stats[k],
       l = s.stats[k] || 0;
-    return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run || t.crit ? lotNow('shop') : 1, purse(k));
+    return U.lot(q => U.statCost(k, q), l, top(k) - l, t.run || t.crit ? lotNow('shop') : 1, purse(k));
   };
   $('lotS').onclick = () => {
     nextLot('shop');
@@ -20440,9 +21108,9 @@ G.makeRoots = M => {
       if (b.hidden) continue;
       b.dataset.key = ++nth;
       const l = s.lvl(k),
-        full = l >= D.stats[k].max,
+        full = l >= s.most(k),
         { n, cost } = s.lot(k, lotNow('run'));
-      b.children[1].textContent = `${l}/${D.stats[k].max}`;
+      b.children[1].textContent = `${l}/${s.most(k)}`;
       b.children[2].textContent = effect(k, l, full, n);
       b.children[3].textContent = full ? 'Max' : dollars(cost);
       b.classList.toggle('no', full || s.S.cash < cost);
@@ -20494,7 +21162,7 @@ G.makeRoots = M => {
       b.querySelector('b').textContent = D.towers[k].short;
       c.width = c.height = 60;
       b.repaint = () => {
-        b.rank = G.turretRank(k);
+        b.look = G.turretRank(k) + '.' + G.turretMetal(k);
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, 60, 60);
         g.setTransform(66, 0, 0, 66, 30, 30);
@@ -20558,7 +21226,7 @@ G.makeRoots = M => {
     $('deck').classList.toggle('many', kinds > 2);
     $('tows').classList.toggle('crowd', kinds > 4);
     for (const b of $('tows').querySelectorAll('button')) {
-      if (b.repaint && b.rank !== G.turretRank(b.dataset.tower)) b.repaint();
+      if (b.repaint && b.look !== G.turretRank(b.dataset.tower) + '.' + G.turretMetal(b.dataset.tower)) b.repaint();
       const k = b.dataset.tower,
         w = s.why(k),
         free = R.placing?.free;
@@ -20784,7 +21452,7 @@ G.makeRoots = M => {
       told &&
       !chosen &&
       sayT <= 0 &&
-      s.S.towers.some(t => TUP.some(k => D.stats[k].turret === t.type && s.opened(k) && s.lvl(k) < D.stats[k].max && s.S.cash >= s.cost(k)))
+      s.S.towers.some(t => TUP.some(k => D.stats[k].turret === t.type && s.opened(k) && s.lvl(k) < s.most(k) && s.S.cash >= s.cost(k)))
     )
       once('tapTower', () => say('Tap a tower on the map to upgrade only its kind.', 6));
     let nth = 0,
@@ -20799,7 +21467,7 @@ G.makeRoots = M => {
       if (hd !== head) b.dataset.head = head = hd;
       else delete b.dataset.head;
       const l = s.lvl(k),
-        full = l >= D.stats[k].max,
+        full = l >= s.most(k),
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
       b.children[0].textContent = app.roomy ? H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
       const lv = `${G.num(l)}/${app.roomy || (app.w < 760 && slim) ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
@@ -23226,6 +23894,581 @@ G.makeRoots = M => {
     app.persist();
     got = { title: 'A gift: your first module', list: [q] };
     app.home.refresh?.();
+  }, 1000);
+})();
+});</script>
+<script>G.later(() => {
+// The ant mine's wall: the nest itself, what ore buys, and the forge for metal turrets. The rules are G.mine in mine.js, the drawings ART in neon/mine.js
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    ART = globalThis.ART,
+    D = G.data,
+    N = D.mine,
+    X = G.mine,
+    W = app.wall,
+    R = app.view,
+    { plate, words, put, art, svg, el, build, flash, no } = W.kit,
+    GREY = '#46507c',
+    num = G.num,
+    B = 38, // a block on a screen of 1280 by 720
+    WIDE = B * N.wide,
+    ROWS = 13,
+    HIGH = B * ROWS,
+    LEFT = 24,
+    TOP = 92;
+  const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`,
+    time = s =>
+      s < 60
+        ? `${Math.max(1, Math.ceil(s))} s`
+        : s < 5400
+          ? `${Math.round(s / 60)} min`
+          : s < 172800
+            ? `${+(s / 3600).toFixed(s < 36000 ? 1 : 0)} hours`
+            : `${Math.round(s / 86400)} days`;
+  // an ore as a small picture in a text
+  const urls = {},
+    ore = n =>
+      (urls[n] ??= (() => {
+        const c = document.createElement('canvas'),
+          g = c.getContext('2d');
+        c.width = c.height = 64;
+        g.translate(32, 32);
+        g.scale(60, 60);
+        ART.ore(g, n, 1, true);
+        return `<img class="ore" src="${c.toDataURL()}" alt="${ART.ORE[n].name}">`;
+      })()),
+    pay = c => Object.entries(c).map(([n, v]) => ore(+n) + num(Math.ceil(v))).join(' '), // prettier-ignore
+    has = n => Math.floor(app.save.mine.ore[n] || 0);
+  let tab = 'nest',
+    view = 0, // the row at the top of the picture
+    want = 0,
+    picked = null, // the cave that is open on the right
+    got = '', // what a chamber gave
+    hover = null;
+
+  // ---- the nest, drawn: everything that stands still on a sheet of its own, and the ants and flags on top
+  const cv = document.createElement('canvas'),
+    g = cv.getContext('2d'),
+    sheet = document.createElement('canvas'),
+    sg = sheet.getContext('2d');
+  cv.className = 'nest';
+  const pics = {};
+  const pic = (id, size, draw) => {
+    const key = id + '|' + size;
+    if (!pics[key]) {
+      const c = (pics[key] = document.createElement('canvas')),
+        q = c.getContext('2d');
+      c.width = c.height = Math.ceil(size * 1.5); // some room around it for the light
+      q.translate(c.width / 2, c.height / 2);
+      q.scale(size, size);
+      draw(q);
+    }
+    return pics[key];
+  };
+  const chance = k => (Math.imul(k + 7, 2654435761) >>> 0) / 4294967296;
+  let sheetKey = '';
+  function still(d, z) {
+    const r0 = Math.floor(view),
+      key = [
+        d.mine.seed,
+        d.mine.blocks,
+        r0,
+        z,
+        Object.keys(d.mine.rooms).length,
+        Object.values(d.mine.rooms).join(),
+        Object.keys(d.mine.took).length,
+        X.sight(d),
+      ].join('|');
+    if (key === sheetKey) return r0;
+    sheetKey = key;
+    sheet.width = Math.round(WIDE * z);
+    sheet.height = Math.round((ROWS + 2) * B * z);
+    const s = B * z,
+      on = X.lit(d),
+      at = (c, k) => sg.drawImage(c, ((k % N.wide) + 0.5) * s - c.width / 2, (Math.floor(k / N.wide) - r0 + 0.5) * s - c.height / 2),
+      shut = [],
+      things = [];
+    for (let r = r0; r < r0 + ROWS + 2; r++)
+      for (let c = 0; c < N.wide; c++) {
+        const k = r * N.wide + c,
+          L = X.layer(r),
+          open = X.dug(d, k);
+        if (!open) {
+          const n = Math.floor(chance(k) * 8);
+          at(
+            pic(`ground.${L}.${n}`, s, q => ART.ground(q, L, n + 1)),
+            k,
+          );
+        }
+        if (!on.has(k)) {
+          shut.push(k);
+          continue;
+        }
+        if (open) {
+          const is = (y, x) => c + x >= 0 && c + x < N.wide && r + y >= 0 && X.dug(d, k + y * N.wide + x),
+            up = is(-1, 0) || k === N.door,
+            ri = is(0, 1),
+            dn = is(1, 0),
+            le = is(0, -1);
+          let m = up + ri * 2 + dn * 4 + le * 8;
+          if (up && ri && is(-1, 1)) m += 16;
+          if (ri && dn && is(1, 1)) m += 32;
+          if (dn && le && is(1, -1)) m += 64;
+          if (le && up && is(-1, -1)) m += 128;
+          at(
+            pic(`tunnel.${L}.${m}`, s, q => ART.tunnel(q, m, L)),
+            k,
+          );
+        }
+        const o = X.block(d, k);
+        if (o?.ore && !open) things.push([pic(`ore.${o.ore}.${k % 5}`, s, q => ART.ore(q, o.ore, (k % 5) + 1)), k]);
+        if (o?.cave) {
+          const kind = d.mine.rooms[k] || '';
+          things.push([pic('cave.' + kind, s, q => ART.cave(q, kind, 0)), k]);
+        }
+        if (o?.room) things.push([pic(`room.${o.room}.${d.mine.took[k] ? 1 : 0}`, s, q => ART.chamber(q, o.room, !!d.mine.took[k], 0)), k]);
+      }
+    sg.fillStyle = 'rgba(4,5,13,.8)';
+    for (const k of shut) sg.fillRect((k % N.wide) * s, (Math.floor(k / N.wide) - r0) * s, s + 0.6, s + 0.6);
+    for (const [c, k] of things) at(c, k);
+    return r0;
+  }
+  // your ants: where each one stands, and the way it walks to its next block
+  let crew = [];
+  function walk(d, dt) {
+    const M = d.mine;
+    crew.length = Math.min(crew.length, M.on.length);
+    M.on.forEach((k, i) => {
+      if (k === null || k === undefined) return;
+      const a = (crew[i] ??= { x: N.door, y: 0, way: [], k: -1, a: 0 });
+      if (a.k !== k || a.seed !== M.seed) {
+        a.k = k;
+        a.seed = M.seed;
+        // through the tunnels, to an open block beside it
+        const from = Math.round(a.y) * N.wide + Math.round(a.x),
+          prev = new Map([[from, -1]]),
+          q = [from];
+        let end = -1;
+        for (let n = 0; n < q.length && q.length < 6000; n++) {
+          if (X.around(q[n]).includes(k)) {
+            end = q[n];
+            break;
+          }
+          for (const o of X.around(q[n])) if (!prev.has(o) && X.dug(d, o)) (prev.set(o, q[n]), q.push(o));
+        }
+        a.way = [];
+        if (end < 0) {
+          end = X.around(k).find(o => X.dug(d, o)) ?? N.door;
+          a.x = end % N.wide;
+          a.y = Math.floor(end / N.wide);
+        } else for (let o = end; o !== from; o = prev.get(o)) a.way.unshift(o);
+        if (a.way.length > 40) a.way = a.way.slice(-12); // nobody wants to watch it walk the whole nest
+        if (a.way.length && Math.hypot((a.way[0] % N.wide) - a.x, Math.floor(a.way[0] / N.wide) - a.y) > 1.6) {
+          a.x = a.way[0] % N.wide;
+          a.y = Math.floor(a.way[0] / N.wide);
+        }
+      }
+      let left = 3.2 * dt;
+      a.busy = !a.way.length;
+      while (a.way.length && left > 0) {
+        const x = a.way[0] % N.wide,
+          y = Math.floor(a.way[0] / N.wide),
+          l = Math.hypot(x - a.x, y - a.y);
+        if (l > 1e-3) a.a = Math.atan2(y - a.y, x - a.x);
+        const s = Math.min(l, left);
+        if (l > 1e-3) {
+          a.x += ((x - a.x) / l) * s;
+          a.y += ((y - a.y) / l) * s;
+        }
+        left -= s;
+        if (l <= s + 1e-6) a.way.shift();
+      }
+      if (a.busy) a.a = Math.atan2(Math.floor(k / N.wide) - a.y, (k % N.wide) - a.x);
+    });
+  }
+  const seen = () => W.now === 'mine' && tab === 'nest' && cv.isConnected;
+  let last = 0,
+    running = false;
+  function frame(now) {
+    if (!seen()) return (running = false);
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    const d = app.save,
+      z = Math.min(2, devicePixelRatio || 1) * app.scale * app.home.unit,
+      s = B * z,
+      deep = d.mine.dug.length;
+    want = Math.max(0, Math.min(Math.max(0, deep + 6 - ROWS), want));
+    view = R.calm || Math.abs(want - view) < 0.004 ? want : view + (want - view) * Math.min(1, dt * 14);
+    const w = Math.round(WIDE * z),
+      h = Math.round(HIGH * z);
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+    }
+    const r0 = still(d, z);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(sheet, 0, -Math.round((view - r0) * s));
+    const to = (x, y, f) => {
+      if (y < view - 1.5 || y > view + ROWS + 0.5) return;
+      g.save();
+      g.translate((x + 0.5) * s, (y + 0.5 - view) * s);
+      g.scale(s, s);
+      f();
+      g.restore();
+    };
+    const t = now / 1000;
+    // how far each block is
+    for (const k of new Set(d.mine.on)) {
+      if (k === null || X.dug(d, k)) continue;
+      const r = Math.floor(k / N.wide);
+      to(k % N.wide, r, () => {
+        g.lineCap = 'round';
+        for (const [c, l, v] of [
+          ['rgba(5,6,16,.85)', 0.15, 1],
+          ['#ffd98a', 0.08, Math.min(1, (d.mine.part[k] || 0) / X.work(r))],
+        ]) {
+          // prettier-ignore
+          g.strokeStyle = c;
+          g.lineWidth = l;
+          g.beginPath();
+          g.moveTo(-0.32, 0.36);
+          g.lineTo(-0.32 + 0.64 * v, 0.36);
+          g.stroke();
+        }
+      });
+    }
+    d.mine.flags.forEach((k, i) => to(k % N.wide, Math.floor(k / N.wide), () => ART.mineFlag(g, i + 1, R.calm ? 0 : t)));
+    walk(d, dt);
+    const beside = {};
+    crew.forEach((a, i) => {
+      const n = a.busy ? (beside[a.k] = (beside[a.k] || 0) + 1) - 1 : 0,
+        off = [0, 0.24, -0.24][n % 3],
+        push = a.busy ? 0.14 : 0;
+      to(a.x + Math.cos(a.a) * push - Math.sin(a.a) * off, a.y + Math.sin(a.a) * push + Math.cos(a.a) * off, () =>
+        ART.digger(g, R.calm ? 0 : t + i * 0.37, a.busy, a.a),
+      );
+    });
+    const ring = picked ?? hover;
+    if (ring !== null)
+      to(ring % N.wide, Math.floor(ring / N.wide), () => {
+        g.strokeStyle = '#fff';
+        g.lineWidth = 0.05;
+        g.strokeRect(-0.48, -0.48, 0.96, 0.96);
+      });
+  }
+  const run = () => {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  };
+
+  // ---- what a block is, in words
+  function about(d, k) {
+    const r = Math.floor(k / N.wide),
+      o = X.lit(d).has(k) ? X.block(d, k) : null,
+      f = d.mine.flags.indexOf(k),
+      flag =
+        f >= 0 ? `Click to take flag ${f + 1} away.` : d.mine.flags.length < N.flags ? 'Click to send your ants here.' : `All ${N.flags} flags are in use.`;
+    if (X.dug(d, k)) {
+      if (o?.cave) {
+        const q = N.rooms[d.mine.rooms[k]];
+        return q ? [q.name, q.text + ' Click to change the room.'] : ['Empty cave', 'Click to build a room.'];
+      }
+      if (o?.room) return d.mine.took[k] ? ['Chamber', 'Empty now.'] : [o.room === 2 ? "An old queen's chamber" : 'A hidden chamber', 'Click to open it.'];
+      return ['Tunnel', ''];
+    }
+    const secs = X.work(r) - (d.mine.part[k] || 0),
+      busy = d.mine.on.includes(k),
+      long = busy ? `Dug in ${time(X.left(d, k))}. ` : `${time(secs / X.speed(d))} of digging for one ant. `;
+    if (!X.lit(d).has(k)) return ['Dark', long + flag];
+    if (o?.ore) return [`${ART.ORE[o.ore].name}, ${num(X.gives(k, o.ore))}`, long + flag];
+    if (o?.cave) return ['A cave', 'Room for something useful. ' + long + flag];
+    if (o?.room) return [o.room === 2 ? "An old queen's chamber" : 'A hidden chamber', long + flag];
+    return ['Earth', long + flag];
+  }
+  function tell(k) {
+    const e = document.getElementById('winfo');
+    if (!e) return;
+    const d = app.save,
+      [a, b] = about(d, k),
+      o = X.lit(d).has(k) && X.block(d, k);
+    e.style.setProperty('--c', ART.layerColor(X.layer(Math.floor(k / N.wide))));
+    e.innerHTML = `<span>${o?.ore ? ore(o.ore) : svg('pickaxe')}</span><div><p><b>${a}</b><small>Layer ${X.layer(Math.floor(k / N.wide))}</small></p><p class="now">${b}</p></div>`;
+  }
+  const spot = e => {
+    const q = cv.getBoundingClientRect(),
+      c = Math.floor(((e.clientX - q.left) / q.width) * N.wide),
+      r = Math.floor(((e.clientY - q.top) / q.height) * ROWS + view);
+    return c >= 0 && c < N.wide && r >= 0 ? r * N.wide + c : null;
+  };
+  let grab = null;
+  cv.addEventListener('pointerdown', e => {
+    grab = { y: e.clientY, from: want, moved: false };
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (grab) {
+      const by = ((grab.y - e.clientY) / cv.getBoundingClientRect().height) * ROWS;
+      if (Math.abs(by) > 0.2) grab.moved = true;
+      if (grab.moved) want = grab.from + by;
+    }
+    const k = spot(e);
+    if (k !== null && k !== hover) tell((hover = k));
+  });
+  cv.addEventListener('pointerleave', () => (hover = null));
+  cv.addEventListener('pointerup', e => {
+    const moved = grab?.moved;
+    grab = null;
+    const k = spot(e);
+    if (!moved && k !== null) press(k);
+  });
+  cv.addEventListener('pointercancel', () => (grab = null));
+  cv.addEventListener('wheel', e => (e.preventDefault(), (want += Math.sign(e.deltaY) * 2)), { passive: false });
+  const done = sound => {
+    G.sound.play(sound);
+    app.persist();
+    build();
+    if (hover !== null) tell(hover);
+  };
+  function press(k) {
+    const d = app.save,
+      o = X.block(d, k);
+    if (X.dug(d, k)) {
+      if (o?.cave) {
+        picked = picked === k ? null : k;
+        got = '';
+        G.sound.play('tick');
+        return build();
+      }
+      if (o?.room && !d.mine.took[k]) {
+        const q = X.take(d, k),
+          c = q.card;
+        picked = null;
+        got = `<b>You found</b>${q.gems ? `<span><i class="gem"></i>${q.gems} gems</span>` : ''}${q.cells ? `<span>${q.cells} ${D.labs.cells}</span>` : ''}${c ? `<span>${D.cards[c.id].name}${c.was ? '' : ', a new card'}</span><small>${G.cards.text(c.id, c.now)}</small>` : ''}`;
+        return done('gift');
+      }
+      if (picked !== null) ((picked = null), build());
+      return;
+    }
+    if (!X.flag(d, k)) {
+      G.sound.play('no');
+      return tell(k);
+    }
+    picked = null;
+    done('tick');
+  }
+
+  // ---- the parts of the wall
+  const TABS = { nest: ['The nest', 'pickaxe'], ore: ['Ore upgrades', 'coins'], forge: ['Metal turrets', 'merge'] };
+  function side(d) {
+    const x = 1108;
+    if (picked !== null && X.dug(d, picked)) {
+      const now = d.mine.rooms[picked],
+        m = X.roomOre(d),
+        c = X.roomCost(d);
+      words(x, 100, now ? N.rooms[now].name : 'Empty cave', 'wm mhead');
+      words(x, 128, now ? 'Changing it costs the same again.' : 'What should it be?', 'wm msay');
+      Object.keys(N.rooms).forEach((k, i) => {
+        const q = N.rooms[k],
+          n = X.has(d, k),
+          full = n >= q.most,
+          can = !full && k !== now && has(m) >= c;
+        plate('room.' + k, x, 196 + i * 86, 270, 76, {
+          col: k === now ? '#7dff9e' : can ? '#ffd98a' : GREY,
+          cls: 'wide' + (can || k === now ? '' : ' off'),
+          name: q.name,
+          note: `${n} of ${q.most}`,
+          icon: 'pickaxe',
+          text: q.text,
+          pic: art(48, 48, (c, g) => {
+            g.translate(c.width / 2, c.height / 2);
+            g.scale(c.width / 1.05, c.width / 1.05);
+            ART.cave(g, k, 0);
+          }),
+          html: `<span class="two"><span>${q.name} <small class="cnt">${n}/${q.most}</small></span><span class="cost">${k === now ? 'Here' : full ? 'All built' : pay({ [m]: c })}</span></span>`,
+          go: () => {
+            if (k === now) return;
+            if (full) return no('You have all of these.');
+            if (!X.build(d, picked, k)) return no(`You need ${num(Math.ceil(c - (d.mine.ore[m] || 0)))} more ${ART.ORE[m].name.toLowerCase()}.`);
+            picked = null;
+            done('big');
+          },
+        });
+      });
+      return;
+    }
+    const n = X.ants(d);
+    words(x, 100, `${many(n, 'ant')}, layer ${X.deepest(d)}`, 'wm mhead');
+    words(
+      x,
+      128,
+      `${X.speed(d) > 1 ? `They dig ${Math.round((X.speed(d) - 1) * 100)}% faster and` : 'They go on digging'}<br>${X.hours(d)} hours while the game is closed.`,
+      'wm msay',
+    );
+    if (got) return void words(x, 210, got, 'wm mgot');
+    const own = Object.keys(d.mine.ore).map(Number).sort((a, b) => b - a); // prettier-ignore
+    if (!own.length)
+      return void words(x, 230, 'Click a block to send your ants<br>there with a flag. Without flags<br>they look for ore themselves.', 'wm msay');
+    own.forEach((n, i) => {
+      const two = own.length > 9;
+      words(
+        two ? 980 + (i % 2) * 138 : 1040,
+        190 + (two ? Math.floor(i / 2) : i) * 36,
+        `${ore(n)}<b data-ore="${n}">${num(has(n))}</b> <small>${two ? '' : ART.ORE[n].name}</small>`,
+        'more',
+      );
+    });
+  }
+  const PLACE = {
+    nest(d) {
+      put(cv, LEFT + WIDE / 2, TOP + HIGH / 2, WIDE, HIGH);
+      side(d);
+      const deep = d.mine.dug.length - 1;
+      [
+        ['up', 'Way in', () => (want = 0)],
+        ['down', 'Deepest', () => (want = deep - ROWS + 5)],
+      ].forEach(([k, t, f], i) =>
+        plate('go.' + k, 1040 + i * 136, 566, 126, 40, {
+          col: '#6f8dff',
+          cls: 'act',
+          name: t,
+          icon: 'pickaxe',
+          text: i ? 'Look at the deepest tunnel.' : 'Look at the way in.',
+          html: `<span>${t}</span>`,
+          go: () => {
+            f();
+            G.sound.play('tick');
+          },
+        }),
+      );
+      run();
+      return 'go.down';
+    },
+    ore(d) {
+      const top = Math.min(N.ores.length, X.deepest(d)),
+        two = top > 10,
+        step = Math.min(56, 480 / Math.min(10, top));
+      for (let n = 1; n <= top; n++) {
+        const x = two ? 30 + Math.floor((n - 1) / 10) * 620 : 340,
+          y = 124 + ((n - 1) % 10) * step,
+          q = N.ores[n - 1],
+          name = ART.ORE[n].name;
+        words(x, y - 15, `${ore(n)}<b>${num(has(n))}</b> <small>${name}</small>`, 'more');
+        [
+          ['pick', x + 268, 'Picks', `Your ants dig ${N.pick.by * 100}% faster with every level.`, l => `+${Math.round(N.pick.by * l * 100)}%`],
+          ['up', x + 466, D.mine.says[q.gives], `Every level adds ${+(q.by * 100).toFixed(2)}% ${N.says[q.gives]}.`, l => `+${+(q.by * l * 100).toFixed(2)}%`],
+        ].forEach(([k, px, t, text, now]) => {
+          const l = d.mine[k][n] || 0,
+            c = X.cost(d, k, n),
+            full = l >= N.most,
+            can = !full && has(n) >= c;
+          plate(`${k}.${n}`, px, y, 190, step - 8, {
+            col: full ? '#7dff9e' : can ? ART.ORE[n].color : GREY,
+            cls: 'act ob' + (can || full ? '' : ' off'),
+            name: k === 'pick' ? `${name} picks` : name,
+            note: `level ${l} of ${N.most}`,
+            icon: k === 'pick' ? 'pickaxe' : 'up',
+            text,
+            more: `Now ${now(l)}${full ? '' : `, next ${now(l + 1)}`}.`,
+            html: `<span class="two"><span>${k === 'pick' ? 'Picks' : cap(SHORT[q.gives])} <small class="cnt">${l}/${N.most}</small></span><span class="cost">${full ? 'Full' : pay({ [n]: c })}</span></span>`,
+            go: () => {
+              if (full) return;
+              if (!X.buy(d, k, n)) return no(`You need ${num(Math.ceil(c - (d.mine.ore[n] || 0)))} more ${name.toLowerCase()}.`);
+              done('big');
+            },
+          });
+        });
+      }
+      return 'pick.1';
+    },
+    forge(d) {
+      const kinds = Object.keys(D.turret.kinds).filter(k => d.got[k]),
+        cols = Math.min(5, Math.max(3, Math.ceil(kinds.length / 2)));
+      kinds.forEach((k, i) => {
+        const s = d.mine.metal[k] || 0,
+          q = X.step(d, k),
+          c = q && X.metalCost(q),
+          can = q && X.can(d, c),
+          row = Math.floor(i / cols),
+          wide = Math.min(cols, kinds.length - row * cols);
+        plate('metal.' + k, 640 + ((i % cols) - (wide - 1) / 2) * 238, 214 + row * 236, 222, 220, {
+          col: q ? (can ? ART.METAL[s + 1] : GREY) : '#7dff9e',
+          cls: 'metal' + (can || !q ? '' : ' off'),
+          name: D.towers[k].name,
+          note: s ? N.metals[s - 1].name : 'no metal yet',
+          tower: k,
+          text: q ? `${q.name}: +${N.metal.dmg * 100}% damage, and ${N.metal.levels} more levels for its damage upgrade.` : 'It has every metal there is.',
+          pic: art(104, 104, (c, g) => {
+            g.translate(c.width / 2, c.height / 2);
+            g.scale(c.width / 1.5, c.width / 1.5);
+            G.drawTower(g, k, 1, 0, -0.8);
+          }),
+          html: `<b>${D.towers[k].name}</b><small>${s ? N.metals[s - 1].name : 'No metal'}</small><span class="cost">${q ? `${q.name} ${Object.keys(c).every(n => +n <= X.deepest(d)) ? pay(c) : `from layer ${Math.max(...Object.keys(c))}`}` : 'Finished'}</span>`,
+          go: () => {
+            if (app.locked2()) return no('After this run.');
+            if (!q) return;
+            if (!X.forge(d, k)) return no('You need more ore for that.');
+            done('gift');
+          },
+        });
+      });
+      return 'metal.' + kinds[0];
+    },
+  };
+  const cap = t => t[0].toUpperCase() + t.slice(1),
+    SHORT = { dmg: 'damage', speed: 'attack speed', range: 'range', crit: 'critical hits', tank: 'tanks', ranger: 'shooters', shielder: 'shields', fast: 'fast ones', full: 'first hits', near: 'near the orb' }; // prettier-ignore
+  W.add('mine', () => {
+    const d = app.save;
+    X.now(d);
+    words(210, 34, 'The ant mine', 'more head2');
+    Object.keys(TABS).forEach((k, i) =>
+      plate('mtab.' + k, 560 + i * 208, 40, 196, 44, {
+        col: k === tab ? '#ffb06a' : '#6f8dff',
+        cls: 'wide tab' + (k === tab ? ' here' : ''),
+        name: TABS[k][0],
+        icon: TABS[k][1],
+        text: { nest: 'Where your ants dig.', ore: 'Better picks for your ants, and stronger turrets.', forge: 'Turn a kind of turret into metal.' }[k],
+        html: `${svg(TABS[k][1])}<span>${TABS[k][0]}</span>`,
+        go: () => {
+          if (tab === k) return;
+          tab = k;
+          G.sound.play('tick');
+          build();
+        },
+      }),
+    );
+    const A = d.mine.away;
+    const first = PLACE[tab](d);
+    if (A && tab === 'nest') {
+      words(480, 76, `While you were away your ants dug ${many(A.blocks, 'block')}${Object.keys(A.ore).length ? ` and found ${pay(A.ore)}` : ''}.`, 'wm maway');
+      W.kit.ticks.push(() => (d.mine.away = null)); // said once
+    }
+    if (tab === 'nest')
+      W.kit.ticks.push(() => {
+        for (const e of document.querySelectorAll('#wall [data-ore]')) e.textContent = num(has(+e.dataset.ore));
+        if (hover !== null && !grab) tell(hover);
+      });
+    return first;
+  });
+  app.mine = () => {
+    const d = app.save;
+    tab = 'nest';
+    picked = hover = null;
+    got = '';
+    crew = [];
+    X.now(d);
+    view = want = Math.max(0, d.mine.dug.length + 4 - ROWS);
+    W.open('mine');
+  };
+  // the ants dig on whatever is on the screen
+  setInterval(() => {
+    const d = app.save;
+    if (!d || app.locked || !X.open(d)) return;
+    const s = X.now(d);
+    if (s?.blocks && W.now === 'mine' && tab !== 'forge' && !grab) build();
   }, 1000);
 })();
 });</script>
