@@ -551,7 +551,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1741","v":"0.1.42.0","notes":"Main menu runs much lighter, new setting: Moving main menu\nUp to 20 Walking Chests wait for you, a new one every 72 minutes. 2 gems each, 1 in 20 is golden with 15\nBosses pay more coins and cash\nTurret bar shows EXP numbers\nSecond lab costs 1M coins\nRed dot on Labs while a lab is free"},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1742","v":"0.1.42.1","notes":"No more sound when a boss comes. The main menu runs much lighter. Up to 20 Walking Chests wait for you. Red dot on Labs while a lab is free."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -15624,19 +15624,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         }
       },
     },
-    boss: {
-      name: 'A boss comes',
-      gap: 2,
-      play: o => {
-        for (const [m, v] of [
-          [33, 0.4],
-          [40, 0.26],
-          [45, 0.12],
-        ])
-          (o.tone('sawtooth', [m, m + 0.4, 0.5], 0, 0.8, v * 0.5, 0.4), o.tone('triangle', m, 0, 0.8, v, 0.4));
-        o.hiss([500, 140], 0, 0.7, 0.1);
-      },
-    },
     best: { name: 'New best wave', gap: 5, play: o => [76, 79, 83, 88].forEach((m, i) => o.tone('triangle', m, i * 0.09, i === 3 ? 0.4 : 0.1, 0.22, 0.3)) },
     news: {
       name: 'Unlocks and goals',
@@ -22761,7 +22748,6 @@ G.makeShape = M => {
   }
   // which sound goes with what happens in a run
   const HEAR = {
-      boss: 'boss',
       boom: 'bomb',
       arc: 'storm',
       puff: 'gnome',
