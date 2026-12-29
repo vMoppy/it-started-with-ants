@@ -476,6 +476,11 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 .wt.sk1{font-size:calc(24*var(--u))}.wt.sk2{font-size:calc(22*var(--u));font-weight:900}.wt.sk3 b{font-size:calc(24*var(--u))}.wt .yes{color:#7dff9e}.skbar{display:block;width:calc(230*var(--u));height:calc(12*var(--u));border-radius:9px;background:#141a38;box-shadow:0 0 0 1.5px #3a4785;overflow:hidden;margin:0 auto calc(5*var(--u))}.skbar i{display:block;height:100%;background:#79dcff}
 .skic{position:absolute;display:grid;place-items:center;color:var(--c);border-radius:calc(12*var(--u));box-shadow:0 0 0 calc(2*var(--u)) var(--c),0 0 calc(12*var(--u)) color-mix(in srgb,var(--c) 40%,transparent);background:#0a0e22}.skic svg{width:68%!important;height:68%!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.skic.dim,.skrow.dim{opacity:.45}.wt.skrow{text-align:left}[data-w^="sk."] small{margin-left:.45em}.wt.skrow b{font-size:calc(19*var(--u))}.wt.skrow span{color:#9fb0e8;font-weight:800}.wt.skrow .sknow{color:#7dff9e}.wb.skk.can{box-shadow:0 0 0 calc(2*var(--u)) #7dff9e}.wb.skk.here{border-color:currentColor}
 .xpb{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.xpb div{display:flex;align-items:center;gap:6px}.xpb div>i{display:block;width:64px;height:7px;border-radius:5px;background:#141a38;box-shadow:0 0 0 1px #3a4785;overflow:hidden}.xpb div>i>i{display:block;height:100%}
+
+/* presets made of parts */
+#presets .holds{position:static;display:flex;align-items:center;gap:3px;padding:3px 6px;min-height:34px;background:none;border:1.5px solid #333f70;border-radius:9px;color:#8f9cd0}#presets .holds:hover{border-color:#79dcff}#presets .holds span{position:relative;display:flex}#presets .holds .far{color:#79dcff;margin-right:3px}#presets .holds .chain{position:absolute;right:-9px;bottom:-5px;color:#ffd35c}#presets .chain svg{width:13px;height:13px;stroke-width:2.6}#presets .pair.sure{flex-wrap:wrap-reverse}#presets .pair.sure .put{flex-basis:100%}#presets .holds em{font-style:normal;font-size:14px;font-weight:700;margin-left:auto;color:#79dcff}
+#presets .list.parts{display:flex;flex-direction:column;align-items:stretch}.hold{display:flex;align-items:center;gap:12px;background:#1b2140;border-radius:14px;padding:10px 14px}.hold>span{color:#79dcff;display:flex}.hold>div:first-of-type{flex:1;min-width:0}.hold b{display:block;font-size:17px}.hold small{display:block;font-size:14px;font-weight:500;color:#aebcf0;line-height:1.3}.hold .from{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hold .from .opt{position:static;height:38px;padding:0 13px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid}
+#stage .preset.on{border-color:#79dcff;box-shadow:0 0 14px #79dcff44}#stage .hold{background:#10142b;border:2px solid #232c58}#stage .hold .from .opt{background:none;border-color:#39457c;color:#a9b4e0;box-shadow:none}#stage .hold .from .opt:hover{border-color:#6fdcff}#stage .hold .from .opt.on{background:#24506a;border-color:#6fdcff;color:#fff;outline:0;box-shadow:0 0 12px #6fdcff55}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -536,7 +541,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0544","v":"0.1.39.0","notes":"Turrets have levels now. Beaten enemies raise the level of the turrets that hit them, and every level gives a skill point. Spend points on critical hits, tank damage, specials and more. Coins still buy damage, speed and range. Specials you bought stay."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1703","v":"0.1.40.0","notes":"Presets can share parts, like the same cards. Presets now keep skills, aiming and the Queen's meal too. A fifth preset at wave 250 in the orc camp."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1521,6 +1526,18 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     slowMost: 0.45,
     slowAll: 0.6,
     autoTap: 1 / 3,
+    // Shape the nest (src/dig.js). from, map: the best wave that opens it. waves: each gives a map one more piece. wide: how wide a dug tile is. free: the narrowest way that has to stay open, share: and at least this much of what is there now. orb, gate: how close pieces may get
+    shape: {
+      off: true,
+      from: 2500,
+      map: 'map1',
+      waves: [100, 250, 500, 500, 1000, 1000, 2000, 2000, 2000, 3500, 3500, 3500],
+      wide: 1.1,
+      free: 1.5,
+      share: 0.6,
+      orb: 3,
+      gate: 3,
+    },
     foot: { deep: 0.42, edge: 0.5, pull: 0.7, near: 0.22 }, // turrets: how far inside solid ground the middle must be, how far in it lines up along an edge, how far a tap is pulled to a spot that fits, and how close to an edge or a neighbour it clicks into place
     openBack: 1, // how much of its cash comes back when the game removes a turret that was bought before v0.1.9.1, when they still cost cash
     moveWait: 4, // a moved tower needs a few seconds before it shoots again
@@ -1530,7 +1547,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     runLeast: 4,
     // Game speeds, bought in order as levels of the stat `pace`. was: until v0.6.15 speeds were bought with cash, and owning n of those now counts as was[n] levels
     speeds: { list: [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], was: [0, 1, 2, 4, 6, 8] },
-    presets: ['preset2', 'preset3', 'preset4'], // the first preset is free, and each of these unlocks opens one more
+    presets: ['preset2', 'preset3', 'preset4', 'preset5'], // the first preset is free, and each of these unlocks opens one more
     // The ant mine (src/mine.js): times are seconds for one ant, prices are in ore and grow with the layer the ore comes from. off: true hides it and what it does, what players own stays
     mine: {
       off: false,
@@ -2339,6 +2356,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
       { id: 'orc', map: 'map5', wave: 250, goal: 'the Orc Tower' },
+      { id: 'preset5', map: 'map5', wave: 250, goal: 'a fifth preset', does: 'Save one more setup, and swap between them.' },
       {
         id: 'mods',
         map: 'map5',
@@ -4315,7 +4333,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
     // on later maps, part of what the run that opened the map paid, so the first gifts there are worth having
     giftFrom: m => {
-      const id = Object.keys(D.maps).find(k => D.maps[k] === m),
+      const id = Object.keys(D.maps).find(k => D.maps[k] === (m.was || m)),
         u = D.unlocks.find(q => q.id === id);
       return u ? D.lumps.from * G.rules.runPay(u.wave, D.maps[u.map || 'map1']) : 0;
     },
@@ -4499,23 +4517,38 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       t = Math.max(a[0] < 0 ? -a[0] / ex : a[0] > C ? (C - a[0]) / ex : 0, a[1] < 0 ? -a[1] / ey : a[1] > R ? (R - a[1]) / ey : 0);
     return { x: a[0] + ex * t, y: a[1] + ey * t, ux: ex / l, uy: ey / l, w: a[2] ?? q.w };
   };
-  // The map as it is now: closed, or with its last lane open
-  G.field = (id, isOpen) => (G.data.maps[id].lanes ? laneField(id, isOpen) : ((G.fields ??= {})[id] ??= G.buildField(G.data.maps[id])));
+  G.door = door;
+  // The map as it is now: closed, or with its last lane open. cuts: how the player shaped it (src/dig.js)
+  G.field = (id, isOpen, cuts) => (G.data.maps[id].lanes ? laneField(id, isOpen, cuts) : (store()[tag(id, cuts)] ??= G.buildField(mapOf(id, cuts))));
+  const store = () => (G.fields ??= {}),
+    mapOf = (id, cuts) => (cuts?.length ? G.dig.shaped(id, cuts) : G.data.maps[id]),
+    // the name of a shaped map. Only its latest shape is kept
+    tag = (id, cuts) => {
+      if (!cuts?.length) return id;
+      const k = id + G.dig.key(cuts),
+        all = store();
+      if (shapes[id] !== k) {
+        for (const n in all) if (shapes[id] && n.startsWith(shapes[id])) delete all[n];
+        shapes[id] = k;
+      }
+      return k;
+    },
+    shapes = {};
   // A map with lanes: every enemy keeps to its own lane, and the last lane is rock until it opens. Each lane gets its own flow, all of them share the walls.
   // used: the roads that are open now. rock: how far inside the closed lane a point is
-  const oneLane = (id, i) => {
-    const map = G.data.maps[id];
-    return ((G.fields ??= {})[id + '/' + i] ??= someRoads(map, dug(map), [...map.routes[i], ...always(map)], [map.routes[i]]));
+  const oneLane = (id, i, cuts) => {
+    const map = mapOf(id, cuts);
+    return (store()[tag(id, cuts) + '/' + i] ??= someRoads(map, dug(map), [...map.routes[i], ...always(map)], [map.routes[i]]));
   };
   const always = map => map.roads.map((_, n) => n).filter(n => !map.routes.flat().includes(n)),
     dug = map => map.grid.map(r => r.replace(/s/g, '+')),
     someRoads = (map, grid, use, routes) =>
       G.buildField({ ...map, pads: pads(map), grid, roads: use.map(n => map.roads[n]), routes: routes.map(q => q.map(n => use.indexOf(n))) });
-  const laneField = (id, isOpen) => {
-    const all = (G.fields ??= {}),
-      key = id + (isOpen ? '+' : '');
+  const laneField = (id, isOpen, cuts) => {
+    const all = store(),
+      key = tag(id, cuts) + (isOpen ? '+' : '');
     if (all[key]) return all[key];
-    const map = G.data.maps[id],
+    const map = mapOf(id, cuts),
       N = map.lanes,
       ways = map.routes.slice(0, (isOpen ? N.open : N.shut).length),
       used = [...new Set(ways.flat()), ...always(map)],
@@ -4523,16 +4556,20 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     return (all[key] = {
       ...someRoads(map, isOpen ? dug(map) : map.grid, used, ways),
       isOpen: !!isOpen,
-      lanes: ways.map((_, i) => oneLane(id, i)),
+      lanes: ways.map((_, i) => oneLane(id, i, cuts)),
       used,
       rock: shut.length ? roads({ roads: shut }) : null,
       doors: map.lanes.apart ? ways.map(q => door(map, q)) : null,
     });
   };
   // Everything a map needs, in small steps, so it can be worked out ahead without a stutter
-  G.warm = id => {
+  G.warm = (id, cuts) => {
     const map = G.data.maps[id];
-    return [...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i)) : []), () => G.field(id), ...(map.lanes?.wave ? [() => G.field(id, true)] : [])];
+    return [
+      ...(map.lanes ? map.routes.map((_, i) => () => oneLane(id, i, cuts)) : []),
+      () => G.field(id, false, cuts),
+      ...(map.lanes?.wave ? [() => G.field(id, true, cuts)] : []),
+    ];
   };
   // how far inside a map drawn with roads a point is, with the corners between roads rounded off a little
   const roads = map => {
@@ -4557,6 +4594,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         const h = Math.max(0, 0.3 - Math.abs(v - best)) / 0.3;
         best = Math.max(best, v) + h * h * 0.075;
       });
+      // tiles the player filled in
+      for (const [c, r] of map.fills || []) {
+        const dx = Math.abs(x - c - 0.5) - 0.5,
+          dy = Math.abs(y - r - 0.5) - 0.5,
+          d = dx > 0 || dy > 0 ? Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) : Math.max(dx, dy);
+        if (d < best) best = d;
+      }
       return best;
     };
   };
@@ -4784,6 +4828,18 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         }
       }
     }
+    // the middle of the road steps aside for tiles that are filled in
+    if (map.fills?.length)
+      for (const p of lines.flat())
+        for (let i = 0; i < 40 && mix(dist, p[0], p[1]) < 0.6; i++) {
+          const h = 0.15,
+            gx = mix(dist, p[0] + h, p[1]) - mix(dist, p[0] - h, p[1]),
+            gy = mix(dist, p[0], p[1] + h) - mix(dist, p[0], p[1] - h),
+            g = Math.hypot(gx, gy);
+          if (g < 0.05 || !map.fills.some(q => Math.hypot(q[0] + 0.5 - p[0], q[1] + 0.5 - p[1]) < 1.8)) break;
+          p[0] += (gx / g) * 0.05;
+          p[1] += (gy / g) * 0.05;
+        }
     return {
       R,
       C,
@@ -4803,6 +4859,174 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       cells: cells.map(k => [X(k % W), Y((k / W) | 0)]).filter(p => p[0] > 0 && p[0] < C && p[1] > 0 && p[1] < R),
     };
   };
+})();
+</script>
+<script>
+// Shape the nest: digging pieces make the road wider in one place or fill it in another. Between runs only, and every piece can be taken back.
+// save.maps[m].cuts = [[c, r, 1 dug or 0 filled], ...]. A run keeps its own copy in S.cuts, so a paused run never changes shape. Numbers: D.shape
+(() => {
+  const G = (globalThis.G ??= {}),
+    N = () => G.data.shape,
+    SIDES = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ];
+  const at = (cuts, c, r) => cuts.find(q => q[0] === c && q[1] === r);
+  // [column, row, 'dig' or 'fill'] works too
+  const list = cuts => (cuts || []).map(([c, r, on]) => [c, r, on === 'dig' || on === 1 ? 1 : 0]);
+  const key = cuts => (cuts?.length ? '~' + cuts.map(q => q.join('.')).join('_') : '');
+  // the nearest point in the middle of a road, how far its edge is, and how wide it is there
+  const nearest = (roads, x, y) => {
+    let best = null,
+      far = 1e9,
+      wide = 0;
+    for (const q of roads)
+      for (let i = 1; i < q.p.length; i++) {
+        const [a, b] = [q.p[i - 1], q.p[i]],
+          ex = b[0] - a[0],
+          ey = b[1] - a[1],
+          t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (y - a[1]) * ey) / (ex * ex + ey * ey))),
+          p = [a[0] + ex * t, a[1] + ey * t],
+          w = a[2] ?? q.w,
+          v = w + ((b[2] ?? q.w) - w) * t,
+          d = Math.hypot(p[0] - x, p[1] - y) - v / 2;
+        if (d < far) [far, best, wide] = [d, p, v];
+      }
+    return [best, far, wide];
+  };
+  const kept = {};
+  // The map with its changes. Dug tiles are short wide roads, filled ones are blocks of rock, so everything that reads a map's roads understands them
+  const shaped = (id, cuts) => {
+    const map = G.data.maps[id];
+    if (!cuts?.length) return map;
+    const k = key(cuts);
+    if (kept[id]?.[0] === k) return kept[id][1];
+    const grid = map.grid.map(r => [...r]),
+      roads = [...map.roads],
+      dug = cuts.filter(q => q[2]),
+      w = N().wide;
+    for (const [c, r, on] of cuts) grid[r][c] = on ? '+' : '#';
+    // from where the enemies walk to the tile, and between tiles side by side
+    for (const [c, r] of dug) {
+      const x = c + 0.5,
+        y = r + 0.5,
+        [p, far] = nearest(map.roads, x, y);
+      if (far < 0.75) roads.push({ w, p: [[x, y], p] });
+      for (const [a, b] of [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [1, -1],
+      ])
+        if (at(dug, c + a, r + b) && (!(a && b) || (at(dug, c + a, r) && at(dug, c, r + b)))) roads.push({ w, p: [[x, y], [x + a, y + b]] }); // prettier-ignore
+    }
+    const m = { ...map, grid: grid.map(r => r.join('')), roads, fills: cuts.filter(q => !q[2]), was: map };
+    kept[id] = [k, m];
+    return m;
+  };
+  // Is there still a way from the entrance to the orb on every route, as wide as D.shape asks for? ease: 1 for the full width
+  const passes = (map, ease = 1) => map.routes.every((route, n) => through(map, route, n, ease));
+  const through = (map, route, n, ease) => {
+    const S = 5,
+      out = 2,
+      C = map.grid[0].length,
+      R = map.grid.length,
+      W = (C + out * 2) * S,
+      H = (R + out * 2) * S,
+      all = map.routes.flat(),
+      was = map.was || map,
+      own = was.roads.filter((_, i) => route.includes(i) || !all.includes(i)),
+      f = G.roadShape({ ...map, roads: map.roads.filter((_, i) => route.includes(i) || !all.includes(i)) }),
+      need = ((wants[was.name] ??= {})[n] ??= new Float32Array(W * H).fill(-1)),
+      door = G.door(map, route),
+      or = map.grid.findIndex(r => r.includes('O')),
+      oc = map.grid[or].indexOf('O'),
+      id = (x, y) => Math.round((y + out) * S) * W + Math.round((x + out) * S),
+      goal = id(oc + 0.5, or + 0.5),
+      list = [id(door.x + door.ux * 0.6, door.y + door.uy * 0.6)],
+      seen = new Uint8Array(W * H);
+    seen[list[0]] = 1;
+    while (list.length) {
+      const k = list.pop();
+      if (k === goal) return true;
+      const i = k % W;
+      for (const n of [i > 0 ? k - 1 : -1, i < W - 1 ? k + 1 : -1, k - W, k + W]) {
+        if (n < 0 || n >= W * H || seen[n]) continue;
+        seen[n] = 1;
+        const x = (n % W) / S - out,
+          y = Math.floor(n / W) / S - out;
+        if (need[n] < 0) need[n] = Math.max(N().free / 2, (N().share * nearest(own, x, y)[2]) / 2);
+        if (f(x, y) >= need[n] * ease) list.push(n);
+      }
+    }
+    return false;
+  };
+  const wants = {};
+  // a map that is narrower than that by itself keeps what it has
+  const least = {};
+  const room = id => {
+    if (least[id]) return least[id];
+    let v = 1;
+    while (v > 0.1 && !passes(G.data.maps[id], v)) v -= 0.05;
+    return (least[id] = v);
+  };
+  // Why tile c, r can't be changed, or what a piece would do there: dig, fill, or back for one that holds a piece
+  const what = (id, cuts, c, r) => {
+    const map = G.data.maps[id],
+      g = map.grid,
+      R = g.length,
+      C = g[0].length,
+      x = c + 0.5,
+      y = r + 0.5;
+    if (at(cuts, c, r)) return 'back';
+    if (!(c >= 0 && r >= 0 && c < C && r < R)) return '';
+    const or = g.findIndex(q => q.includes('O')),
+      oc = g[or].indexOf('O');
+    if (Math.hypot(x - oc - 0.5, y - or - 0.5) < N().orb) return 'Too close to the orb.';
+    if (map.routes.some(q => ((d = G.door(map, q)) => Math.hypot(d.x - x, d.y - y) < N().gate)())) return 'Too close to where they come in.';
+    if (g[r][c] === 's') return 'The shortcut breaks open here.';
+    const shut = map.lanes && !map.lanes.apart ? map.routes.slice(map.lanes.shut.length).flat() : [],
+      still = map.routes.slice(0, map.lanes?.shut.length || 9).flat(),
+      roads = map.roads.filter((_, n) => !shut.includes(n) || still.includes(n));
+    if (nearest(roads, x, y)[1] < -0.02) return 'fill';
+    if (c < 1 || r < 1 || c > C - 2 || r > R - 2) return 'This is the edge of the map.';
+    return nearest(roads, x, y)[1] < 0.75 || SIDES.some(([a, b]) => at(cuts, c + a, r + b)?.[2]) ? 'dig' : 'Dig next to the road.';
+  };
+  // pieces that hang on nothing any more go back too
+  const tidy = (id, cuts) => {
+    const good = cuts.filter(q => !q[2] || nearest(G.data.maps[id].roads, q[0] + 0.5, q[1] + 0.5)[1] < 0.75);
+    for (let more = true; more; ) {
+      const next = cuts.filter(q => !good.includes(q) && SIDES.some(([a, b]) => at(good, q[0] + a, q[1] + b)?.[2]));
+      good.push(...next);
+      more = next.length > 0;
+    }
+    return cuts.filter(q => good.includes(q));
+  };
+  const D = (G.dig = {
+    list,
+    key,
+    shaped,
+    what,
+    room,
+    passes,
+    open: d => !N().off && (d.maps[N().map]?.best || 0) >= N().from,
+    // the pieces a map has earned
+    all: (d, m) => (D.open(d) ? N().waves.filter(w => (d.maps[m]?.best || 0) >= w).length : 0),
+    next: (d, m) => N().waves.find(w => (d.maps[m]?.best || 0) < w),
+    // the changes in use on a map
+    cuts: (d, m) => (d.maps[m]?.cuts || []).slice(0, D.all(d, m)),
+    // changes a tile: the new list, or a line that says why not
+    turn(id, cuts, c, r, most) {
+      const k = what(id, cuts, c, r);
+      if (k === 'back') return tidy(id, cuts.filter(q => q[0] !== c || q[1] !== r)); // prettier-ignore
+      if (k !== 'dig' && k !== 'fill') return k;
+      if (cuts.length >= most) return 'No pieces left. Click a changed tile to take its piece back.';
+      const list = [...cuts, [c, r, k === 'dig' ? 1 : 0]];
+      return k === 'fill' && !passes(shaped(id, list), room(id)) ? 'Too narrow. The horde needs a way through.' : list;
+    },
+  });
 })();
 </script>
 <script>
@@ -4872,6 +5096,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         aim: JSON.parse(JSON.stringify(o.aim || {})), // Target priority: for the orb and each kind of turret, which enemies come first
         menu: o.menu || 0,
         ...(o.mod && Object.keys(o.mod).length && { mod: { ...o.mod } }), // what the equipped modules add (src/mods.js)
+        ...(o.shape?.length && { cuts: G.dig.list(o.shape) }), // how the player shaped this map (src/dig.js)
         ...(o.dig && { dig: 1 }), // special enemies may carry Stardust and Dice
         cards: { ...(o.cards || {}) }, // cards in use: id -> level
         skills: JSON.parse(JSON.stringify(o.skills || {})), // kind of turret -> its level and skills
@@ -4904,7 +5129,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         t.paid ??= 0;
         t.free ??= true;
       } // runs paused in an older version
-      this.map = D.maps[this.S.map];
+      this.map = this.S.cuts ? G.dig.shaped(this.S.map, this.S.cuts) : D.maps[this.S.map];
       // a solo challenge: only the shape and the looks come from the map
       const C = (this.duel = Z.duel || null);
       this.tw1 = {}; // its twists -> what they change
@@ -4922,7 +5147,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const crowd = this.map.crowd || 1;
       this.cap = Math.round(D.waves.cap * crowd);
       this.jam = Math.round(D.orb.maxAttackers * crowd);
-      this.F = G.field(this.S.map, this.S.open);
+      this.F = G.field(this.S.map, this.S.open, this.S.cuts);
       Z.ults ??= {};
       Z.ultSlots ??= 1;
       Z.balls ??= [];
@@ -4965,7 +5190,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if ('bomb' in this.tw1) delete S.got.bomb;
       if (this.map.lanes?.wave <= S.wave) {
         S.open = true;
-        this.F = G.field(S.map, true);
+        this.F = G.field(S.map, true, S.cuts);
       }
     }
     // the wave the player sees. In a challenge that is 1, 2, 3, while S.wave says how strong it is
@@ -5914,7 +6139,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       S.gone = S.towers.filter(t => this.breaks(t.c, t.r));
       S.towers = S.towers.filter(t => !S.gone.includes(t));
       S.open = true;
-      this.F = G.field(S.map, true);
+      this.F = G.field(S.map, true, S.cuts);
       let back = 0;
       for (const t of S.gone) back += t.free ? 0 : t.paid * D.openBack;
       S.cash += back;
@@ -7699,7 +7924,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 10,
+  const VERSION = 11,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -7793,7 +8018,18 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     run: null,
   });
   // steps[n] turns a version n save into version n + 1. Never edit one that has shipped.
-  const steps = { 1: oneTrack, 2: newSizes, 3: smallSteps, 4: fourDamages, 5: ownLabs, 6: ownMaps, 7: longTurrets, 8: sameDamage, 9: turretLevels };
+  const steps = {
+    1: oneTrack,
+    2: newSizes,
+    3: smallSteps,
+    4: fourDamages,
+    5: ownLabs,
+    6: ownMaps,
+    7: longTurrets,
+    8: sameDamage,
+    9: turretLevels,
+    10: presetParts,
+  };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
     const now = (k, l) => (/^up\.\w+\.dmg$/.test(k) && l > 0 ? Math.floor((l * 0.025) / 0.029 + 1e-9) : l),
@@ -7807,6 +8043,17 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.40.0: a preset is made of parts, and each may be the same as another preset's (src/presets.js)
+  function presetParts(d) {
+    d.presets = (Array.isArray(d.presets) ? d.presets : []).map(p => {
+      if (!isObj(p)) return null;
+      const own = {};
+      if (isObj(p.towers)) own.turrets = { towers: p.towers, ...(isObj(p.roots) && { roots: p.roots }) };
+      for (const k of ['forms', 'cards', 'mods', 'auto']) if (isObj(p[k])) own[k] = p[k];
+      return { name: p.name, own, from: {} };
+    });
     return d;
   }
   // 7 to 8 (v0.1.24.0): turret upgrades got more and smaller levels. Every level becomes the lowest new one that is at least as strong
@@ -11294,8 +11541,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   const CROSS = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[2, 0]], 10: [[0, 1], [2, 3]], 11: [[2, 1]], 12: [[1, 3]], 13: [[1, 0]], 14: [[0, 3]] }; // prettier-ignore
   const traced = {};
   // roads: the ones to trace. M: how far past the map's sides it reaches
-  function trace(key, F, roads, M) {
+  function trace(key, F, roads, M, fills) {
     if (traced[key]) return traced[key];
+    for (const k in traced) if (k.includes('~') && k.slice(0, 4) === key.slice(0, 4) && k.split(/[*~]|:map/)[1] !== key.split(/[*~]|:map/)[1]) delete traced[k]; // only a map's latest shape
     // a road that starts outside the map comes from beyond the picture's edge
     const far = roads.map(q => ({
       ...q,
@@ -11313,7 +11561,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
                   : p,
       ),
     }));
-    const depth = G.roadShape({ roads: far }),
+    const depth = G.roadShape({ roads: far, fills }),
       room = Math.max(1.5, Math.min(6, depth(F.ox, F.oy))),
       cols = (F.C + M * 2) * Q,
       rows = (F.R + M * 2) * Q;
@@ -11605,8 +11853,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       B = R.base,
       A = N.place(sim.map, R.wear[sim.S.map]),
       M = Math.min(40, Math.max(8, 2 + Math.ceil(Math.max(B.X / B.T, (R.w - B.X) / B.T - F.C, B.Y / B.T, (R.h - B.Y) / B.T - F.R)))), // how far past the map the screen shows
-      id = sim.S.map + ':' + M,
-      all = trace(id + '*', F, sim.map.roads, M),
+      cut = G.dig.key(sim.S.cuts),
+      id = sim.S.map + ':' + M + cut,
+      all = trace(id + '*', F, sim.map.roads, M, sim.map.fills),
       P =
         F.rock || F.used
           ? trace(
@@ -11614,6 +11863,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
               F,
               F.used.map(n => sim.map.roads[n]),
               M,
+              sim.map.fills,
             )
           : all,
       W = R.cv.width,
@@ -18481,6 +18731,435 @@ G.makeRoots = M => {
 };
 });</script>
 <script>G.later(() => {
+// Presets. save.presets[i] = { name, own: { part: what it holds }, from: { part: j } }: from says that the part is the same as in preset j, and there are no chains.
+// A part that a preset doesn't hold stays as it is when the preset is used. For a new part, add a row to PARTS
+G.makePresets = M => {
+  const { app, $, D, el, num } = M,
+    NAMES = ['Farming', 'Pushing', 'Preset 3', 'Preset 4', 'Preset 5'],
+    copy = x => JSON.parse(JSON.stringify(x)),
+    // the same whatever order it was written in
+    flat = x =>
+      JSON.stringify(x, (k, v) =>
+        v && typeof v === 'object' && !Array.isArray(v)
+          ? Object.fromEntries(
+              Object.keys(v)
+                .sort()
+                .map(n => [n, v[n]]),
+            )
+          : v,
+      ),
+    kinds = l => {
+      const o = {};
+      for (const t of l || []) o[t.type] = (o[t.type] || 0) + 1;
+      return o;
+    },
+    many = (n, a) => `${num(n)} ${a}${n === 1 ? '' : 's'}`;
+  const swapped = f => Object.keys(f || {}).filter(k => D.forms[k]?.some(q => q.id === f[k]) && M.formLv(f[k]) && M.formOf(k).id !== f[k]),
+    fee = f => swapped(f).reduce((n, k) => n + M.swapCost(f[k]), 0),
+    // only what the player still has room for, and what stands on free ground
+    allowed = list => {
+      const s = app.save,
+        m = new G.Sim({ map: s.map, perm: s.stats, got: s.got, ults: s.ults, ultSlots: M.slotsHere(), shape: G.dig.cuts(s, s.map), ...M.hand() });
+      for (const t of m.fit(list)) {
+        const T = D.towers[t.type];
+        if (T && (T.ult ? s.ults[t.type] && !m.countOf(t.type) && m.ultCount < M.slotsHere() : m.S.got[t.type] && ['', 'cash'].includes(m.why(t.type))))
+          m.stand(t);
+      }
+      return m.S.towers.map(M.potted);
+    };
+  const kindList = Object.keys(D.turret.kinds),
+    pointsOf = s =>
+      Object.fromEntries(
+        kindList.map(k => [k, Object.fromEntries(G.skills.ids.map(id => [id, G.skills.lv(s, k, id)]).filter(q => q[1]))]).filter(q => Object.keys(q[1]).length),
+      );
+  // In the order they are put in place: the meal decides which turrets may stand, and cards and modules how many.
+  // open: does the player have this. take: what is in use now, put: use x, same: is x in use. tell: x in a few words, pics: or as pictures. old: x and what a preset held for other maps
+  const PARTS = {
+    meal: {
+      name: "Queen's meal",
+      open: s => Object.keys(D.maps).some(m => G.queen.open(s, m)),
+      take: s => ({ [s.map]: G.queen.meal(s, s.map) }),
+      put: (s, x) => x[s.map] && G.queen.open(s, s.map) && (s.maps[s.map].meal = [...x[s.map]]),
+      same: (s, x) => !x[s.map] || !G.queen.open(s, s.map) || flat([...x[s.map]].sort()) === flat(G.queen.meal(s, s.map).slice().sort()),
+      old: (x, was) => ({ ...was, ...x }),
+      tell: (s, x) =>
+        x[s.map]?.length ? x[s.map].map(id => G.queen.name(id)).join(', ') : x[s.map] ? 'Nothing given up on this map' : 'Not saved on this map yet',
+    },
+    forms: {
+      name: 'Forms',
+      open: s => Object.keys(D.forms).some(k => D.forms[k].some(f => s.stats['form.' + f.id])),
+      take: s => ({ ...s.forms }),
+      put(s, x) {
+        const n = fee(x);
+        if (s.coins < n) return `The turret forms stay as they were, because you need ${num(n - s.coins)} more coins.`;
+        s.coins -= n;
+        s.spent += n;
+        for (const k of swapped(x)) M.useForm(k, x[k]);
+      },
+      same: (s, x) => Object.keys(D.forms).every(k => (x[k] || D.forms[k][0].id) === (s.forms[k] || D.forms[k][0].id)),
+      tell: (s, x) =>
+        Object.keys(D.forms)
+          .map(k => D.forms[k].find(f => f.id === x[k]))
+          .filter(f => f && s.stats['form.' + f.id])
+          .map(f => f.name)
+          .join(', ') || 'The first form of each',
+    },
+    skills: {
+      name: 'Skills',
+      open: s => G.skills.on() && kindList.some(k => G.skills.level(s, k)),
+      take: pointsOf,
+      put(s, x) {
+        const now = pointsOf(s);
+        for (const k of kindList) {
+          if (!s.got[k] || flat(x[k] || {}) === flat(now[k] || {})) continue;
+          G.skills.reset(s, k);
+          for (const id of ['crit', 'more', ...G.skills.ids]) {
+            const n = (x[k]?.[id] || 0) - G.skills.lv(s, k, id);
+            if (n > 0) G.skills.buy(s, k, id, n);
+          }
+        }
+      },
+      same: (s, x) => flat(x) === flat(pointsOf(s)),
+      tell(s, x) {
+        const n = Object.keys(x).length;
+        return n ? 'Skills for ' + many(n, 'turret') : 'No skills';
+      },
+    },
+    cards: {
+      name: 'Cards',
+      open: s => Object.keys(s.cards.own).length > 0,
+      take: s => ({ on: Object.keys(G.cards.worn(s)), under: s.cards.under }),
+      put(s, x) {
+        s.cards.on = x.on.filter(id => G.cards.level(s, id));
+        if (x.under) s.cards.under = x.under;
+      },
+      same: (s, x) => {
+        const on = x.on.filter(id => G.cards.level(s, id)).slice(0, s.cards.slots);
+        return flat(on.slice().sort()) === flat(Object.keys(G.cards.worn(s)).sort()) && (!on.includes('understudy') || x.under === s.cards.under);
+      },
+      tell: (s, x) =>
+        x.on
+          .map(id => D.cards[id]?.name)
+          .filter(Boolean)
+          .join(', ') || 'No cards',
+    },
+    mods: {
+      name: 'Modules',
+      open: s => G.mods.open(s),
+      take: s => ({ ...s.mods.on }),
+      put: (s, x) => G.mods.open(s) && (s.mods.on = Object.fromEntries(Object.entries(x).filter(([t, id]) => G.mods.get(s, id)?.t === t))),
+      same: (s, x) => G.mods.TYPES.every(t => x[t] === s.mods.on[t] || (!G.mods.get(s, x[t]) && !s.mods.on[t])),
+      tell: (s, x) =>
+        G.mods.TYPES.map(t => G.mods.get(s, x[t]))
+          .filter(Boolean)
+          .map(q => (q.uni ? D.modules.uni[q.id].name : `${D.modules.rare[q.r]} ${D.modules.types[q.t].name}`))
+          .join(', ') || 'No modules',
+    },
+    auto: {
+      name: 'Auto',
+      open: () => true,
+      take({ auto: { on, lv, ...a } }) {
+        return a;
+      },
+      put: (s, x) => Object.assign(s.auto, copy(x)),
+      same: (s, x) => Object.keys(x).every(k => k === 'lv' || k === 'on' || flat(x[k]) === flat(s.auto[k])),
+      tell: (s, x) => 'Buys ' + ({ cheap: 'the cheapest first', order: 'in your order', share: 'by share' }[x.mode] || 'the cheapest first'),
+    },
+    aim: {
+      name: 'Aiming',
+      open: s => G.labs.lv(s, 'target') + G.labs.lv(s, 'stand') > 0,
+      take: s => ({ ...s.aim }),
+      put: (s, x) => (s.aim = copy(x)),
+      same: (s, x) => flat(x) === flat(s.aim),
+      tell(s, x) {
+        const n = Object.keys(x).length;
+        return n ? 'Set for ' + (x.orb ? 'the orb' + (n > 1 ? ' and ' + many(n - 1, 'turret') : '') : many(n, 'turret')) : 'The closest enemy first';
+      },
+    },
+    turrets: {
+      name: 'Turrets',
+      open: () => true,
+      take: s => ({
+        towers: { [s.map]: M.lay() },
+        roots: { [s.map]: s.maps[s.map].roots || [] },
+        ...(G.dig.open(s) && { cuts: { [s.map]: G.dig.cuts(s, s.map) } }),
+      }),
+      put(s, x) {
+        const m = s.map,
+          t = x.towers?.[m];
+        if (x.roots?.[m]) s.maps[m].roots = copy(x.roots[m]);
+        if (x.cuts?.[m] && G.dig.open(s)) s.maps[m].cuts = copy(x.cuts[m]);
+        if (!t?.length) return;
+        const fed = M.mealNow(),
+          a = allowed(t.filter(q => !M.isFed(fed, q)));
+        if (a.length) M.setLay(a);
+      },
+      same(s, x) {
+        const m = s.map,
+          fed = M.mealNow(),
+          key = l =>
+            (l || [])
+              .filter(q => !M.isFed(fed, q))
+              .map(t => [t.type, t.c, t.r, t.pot || 0].join())
+              .sort()
+              .join(';');
+        return (
+          key(x.towers?.[m]) === key(M.lay()) &&
+          (!x.roots?.[m] || flat(x.roots[m]) === flat(s.maps[m].roots || [])) &&
+          (!x.cuts?.[m] || !G.dig.open(s) || G.dig.key(x.cuts[m]) === G.dig.key(G.dig.cuts(s, m)))
+        );
+      },
+      old: (x, was) => Object.fromEntries(['towers', 'roots', 'cuts'].filter(k => x[k] || was[k]).map(k => [k, { ...was[k], ...x[k] }])),
+      tell(s, x) {
+        const l = x.towers?.[s.map];
+        return l?.length ? many(l.length, 'turret') + ' on this map' : 'None saved on this map yet';
+      },
+    },
+  };
+  const IDS = Object.keys(PARTS),
+    SHOWN = ['turrets', 'forms', 'skills', 'cards', 'mods', 'auto', 'aim', 'meal'],
+    list = () => app.save.presets,
+    // the preset that holds a part of preset i
+    home = (i, k) => {
+      const j = list()[i].from[k];
+      return list()[j]?.own[k] !== undefined ? j : i;
+    },
+    get = (i, k) => list()[home(i, k)].own[k],
+    open = k => PARTS[k].open(app.save),
+    same = i => IDS.every(k => !open(k) || get(i, k) === undefined || PARTS[k].same(app.save, get(i, k))) && !!get(i, 'turrets'),
+    snap = () => Object.fromEntries(IDS.filter(open).map(k => [k, copy(PARTS[k].take(app.save))])),
+    name = i => list()[i]?.name || NAMES[i],
+    room = () => 1 + D.presets.filter(k => app.save.got[k]).length;
+  // puts parts in place: a function from a part to what it should be. The answer is what couldn't be done
+  function put(of) {
+    const why = [];
+    for (const k of IDS) {
+      const x = of(k);
+      if (x === undefined || !open(k)) continue;
+      const t = PARTS[k].put(app.save, x);
+      if (typeof t === 'string') why.push(t);
+    }
+    app.persist();
+    app.arrange(true);
+    return why.join(' ');
+  }
+  // the other presets that change too when preset i is saved over
+  const others = i => {
+    const o = new Set();
+    for (const k of IDS) {
+      if (!open(k)) continue;
+      const h = home(i, k),
+        x = list()[h].own[k];
+      if (x !== undefined && PARTS[k].same(app.save, x)) continue;
+      list().forEach((p, j) => p && j !== i && home(j, k) === h && o.add(j));
+    }
+    return [...o];
+  };
+  function save(i) {
+    const p = (list()[i] ??= { name: NAMES[i], own: {}, from: {} }),
+      now = snap();
+    for (const k in now) {
+      const q = list()[home(i, k)];
+      q.own[k] = PARTS[k].old && q.own[k] ? PARTS[k].old(now[k], q.own[k]) : now[k];
+    }
+    app.persist();
+    return p;
+  }
+  // part k of preset i becomes the same as in preset j, or its own again
+  function link(i, k, j) {
+    const p = list()[i];
+    if (j === i) {
+      if (p.own[k] === undefined) p.own[k] = copy(get(i, k)); // it never had one
+      delete p.from[k];
+    } else {
+      const to = home(j, k);
+      if (to === i) return;
+      p.from[k] = to;
+      list().forEach((q, n) => q && n !== i && q.from[k] === i && (q.from[k] = to));
+    }
+    app.persist();
+  }
+
+  // ---- the screen
+  const box = $('presets').querySelector('.list'),
+    top = $('presets').querySelector('p');
+  let before = null,
+    looking = -1; // the preset whose parts are shown
+  const LINK =
+      'M10 14a4.500 4.500 0 006.400 0l3-3A4.500 4.500 0 0013 4.600l-1.200 1.200M14 10a4.500 4.500 0 00-6.400 0l-3 3A4.500 4.500 0 0011 19.400l1.200-1.200',
+    glyph = (d, c = '') => {
+      const s = el('span', c);
+      s.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+      return s;
+    },
+    iconOf = k =>
+      ({
+        turrets: 'M8 21h8l1.500-7h-11zM6 14V9.500h3V12h1.500V9.500h3V12H15V9.500h3V14M12 9.500V3l4 2-4 2',
+        cards: 'M4.500 6.500l9-2.500 3.500 13-9 2.500zM15 5l4.500 1.500-2.500 10',
+        mods: 'M12 3l7.500 4.500v9L12 21l-7.500-4.500v-9zM12 8.500l3 1.800v3.400l-3 1.800-3-1.800v-3.400z',
+        auto: 'M20 12a8 8 0 11-2.500-5.800M20 3v4.500h-4.500M10 9l5 3-5 3z',
+        aim: 'M12 5a7 7 0 100 14 7 7 0 000-14M12 2v5M12 17v5M2 12h5M17 12h5',
+        skills: 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 16.500l8 4 8-4',
+        forms: 'M5 5h6v6H5zM16.500 13.500l3.500 6.500h-7zM14 8h5m-2.500-2.500L19 8l-2.500 2.500M10 16H5m2.500 2.500L5 16l2.500-2.500',
+        meal: ART.ICONS.queen,
+      })[k],
+    holds = i => SHOWN.filter(k => open(k) && get(i, k) !== undefined);
+  const say1 = t => (top.textContent = t);
+  function show() {
+    const s = app.save;
+    M.hush();
+    box.textContent = '';
+    $('presets').hidden = false;
+    for (let i = 0; i < NAMES.length; i++) s.presets[i] ??= null;
+    if (looking >= 0 && s.presets[looking]) return parts(looking);
+    looking = -1;
+    box.classList.remove('parts');
+    say1('A preset keeps your whole setup. Click its icons to share parts between presets.');
+    if (s.presets.filter(Boolean).length < 2) say1('A preset keeps your whole setup, so you can switch all at once.');
+    const n = room(),
+      shut = D.unlocks
+        .filter(u => D.presets.includes(u.id) && !s.got[u.id])
+        .sort((a, b) => ((a.map || 'map1') !== s.map) - ((b.map || 'map1') !== s.map) || a.wave - b.wave)[0];
+    let empty = 0;
+    NAMES.forEach((d, i) => {
+      const p = s.presets[i];
+      if (!p && i >= n) {
+        if (!empty++ && shut)
+          box.append(el('p', 'shut', `Your next preset opens at wave ${num(shut.wave)} in ${D.maps[shut.map || 'map1'].name.replace(/^The /, 'the ')}.`));
+        return;
+      }
+      const on = !!p && same(i),
+        c = el('div', 'preset' + (on ? ' on' : '')),
+        title = el('input'),
+        row = el('div', 'pair');
+      title.value = p?.name || d;
+      title.maxLength = 16;
+      title.setAttribute('aria-label', 'Name');
+      title.disabled = !p;
+      title.onchange = () => {
+        p.name = title.value.trim() || d;
+        title.value = p.name;
+        app.persist();
+      };
+      c.append(title);
+      if (!p) c.append(el('p', '', 'Empty.'));
+      else {
+        const T = kinds(get(i, 'turrets')?.towers?.[s.map]),
+          art = el('div', 'part');
+        for (const k in T)
+          if (D.towers[k]) {
+            const q = el('span');
+            q.append(M.icon(k), T[k] + '');
+            art.append(q);
+          }
+        c.append(art.children.length ? art : el('p', '', 'No turrets saved on this map yet.'));
+        const line = el('button', 'holds');
+        line.setAttribute('aria-label', 'Parts of ' + p.name);
+        for (const k of holds(i)) {
+          const far = home(i, k) !== i,
+            g = glyph(iconOf(k), far ? 'far' : '');
+          g.title = PARTS[k].name + (far ? ', same as ' + name(home(i, k)) : '');
+          if (far) g.append(glyph(LINK, 'chain'));
+          line.append(g);
+        }
+        line.append(el('em', '', 'Parts'));
+        line.onclick = () => {
+          looking = i;
+          show();
+        };
+        c.append(line);
+        const cost = open('forms') && get(i, 'forms') ? fee(get(i, 'forms')) : 0,
+          use = el('button', 'mid use', on ? 'In use' : 'Use' + (cost ? ` for ${num(cost)} coins` : ''));
+        use.disabled = on;
+        use.onclick = () => {
+          before = { own: snap(), map: s.map };
+          const t = put(k => get(i, k));
+          show();
+          if (t) say1(t);
+        };
+        row.append(use);
+      }
+      const b = el('button', 'mid put', p ? 'Save over it' : 'Save what I have now');
+      let sure = !p;
+      b.onclick = () => {
+        if (!sure) {
+          sure = true;
+          row.classList.toggle('sure', others(i).length > 0);
+          const o = others(i);
+          b.textContent = o.length ? `Tap again. Also changes ${o.map(name).join(' and ')}` : 'Tap again to save';
+          return;
+        }
+        save(i);
+        const first = s.presets.filter(Boolean).length === 2 && !s.told.parts;
+        if (first) s.told.parts = 1;
+        app.persist();
+        show();
+        if (first) say1('Parts can be shared. Change your cards once, and both presets follow.');
+      };
+      row.append(b);
+      c.append(row);
+      box.append(c);
+    });
+    if (before?.map === s.map) {
+      const cost = before.own.forms ? fee(before.own.forms) : 0,
+        b = el('button', 'quiet', 'Put back what I had before' + (cost ? `, for ${num(cost)} coins` : ''));
+      b.onclick = () => {
+        const p = before;
+        before = null;
+        put(k => p.own[k]);
+        show();
+      };
+      box.append(b);
+    }
+  }
+  function parts(i) {
+    const s = app.save;
+    box.classList.add('parts');
+    say1(`The parts of ${name(i)}. A shared part changes in every preset that uses it.`);
+    const all = s.presets.map((p, j) => (p ? j : -1)).filter(j => j >= 0);
+    for (const k of holds(i)) {
+      const h = home(i, k),
+        row = el('div', 'hold'),
+        words = el('div'),
+        pick = el('div', 'from');
+      row.dataset.part = k;
+      words.append(el('b', '', PARTS[k].name), el('small', '', PARTS[k].tell(s, get(i, k))));
+      row.append(glyph(iconOf(k)), words, pick);
+      const offers = all.filter(j => j !== i && s.presets[j].own[k] !== undefined && home(j, k) === j);
+      if (offers.length || h !== i)
+        for (const j of [i, ...offers]) {
+          const b = el('button', 'opt' + (j === h ? ' on' : ''), j === i ? 'Own' : 'Same as ' + name(j));
+          b.dataset.to = j;
+          b.setAttribute('aria-pressed', j === h);
+          b.onclick = () => {
+            if (j === h) return;
+            link(i, k, j);
+            show();
+          };
+          pick.append(b);
+        }
+      box.append(row);
+    }
+    const back = el('button', 'quiet', 'All presets');
+    back.onclick = () => {
+      looking = -1;
+      show();
+    };
+    box.append(back);
+  }
+  $('presetB').onclick = () => {
+    looking = -1;
+    show();
+  };
+  $('presets').querySelector('.mid').onclick = () => {
+    $('presets').hidden = true;
+    before = null;
+  };
+  // only for the tests
+  return { show: $('presetB').onclick, used: () => list().findIndex((p, i) => p && same(i)), link, save, same, get, put: i => put(k => get(i, k)) };
+};
+});</script>
+<script>G.later(() => {
 // Ties the rules, the save, the drawing and the buttons together.
 (() => {
   const G = globalThis.G,
@@ -18867,6 +19546,7 @@ G.makeRoots = M => {
       ults: app.save.ults,
       ultSlots: slotsHere(),
       roots: map().roots,
+      shape: G.dig.cuts(app.save, app.save.map),
       up: headStart(),
       aim: G.labs.lv(app.save, 'target') || G.labs.lv(app.save, 'stand') ? app.save.aim : {},
       boost: G.goals.boost(app.save),
@@ -18876,7 +19556,7 @@ G.makeRoots = M => {
       dig: G.mods.digs(app.save, app.save.map),
       ...hand(),
     });
-    app.sim.S.preset = app.save.presets.findIndex(p => p && sameAs(p));
+    app.sim.S.preset = app.presets.used();
     app.save.swaps = 0;
     enter();
     layOut();
@@ -18916,6 +19596,7 @@ G.makeRoots = M => {
       ults: d.ults,
       ultSlots: slotsHere(),
       roots: map().roots,
+      shape: G.dig.cuts(app.save, app.save.map),
       aim: G.labs.lv(d, 'target') || G.labs.lv(d, 'stand') ? d.aim : {},
       boost: G.goals.boost(d),
       ...hand(),
@@ -20910,6 +21591,7 @@ G.makeRoots = M => {
       ults: app.save.ults,
       ultSlots: slotsHere(),
       roots: map().roots,
+      shape: G.dig.cuts(app.save, app.save.map),
       boost: G.goals.boost(app.save),
       fed: mealNow(),
       ...hand(),
@@ -21008,172 +21690,17 @@ G.makeRoots = M => {
       box.append(b);
     }
   }
-  // ---- presets: a tower layout for each map, the tower forms and the Auto settings, saved together. A part that a preset doesn't have is left as it is, so more can be added later
-  const PRESETS = ['Farming', 'Pushing', 'Preset 3', 'Preset 4'],
-    copy = x => JSON.parse(JSON.stringify(x));
-  let before = null;
-  const snap = name => {
-    const s = app.save,
-      { on, ...auto } = s.auto;
-    return copy({
-      name,
-      towers: { [s.map]: lay() },
-      roots: { [s.map]: map().roots || [] },
-      forms: s.forms,
-      auto,
-      cards: { on: Object.keys(G.cards.worn(s)), under: s.cards.under },
-      ...(G.mods.open(s) && { mods: { ...s.mods.on } }),
-    });
-  };
-  // only what the player still has room for, and what stands on free ground
-  const allowed = list => {
-    const m = new G.Sim({ map: app.save.map, perm: app.save.stats, got: app.save.got, ults: app.save.ults, ultSlots: slotsHere(), ...hand() });
-    for (const t of m.fit(list)) {
-      const T = D.towers[t.type];
-      if (T && (T.ult ? app.save.ults[t.type] && !m.countOf(t.type) && m.ultCount < slotsHere() : m.S.got[t.type] && ['', 'cash'].includes(m.why(t.type))))
-        m.stand(t);
-    }
-    return m.S.towers.map(potted);
-  };
-  // the kinds of tower whose form this preset changes, and what those swaps cost
-  const swapped = p => Object.keys(p.forms || {}).filter(k => D.forms[k]?.some(f => f.id === p.forms[k]) && formLv(p.forms[k]) && formOf(k).id !== p.forms[k]),
-    presetFee = p => swapped(p).reduce((n, k) => n + swapCost(p.forms[k]), 0);
-  function usePreset(p) {
-    const s = app.save,
-      t = p.towers?.[s.map];
-    if (t?.length) {
-      const fed = mealNow(),
-        a = allowed(t.filter(q => !isFed(fed, q)));
-      if (a.length) setLay(a);
-    }
-    if (p.roots?.[s.map]) map().roots = copy(p.roots[s.map]);
-    const fee = presetFee(p),
-      short = s.coins < fee;
-    if (!short) {
-      s.coins -= fee;
-      s.spent += fee;
-      for (const k of swapped(p)) useForm(k, p.forms[k]);
-    }
-    if (p.cards) Object.assign(s.cards, copy(p.cards));
-    if (p.mods && G.mods.open(s)) s.mods.on = Object.fromEntries(Object.entries(p.mods).filter(([t, id]) => G.mods.get(s, id)?.t === t));
-    if (p.auto) Object.assign(s.auto, copy(p.auto));
-    app.persist();
-    app.arrange(true);
-    return short ? 'Your towers are set. The tower forms stay as they were, because you need ' + G.num(fee - s.coins) + ' more coins to swap them.' : '';
-  }
-  const sameAs = p => {
-    const now = snap(''),
-      key = l =>
-        (l || [])
-          .map(t => [t.type, t.c, t.r, t.pot || 0].join())
-          .sort()
-          .join(';');
-    return (
-      key(p.towers?.[app.save.map]) === key(now.towers[app.save.map]) &&
-      (!p.roots?.[app.save.map] || JSON.stringify(p.roots[app.save.map]) === JSON.stringify(now.roots[app.save.map])) &&
-      Object.keys(D.forms).every(k => (p.forms?.[k] || D.forms[k][0].id) === (now.forms[k] || D.forms[k][0].id)) &&
-      (!p.cards || p.cards.on.slice().sort().join() === now.cards.on.sort().join()) &&
-      (!p.mods || !now.mods || G.mods.TYPES.every(t => p.mods[t] === now.mods[t] || !G.mods.get(app.save, p.mods[t]))) &&
-      JSON.stringify(p.auto) === JSON.stringify(now.auto)
-    );
-  };
-  function presets() {
-    const s = app.save,
-      box = $('presets').querySelector('.list'),
-      el = (t, c, x) => {
-        const e = document.createElement(t);
-        if (c) e.className = c;
-        if (x !== undefined) e.textContent = x;
-        return e;
-      };
-    hush();
-    box.textContent = '';
-    $('presets').hidden = false;
-    $('presets').querySelector('p').textContent =
-      `Each one keeps your towers on this map, your tower forms, your cards${G.mods.open(s) ? ', your modules' : ''} and what Auto buys.`;
-    const room = 1 + D.presets.filter(k => s.got[k]).length,
-      shut = D.unlocks
-        .filter(u => D.presets.includes(u.id) && !s.got[u.id])
-        .sort((a, b) => ((a.map || 'map1') !== s.map) - ((b.map || 'map1') !== s.map) || a.wave - b.wave)[0];
-    let empty = 0;
-    PRESETS.forEach((d, i) => {
-      if (!s.presets[i] && i >= room) {
-        if (!empty++ && shut)
-          box.append(el('p', 'shut', `Your next preset opens at wave ${G.num(shut.wave)} in ${D.maps[shut.map || 'map1'].name.replace(/^The /, 'the ')}.`));
-        return;
-      }
-      const p = s.presets[i],
-        c = el('div', 'preset' + (p && sameAs(p) ? ' on' : '')),
-        name = el('input'),
-        row = el('div', 'pair'),
-        T = p?.towers?.[s.map];
-      name.value = p?.name || d;
-      name.maxLength = 16;
-      name.setAttribute('aria-label', 'Name');
-      name.disabled = !p;
-      name.onchange = () => {
-        p.name = name.value.trim() || d;
-        name.value = p.name;
-        app.persist();
-      };
-      const kinds = {};
-      for (const t of T || []) kinds[t.type] = (kinds[t.type] || 0) + 1;
-      const art = el('div', 'part');
-      for (const k in kinds)
-        if (D.towers[k]) {
-          const q = el('span');
-          q.append(icon(k), kinds[k] + '');
-          art.append(q);
-        }
-      const buys = { cheap: 'the cheapest', order: 'in your order', share: 'by share' }[p?.auto?.mode];
-      c.append(name, p ? (T?.length ? art : el('p', '', 'No towers saved on this map yet.')) : el('p', '', 'Empty.'));
-      if (p) c.append(el('p', '', `Auto buys ${buys}.`));
-      const put = el('button', 'mid put', p ? 'Save over it' : 'Save what I have now');
-      let sure = !p;
-      put.onclick = () => {
-        if (!sure) {
-          sure = true;
-          put.textContent = 'Tap again to save';
-          return;
-        }
-        const n = snap(p?.name || d);
-        s.presets[i] = p ? { ...p, ...n, towers: { ...p.towers, ...n.towers } } : n;
-        app.persist();
-        presets();
-      };
-      if (p) {
-        const on = sameAs(p),
-          use = el('button', 'mid use', on ? 'In use' : 'Use' + (presetFee(p) ? ` for ${G.num(presetFee(p))} coins` : ''));
-        use.disabled = on;
-        use.onclick = () => {
-          before = { ...snap(''), map: s.map };
-          const t = usePreset(p);
-          presets();
-          if (t) $('presets').querySelector('p').textContent = t;
-        };
-        row.append(use);
-      }
-      row.append(put);
-      c.append(row);
-      box.append(c);
-    });
-    for (let i = 0; i < PRESETS.length; i++) s.presets[i] ??= null;
-    if (before?.map === s.map) {
-      const b = el('button', 'quiet', 'Put back what I had before' + (presetFee(before) ? `, for ${G.num(presetFee(before))} coins` : ''));
-      b.onclick = () => {
-        const p = before;
-        before = null;
-        usePreset(p);
-        presets();
-      };
-      box.append(b);
-    }
-  }
-  $('presetB').onclick = presets;
-  $('presets').querySelector('.mid').onclick = () => {
-    $('presets').hidden = true;
-    before = null;
-  };
+  // ---- presets (src/presets.js)
+  app.presets = G.makePresets({
+    ...{ app, $, D, hush, lay, setLay, mealNow, isFed, potted, slotsHere, hand, formLv, formOf, swapCost, useForm, icon },
+    num: G.num,
+    el(t, c, x) {
+      const e = document.createElement(t);
+      if (c) e.className = c;
+      if (x !== undefined) e.textContent = x;
+      return e;
+    },
+  });
   // ---- Feed the Queen: pick what to give up before a run. Auto keeps feeding her the same until you change it
   function queenList() {
     const s = app.save,
@@ -22449,7 +22976,7 @@ G.makeRoots = M => {
     share: shareText,
     // these two belong to the screen before a run
     queen: () => (app.wall.close(), $('again').click(), queenList()),
-    presets: () => (app.wall.close(), $('again').click(), presets()),
+    presets: () => (app.wall.close(), $('again').click(), app.presets.show()),
     looks,
     missions: () => app.missions(),
     music: () => $('musicB').click(),
@@ -22783,7 +23310,7 @@ G.makeRoots = M => {
   {
     const steps = Object.keys(D.maps)
         .filter(m => m === 'map1' || app.save.got[m])
-        .flatMap(G.warm),
+        .flatMap(m => G.warm(m, G.dig.cuts(app.save, m))),
       next = () => {
         const f = steps.shift();
         if (f) {
