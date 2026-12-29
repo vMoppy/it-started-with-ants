@@ -506,6 +506,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 :is(#perksP,.perkW) .pic svg{width:20px;height:20px;display:block;fill:none;stroke:#ffe95c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#perksP .has{display:flex;flex-wrap:wrap;gap:6px 14px}#perksP .has>span{display:flex;align-items:center;gap:6px;font-weight:700}
 .wish{position:relative;margin-top:10px}.wish .switch{position:absolute;right:0;top:0}:is(#perksP,.perkW) .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}:is(#perksP,.perkW) .chips button{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;background:#161d3c;border:2px solid #34437c;color:#c9d6ff;font-weight:700}:is(#perksP,.perkW) .chips .on{border-color:#ffe95c;background:#2b2a1c;color:#fff}.chips button>b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ffe95c;color:#1c1703;font-size:13px}.perkW{position:absolute;text-align:left;font-size:16px;color:#dbe5ff;padding:18px 26px;border-radius:18px;background:rgba(8,11,26,.86);border:2px solid #34437c;overflow-y:auto}.perkW p{margin:0;color:#c9d6ff}.perkW h4{font-size:19px}.perkW .chips button{height:46px;font-size:16px}
 .wb.socket small{white-space:nowrap}.wb.tile q.plus{right:auto;left:calc(-3*var(--u));background:var(--c);color:#080a18;font-weight:900;padding:0 .3em}.wb.line.slim{white-space:nowrap;font-size:max(11px,calc(12.6*var(--u)));padding:0 calc(7*var(--u));gap:calc(6*var(--u))}.wt.gear.cen{text-align:center;transform:translateX(-50%)}
+.wb.rep{z-index:3;grid-auto-flow:column;gap:calc(4*var(--u));padding:0 calc(6*var(--u));border-width:max(1.5px,calc(2*var(--u)));border-radius:calc(9*var(--u));box-shadow:none;background:#080a18;font-size:max(11px,calc(13.5*var(--u)));color:#a9b6e6}.wb.rep>svg{font-size:calc(14*var(--u));width:1em;height:1em;filter:none}.wb.rep.on{background:#ffe95c;color:#1c1703}.wb.rep.on>svg{color:#1c1703}
+#perksP .perk .price{color:#ff9d92;font-weight:600;line-height:1.3}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -566,7 +568,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1943","v":"0.1.45.0","notes":"Nothing new to see. Two bigger things are being prepared."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.2344","v":"0.1.46.0","notes":"Perks: from wave 200 on you pick one every 200 waves, for the rest of that run. New labs for them. Every lab has a Repeat switch. The Colossus is weaker at higher levels: giants used to pay for the next giant, so he grew without end."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1288,7 +1290,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         name: 'Midas',
         short: 'Midas',
         blurb:
-          'Turns a stretch of path to gold. Enemies that walk on it pay more, but are up to 25% tougher. Those that fall inside its golden circle pay more too.',
+          'Turns a stretch of path to gold. Enemies that move over it pay more, but are up to 25% tougher. Those that fall inside its golden circle pay more too.',
         color: '#ffcf3f',
         stats: [
           { id: 'range', name: 'Range', from: 3, to: 6, unit: ' tiles' },
@@ -1339,7 +1341,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       oak: {
         name: 'Old Oak',
         short: 'Oak',
-        blurb: 'Its roots creep along the road, where you draw them. They hurt and slow everyone who walks over them.',
+        blurb: 'Its roots creep along the road, where you draw them. They hurt and slow everyone who moves over them.',
         color: '#7fdc5a',
         stats: [
           { id: 'len', name: 'Longest roots', from: 10, to: 28, unit: ' tiles' },
@@ -1364,11 +1366,11 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       turncoat: {
         name: 'Colossus',
         short: 'Colossus',
-        blurb: 'Enemies you beat raise a giant who walks back up the road and fights for you.',
+        blurb: "Enemies you beat raise a giant who walks back up the road and fights for you. The ones he beats himself don't count.",
         color: '#5ff0b0',
         stats: [
           { id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true },
-          { id: 'power', name: "Giant's strength", from: 0.22, to: 1.5, unit: 'x' },
+          { id: 'power', name: "Giant's strength", from: 0.15, to: 0.8, unit: 'x' },
           { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' },
           { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true },
         ],
@@ -1487,7 +1489,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         {
           id: 'crater',
           name: 'Crater',
-          blurb: 'Each cannonball leaves a crater on the road where it lands. For 4 seconds, enemies walking over it are slowed.',
+          blurb: 'Each cannonball leaves a crater on the road where it lands. For 4 seconds, enemies moving over it are slowed.',
           best: 'Best for giving other towers more time',
         },
       ],
@@ -1675,19 +1677,103 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       metal: { dmg: 0.01, levels: 5 }, // what each metal gives its kind: damage, and more levels of the damage upgrade
     },
-    // Perks: picked during a run, gone when it ends. off: true hides everything about them (src/perks.js turns it on). Pick n is due at wave n * gap.
-    // A row's `does`: what it changes in the run. 'x' multiplies, '+' adds, once for each time it's picked: all, haste, crit, hp, regen, taken, coin, cash, bomb, bombHits, places, foeHp, foeSpeed, foeDmg, tankHp, tankSpeed, speed, gap and 'ult.ID'.
-    // most: how often it can be picked. ult: only with this ultimate on the map
+    // Perks: picked during a run, gone when it ends. off: true hides everything about them (src/perks.js). Pick n is due at wave n * gap.
+    // A row's `does`: what it changes in the run. 'x' multiplies, '+' adds. Picks of the same perk add up, different perks multiply: all (every damage), hits (all damage but Ultimate Towers), haste, crit, hp, regen, taken, coin, cash, bomb, bombHits, places, foeHp, foeSpeed, foeDmg, tankHp, tankSpeed, speed, gap and 'ult.ID'.
+    // most: how often it can be picked. # in the text: what one pick gives, written like `show`. grows: Stronger perks makes it bigger. price: a trade-off, and what it costs. ult: only with this ultimate on the map. Every ultimate gets a row by itself (ults)
     perks: {
-      off: true,
+      off: false,
       from: 200,
       gap: 200,
       least: 75,
       offers: 2,
+      stronger: 0.01,
       list: {
+        dmg: {
+          name: 'Stronger hits',
+          text: 'Turrets, the orb, clicks and Bombs do # more damage.',
+          show: '%',
+          icon: 'dmg',
+          most: 5,
+          grows: true,
+          does: { hits: ['x', 1.1] },
+        },
+        haste: { name: 'Quick turrets', text: 'Turrets attack # faster.', show: '%', icon: 'speed', most: 5, grows: true, does: { haste: ['x', 1.04] } },
+        crit: {
+          name: 'Lucky hits',
+          text: 'Turrets and the orb hit twice as hard # more often.',
+          show: '%',
+          icon: 'range',
+          most: 5,
+          grows: true,
+          does: { crit: ['+', 0.02] },
+        },
+        hp: { name: 'More health', text: 'Your orb has # more health.', show: '%', icon: 'hp', most: 5, grows: true, does: { hp: ['x', 1.1] } },
+        regen: { name: 'Quick healing', text: 'Your orb heals # faster.', show: '%', icon: 'regen', most: 5, grows: true, does: { regen: ['x', 1.25] } },
+        armour: { name: 'Thick skin', text: 'Enemies hurt your orb # less.', show: '%', icon: 'armour', most: 5, grows: true, does: { taken: ['x', 0.97] } },
+        coin: { name: 'More coins', text: 'Enemies drop # more coins.', show: '%', icon: 'coin', most: 5, grows: true, does: { coin: ['x', 1.05] } },
+        cash: { name: 'More cash', text: 'Enemies drop # more cash.', show: '%', icon: 'cash', most: 5, grows: true, does: { cash: ['x', 1.1] } },
+        bomb: {
+          name: 'Bigger Bomb',
+          text: 'Bombs hit # harder, and 10 more enemies.',
+          show: '%',
+          icon: 'bombPower',
+          most: 3,
+          grows: true,
+          does: { bomb: ['x', 1.5], bombHits: ['+', 10] },
+        },
+        slot: { name: 'One more turret', text: 'One more turret place in this run.', icon: 'more', most: 2, does: { places: ['+', 1] } },
         rush: { name: 'Faster time', text: 'The game runs 1x faster, even above your top speed.', icon: 'pace', most: 1, does: { speed: ['+', 1] } },
         soon: { name: 'Next one sooner', text: 'Perks come 25 waves sooner.', icon: 'bombWait', most: 3, does: { gap: ['+', -25] } },
+        tDmg: {
+          name: 'Big swings',
+          text: 'All damage is 30% stronger.',
+          price: 'Tanks and bosses have 20% more health.',
+          icon: 'dmg',
+          most: 1,
+          does: { all: ['x', 1.3], tankHp: ['x', 1.2] },
+        },
+        tCoin: {
+          name: 'Greedy orb',
+          text: 'Enemies drop 20% more coins.',
+          price: 'Your orb has 40% less health.',
+          icon: 'coin',
+          most: 1,
+          does: { coin: ['x', 1.2], hp: ['x', 0.6] },
+        },
+        tFrail: {
+          name: 'Frail enemies',
+          text: 'Enemies have 15% less health.',
+          price: 'Your orb heals half as fast.',
+          icon: 'hp',
+          most: 1,
+          does: { foeHp: ['x', 0.85], regen: ['x', 0.5] },
+        },
+        tSoft: {
+          name: 'Soft enemies',
+          text: 'Enemies hit half as hard.',
+          price: 'All damage is 10% weaker.',
+          icon: 'armour',
+          most: 1,
+          does: { foeDmg: ['x', 0.5], all: ['x', 0.9] },
+        },
+        tSlow: {
+          name: 'Slow enemies',
+          text: 'Enemies move 25% slower.',
+          price: 'They hit 40% harder.',
+          icon: 'bombWait',
+          most: 1,
+          does: { foeSpeed: ['x', 0.75], foeDmg: ['x', 1.4] },
+        },
+        tTank: {
+          name: 'Light tanks',
+          text: 'Tanks and bosses have 25% less health.',
+          price: 'They move 40% faster.',
+          icon: 'speed',
+          most: 1,
+          does: { tankHp: ['x', 0.75], tankSpeed: ['x', 1.4] },
+        },
       },
+      ults: { by: 1.25, text: 'Your @ is # stronger in this run.', show: '%', icon: 'ultimates' },
       unlock: { id: 'perks', any: true, wave: 200, goal: 'perks', does: 'Every 200 waves you pick a perk that lasts until the run ends.' },
     },
     // Modules: four slots around the orb. Basic ones are plain, twelve unique ones grow with copies. off: true hides them and what they do, and what players own stays.
@@ -1860,7 +1946,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       // by: what it changes, read by the rules of a run. never: twists that don't come on the same day
       twists: {
-        feet: { name: 'Fast Feet', text: 'Enemies walk much faster.', by: 1.6 },
+        feet: { name: 'Fast Feet', text: 'Enemies move much faster.', by: 1.6 },
         skin: { name: 'Thick Skin', text: 'Enemies have half again as much health.', by: 1.5 },
         teeth: { name: 'Sharp Teeth', text: 'Enemies hit almost twice as hard.', by: 1.8, never: 'regen' },
         tanks: { name: 'Big Ones', text: 'Twice as many special enemies.', by: 2, most: 0.7 },
@@ -1943,6 +2029,38 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           p: [1e7, 1e9, 1e11, 5e13],
           count: 'wave',
           text: 'Perks come # sooner',
+        },
+        perkStrong: {
+          tab: 'perks',
+          got: 'perks',
+          name: 'Stronger perks',
+          per: 0.01,
+          max: 25,
+          first: 14400,
+          grow: 1.13,
+          p: [5e9, 1.6e11, 5e13],
+          count: '%',
+          text: 'What a normal perk adds is # bigger',
+        },
+        perkMore: {
+          tab: 'perks',
+          got: 'perks',
+          name: 'More choices',
+          max: 2,
+          secs: [43200, 172800],
+          cost: [1e10, 1e13],
+          text: ['Pick from 3 perks', 'Pick from 4 perks'],
+        },
+        perkBan: {
+          tab: 'perks',
+          got: 'perks',
+          name: 'Ban a perk',
+          per: 1,
+          max: 3,
+          secs: [21600, 86400, 259200],
+          cost: [2e9, 5e11, 5e13],
+          count: 'perk',
+          text: "Ban # you don't like",
         },
         perkFirst: {
           tab: 'perks',
@@ -5207,12 +5325,17 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 </script>
 <script>
 // Perks: every so many waves the player picks one for the rest of the run. Numbers and `off` in D.perks, what they change in sim.js (pt, pp), the screen in src/pick.js.
-// In a run S.perks = { n: picks made, got: { id: count }, offer: [ids], seed, own: levels of Fewer waves, first, order, auto }
+// In a run S.perks = { n: picks made, got: { id: count }, offer: [ids], seed, own: levels of Fewer waves, strong: of Stronger perks, more: of More choices, ban: perks that never come, first, order, auto }
 (() => {
   const G = globalThis.G,
     D = G.data,
     N = D.perks,
     lv = (d, k) => d.labs?.lv?.[k] || 0;
+  for (const id in D.ults) {
+    const name = D.ults[id].name,
+      { by, text, ...rest } = N.ults;
+    N.list['ult.' + id] = { name, text: text.replace('@', name), most: 1, grows: true, ult: id, does: { ['ult.' + id]: ['x', by] }, ...rest };
+  }
   // the same number for the same run and pick
   const dice = (seed, n) => {
     let a = (seed + Math.imul(n + 1, 0x9e3779b1)) >>> 0;
@@ -5220,7 +5343,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     a ^= a + Math.imul(a ^ (a >>> 7), a | 61);
     return ((a ^ (a >>> 14)) >>> 0) / 4294967296;
   };
-  const left = S => Object.keys(N.list).filter(k => (S.perks.got[k] || 0) < N.list[k].most && (!N.list[k].ult || S.towers.some(t => t.type === N.list[k].ult)));
+  const left = S =>
+    Object.keys(N.list).filter(
+      k => !S.perks.ban?.includes(k) && (S.perks.got[k] || 0) < N.list[k].most && (!N.list[k].ult || S.towers.some(t => t.type === N.list[k].ult)),
+    );
   const perks = (G.perks = {
     on: () => !N.off,
     // switches everything on or off. An unlock belongs to it, and one place in the labs' list depends on how many perks there are
@@ -5235,16 +5361,32 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     hand: d => (N.off ? null : { n: 0, got: {}, offer: [], seed: Math.floor(Math.random() * 4294967296), ...perks.rules(d) }),
     rules: d => ({
       own: lv(d, 'perkGap'),
+      strong: lv(d, 'perkStrong'),
+      more: lv(d, 'perkMore'),
       first: lv(d, 'perkFirst') && N.list[d.perks.first] ? d.perks.first : '',
       order: d.perks.order.filter(k => N.list[k]).slice(0, lv(d, 'perkOrder')),
+      ban: (d.perks.ban || []).filter(k => N.list[k] && k !== d.perks.first).slice(0, lv(d, 'perkBan')),
       auto: !!lv(d, 'perkAuto') && d.perks.auto,
     }),
+    // how much of what one pick adds: more with the research Stronger perks
+    grown: (k, P) => (N.list[k].grows ? 1 + N.stronger * (P?.strong || 0) : 1),
+    // what it does, in words
+    says(k, P) {
+      const T = N.list[k],
+        [how, v] = Object.values(T.does)[0],
+        by = Math.abs(how === 'x' ? v - 1 : v) * perks.grown(k, P);
+      return T.text.replace('#', +(by * 100).toFixed(1) + '%');
+    },
+    // picks of the same perk add up, different perks multiply
     sums(P) {
       const o = { x: {}, p: {} };
-      for (const k in P?.got || {})
-        for (const [w, [how, v]] of Object.entries(N.list[k]?.does || {}))
-          if (how === 'x') o.x[w] = (o.x[w] ?? 1) * v ** P.got[k];
-          else o.p[w] = (o.p[w] || 0) + v * P.got[k];
+      for (const k in P?.got || {}) {
+        if (!N.list[k]) continue;
+        const g = perks.grown(k, P);
+        for (const [w, [how, v]] of Object.entries(N.list[k].does))
+          if (how === 'x') o.x[w] = (o.x[w] ?? 1) * (1 + (v - 1) * g * P.got[k]);
+          else o.p[w] = (o.p[w] || 0) + v * (w === 'crit' ? g : 1) * P.got[k];
+      }
       return o;
     },
     gap: S => Math.max(N.least, N.gap - S.perks.own + (perks.sums(S.perks).p.gap || 0)),
@@ -5255,16 +5397,22 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const P = S.perks,
         l = left(S),
         out = P.n === 0 && l.includes(P.first) ? [P.first] : [];
-      for (let i = 0; out.length < Math.min(N.offers, l.length); i++) {
+      for (let i = 0; out.length < Math.min(N.offers + (P.more || 0), l.length); i++) {
         const free = l.filter(k => !out.includes(k));
         out.push(free[Math.floor(dice(P.seed, P.n * 16 + i) * free.length)]);
+      }
+      // Auto pick never takes a trade-off that isn't in its order, so it always gets something else to take
+      if (P.auto && !perks.auto({ perks: { ...P, offer: out } })) {
+        const free = l.filter(k => !N.list[k].price || P.order.includes(k));
+        if (free.length) out[out.length - 1] = free[Math.floor(dice(P.seed, P.n * 16 + 14) * free.length)];
       }
       return out.sort((a, b) => l.indexOf(a) - l.indexOf(b));
     },
     // what Auto pick takes from the offer
     auto({ perks: P }) {
       if (P.n === 0 && P.offer.includes(P.first)) return P.first;
-      return P.order.find(k => P.offer.includes(k)) || P.offer[Math.floor(dice(P.seed, P.n * 16 + 15) * P.offer.length)];
+      const free = P.offer.filter(k => !N.list[k].price);
+      return P.order.find(k => P.offer.includes(k)) || free[Math.floor(dice(P.seed, P.n * 16 + 15) * free.length)];
     },
     most: () => Math.min(D.labs.list.perkOrder.max, Object.keys(N.list).length),
   });
@@ -5474,7 +5622,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       P.got[id] = (P.got[id] || 0) + 1;
       P.offer = [];
       this.perked();
-      S.hp *= this.maxHp / was;
+      const now = this.maxHp;
+      S.hp = now > was ? S.hp + now - was : (S.hp * now) / was;
       this.ev.push({ k: 'perked', id, auto: !!auto });
       if (!auto) this.perkDue();
       return true;
@@ -6177,6 +6326,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       }
       if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle);
       if (this.S.mod) d *= this.modHurt(e, by);
+      if (this.pk.x.hits && (by === 'orb' || by === 'tap' || by === 'bomb' || (D.towers[by] && !D.towers[by].ult))) d *= this.pk.x.hits;
       const kind = D.towers[by] && !D.towers[by].ult,
         K = kind && (this.sk[by === 'pebble' ? 'arrow' : by] || null), // its skills
         crit =
@@ -6213,7 +6363,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           coins = this.worth(e) * au * (this.S.mod ? this.modCoins(e) : 1) * (e.glow ? 1 + this.tool('glow') : 1) * this.tolled(e);
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
-        if (S.ults.turncoat) this.fallen(e);
+        if (S.ults.turncoat && by !== 'turncoat') this.fallen(e); // his own don't count, or every giant would pay for the next one
         if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: this.mo.cells ? this.about(e.cell * (1 + this.mo.cells)) : e.cell });
         if (e.mod) this.ev.push({ k: 'mod', x: e.x, y: e.y });
         if (S.dig && e.type !== 'basic') this.dig(e);
@@ -6364,7 +6514,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           T.hp *
           this.tough *
           this.pt('foeHp') *
-          (type === 'tank' ? this.pt('tankHp') : 1) *
+          (type === 'tank' || type === 'boss' ? this.pt('tankHp') : 1) *
           (type === 'boss' ? Math.max(D.boss.least, D.boss.share * U.waveSize(w, this.map)) : 1);
       const e = {
         id: S.uid++,
@@ -6380,7 +6530,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         hp,
         mhp: hp,
         inc: 0,
-        spd: this.map.walk * T.speed * this.pt('foeSpeed') * (type === 'tank' ? this.pt('tankSpeed') : 1) * (0.92 + this.rnd() * 0.16),
+        spd: this.map.walk * T.speed * this.pt('foeSpeed') * (type === 'tank' || type === 'boss' ? this.pt('tankSpeed') : 1) * (0.92 + this.rnd() * 0.16),
         ph: this.rnd() * 6.28,
         tint: Math.floor(this.rnd() * T.colors.length),
         cd: -1,
@@ -8268,7 +8418,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 13,
+  const VERSION = 14,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -8308,7 +8458,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       repeat: false,
     },
     ach: {},
-    perks: { first: '', order: [], auto: true }, // First pick, Priority slots, and Auto pick's switch (src/perks.js)
+    perks: { first: '', order: [], ban: [], auto: true }, // First pick, Priority slots, and Auto pick's switch (src/perks.js)
     pins: [],
     wear: {},
     pace: 1,
@@ -8376,6 +8526,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     10: presetParts,
     11: deepPockets,
     12: labBoosts,
+    13: labRepeat,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -8390,6 +8541,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.46.0: every lab has a Repeat switch of its own, in place of one for all of them that came with the second lab
+  function labRepeat(d) {
+    const L = d.labs;
+    if (isObj(L)) L.rep = L.auto && L.rooms > 1 ? [1, 1, 1, 1, 1] : [];
     return d;
   }
   // v0.1.44.0: labs are sped up for hours at a time, at about 4 times the price in Cells
@@ -9415,7 +9572,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
   });
   // ---- research labs. The save keeps: lv (levels), part (seconds already worked on a level that was cancelled), jobs (one place per lab: { k, done, paid, x }, or null),
-  // boost (one place per lab, or null: { x: how fast, left: seconds of work it lasts, hours: how many the last purchase had, again: buy it once more when it runs out }), cells, rooms (how many labs, the first comes with its unlock), tab (the open heading), at (when the labs were last brought up to date), auto (start the next level by itself), as (Moppy's version only: act as if this many maps were open)
+  // boost (one place per lab, or null: { x: how fast, left: seconds of work it lasts, hours: how many the last purchase had, again: buy it once more when it runs out }), cells, rooms (how many labs, the first comes with its unlock), tab (the open heading), at (when the labs were last brought up to date), rep (one place per lab: 1 when it repeats, so the next level starts by itself), wait (one place per lab: the research it goes on with once there are coins), as (Moppy's version only: act as if this many maps were open)
   const N = D.labs,
     labs = (G.labs = {
       maps: d => Math.max(back.maps(d).length, d.labs.as || 0),
@@ -9537,12 +9694,19 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         for (let i = 0; i < labs.rooms(d); i++) if (!d.labs.jobs[i]) return i;
         return -1;
       },
+      // Repeat: this lab goes on with the next level of the same research. waits: what it would go on with, when only the coins are missing
+      repeat(d, i, on) {
+        (d.labs.rep ??= [])[i] = on ? 1 : 0;
+        if (!on && d.labs.wait) d.labs.wait[i] = null;
+      },
+      waits: (d, i) => (d.labs.rep?.[i] && !d.labs.jobs[i] && d.labs.wait?.[i] && !labs.why(d, d.labs.wait[i]) ? d.labs.wait[i] : ''),
       begin(d, i, k) {
         const l = labs.lv(d, k) + 1,
           c = labs.cost(d, k, l);
         if (i < 0 || i >= labs.rooms(d) || !labs.shown(d, k) || d.labs.jobs[i] || labs.why(d, k) || d.coins < c) return false;
         d.coins -= c;
         d.labs.jobs[i] = { k, done: d.labs.part[k] || 0, paid: c, x: 1 };
+        if (d.labs.wait) d.labs.wait[i] = null;
         delete d.labs.part[k];
         return true;
       },
@@ -9587,10 +9751,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             d.spent += j.paid;
             out.push({ k: j.k, l: L.lv[j.k] });
             L.jobs[i] = null;
-            if (L.auto && labs.autoOpen(d)) labs.begin(d, i, j.k);
+            if (!L.rep?.[i]) return;
+            if (L.lv[j.k] >= N.list[j.k].max) L.rep[i] = 0;
+            else if (!labs.begin(d, i, j.k)) (L.wait ??= [])[i] = j.k; // until there are coins for it
           });
           if (t <= 1e-9 && !any) break;
         }
+        for (let i = 0; i < labs.rooms(d); i++) if (labs.waits(d, i)) labs.begin(d, i, L.wait[i]);
         return out;
       },
     });
@@ -16786,6 +16953,7 @@ G.home = M => {
     range: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8M12 1v5M12 18v5M1 12h5M18 12h5',
     more: 'M12 2.500a9.500 9.500 0 100 19 9.500 9.500 0 000-19M12 7.500v9M7.500 12h9',
     pace: ART.ICONS.faster,
+    ban: 'M12 2.500a9.500 9.500 0 100 19 9.500 9.500 0 000-19M5.500 5.500l13 13',
     perks: 'M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z',
     crit: 'M12 5.500a6.500 6.500 0 100 13 6.500 6.500 0 000-13M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6',
     pickaxe: 'M4 7.500C8 3.500 16 3.500 20 7.500M12 5v16.500M9.500 4.500l1 2.500h3l1-2.500',
@@ -18611,6 +18779,39 @@ G.makeWalls = M => {
           ticks.push(() => next.classList.toggle('poor', d.coins < L.price(d)));
           continue;
         }
+        const rep = !!d.labs.rep?.[i];
+        plate('rep.' + i, x + w / 2 - 56, high ? 80 : 78, 96, 25, {
+          col: rep ? '#ffe95c' : '#5a679c',
+          cls: 'rep' + (rep ? ' on' : ''),
+          name: 'Repeat',
+          note: rep ? 'On' : 'Off',
+          icon: 'auto',
+          text: rep
+            ? 'This lab goes on with the next level of the same research. Click to stop that.'
+            : 'Click, and this lab goes on with the next level by itself.',
+          html: `${svg('auto')}<span>Repeat</span>`,
+          go: () => {
+            L.repeat(d, i, !rep);
+            G.sound.play('tick');
+            app.persist();
+            build();
+          },
+        });
+        const later = !j && L.waits(d, i);
+        if (later) {
+          const k = D.labs.list[later],
+            c = L.cost(d, later, L.lv(d, later) + 1);
+          plate('room.' + i, x, high ? 138 : 124, w, high ? 116 : 92, {
+            col: '#ffd98a',
+            cls: 'room empty',
+            name: `${k.name} ${L.lv(d, later) + 1}`,
+            icon: ICON[later] || 'labs',
+            text: `Waiting for coins: it starts by itself at ${num(c)}. Or pick another research below.`,
+            html: `${svg(ICON[later] || 'labs')}<span><b>${k.name} ${L.lv(d, later) + 1}</b><small>Waiting for coins</small></span>`,
+            data: { lab: i },
+          });
+          continue;
+        }
         if (!j) {
           plate('room.' + i, x, high ? 138 : 124, w, high ? 116 : 92, {
             col: '#7dff9e',
@@ -18684,9 +18885,8 @@ G.makeWalls = M => {
         ticks.push(() => b.classList.toggle('can', L.tabs(d)[i].can));
       });
       const list = at.list,
-        auto = L.autoOpen(d) && at.id === 'general',
-        mine = at.id === 'perks' && L.lv(d, 'perkFirst') > 0, // the page where perks are chosen
-        many = list.length + auto + mine,
+        mine = at.id === 'perks' && L.lv(d, 'perkFirst') + L.lv(d, 'perkBan') > 0, // the page where perks are chosen
+        many = list.length + mine,
         per = many > 12 ? 8 : many > 6 && many < 9 ? 4 : 6,
         rowsN = Math.ceil(many / per),
         ph = 132,
@@ -18722,28 +18922,13 @@ G.makeWalls = M => {
           });
         if (!why) ticks.push(() => b.classList.toggle('poor', d.coins + (L.free(d) < 0 ? d.labs.jobs[swap()]?.paid || 0 : 0) < cost));
       });
-      if (auto)
-        plate('auto', ...spot(list.length), gx - 16, ph, {
-          col: d.labs.auto ? '#ffe95c' : GREY,
-          cls: 'flip' + (d.labs.auto ? ' on' : ''),
-          name: 'Start the next level by itself',
-          note: d.labs.auto ? 'On' : 'Off',
-          icon: 'auto',
-          text: 'A lab goes on with the same research when a level is done.',
-          html: `${svg('auto')}<span>Go on by itself</span>`,
-          go: () => {
-            d.labs.auto = !d.labs.auto;
-            app.persist();
-            build();
-          },
-        });
       if (mine)
         plate('perks', ...spot(list.length), gx - 16, ph, {
           col: '#ffe95c',
           cls: 'res',
           name: 'Your perks',
           icon: 'perks',
-          text: L.lv(d, 'perkAuto') ? 'Choose your first perk, and what Auto pick takes.' : 'Choose the perk you get first in every run.',
+          text: L.lv(d, 'perkAuto') ? 'Choose your first perk, and what Auto pick takes.' : 'Choose what comes first, or never.',
           html: `${svg('perks')}<span>Your perks</span><span class="cost">Choose</span>`,
           go: () => app.wall.open('perks'),
         });
@@ -18774,6 +18959,9 @@ G.makeWalls = M => {
       tideTank: 'tide',
       cook: 'steam',
       perkGap: 'bombWait',
+      perkStrong: 'up',
+      perkMore: 'more',
+      perkBan: 'ban',
       perkFirst: 'perks',
       perkAuto: 'auto',
       perkOrder: 'perks',
@@ -18794,6 +18982,9 @@ G.makeWalls = M => {
       tap: '#5ef2ff',
       cheaper: '#ffd98a',
       perkGap: '#ffe95c',
+      perkStrong: '#ffe95c',
+      perkMore: '#ffe95c',
+      perkBan: '#ff9d92',
       perkFirst: '#ffe95c',
       perkAuto: '#ffe95c',
       perkOrder: '#ffe95c',
@@ -22816,7 +23007,7 @@ G.makeShape = M => {
         ? app.save.runs
           ? 'Pick a tower to place it, or click one on the map. Moving is free now.'
           : "Tap a tower to move it. It's free until the run starts."
-        : 'Tap the glowing ground to place your tower. Enemies walk the dark path to your orb.',
+        : 'Tap the glowing ground to place your tower. Enemies move along the dark path to your orb.',
       999,
     );
   app.arrange = on => {
@@ -24628,7 +24819,10 @@ G.makeShape = M => {
     if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
     if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
-    if (q.count) return q.text.replace('#', `${l} ${q.count}${l === 1 ? '' : 's'}`) + (more ? `, next ${l + 1}` : '');
+    if (q.count)
+      return (
+        q.text.replace('#', q.count === '%' ? l + '%' : `${l} ${q.count}${l === 1 ? '' : 's'}`) + (more ? `, next ${l + 1}${q.count === '%' ? '%' : ''}` : '')
+      );
     if (q.waves) return q.text.replace('#', l === 1 ? 'wave' : l + ' waves') + (more ? `, next ${l + 1}` : '');
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
@@ -24644,11 +24838,7 @@ G.makeShape = M => {
     // what the next lab brings, when there are n now
     more = n =>
       'One more research at the same time.' +
-      (n + 1 === N.autoRooms
-        ? ' Labs can then go on with the next level by themselves, and Cells speed them up.'
-        : n + 1 === N.ultRooms
-          ? ' Opens the Ultimates tab.'
-          : '');
+      (n + 1 === N.autoRooms ? ' Cells can then speed your labs up.' : n + 1 === N.ultRooms ? ' Opens the Ultimates tab.' : '');
   let rows = [];
   function tell() {
     const d = app.save;
@@ -24675,8 +24865,13 @@ G.makeShape = M => {
         c = el('div', 'lab' + (j ? ' on' : ''));
       c.dataset.lab = i;
       cards.append(c);
+      const again = el('button', 'tick' + (d.labs.rep?.[i] ? ' on' : ''), 'Repeat');
+      again.setAttribute('role', 'checkbox');
+      again.setAttribute('aria-checked', !!d.labs.rep?.[i]);
+      again.onclick = act(() => L.repeat(d, i, !d.labs.rep?.[i]));
       if (!j) {
-        c.append(el('b', '', `Lab ${i + 1}`), el('p', '', 'Empty. Start something from the list below.'));
+        const k = L.waits(d, i);
+        c.append(el('b', '', `Lab ${i + 1}`), el('p', '', k ? `${N.list[k].name}: waiting for coins.` : 'Empty. Start something from the list below.'), again);
         continue;
       }
       const l = L.lv(d, j.k) + 1,
@@ -24722,7 +24917,7 @@ G.makeShape = M => {
         act(() => L.cancel(d, i))();
       };
       row.append(stop);
-      c.append(row);
+      c.append(row, again);
     }
     if (L.price(d)) {
       const c = el('div', 'lab'),
@@ -24745,15 +24940,6 @@ G.makeShape = M => {
       cards.append(c);
     }
     box.append(cards);
-    if (L.autoOpen(d)) {
-      const b = el('button', 'tick' + (d.labs.auto ? ' on' : ''), 'Start the next level by itself');
-      b.setAttribute('role', 'checkbox');
-      b.setAttribute('aria-checked', d.labs.auto);
-      b.onclick = act(() => {
-        d.labs.auto = !d.labs.auto;
-      });
-      box.append(b);
-    }
     // the headings: one is open, the others are folded
     const tabs = L.tabs(d),
       at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0];
@@ -27354,7 +27540,7 @@ G.makeShape = M => {
   const changed = again => {
     const S = run();
     if (S) {
-      Object.assign(S.perks, P.rules(app.save));
+      Object.assign(S.perks, P.rules(app.save), { ban: S.perks.ban }); // bans are for the next run
       app.sim.perkDue();
     }
     G.sound.play('tick');
@@ -27362,9 +27548,9 @@ G.makeShape = M => {
     again();
   };
   // First pick, Auto pick and the order, as far as they are researched
-  function wishes(to, again) {
+  function wishes(to, again, home) {
     const d = app.save,
-      ids = Object.keys(N.list),
+      ids = Object.keys(N.list).filter(k => !N.list[k].ult || d.ults[N.list[k].ult]),
       row = (name, say) => {
         const r = el('div', 'wish');
         r.append(el('h4', '', name), el('p', '', say));
@@ -27377,19 +27563,23 @@ G.makeShape = M => {
         const q = el('button', on(k) ? 'on' : '');
         q.append(icon(k), el('span', '', N.list[k].name));
         if (typeof on(k) === 'number') q.append(el('b', '', on(k)));
-        q.title = N.list[k].text;
+        q.title = P.says(k, P.rules(d)) + (N.list[k].price ? ' ' + N.list[k].price : '');
         q.dataset.perk = k;
         q.setAttribute('aria-pressed', !!on(k));
-        q.onclick = () => (go(k), changed(again));
+        q.onclick = () => go(k) !== false && changed(again);
         c.append(q);
       }
       r.append(c);
     };
-    if (lv('perkFirst'))
+    home ||= !app.roomy; // small screens have no page for it
+    if (lv('perkFirst') && home)
       chips(
-        row('First pick', 'One of the two perks in your first offer is always this one.'),
+        row('First pick', 'Your first offer always has this one.'),
         k => d.perks.first === k,
-        k => (d.perks.first = d.perks.first === k ? '' : k),
+        k => {
+          d.perks.first = d.perks.first === k ? '' : k;
+          d.perks.ban = d.perks.ban.filter(q => q !== k);
+        },
       );
     if (lv('perkAuto')) {
       const r = row('Auto pick', d.perks.auto ? 'Perks are picked for you.' : 'You pick every perk yourself.'),
@@ -27402,8 +27592,23 @@ G.makeShape = M => {
       s.onclick = () => ((d.perks.auto = !d.perks.auto), changed(again));
       r.prepend(s);
     }
+    const bans = lv('perkBan'),
+      B = d.perks.ban;
+    if (bans && home)
+      chips(
+        row('Banned', `${bans === 1 ? 'One perk' : `Up to ${bans} perks`} you never get. It counts from the next run on.`),
+        k => B.includes(k),
+        k => {
+          if (B.includes(k)) B.splice(B.indexOf(k), 1);
+          else if (k === d.perks.first) return (K.no(`${N.list[k].name} is your First pick, so it can't be banned.`), false);
+          else {
+            if (B.length >= bans) B.shift();
+            B.push(k);
+          }
+        },
+      );
     const most = lv('perkOrder');
-    if (most) {
+    if (most && home) {
       const o = d.perks.order;
       chips(
         row('Order', `Auto pick takes number 1 first. You can put ${most} ${most === 1 ? 'perk' : 'perks'} in order.`),
@@ -27441,7 +27646,8 @@ G.makeShape = M => {
         c.append(
           icon(k),
           el('b', '', T.name),
-          el('span', 'say', T.text),
+          el('span', 'say', P.says(k, Q)),
+          ...(T.price ? [el('span', 'price', T.price)] : []),
           el('small', '', T.most > 1 ? `${Q.got[k] || 0} of ${T.most} picked` : 'Once in a run'),
         );
         c.onclick = () => {
@@ -27461,7 +27667,7 @@ G.makeShape = M => {
       for (const k of got) {
         const q = el('span');
         q.append(icon(k), el('span', '', N.list[k].name + (Q.got[k] > 1 ? ` ×${Q.got[k]}` : '')));
-        q.title = N.list[k].text;
+        q.title = P.says(k, Q) + (N.list[k].price ? ' ' + N.list[k].price : '');
         l.append(q);
       }
       box.append(l);
@@ -27507,10 +27713,13 @@ G.makeShape = M => {
   // ---- the page behind the labs
   const W = app.wall,
     K = W.kit;
+  let rolled = 0;
   W.add('perks', () => {
     K.words(640, 96, 'Your perks', 'head');
     const e = el('div', 'perkW');
-    wishes(e, K.build);
+    wishes(e, K.build, true);
+    e.onscroll = () => (rolled = e.scrollTop);
+    requestAnimationFrame(() => (e.scrollTop = rolled));
     K.put(e, 640, 350, 860, 400);
     K.plate('perks.back', 640, 580, 200, 48, {
       col: '#a9c8ff',
@@ -27645,7 +27854,7 @@ G.makeShape = M => {
       list = [
         ['hp', 'Health of an ordinary enemy now', U.enemyHp(w, s.map) * D.enemies.basic.hp * s.tough, '', 'foes'],
         ['dmg', 'What one hit of an ordinary enemy takes from the orb now', s.blow({ w, type: 'basic' }), '', 'foes'],
-        ['orb', 'What one shot of the orb does', D.orb.dmg * s.power('orbDmg') * (s.cd.brightStar || 1), ''],
+        ['orb', 'What one shot of the orb does', D.orb.dmg * s.power('orbDmg') * s.pt('hits') * (s.cd.brightStar || 1), ''],
       ];
     for (const k of new Set(s.S.towers.map(t => t.type))) {
       const T = D.turret.kinds[k] && s.tw(k);
@@ -27654,7 +27863,7 @@ G.makeShape = M => {
       list.push([
         k,
         `What one ${T.name} does ${T.burn ? 'a second to a burning enemy' : T.crew ? 'a second with each ant' : 'with one hit'}`,
-        T.dmg * s.dmg * (T.crew ? T.hz * s.stat('speed') : 1),
+        T.dmg * s.dmg * s.pt('hits') * (T.crew ? T.hz * s.stat('speed') : 1),
         each ? '/s' : '',
       ]);
     }
