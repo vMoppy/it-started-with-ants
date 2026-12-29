@@ -481,6 +481,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 #presets .holds{position:static;display:flex;align-items:center;gap:3px;padding:3px 6px;min-height:34px;background:none;border:1.5px solid #333f70;border-radius:9px;color:#8f9cd0}#presets .holds:hover{border-color:#79dcff}#presets .holds span{position:relative;display:flex}#presets .holds .far{color:#79dcff;margin-right:3px}#presets .holds .chain{position:absolute;right:-9px;bottom:-5px;color:#ffd35c}#presets .chain svg{width:13px;height:13px;stroke-width:2.6}#presets .pair.sure{flex-wrap:wrap-reverse}#presets .pair.sure .put{flex-basis:100%}#presets .holds em{font-style:normal;font-size:14px;font-weight:700;margin-left:auto;color:#79dcff}
 #presets .list.parts{display:flex;flex-direction:column;align-items:stretch}.hold{display:flex;align-items:center;gap:12px;background:#1b2140;border-radius:14px;padding:10px 14px}.hold>span{color:#79dcff;display:flex}.hold>div:first-of-type{flex:1;min-width:0}.hold b{display:block;font-size:17px}.hold small{display:block;font-size:14px;font-weight:500;color:#aebcf0;line-height:1.3}.hold .from{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hold .from .opt{position:static;height:38px;padding:0 13px;font-size:15px;font-weight:700;border-radius:10px;border:2px solid}
 #stage .preset.on{border-color:#79dcff;box-shadow:0 0 14px #79dcff44}#stage .hold{background:#10142b;border:2px solid #232c58}#stage .hold .from .opt{background:none;border-color:#39457c;color:#a9b4e0;box-shadow:none}#stage .hold .from .opt:hover{border-color:#6fdcff}#stage .hold .from .opt.on{background:#24506a;border-color:#6fdcff;color:#fff;outline:0;box-shadow:0 0 12px #6fdcff55}
+
+/* Shape the nest */
+#shapeP{left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;z-index:4;border-color:#6fdcff;max-width:calc(100% - 24px)}#shapeP[hidden]{display:none}#shapeP p{margin:0;width:330px;font-size:14px;line-height:1.3;color:#c9d6ff}#shapeP b{display:block;font-size:17px;color:#fff}#shapeP .mid{white-space:nowrap}#shapeP .no{opacity:.45}
+#shapeB{display:none;top:0;right:300px;height:calc(var(--top) - 2px);padding:0 8px;border-color:transparent;background:none;color:#ffd35c;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;--top:40px;white-space:nowrap}#hud.arr #shapeB:not([hidden]){display:block}#stage:has(#queenB[hidden]) #shapeB{right:180px}@container (min-width:960px) and (min-height:560px){#shapeB,#shapeP{--top:64px}#shapeB{font-size:18px;right:340px}#stage:has(#queenB[hidden]) #shapeB{right:180px}}
+.shaping :is(#setup,#prep,#presetB,#queenB,#shapeB,#say,#pauseB){visibility:hidden}
+#wave b{transition:color .3s}#wave.boss b,#wave.boss small{color:#ff4f6d}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -489,7 +495,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="pig" hidden title="Piggy Bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500L6.500 3l3 1.200L12 2.500l2.500 1.700 3-1.200-2 4.500zM8.500 7.500C5 10.500 3 14 3 17c0 3 2 4.500 5 4.500h8c3 0 5-1.500 5-4.500 0-3-2-6.500-5.500-9.500z"/></svg><b></b></div><div id="bar" class="panel"><button id="wave" data-tip="The orange bar fills while a wave comes in. Then the blue bar fills until the next wave."><small>Wave</small><b>0</b><i></i></button><button id="hpbox" data-tip="The orb's health. When it runs out, the run ends."><small>Orb health</small><span id="hpbar"><span id="hpfill"></span><b id="hpnum"></b></span></button><button id="cash" aria-label="Cash. Click for cash per hour or per minute"><b>$0</b></button><button id="coins" aria-label="Coins. Click for coins per hour or per minute" hidden><i class="coin"></i><b>0</b></button></div>
 <div id="ulDeck"></div><div id="deck"><div id="emb" hidden></div><div id="tabs" hidden></div><div id="tows"><b id="spots">0/0<small>placed</small></b></div><div id="ups"></div><button id="pinB" aria-label="Keep this open" hidden></button></div>
 <div id="tower" class="panel" hidden><p><b></b><span></span></p><div id="tUps" hidden></div><div id="tPot" hidden></div><button class="mid" id="tAim" hidden></button><button class="mid" id="tRoots" hidden>Draw roots</button><button class="mid" id="tMove">Move</button><button class="mid" id="tSell"></button></div>
-<div id="rootsP" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="rootsC">Start over</button><button class="mid go" id="rootsD">Done</button></div><button id="aimB" class="panel" aria-label="Shoot first" hidden></button><div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
+<div id="rootsP" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="rootsC">Start over</button><button class="mid go" id="rootsD">Done</button></div><div id="shapeP" class="panel" hidden><p><b></b><span></span></p><button class="mid" id="shapeC">Put everything back</button><button class="mid go" id="shapeD">Done</button></div><button id="aimB" class="panel" aria-label="Shoot first" hidden></button><div id="prep" class="panel"><b>Place your towers</b><span></span></div><button id="shapeB" class="panel" hidden></button><button id="queenB" class="panel" hidden>Feed the Queen</button><button id="presetB" class="panel" hidden>Presets</button><div id="setup"><div id="kinds" hidden></div><button class="quiet" id="menuB">Main menu</button><button class="quiet" id="upsB">Upgrades</button><button class="go" id="begin">Start run</button></div>
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
@@ -541,7 +547,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1703","v":"0.1.40.0","notes":"Presets can share parts, like the same cards. Presets now keep skills, aiming and the Queen's meal too. A fifth preset at wave 250 in the orc camp."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1720","v":"0.1.41.0","notes":"A boss every 10 waves: big, slow, pays well. The Walking Chest stays about 5 minutes, and comes back sooner after a missed one. New card Deep Pockets: more cash. Pocket Money is a research now."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1078,7 +1084,22 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         colors: ['#66e4ee'],
         news: 'Cyan ants shield the ones around them. Beat them first.',
       },
+      // it walks in by itself on every 10th wave (D.boss), so its health here is 1 and it never comes from the usual luck
+      boss: {
+        hp: 1,
+        speed: 0.35,
+        dmg: 4,
+        pay: 35,
+        from: Infinity,
+        r: 0.4,
+        mass: 25,
+        look: 'boss',
+        colors: ['#ff3fb4'],
+        news: "A boss comes every 10 waves. It's slow, tough and pays well.",
+      },
     },
+    // every: which waves bring a boss. share: its health is this part of the whole wave's, and at least `least` basic enemies'. hold: how long it stays frozen or held, pull: how far it is dragged, next to a basic one
+    boss: { every: 10, share: 0.3, least: 12, hold: 0.25, pull: 0.25 },
     special: { from: 8, most: 0.4, flatAt: 2000, power: 0.6 },
     towers: {
       pebble: { name: 'Pebble Turret', blurb: 'Small, slow and yours.', cost: 0, dmg: 1.5, rate: 0.9, range: 2.2, hits: 1, color: '#b9c4e6', speed: 8 },
@@ -1965,6 +1986,17 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           grow: 2.4,
           p: [200, 8e4, 4e8, 4e10, 1.5e14],
           text: '×# cash from enemies',
+        },
+        pocket: {
+          tab: 'economy',
+          name: 'Pocket Money',
+          per: 1,
+          max: 30,
+          first: 120,
+          grow: 2.1,
+          p: [1e3, 1e6, 2e9, 1.5e11],
+          waves: true,
+          text: 'Start each run with the cash of the first #',
         },
         longer: {
           tab: 'economy',
@@ -4165,7 +4197,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ...{ arrow: 100, cannon: 100, storm: 100, armour: 100 },
       ults: 150,
     },
-    chest: { pay: 8, hits: 4, visits: [1, 4], every: [480, 1800], stay: 40, again: 900 }, // visits: how many a day
+    chest: { pay: 8, hits: 4, visits: [1, 4], every: [480, 1800], stay: [270, 330], speed: 0.5, again: [1140, 1260] }, // stay: seconds, again: until one that left with gems in it comes back, visits: how many a day
   };
   // Cards. copies: how many in all for each level. epicBy: an epic comes at the latest with this many cards. start: the first card, which is free, is one of these
   D.deck = {
@@ -4188,7 +4220,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     sharpEdges: card('common', 'Sharp Edges', 1.1, 1.7, 'x', 'Turret damage #.', { got: 'arrow', by: 'the Arrow Tower' }),
     longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Turret range #.'),
     coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
-    pocketMoney: card('common', 'Pocket Money', 5, 35, 'n', 'Start with the cash of the first # waves.'),
+    deepPockets: card('common', 'Deep Pockets', 1.1, 1.7, 'x', 'Cash from enemies #.'),
     loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.', { got: 'bomb', by: 'the Bomb' }),
     brightStar: card('common', 'Bright Star', 1.1, 1.7, 'x', "Damage of the orb's own shots #.", { map: 'map2', wave: 150 }),
     keenEye: card('rare', 'Keen Eye', 0.03, 0.15, '%', 'The orb and your turrets have a # chance to hit twice as hard.'),
@@ -4239,7 +4271,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       // max: levels, each: what one adds, opens: the turret level. Each level costs one point, only the special more: points, by how many levels it has
       skills: {
         crit: { name: 'Critical hits', text: 'A chance to hit twice as hard.', max: 20, each: 0.01, opens: 1 },
-        tank: { name: 'Tank hunter', text: 'Hits tanks harder.', max: 10, each: 0.03, opens: 3 },
+        tank: { name: 'Tank hunter', text: 'Hits tanks and bosses harder.', max: 10, each: 0.03, opens: 3 },
         finish: { name: 'Finisher', text: 'Hits harder below half health.', max: 10, each: 0.04, opens: 5 },
         more: { opens: 10, points: { 2: [10, 10], 3: [6, 7, 7], 4: [5, 5, 5, 5], 5: [4, 4, 4, 4, 4] } },
         weaken: { name: 'Weaken', text: 'Enemies it hit do less damage to the orb.', max: 10, each: 0.005, opens: 15 },
@@ -5174,9 +5206,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       this.link = new Int32Array(1024);
       if (o.state) this.settleIn();
       else if (C) this.ready();
-      else if (this.cd.pocketMoney) {
-        for (let w = 1; w <= this.cd.pocketMoney; w++) this.S.cash += U.waveSize(w, this.map) * U.cash(w, this.map);
-        this.S.cash = Math.round(this.S.cash * this.stat('cash') * this.lab('cash') * this.gain('cash'));
+      else if (this.S.boost.lab?.pocket) {
+        for (let w = 1; w <= this.S.boost.lab.pocket; w++) this.S.cash += U.waveSize(w, this.map) * U.cash(w, this.map);
+        this.S.cash = Math.round(this.S.cash * this.stat('cash') * this.lab('cash') * this.gain('cash') * (this.cd.deepPockets || 1));
       }
     }
     // a challenge starts far into the waves, with the cash a run would have earned by then
@@ -5185,7 +5217,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         Q = this.duel;
       let cash = 0;
       for (let w = 1; w < Q.start; w++) cash += U.waveSize(w) * (1 + 2.1 * U.special(w)) * U.cash(w);
-      S.cash = Math.round(cash * this.stat('cash') * (this.tw1.poor || 1));
+      S.cash = Math.round(cash * this.stat('cash') * (this.cd.deepPockets || 1) * (this.tw1.poor || 1));
       S.wave = Q.start;
       if ('bomb' in this.tw1) delete S.got.bomb;
       if (this.map.lanes?.wave <= S.wave) {
@@ -5896,7 +5928,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const big = crit > 0 && this.rnd() < crit;
       if (big) d *= D.turret.xp.times + (K?.power || 0) * D.turret.xp.skills.power.each;
       if (K) {
-        if (K.tank && e.type === 'tank') d *= 1 + K.tank * D.turret.xp.skills.tank.each;
+        if (K.tank && (e.type === 'tank' || e.type === 'boss')) d *= 1 + K.tank * D.turret.xp.skills.tank.each;
         if (K.finish && e.hp < e.mhp / 2) d *= 1 + K.finish * D.turret.xp.skills.finish.each;
       }
       const O = kind && this.S.boost.mine;
@@ -6052,6 +6084,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         this.gain('cash') *
         this.sevens(e) *
         this.lab('cash') *
+        (this.cd.deepPockets || 1) *
         (e.glow ? 1 + this.tool('glow') : 1) *
         (this.tw1.poor || 1)
       );
@@ -6065,7 +6098,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     spawn(w, x, y, type = 'basic', lane) {
       const S = this.S,
         T = D.enemies[type],
-        hp = U.enemyHp(w, this.map) * T.hp * this.tough;
+        hp = U.enemyHp(w, this.map) * T.hp * this.tough * (type === 'boss' ? Math.max(D.boss.least, D.boss.share * U.waveSize(w, this.map)) : 1);
       const e = {
         id: S.uid++,
         type,
@@ -6088,13 +6121,30 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       };
       if (this.F.lanes) e.lane = lane ?? this.lane();
       else if (S.open) e.cut = this.rnd() < 0.5;
-      if (S.give && type !== 'basic') {
+      if (S.give && type !== 'basic' && type !== 'boss') {
         S.give = 0;
         e.mod = 1;
       } // it carries a module
       S.enemies.push(e);
       this.byId.set(e.id, e);
       return e;
+    }
+    // how long an enemy stays frozen, held or asleep: the big ones shake it off sooner
+    firm(e) {
+      return e.type === 'boss' ? D.boss.hold : e.type === 'tank' ? 0.5 : 1;
+    }
+    // the boss of wave S.boss walks in, in the middle of the road. It never waits, also when the map is full
+    bossIn() {
+      const S = this.S,
+        w = S.boss,
+        n = this.F.lanes ? this.lane() : undefined,
+        d = this.F.doors?.[n],
+        L = this.F.inlet,
+        [from, room] = this.map.gate || [L[0] + 0.3, L.length - 0.6];
+      delete S.boss;
+      if (d) Object.assign(this.spawn(w, d.x - d.ux, d.y - d.uy, 'boss', n), { vx: d.ux * this.map.walk, vy: d.uy * this.map.walk, a: Math.atan2(d.uy, d.ux) });
+      else this.spawn(w, -1, from + room / 2, 'boss', n);
+      this.ev.push({ k: 'boss' });
     }
     kind(w) {
       const part = this.tw1.tanks ? Math.min(D.duel.twists.tanks.most, U.special(w) * this.tw1.tanks) : U.special(w);
@@ -6188,6 +6238,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         S.pig = 0;
         this.ev.push({ k: 'pig', n: c });
       }
+      if (this.no % D.boss.every === 0) S.boss = S.wave;
       S.queue.push({ w: S.wave, n, ...(this.cd.biggerHorde && { x: Math.round(n - n / (1 + this.cd.biggerHorde)) }) }); // x: how many of them the card adds
       S.calm = 0;
       const lost = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n;
@@ -6221,6 +6272,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           while (S.queue.length && S.queue[0].n <= 0) S.queue.shift();
           return S.queue[0];
         };
+      if (S.boss) this.bossIn();
       if (!q0()) {
         S.rel = Math.min(S.rel, 1);
         S.calm ||= S.next; // everyone is in: how long it stays calm
@@ -6385,6 +6437,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (S.balls.length) this.drag(e);
       }
       if (link.length < n) this.link = new Int32Array(n * 2);
+      const bosses = S.kinds?.boss || this.no >= D.boss.every ? E.filter(e => e.type === 'boss') : [];
       for (let pass = 0; pass < 3; pass++) {
         head.fill(-1);
         const lk = this.link;
@@ -6409,13 +6462,14 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             const c = a.c + (q === 0 ? 0 : q === 1 ? 1 : q - 3),
               r = a.r + (q < 2 ? 0 : 1);
             if (c < 0) continue;
+            if (a.type === 'boss') break;
             for (let j = q === 0 ? lk[i] : head[r * W + c]; j >= 0; j = lk[j]) {
               const b = E[j],
                 R = ra + D.enemies[b.type].r;
               let dx = b.x - a.x,
                 dy = b.y - a.y;
               let d2 = dx * dx + dy * dy;
-              if (d2 >= R * R) continue;
+              if (d2 >= R * R || b.type === 'boss') continue;
               if (d2 < 1e-8) {
                 dx = 0.01;
                 dy = a.id & 1 ? 0.01 : -0.01;
@@ -6433,6 +6487,21 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             }
           }
         }
+        // a boss is wider than the grid looks: it shoves everyone aside, and they hardly move it
+        for (const b of bosses)
+          for (const a of E) {
+            const dx = a.x - b.x,
+              dy = a.y - b.y,
+              T = D.enemies[a.type],
+              R = D.enemies.boss.r + T.r;
+            if (a === b || dx * dx + dy * dy >= R * R) continue;
+            const d = Math.hypot(dx, dy) || 0.01,
+              p = (((R - d) / d) * 0.76) / (D.enemies.boss.mass + T.mass);
+            a.x += dx * p * D.enemies.boss.mass;
+            a.y += dy * p * D.enemies.boss.mass;
+            b.x -= dx * p * T.mass;
+            b.y -= dy * p * T.mass;
+          }
         for (let i = 0; i < n; i++) {
           const e = E[i],
             r = D.enemies[e.type].r + 0.03,
@@ -6825,7 +6894,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           m.on = true;
           m.cd = 0;
           if (!(e.hw > S.t)) {
-            e.hu = S.t + T.hold * (e.type === 'tank' ? 0.5 : 1);
+            e.hu = S.t + T.hold * this.firm(e);
             e.hw = e.hu + T.free;
           }
         }
@@ -6893,7 +6962,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         for (const [, e] of near.slice(0, T.hits)) {
           this.hurt(e, d, 'gnome');
           if (nap && e.hp > 0 && !(e.frW > S.t) && this.rnd() < nap) {
-            e.frz = e.nap = S.t + D.form.freezeTime * (e.type === 'tank' ? 0.5 : 1);
+            e.frz = e.nap = S.t + D.form.freezeTime * this.firm(e);
             e.frW = S.t + D.form.freezeWait;
             slept++;
           }
@@ -7266,7 +7335,11 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         e.slT = Math.max(e.slT || 0, S.t + 0.1);
         if (tide) {
           e.wash =
-            this.ult('moon', 2) * this.lab('ult') * (e.type === 'tank' ? this.tool('tideTank') : 1) * N.tideAgain ** (e.tides || 0) * (0.8 + 0.4 * this.rnd());
+            this.ult('moon', 2) *
+            this.lab('ult') *
+            (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tideTank') : 1) *
+            N.tideAgain ** (e.tides || 0) *
+            (0.8 + 0.4 * this.rnd());
           e.tides = (e.tides || 0) + 1;
           e.cd = -1;
         }
@@ -7318,7 +7391,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           if (!e) return;
           held.add(e.id);
         }
-        e.glow = 1;
+        if (e.type !== 'boss') e.glow = 1;
         b.x = e.x;
         b.y = e.y;
         if (!i) t.a = Math.atan2(e.y - y, e.x - x);
@@ -7541,7 +7614,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         slow = this.ult('oak', 2) / 100;
       for (const e of S.enemies) {
         if (e.hp <= 0 || e.x < 0 || e.y < 0 || e.x >= this.F.C || !A[Math.floor(e.y * 4) * W + Math.floor(e.x * 4)]) continue;
-        e.grip = e.type === 'tank' ? slow / 2 : slow;
+        e.grip = slow * this.firm(e);
         e.gripT = S.t + 0.25;
         e.sl = Math.max(e.slT > S.t ? e.sl : 0, e.grip);
         e.slT = Math.max(e.slT || 0, e.gripT);
@@ -7583,7 +7656,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (e.held > N.pullMost) return;
       e.held += DT;
       e.pt = S.t;
-      const v = N.pullSpeed * (1 - (0.4 * m) / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'tank' ? this.tool('tankPull') : 1) * DT;
+      const v =
+        N.pullSpeed * (1 - (0.4 * m) / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tankPull') : 1) * DT;
       e.x += ((b.x - e.x) / m) * v;
       e.y += ((b.y - e.y) / m) * v;
     }
@@ -7632,7 +7706,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         for (const g of S.gold) {
           g.t -= DT;
           for (const e of S.enemies)
-            if (!e.au)
+            if (!e.au && e.type !== 'boss')
               for (const p of g.pts)
                 if ((e.x - p[0]) ** 2 + (e.y - p[1]) ** 2 < w) {
                   e.au = au;
@@ -7722,7 +7796,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (s.kind === 'frost' && m.freeze && !(e.frW > S.t) && this.rnd() < U.form.freeze(m.freeze) && this.ev.push({ k: 'ice', x: e.x, y: e.y }))
           for (const o of S.enemies)
             if (o.hp > 0 && !(o.frW > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 < N.freezeSize ** 2) {
-              o.frz = S.t + N.freezeTime * (o.type === 'tank' ? 0.5 : 1);
+              o.frz = S.t + N.freezeTime * this.firm(o);
               o.frW = S.t + N.freezeWait;
             }
       }
@@ -7761,7 +7835,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           if (s.lights && e) this.light(e, this.tw('fire').spread, s.lights);
           if (s.cling) {
             (this.S.cling ??= []).push({ to: s.to, x: s.tx, y: s.ty, t: D.ult.recipes.boom.fuse, d: s.d * s.cling });
-            if (e && e.hp > 0) e.hu = Math.max(e.hu || 0, this.S.t + D.ult.recipes.boom.fuse * (e.type === 'tank' ? 0.5 : 1));
+            if (e && e.hp > 0) e.hu = Math.max(e.hu || 0, this.S.t + D.ult.recipes.boom.fuse * this.firm(e));
           }
           if (s.kind === 'squirrel' && this.fm.acorn && s.seen.length === 1 && (this.S.nuts = (this.S.nuts || 0) + 1) % D.form.acornEvery === 0) {
             const was = this.S.kills;
@@ -7829,7 +7903,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (C.lastStand) this.fury[1] = S.hp < this.maxHp * N.last ? 1 + C.lastStand : 1;
       if (C.coldSnap && (S.snap = (S.snap ?? N.snap) - DT) <= 0) {
         S.snap += N.snap;
-        for (const e of S.enemies) e.frz = Math.max(e.frz || 0, S.t + C.coldSnap * (e.type === 'tank' ? 0.5 : 1));
+        for (const e of S.enemies) e.frz = Math.max(e.frz || 0, S.t + C.coldSnap * this.firm(e));
         this.ev.push({ k: 'snap' });
       }
       // a new bubble takes the old one's place, so they don't add up
@@ -7924,7 +7998,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 11,
+  const VERSION = 12,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -8029,6 +8103,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     8: sameDamage,
     9: turretLevels,
     10: presetParts,
+    11: deepPockets,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -8043,6 +8118,23 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.41.0: the card Pocket Money became Deep Pockets. Copies and places stay, and Pocket Money is a research now
+  function deepPockets(d) {
+    const key = o => {
+        if (!isObj(o) || !('pocketMoney' in o)) return;
+        o.deepPockets = o.pocketMoney;
+        delete o.pocketMoney;
+      },
+      list = o => {
+        if (isObj(o) && Array.isArray(o.on)) o.on = o.on.map(id => (id === 'pocketMoney' ? 'deepPockets' : id));
+      };
+    key(d.cards?.own);
+    list(d.cards);
+    key(d.run?.cards);
+    key(d.duel?.run?.cards);
+    for (const p of Array.isArray(d.presets) ? d.presets : []) list(p?.own?.cards);
     return d;
   }
   // v0.1.40.0: a preset is made of parts, and each may be the same as another preset's (src/presets.js)
@@ -9096,6 +9188,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             'tower',
             'haste',
             'reach',
+            'pocket',
             ...Object.keys(N.list).filter(k => N.list[k].knob && labs.lv(d, k)),
           ].map(k => [N.list[k].knob || k, labs.of(d, k)]),
         ),
@@ -9407,7 +9500,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
     chestGone(d) {
       const V = d.gem.chest;
-      V.wait = V.hold ? N.chest.again : N.chest.every[0] + (N.chest.every[1] - N.chest.every[0]) * luck(d, 'chest');
+      const [a, b] = V.hold ? N.chest.again : N.chest.every;
+      V.wait = a + (b - a) * luck(d, 'chest');
     },
     // ---- cards
     unlocked: (d, id) => {
@@ -10375,7 +10469,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <script>
 // It Started With Ants: the "Lit world" art set. Plain canvas drawing, no pictures to load.
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
-//   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
+//   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder boss | step: walk cycle 0..1
 //   ART.turret(g, type, level, t, aim, rank, metal) level 1..3: its power in this run | t: seconds | aim: angle | rank 0..5: one for every 10 of its permanent levels | metal 0..5: none tin bronze iron gold diamond
 //   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat lens pot; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom, beam, moon, moonlight, tide, pot, snowball, steam, cling, antboom
 //   ART.orb(g, level, t, health)       level 1..5 | health 0..1
@@ -10388,7 +10482,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 {
 const TAU = Math.PI * 2, A = globalThis.ART = {}, S = Math.sin, C = Math.cos;
 const DARK = '#080a18';
-A.KIND = { basic: '#ff9142', fast: '#ffe95c', tank: '#ff4058', ranger: '#b98bff', shielder: '#5ef2ff' };
+A.KIND = { basic: '#ff9142', fast: '#ffe95c', tank: '#ff4058', ranger: '#b98bff', shielder: '#5ef2ff', boss: '#ff3fb4' };
 A.TOWER = { pebble: '#b9c4e6', arrow: '#6fdcff', cannon: '#ffcf4d', frost: '#a9c8ff', storm: '#d79bff', fire: '#ff7b42', ants: '#ffa262', squirrel: '#e8a860', gnome: '#ff8fd0', goblin: '#a9d84f', orc: '#4fe0a8', miner: '#7f8cff' };
 const pen = (g, col, w, fill = DARK) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.fillStyle = fill; };
 const both = g => { g.fill(); g.stroke(); }, dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }, oval = (g, x, y, a, b, q = 0) => { g.beginPath(); g.ellipse(x, y, a, b, q, 0, TAU); };
@@ -10883,18 +10977,53 @@ const MAKE = {
       eyes: [X([[-.19, -.32], [-.05, -.24]]), X([[.19, -.32], [.05, -.24]]), X([[-.2, .08], [-.22, -.08]]), X([[.2, .08], [.22, -.08]])], core: [0, .34] };
   },
 };
+// The boss of each kind: more plates, spikes and a heart of light, so it's a creature of its own and not a grown tank
+const both = f => [f(-1), f(1)];
+const BOSS = {
+  // a soldier in armor: a ribbed, spiked abdomen, a broad head and jaws as long as the head
+  ant(p) {
+    const legs = []; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const q = S(p + i * 2.1 + (s > 0 ? Math.PI : 0)) * .1, x = .06 + (i - 1) * .16, f = (i - 1) * .34; legs.push([[x, s * .22], [x + f * .8 + q * .5, s * .6], [x + f * 1.4 + q, s * .84]]); } const m = .05 * S(p);
+    return { plates: [[[-1.22, 0], [-1.02, -.3], [-.86, -.24], [-.78, 0], [-.86, .24], [-1.02, .3]], [[-.98, -.34], [-.84, -.6], [-.68, -.44], [-.5, -.5], [-.44, 0], [-.5, .5], [-.68, .44], [-.84, .6], [-.98, .34], [-.74, 0]], [[-.4, -.42], [-.2, -.5], [-.12, -.2], [-.12, .2], [-.2, .5], [-.4, .42], [-.34, 0]], [[-.1, 0], [.02, -.32], [.24, -.32], [.36, 0], [.24, .32], [.02, .32]], [[.36, -.2], [.42, -.46], [.74, -.42], [.88, -.14], [.88, .14], [.74, .42], [.42, .46], [.36, .2]], ...both(s => [[.78, s * .4], [1.02, s * (.5 + m)], [1.36, s * (.2 + m)], [1.12, s * (.24 + m)], [1.08, s * (.1 + m)], [.9, s * .16]])],
+      wires: [[[-.62, -.3], [-.56, 0], [-.62, .3]], [[.52, -.28], [.72, -.18]], [[.52, .28], [.72, .18]]], limbs: legs, core: [.13, 0], heart: .1 };
+  },
+  // a brute on two legs: a chest like a barrel, long teeth and a tail of blades
+  squirrel(p) {
+    const w = S(p) * .04, T = l => l.map(([x, y]) => [x + w * (.4 - y), y]);
+    return { plates: [T([[-.3, .5], [-.66, .5], [-.9, .16], [-.72, .1], [-1.02, -.18], [-.8, -.22], [-1.1, -.6], [-.82, -.6], [-.9, -1.02], [-.5, -.82], [-.3, -.5], [-.42, -.42], [-.3, -.2], [-.44, -.1], [-.34, .1]]), [[-.32, .62], [-.3, -.02], [-.06, -.22], [.32, -.16], [.52, .14], [.44, .62]], [[-.02, -.3], [.06, -.62], [.46, -.7], [.84, -.44], [.96, -.24], [.7, -.1], [.2, -.1]], [[.02, -.66], [-.04, -1.06], [.24, -.72]], [[.3, -.74], [.4, -1.08], [.5, -.72]]],
+      wires: [T([[-.5, .34], [-.62, -.2], [-.62, -.72]]), [[-.14, .5], [.12, .56], [.34, .5]], [[.1, -.38], [.3, -.42]]], limbs: [[[.42, 0], [.74, .1 + w], [.86, -.06 + w]], [[.78, -.02 + w], [.98, .02 + w]], [[.3, .1], [.62, .32 - w], [.8, .24 - w]], [[.76, -.12], [.76, .08], [.86, .08], [.88, -.14]], [[-.2, .64], [-.34 + w, .76], [.02 + w, .76]], [[.3, .64], [.2 - w, .76], [.56 - w, .76]]], eyes: [[[.5, -.5], [.68, -.4]]], core: [.1, .22], heart: .12 };
+  },
+  // a hat bent by its own weight, a beard to the ground, iron shoulders and a hammer
+  gnome(p) {
+    const w = S(p) * .04, X = l => l.map(([x, y]) => [x, y + Math.abs(w) * -.6]);
+    return { plates: [...both(s => X([[s * .3, .02], [s * .56, -.12], [s * .88, .02], [s * .92, .36], [s * .5, .34]])), ...both(s => [[s * .3, .34], [s * .74, .38], [s * .66, .8], [s * .2, .8]]), X([[-.6, -.12], [-.5, -.34], [.5, -.34], [.6, -.12], [0, .02]]), X([[-.46, -.38], [-.3, -.82], [-.02, -1.12], [.42, -1.06], [.7, -.78], [.36, -.86], [.32, -.7], [.46, -.38]]), pale(X([[-.42, -.02], [0, .08], [.42, -.02], [.34, .42], [.2, .36], [0, .84 + w], [-.2, .36], [-.34, .42]]))],
+      wires: [X([[-.34, -.52], [0, -.6], [.38, -.52]]), X([[-.8, .12], [-.62, .06]]), X([[.8, .12], [.62, .06]])], limbs: [X([[.86, .34], [1, .5 + w]]), X([[1, .84 + w], [1, -.36 + w]]), X([[.78, -.36 + w], [1.24, -.36 + w], [1.24, -.66 + w], [.78, -.66 + w], [.78, -.36 + w]]), X([[-.86, .34], [-1, .54 - w], [-.84, .62 - w]])], eyes: [X([[-.24, -.2], [-.08, -.13]]), X([[.24, -.2], [.08, -.13]])], core: [0, .26], heart: .1 };
+  },
+  // ears like torn sails, a jaw full of teeth over a heavy belly, and a blade in each fist
+  goblin(p) {
+    const w = S(p) * .04, X = l => l.map(([x, y]) => [x, y + (y < .5 ? Math.abs(w) * -.8 : 0)]);
+    return { plates: [X([[-.42, .06], [.42, .06], [.62, .4], [.42, .8], [.14, .8], [0, .68], [-.14, .8], [-.42, .8], [-.62, .4]]), ...both(s => X([[s * .34, -.5], [s * .72, -.84 + w], [s * 1.2, -.92 + w], [s * .98, -.66 + w], [s * 1.04, -.4 + w], [s * .78, -.42 + w], [s * .7, -.16 + w], [s * .36, -.14]])), X([[-.36, -.54], [-.16, -.72], [0, -.6], [.16, -.72], [.36, -.54], [.42, -.12], [.22, .16], [-.22, .16], [-.42, -.12]])],
+      wires: [X([[-.4, .5], [0, .62], [.4, .5]]), X([[-.5, -.46], [-.9, -.72]]), X([[.5, -.46], [.9, -.72]])], limbs: [...both(s => X([[s * .5, .2], [s * .84, .34 + s * w], [s * .92, .16 + s * w]])), ...both(s => X([[s * .8, .22 + s * w], [s * 1.02, .1 + s * w]])), ...both(s => X([[s * .9, .16 + s * w], [s * .86, -.14 + s * w], [s * 1.12, -.3 + s * w], [s * 1.04, .08 + s * w]]))], eyes: [X([[-.27, -.4], [-.08, -.28]]), X([[.27, -.4], [.08, -.28]]), X([[-.26, -.06], [-.17, .05], [-.09, -.06], [0, .05], [.09, -.06], [.17, .05], [.26, -.06]])], core: [0, .36], heart: .11 };
+  },
+  // shoulders like a gate with three spikes each, a horned helmet, tusks, and an axe as tall as he is
+  orc(p) {
+    const w = S(p) * .04, X = l => l.map(([x, y]) => [x, y + (y < .5 ? Math.abs(w) * -.8 : 0)]);
+    return { plates: [X([[-.52, .06], [.52, .06], [.6, .46], [.44, .84], [.12, .84], [0, .66], [-.12, .84], [-.44, .84], [-.6, .46]]), ...both(s => X([[s * .34, -.3], [s * .44, -.52], [s * .54, -.84], [s * .66, -.54], [s * .84, -.8], [s * .88, -.42], [s * 1.14, -.5], [s * 1.02, -.12], [s * .96, .2], [s * .54, .16]])), X([[-.4, -.14], [-.3, -.44], [.3, -.44], [.4, -.14], [.28, .18], [-.28, .18]]), X([[-.32, -.48], [-.24, -.74], [0, -.88], [.24, -.74], [.32, -.48]])],
+      wires: [X([[-.46, .36], [0, .46], [.46, .36]]), X([[-.62, -.2], [-.88, -.1]]), X([[.62, -.2], [.88, -.1]]), X([[0, -.84], [0, -.5]])], limbs: [...both(s => X([[s * .26, -.7], [s * .46, -.86], [s * .42, -1.12]])), X([[.84, .2], [.98, .36 + w]]), X([[.98, .84 + w], [.98, -.46 + w]]), X([[.98, -.06 + w], [1.3, .08 + w], [1.36, -.2 + w], [1.3, -.5 + w], [.98, -.34 + w]]), X([[-.84, .2], [-.94, .46 - w], [-.74, .58 - w]])], eyes: [X([[-.23, -.3], [-.07, -.21]]), X([[.23, -.3], [.07, -.21]]), X([[-.24, .12], [-.27, -.1]]), X([[.24, .12], [.27, -.1]])], core: [0, .28], heart: .1 };
+  },
+};
+const make = (who, kind, p) => kind === 'boss' ? BOSS[who](p) : MAKE[who](kind, p);
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), css = (v, a = 1) => `rgba(${v.map(Math.round).join()},${a})`, mix = (v, k, to = 255) => v.map(q => q + (to - q) * k);
 // The same drawn size for every skin of a kind, centred on the hitbox: a skin must never look bigger or smaller than another
-const box = (who, kind) => { let a = 9, b = 9, c = -9, d = -9; for (let i = 0; i < 6; i++) for (const q of MAKE[who](kind, i / 6 * TAU).plates) for (const [x, y] of q) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
-const fits = {}, fit = (who, kind) => fits[who + kind] ??= (() => { const [a, b, c, d] = box(who, kind); return { k: Math.min(1.36 / Math.sqrt((c - a) * (d - b)), 1.75 / Math.max(c - a, d - b)), x: (a + c) / 2, y: (b + d) / 2 }; })();
+const box = (who, kind) => { let a = 9, b = 9, c = -9, d = -9; for (let i = 0; i < 6; i++) for (const q of make(who, kind, i / 6 * TAU).plates) for (const [x, y] of q) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
+const fits = {}, fit = (who, kind) => fits[who + kind] ??= (() => { const [a, b, c, d] = box(who, kind); const big = kind === 'boss' ? 1.1 : 1; return { k: big * Math.min(1.36 / Math.sqrt((c - a) * (d - b)), 1.75 / Math.max(c - a, d - b)), x: (a + c) / 2, y: (b + d) / 2 }; })();
 // how far a drawing reaches from its middle, legs, shield and light included, so its picture can be cut to size
-ART.reach = (who, kind) => { const Z = fit(who, kind); let w = 0, h = 0; const at = (x, y) => { w = Math.max(w, Math.abs(x - Z.x)); h = Math.max(h, Math.abs(y - Z.y)); }; for (let i = 0; i < 6; i++) { const B = MAKE[who](kind, i / 6 * TAU), c = B.core; for (const q of [...B.plates, ...B.limbs]) for (const p of q) at(...p); if (kind === 'ranger') { at(c[0] + .2, c[1] + .2); at(c[0] - .2, c[1] - .2); } } if (kind === 'shielder') { at(Z.x + .95 / Z.k, Z.y); at(Z.x, Z.y + .7 / Z.k); } return [w * Z.k + .1, h * Z.k + .1]; };
+ART.reach = (who, kind) => { const Z = fit(who, kind); let w = 0, h = 0; const at = (x, y) => { w = Math.max(w, Math.abs(x - Z.x)); h = Math.max(h, Math.abs(y - Z.y)); }; for (let i = 0; i < 6; i++) { const B = make(who, kind, i / 6 * TAU), c = B.core; for (const q of [...B.plates, ...B.limbs]) for (const p of q) at(...p); if (kind === 'ranger') { at(c[0] + .2, c[1] + .2); at(c[0] - .2, c[1] - .2); } } if (kind === 'shielder') { at(Z.x + .95 / Z.k, Z.y); at(Z.x, Z.y + .7 / Z.k); } return [w * Z.k + .1, h * Z.k + .1]; };
 ART.inside = .1; // how much color the insides hold: .1 is a neon tube, .4 a lit panel
 ART.upright = { squirrel: true, gnome: true, goblin: true, orc: true }; // these never turn upside down: they face left or right and lean a little
 // life: how much light is left inside, 1 at full health down to 0. The lines never dim, so a hurt crowd is as easy to see as a fresh one. Leave it out for the plain look
 ART.enemy = (g, who, kind, step = 0, wide = .04, white = false, color, life) => {
   const inside = life == null ? ART.inside : .01 + .6 * life ** 1.4;
-  const Z = fit(who, kind), B = MAKE[who](kind, step * TAU), c = white ? [255, 255, 255] : rgb(color || ART.KIND[kind]), hot = mix(c, .55), line = c, path = (q, open) => { g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (!open) g.closePath(); };
+  const Z = fit(who, kind), B = make(who, kind, step * TAU), c = white ? [255, 255, 255] : rgb(color || ART.KIND[kind]), hot = mix(c, .55), line = c, path = (q, open) => { g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (!open) g.closePath(); };
   g.save(); g.scale(Z.k, Z.k); g.translate(-Z.x, -Z.y); wide /= Z.k; g.lineCap = 'round'; g.lineJoin = 'miter'; g.miterLimit = 3;
   const glow = (q, open, k = 1) => { path(q, open); g.strokeStyle = css(line); g.lineWidth = wide * 2.6 * k; g.stroke(); g.strokeStyle = css(hot); g.lineWidth = wide * .8 * k; g.stroke(); };
   // a breath of dark round the whole thing parts it from its neighbors without drawing an outline
@@ -10906,8 +11035,9 @@ ART.enemy = (g, who, kind, step = 0, wide = .04, white = false, color, life) => 
     path(q); g.strokeStyle = css(q.pale ? v : line); g.lineWidth = wide * 2.7; g.stroke(); g.strokeStyle = css(mix(v, .6)); g.lineWidth = wide * .8; g.stroke();
   });
   if (who === 'squirrel') for (const q of B.limbs) glow(q, true, .5);
-  if (kind === 'tank') for (const q of B.wires) glow(q, true, .7);
+  if (kind === 'tank' || kind === 'boss') for (const q of B.wires) glow(q, true, .7);
   for (const q of B.eyes || []) { path(q, true); g.strokeStyle = css(mix(c, .8)); g.lineWidth = wide * 1.7; g.stroke(); }
+  if (B.heart) { const [x, y] = B.core, q = B.heart, a = g.createRadialGradient(x, y, 0, x, y, q * 2.6); a.addColorStop(0, css(hot, .9)); a.addColorStop(1, css(c, 0)); g.fillStyle = a; g.beginPath(); g.arc(x, y, q * 2.6, 0, TAU); g.fill(); g.fillStyle = '#fff'; path([[x, y - q], [x + q * .7, y], [x, y + q], [x - q * .7, y]]); g.fill(); }
   if (kind === 'ranger') { const [x, y] = B.core, a = g.createRadialGradient(x, y, 0, x, y, .2); a.addColorStop(0, '#fff'); a.addColorStop(.4, css(hot)); a.addColorStop(1, css(c, 0)); g.fillStyle = a; g.beginPath(); g.arc(x, y, .2, 0, TAU); g.fill(); }
   if (kind === 'shielder') { g.translate(Z.x, Z.y); g.scale(1 / Z.k, 1 / Z.k); for (const [r, k] of [[.86, 1.1], [.74, .6]]) { g.beginPath(); g.arc(0, 0, r, -.85, .85); g.strokeStyle = css(line); g.lineWidth = wide * Z.k * 2.3 * k; g.stroke(); g.strokeStyle = css(hot); g.lineWidth = wide * Z.k * .85 * k; g.stroke(); } }
   g.restore();
@@ -11101,7 +11231,7 @@ A.gem = (g, t = 0) => {
 // ---------- cards ----------
 A.RARE = { common: '#8fc2ff', rare: '#ffc861', epic: '#ff6cf0' };
 // what each one shows: rarity, icon, the picture's color
-A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], pocketMoney: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'], sharpEdges: ['common', 'edges', '#ff7b8e'], padding: ['common', 'padding', '#b9b4ff'],
+A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], deepPockets: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'], sharpEdges: ['common', 'edges', '#ff7b8e'], padding: ['common', 'padding', '#b9b4ff'],
   crowdControl: ['rare', 'crowd', '#ff9142'], bountyBoard: ['rare', 'bounty', '#ffd98a'], secondWind: ['rare', 'secondWind', '#ff7aa8'], luckyFind: ['rare', 'clover', '#7dff9e'], lightFeet: ['rare', 'feather', '#dfe8ff'], coldSnap: ['rare', 'flake', '#a9dcff'], luckySeven: ['rare', 'seven', '#ffe95c'], warDrum: ['rare', 'drum', '#ff8a5c'], keenEye: ['rare', 'keenEye', '#ffe95c'], overcharge: ['rare', 'overcharge', '#5ef2ff'],
   waveRush: ['epic', 'rush', '#5ef2ff'], biggerHorde: ['epic', 'horde', '#ff9142'], understudy: ['epic', 'understudy', '#d79bff'], lastStand: ['epic', 'lastStand', '#ff5e6e'], bubble: ['epic', 'bubble', '#79dcff'] };
 const plate = (g, w, h, c) => shape(g, [-w + c, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c], [-w, -h + c]);
@@ -12712,9 +12842,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         Z = (this.sheets[who + Math.round(px)] ??= {});
       if (!Z.ants) {
         Z.ants = {};
-        for (const k in D.enemies) Z.ants[k] = N.shades(unit * D.enemies[k].r, who, k, this.dpr);
+        for (const k in D.enemies) if (k !== 'boss') Z.ants[k] = N.shades(unit * D.enemies[k].r, who, k, this.dpr);
         Z.giant = N.sheet(unit * 0.38, who, 'tank', '#4be8a4', this.dpr, true);
         pack([...Object.values(Z.ants).flat(), Z.giant]);
+        const boss = N.sheet(unit * D.enemies.boss.r, who, 'boss', ART.KIND.boss, this.dpr, true, true); // on a picture of its own: one big picture for all draws slower
+        pack([boss]);
+        Z.ants.boss = [boss, boss, boss];
       }
       this.ants = Z.ants;
       this.giantArt = Z.giant;
@@ -12964,7 +13097,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.rings.push({ x: e.x, y: e.y, r: big, fill: 1, t: 0, life: 0.38 });
           for (let i = 0; i < 3; i++) this.burst(e.x, e.y, ['#fff1c9', '#ffb35c', '#ff7a35'][i], 16, 8 - i * 1.5, 0.15);
         } else if (e.k === 'die') {
-          const tank = e.type === 'tank';
+          if (e.type === 'boss') {
+            this.shake = Math.max(this.shake, 0.9);
+            this.ring(e.x, e.y, 2, '255,120,205', 0.6, 0.25);
+            this.burst(e.x, e.y, '#ffd6f0', 24, 5, 0.12);
+          }
+          const tank = e.type === 'tank' || e.type === 'boss';
           this.burst(e.x, e.y, ART.KIND[e.type], tank ? 16 : 6, tank ? 4 : 2.6);
           this.blast(e.x, e.y, tank ? 1.4 : 0.6, ART.KIND[e.type], tank ? 0.09 : 0.03);
         } else if (e.k === 'fire') {
@@ -13348,6 +13486,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.stroke();
         }
       }
+      if (this.sketch && !this.home) {
+        base();
+        this.sketch(g, time);
+      }
       // the Wall's toll: who falls here pays more
       if (sim.toll && !this.home) {
         base();
@@ -13424,7 +13566,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             Q = Math.sin(tip) * z;
           g.setTransform(f * C, f * Q, -Q, C, bx + x * k, by + y * k);
         },
-        step = e => Math.floor(time * (3 + (e.mv || 0) * 9) + e.ph * 3) % FR;
+        step = e => Math.floor(time * (e.type === 'boss' ? 3.6 : 3 + (e.mv || 0) * 9) + e.ph * 3) % FR;
       // all the glow goes under all the bodies, so no enemy's glow washes out its neighbor. One in the middle of a pile skips it, its neighbors would cover it anyway
       if (this.glows()) {
         const row = (F.C + 12) * 2,
@@ -13437,6 +13579,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             y = e.py + (e.y - e.py) * al;
           if (
             e.type !== 'tank' &&
+            e.type !== 'boss' &&
             full[o - 1] &&
             full[o + 1] &&
             full[o - row] &&
@@ -13455,17 +13598,19 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         }
         g.globalAlpha = 1;
       }
-      for (const e of S.enemies) {
+      const crowd = e => {
         const x = e.px + (e.x - e.px) * al,
           y = e.py + (e.y - e.py) * al;
-        if (!seen(x, y)) continue;
+        if (!seen(x, y)) return;
         pose(e, x, y, big);
         if (e.soft) g.globalAlpha = 0.6; // Saboteurs took its weapon
         const low = N.lifeRow(e.hp / e.mhp),
           hit = e.flash > 0;
         stamp(g, this.ants[e.type][low && !hit ? 0 : e.tint % 3], step(e), hit, low);
         if (e.soft) g.globalAlpha = 1;
-      }
+      };
+      for (const e of S.enemies) if (e.type !== 'boss') crowd(e);
+      for (const e of S.enemies) if (e.type === 'boss') crowd(e); // on top, so the small ones don't cover it
       // your own ants from the Ant Tower, and the Goblin Tower's goblins (golden once they carry a purse)
       for (const t of S.towers)
         if (t.crew || t.gang)
@@ -13641,7 +13786,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             g.stroke();
           }
       for (const e of S.enemies)
-        if ((e.type === 'tank' || e.type === 'shielder') && e.hp < e.mhp) {
+        if (e.type === 'boss') {
+          g.save();
+          g.translate(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al);
+          ART.healthArc(g, 0.95, Math.max(0, e.hp / e.mhp), '#ffd6f0');
+          g.restore();
+        } else if ((e.type === 'tank' || e.type === 'shielder') && e.hp < e.mhp) {
           // the arc of the big ones goes away 2 seconds after the last hit
           const o = this.hurtAt.get(e) || { hp: e.mhp, t: -9 };
           if (e.hp < o.hp - e.mhp * 0.001) o.t = time;
@@ -15395,6 +15545,19 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           o.tone('triangle', 62, t, 0.1, 0.3, 0.1);
           o.tone('sine', 50, t, 0.1, 0.3, 0.1);
         }
+      },
+    },
+    boss: {
+      name: 'A boss comes',
+      gap: 2,
+      play: o => {
+        for (const [m, v] of [
+          [33, 0.4],
+          [40, 0.26],
+          [45, 0.12],
+        ])
+          (o.tone('sawtooth', [m, m + 0.4, 0.5], 0, 0.8, v * 0.5, 0.4), o.tone('triangle', m, 0, 0.8, v, 0.4));
+        o.hiss([500, 140], 0, 0.7, 0.1);
       },
     },
     best: { name: 'New best wave', gap: 5, play: o => [76, 79, 83, 88].forEach((m, i) => o.tone('triangle', m, i * 0.09, i === 3 ? 0.4 : 0.1, 0.22, 0.3)) },
@@ -17784,6 +17947,7 @@ G.makeWalls = M => {
       regen: 'regen',
       coin: 'coin',
       cash: 'cash',
+      pocket: 'cash',
       bomb: 'bombPower',
       ult: 'ultimates',
       tower: 'dmg',
@@ -17807,6 +17971,7 @@ G.makeWalls = M => {
       regen: '#7dff9e',
       coin: '#ffd98a',
       cash: '#7ef0c8',
+      pocket: '#7ef0c8',
       bomb: '#ffb03b',
       ult: '#b98bff',
       tower: '#6fdcff',
@@ -18038,8 +18203,8 @@ G.makeAfter = M => {
       return art(s, Math.max(...ART.reach(who, k)), g => ART.enemy(g, who, k, 0.1, 0.05));
     },
     span = s => Object.assign(el('span', 'g'), { innerHTML: s });
-  const NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders' },
-    BY = { fast: 'a fast one', tank: 'a tank', ranger: 'a shooter', shielder: 'a shielder' },
+  const NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders', boss: 'Bosses' },
+    BY = { fast: 'a fast one', tank: 'a tank', ranger: 'a shooter', shielder: 'a shielder', boss: 'a boss' },
     by = r => 'Ended by ' + (BY[r.by] || 'an ordinary ' + (D.maps[r.map]?.one || 'ant')),
     // who did the damage: its name and color
     from = {
@@ -18501,7 +18666,7 @@ G.makeAim = M => {
       if (x !== undefined) e.textContent = x;
       return e;
     },
-    NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders' };
+    NAME = { basic: 'Ordinary', fast: 'Fast', tank: 'Tanks', ranger: 'Shooters', shielder: 'Shielders', boss: 'Bosses' };
   let at = 'orb';
   const level = () => G.labs.lv(app.save, 'target'),
     shoots = k => k === 'orb' || k === 'lens' || (!!D.turret.kinds[k] && !D.towers[k].crew && !D.towers[k].plant && !D.towers[k].raid && !D.towers[k].guard),
@@ -19157,6 +19322,165 @@ G.makePresets = M => {
   };
   // only for the tests
   return { show: $('presetB').onclick, used: () => list().findIndex((p, i) => p && same(i)), link, save, same, get, put: i => put(k => get(i, k)) };
+};
+});</script>
+<script>G.later(() => {
+// Shape the nest, the screen: click a tile to dig it out or fill it in, click it again to take the piece back. The rules are in dig.js
+// save.maps[map].cuts changes with Done. Then the way the horde walks is worked out again, in small steps
+G.makeShape = M => {
+  const { app, $, R, D } = M,
+    Q = G.dig,
+    box = $('shapeP'),
+    b = $('shapeB');
+  let on = false,
+    id = '', // the map
+    cuts = [],
+    was = [], // how the ground on the screen is
+    most = 0,
+    can = [], // [column, row, 'dig' or 'fill'] for every tile that can take a piece
+    over = null; // the tile under the mouse
+  const find = (l, c, r) => l.find(q => q[0] === c && q[1] === r),
+    // a turret stands there
+    held = (c, r) => app.sim.S.towers.some(t => Math.abs(t.c - c) < 0.85 && Math.abs(t.r - r) < 0.85);
+  function show(t) {
+    const n = most - cuts.length,
+      next = Q.next(app.save, id);
+    box.querySelector('b').textContent = `${n} of ${most} ${most === 1 ? 'piece' : 'pieces'} left`;
+    box.querySelector('span').textContent =
+      t ||
+      (cuts.length ? 'Click a changed tile to take its piece back.' : 'Click a tile: rock turns into road, road into rock.') +
+        (next && !n ? ` More at wave ${G.num(next)}.` : '');
+    $('shapeC').classList.toggle('no', !cuts.length);
+    can = [];
+    const { R: rows, C: cols } = app.sim.F;
+    if (n > 0)
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) {
+          const k = Q.what(id, cuts, c, r);
+          if ((k === 'dig' || k === 'fill') && !(k === 'dig' && held(c, r))) can.push([c, r, k]);
+        }
+  }
+  function open() {
+    if (!app.arranging || on) return;
+    M.quiet();
+    on = true;
+    id = app.save.map;
+    most = Q.all(app.save, id);
+    was = Q.cuts(app.save, id);
+    cuts = was.map(q => [...q]);
+    $('stage').classList.add('shaping');
+    box.hidden = false;
+    R.sketch = draw;
+    show();
+  }
+  function close(keep) {
+    if (!on) return;
+    on = false;
+    over = null;
+    R.sketch = null;
+    const end = () => {
+      box.hidden = true;
+      $('stage').classList.remove('shaping');
+    };
+    if (!keep || Q.key(cuts) === Q.key(was)) return end();
+    app.save.maps[id].cuts = cuts;
+    app.persist();
+    box.querySelector('b').textContent = 'Digging...';
+    box.querySelector('span').textContent = '';
+    const steps = G.warm(id, cuts),
+      next = () => {
+        const f = steps.shift();
+        if (f) return (f(), setTimeout(next, 20));
+        end();
+        if (app.arranging && app.save.map === id) app.arrange(true);
+      };
+    setTimeout(next, 30);
+  }
+  function press(x, y) {
+    const c = Math.floor(x),
+      r = Math.floor(y);
+    if (Q.what(id, cuts, c, r) === 'dig' && held(c, r)) return show('A turret stands here. Move it first.');
+    const l = Q.turn(id, cuts, c, r, most);
+    if (typeof l === 'string') return l && show(l);
+    G.sound.play(l.length > cuts.length ? 'place' : 'click');
+    cuts = l;
+    show();
+  }
+  // over the ground, in tiles
+  function draw(g, time) {
+    const path = getComputedStyle(b).getPropertyValue('--path') || '#05060f';
+    const tile = (c, r, d = 0.06) => (g.beginPath(), g.roundRect(c + d, r + d, 1 - d * 2, 1 - d * 2, 0.16));
+    g.lineWidth = 0.04;
+    for (const [c, r, k] of can) {
+      const here = over && over[0] === c && over[1] === r;
+      tile(c, r);
+      g.fillStyle = here ? (k === 'dig' ? 'rgba(111,220,255,.4)' : 'rgba(255,190,90,.4)') : k === 'dig' ? 'rgba(111,220,255,.08)' : 'rgba(255,190,90,.08)';
+      g.fill();
+      g.strokeStyle = k === 'dig' ? `rgba(111,220,255,${here ? 1 : 0.45})` : `rgba(255,190,90,${here ? 1 : 0.45})`;
+      g.stroke();
+    }
+    // pieces taken back, not yet on the ground
+    for (const [c, r, dug] of was)
+      if (!find(cuts, c, r)) {
+        tile(c, r, 0);
+        g.fillStyle = dug ? '#1d2140' : path;
+        g.fill();
+      }
+    for (const [c, r, dug] of cuts) {
+      if (!find(was, c, r)) {
+        tile(c, r, 0);
+        g.fillStyle = dug ? path : '#2a2f57';
+        g.fill();
+      }
+      tile(c, r);
+      g.lineWidth = 0.07;
+      g.strokeStyle = dug ? '#6fdcff' : '#ffbe5a';
+      g.stroke();
+      g.beginPath();
+      if (dug) {
+        // a way through
+        g.moveTo(c + 0.28, r + 0.5);
+        g.lineTo(c + 0.72, r + 0.5);
+        g.moveTo(c + 0.55, r + 0.33);
+        g.lineTo(c + 0.72, r + 0.5);
+        g.lineTo(c + 0.55, r + 0.67);
+      } else {
+        // bricks
+        g.rect(c + 0.24, r + 0.3, 0.52, 0.4);
+        g.moveTo(c + 0.24, r + 0.5);
+        g.lineTo(c + 0.76, r + 0.5);
+        g.moveTo(c + 0.5, r + 0.3);
+        g.lineTo(c + 0.5, r + 0.5);
+        g.moveTo(c + 0.38, r + 0.5);
+        g.lineTo(c + 0.38, r + 0.7);
+        g.moveTo(c + 0.62, r + 0.5);
+        g.lineTo(c + 0.62, r + 0.7);
+      }
+      g.stroke();
+    }
+  }
+  b.onclick = open;
+  $('shapeC').onclick = () => {
+    cuts = [];
+    show();
+  };
+  $('shapeD').onclick = () => close(true);
+  return {
+    get on() {
+      return on;
+    },
+    open,
+    close,
+    check: () => on && !app.arranging && close(),
+    button() {
+      const n = Q.all(app.save, app.save.map),
+        left = n - Q.cuts(app.save, app.save.map).length;
+      b.hidden = !n;
+      b.textContent = left ? `Shape the nest: ${left} left` : 'Shape the nest';
+    },
+    down: (e, x, y) => press(x, y),
+    move: (e, x, y) => (over = [Math.floor(x), Math.floor(y)]),
+  };
 };
 });</script>
 <script>G.later(() => {
@@ -21616,6 +21940,7 @@ G.makePresets = M => {
     $('queenB').classList.toggle('on', fed > 0);
     $('upsB').hidden = !app.save.runs;
     $('presetB').hidden = !app.save.got.stay;
+    app.shape?.button();
     kinds();
     if (!needsOne()) setupSay();
   };
@@ -22325,6 +22650,7 @@ G.makePresets = M => {
   }
   // which sound goes with what happens in a run
   const HEAR = {
+      boss: 'boss',
       boom: 'bomb',
       arc: 'storm',
       puff: 'gnome',
@@ -22434,6 +22760,10 @@ G.makePresets = M => {
     }
     if (s.S.ults.lens && s.S.towers.some(t => t.beams?.[0].id && t.beams[0].heat > 1.5)) hear('burn');
     if (!ev.length) return;
+    if (ev.some(e => e.k === 'boss')) {
+      $('wave').classList.add('boss');
+      later(() => $('wave').classList.remove('boss'), 2000);
+    }
     for (const e of ev) {
       if (HEAR[e.k]) hear(HEAR[e.k]);
       else if (e.k === 'fire' && G.sound.RUN[e.kind]) hear(e.kind);
@@ -22737,6 +23067,7 @@ G.makePresets = M => {
     tune(live);
     R.prep = app.arranging;
     app.roots.check();
+    app.shape.check();
     app.slide?.(dt);
     if ($('whole').hidden === (!!R.zoom && !app.peeking && (app.playing || app.arranging))) $('whole').hidden = !$('whole').hidden;
     // behind a wall the menu holds still. A look now and then shows what was changed
@@ -22867,6 +23198,7 @@ G.makePresets = M => {
     if (!R.placing && app.playing) app.bar.close();
     const [x, y] = R.toMap(...toStage(e));
     if (app.roots.on) return app.roots.down(e, x, y);
+    if (app.shape.on) return app.shape.down(e, x, y);
     if (R.placing) return aimAt(e, true);
     if (e.pointerType === 'touch' && $('bomb').classList.contains('armed')) return (drop = e.pointerId); // a second finger may still make this a zoom, so the Bomb waits for this one to lift
     if (press(x, y) === true) held = { id: e.pointerId, p: [x, y], at: app.sim.S.t }; // holding does nothing until auto-tap is earned
@@ -22884,6 +23216,7 @@ G.makePresets = M => {
     }
     const p = R.toMap(...toStage(e));
     if (app.roots.on) return app.roots.move(e, ...p);
+    if (app.shape.on) return app.shape.move(e, ...p);
     if (R.placing && (R.placing.finger === e.pointerId || (e.pointerType === 'mouse' && R.placing.finger == null))) {
       if (e.pointerType === 'mouse' && e.target !== $('cv')) R.placing.at = null;
       else aimAt(e);
@@ -22912,6 +23245,15 @@ G.makePresets = M => {
 
   // where the Old Oak's roots grow (src/roots.js)
   app.roots = G.makeRoots({ app, $, R, D, say });
+  // digging tiles out and filling them in (src/shape.js)
+  app.shape = G.makeShape({
+    ...{ app, $, R, D },
+    quiet() {
+      cancel();
+      choose(null);
+      hush();
+    },
+  });
   $('tRoots').onclick = () => {
     const t = chosen;
     choose(null);
@@ -23015,6 +23357,7 @@ G.makePresets = M => {
     },
     drop: () => {
       if (app.roots.on) return (app.roots.close(true), true);
+      if (app.shape.on) return (app.shape.close(true), true);
       if ($('bomb').classList.contains('armed')) arm(false);
       else if (R.placing && !R.placing.free) {
         cancel();
@@ -23359,6 +23702,7 @@ G.makePresets = M => {
     if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
     if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
+    if (q.waves) return q.text.replace('#', l === 1 ? 'wave' : l + ' waves') + (more ? `, next ${l + 1}` : '');
     return q.text.replace('×#', times(k, l)) + (more ? `, next ${times(k, l + 1)}` : '') + (q.midas ? `. Midas's coins get ${times(k, l, q.midas)}` : '');
   };
   // strength is always a multiplier: ×1.015
@@ -24277,6 +24621,30 @@ G.makePresets = M => {
     }
     return false;
   };
+  // the chest wanders about: it turns round at the sides, goes up and down a little and stops now and then. In the end it walks off the nearest side
+  const stroll = (q, F, dt) => {
+    const v = D.gems.chest.speed;
+    if (q.t < 5) {
+      const l = q.x < F.C / 2,
+        way = l ? q.x + 1 : F.C + 1 - q.x;
+      q.dir = l ? -1 : 1;
+      q.rest = 0;
+      q.x += q.dir * Math.max(v, way / Math.max(0.3, q.t)) * dt;
+      return;
+    }
+    if (q.rest > 0) return void (q.rest -= dt);
+    if ((q.next -= dt) <= 0) {
+      q.next = 5 + Math.random() * 9;
+      q.to = (Math.random() - 0.5) * 0.5;
+      if (Math.random() < 0.5) q.rest = 1 + Math.random() * 2;
+    }
+    if (q.x < 1.5 && q.dir < 0) q.dir = 1;
+    if (q.x > F.C - 1.5 && q.dir > 0) q.dir = -1;
+    if (q.y < 2) q.to = Math.abs(q.to);
+    if (q.y > F.R - 2.5) q.to = -Math.abs(q.to);
+    q.x += q.dir * v * dt;
+    q.y += q.to * v * dt;
+  };
   R.guests = g => {
     const now = performance.now(),
       dt = Math.min(0.1, (now - last) / 1000) * (on() ? 1 : 0);
@@ -24303,7 +24671,7 @@ G.makePresets = M => {
       const F = app.sim.F;
       chest.trip = Math.max(0, chest.trip - dt / 0.4);
       if (chest.open) chest.open -= dt;
-      else if (!chest.trip) chest.x += ((chest.dir * (F.C + 1)) / D.gems.chest.stay) * dt;
+      else if (!chest.trip) stroll(chest, F, dt);
       if (chest.open < 0 || (!chest.open && (chest.t -= dt) <= 0)) {
         if (!chest.open) C.chestGone(app.save);
         chest = null;
@@ -24312,7 +24680,7 @@ G.makePresets = M => {
         g.globalAlpha = chest.open ? Math.min(1, chest.open * 2) : 1;
         g.translate(chest.x, chest.y);
         g.scale(chest.dir, 1);
-        ART.chest(g, R.time, { hits: chest.open ? 4 : Math.min(3, chest.hits), walk: chest.open || chest.trip ? 0 : 1, trip: chest.trip });
+        ART.chest(g, R.time, { hits: chest.open ? 4 : Math.min(3, chest.hits), walk: chest.open || chest.trip || chest.rest > 0 ? 0 : 1, trip: chest.trip });
         g.restore();
       }
     }
@@ -24338,7 +24706,7 @@ G.makePresets = M => {
       const F = app.sim.F,
         dir = Math.random() < 0.5 ? 1 : -1;
       if (!app.save.gem.chest.hold) app.save.gem.chest.hold = D.gems.chest.pay;
-      chest = { x: dir > 0 ? -0.5 : F.C + 0.5, y: 2 + Math.random() * (F.R - 5), dir, t: D.gems.chest.stay, hits: Math.round(((D.gems.chest.pay - app.save.gem.chest.hold) / D.gems.chest.pay) * D.gems.chest.hits), trip: 0, open: 0 }; // prettier-ignore
+      chest = { x: dir > 0 ? -0.5 : F.C + 0.5, y: 2 + Math.random() * (F.R - 5), dir, t: D.gems.chest.stay[0] + Math.random() * (D.gems.chest.stay[1] - D.gems.chest.stay[0]), rest: 0, next: 4, to: 0, hits: Math.round(((D.gems.chest.pay - app.save.gem.chest.hold) / D.gems.chest.pay) * D.gems.chest.hits), trip: 0, open: 0 }; // prettier-ignore
       return chest;
     },
     get now() {
@@ -25577,7 +25945,7 @@ G.makePresets = M => {
   let mouse = null,
     foe = null; // { id, since }
   addEventListener('pointermove', e => (mouse = e.pointerType === 'mouse' && e.target === $('cv') ? app.toStage(e) : null));
-  const WHAT = { basic: '', fast: 'Fast ', tank: 'Tank ', ranger: 'Shooter ', shielder: 'Shielder ' };
+  const WHAT = { basic: '', fast: 'Fast ', tank: 'Tank ', ranger: 'Shooter ', shielder: 'Shielder ', boss: 'Boss ' };
   function label() {
     const box = $('foe'),
       s = app.sim;
