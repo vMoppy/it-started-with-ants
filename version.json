@@ -1,1 +1,1 @@
-{"id":"20261229.0502","v":"0.1.34.0","notes":"Turrets earn experience by beating enemies. It pays for turret upgrades instead of coins. Turret levels up to 50, with a grander look every 10 levels. New upgrade at turret level 10: critical hits. Special upgrades open at turret level 25. Everything you bought stays."}
+{"id":"20261229.0508","v":"0.1.35.0","notes":"Drawn cards show what they do and how many more you need. Cards you don't have yet are blurred. Clearer texts for Auto-buy, Away pay, Crater and your next unlock. Quest bars are easier to see. Small layout fixes."}

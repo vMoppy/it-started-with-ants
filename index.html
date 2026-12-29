@@ -121,7 +121,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #say,#stage:has(#deck.many) #say{left:50%;bottom:calc(var(--dock) + 8px);max-width:min(560px,70%)}#ulDeck{bottom:calc(var(--dock) + 8px)}#stage:has(#ulDeck button:not([hidden])) #say{bottom:calc(var(--dock) + 64px)}
 @container (min-width:960px) and (min-height:560px){
 #bar,#prep,#deck,#tower,#say,#ulDeck,#pauseB,#full,#pace,#toast,#badge,#whole{--top:64px;--dock:116px}
-#bar{gap:44px;padding:0 190px 0 24px}#pace{font-size:19px}#bar button{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}#bar small{font-size:14px}#bar b{font-size:27px}
+#bar{gap:44px;padding:0 190px 0 24px}#pace{font-size:19px}#bar button{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}#bar small{font-size:14px}#bar b{font-size:27px}#bar :is(#cash,#coins){padding-top:23px}
 #hpbox{flex-basis:420px}#hpbox small{display:block}#hpbar{flex:none;width:100%;height:24px}#hpnum{font-size:15px!important}#wave{min-width:74px}
 #prep{padding:0 24px}#prep b{font-size:22px}#prep span{font-size:17px}
 #deck{padding:0 140px 0 20px;gap:20px}#deck>div{gap:10px}#deck.tabbed>#tows,#deck.tabbed>#ups{padding-bottom:12px}#deck>div+div:not(:empty){padding-left:20px}
@@ -240,9 +240,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @container (max-width:959.9px) or (max-height:559.9px){.mrew .gem{font-size:20px!important}.mrew .gem small{font-size:13px}.mile.rare{min-height:86px}}
 .mrew .coin{justify-self:end}
 #load{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0d18;color:#79dcff;font-size:26px}#load[hidden]{display:none}#load span{width:220px;height:8px;border-radius:4px;background:#2a3152;overflow:hidden}#load i{display:block;height:100%;background:#79dcff;transform:scaleX(0);transform-origin:0 50%}#load p{font-size:15px;color:#aab6e8}
-#missions .list{margin-top:10px;overflow-y:auto}#missions .week{background:#1b2140;border-radius:14px;padding:14px 18px 12px;margin-bottom:12px}#missions .week>p{font-size:16px;font-weight:700;color:#fff}#missions .week>small{font-size:14px;color:#aebcf0}#missions .road{position:relative;height:96px;margin:10px 34px 0 6px}#missions .road>span{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:6px;background:#0e1226;overflow:hidden}#missions .road>span i{display:block;height:100%;background:#6fd96a;border-radius:6px}
+#missions .list{margin-top:10px;overflow-y:auto}#missions .week{background:#1b2140;border-radius:14px;padding:14px 18px 12px;margin-bottom:12px}#missions .week>p{font-size:16px;font-weight:700;color:#fff}#missions .week>small{font-size:14px;color:#aebcf0}#missions .road{position:relative;height:96px;margin:10px 34px 0 6px}#missions .road>span{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:6px;background:#3b4782;overflow:hidden}#missions .road>span i{display:block;height:100%;background:#6fd96a;border-radius:6px}
 #missions .box{position:absolute;top:0;width:72px;margin-left:-36px;height:62px;border-radius:12px;border:2px solid #3b4780;background:#232b55;color:#d9b8ff;display:grid;place-content:center;font-weight:800;font-size:18px;line-height:1.1}#missions .box small{font-size:12px;font-weight:600;color:#aebcf0}#missions .box::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:20px;background:#3b4780}#missions .box.can{border-color:#6fd96a;background:#2c4a3c;color:#fff;box-shadow:0 0 18px rgba(111,217,106,.45)}#missions .box.can small{color:#a6ff7a}#missions .box.took{opacity:.5}
-#missions .quest{background:#1b2140;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:7px}#missions .quest>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;font-weight:700;color:#fff}#missions .quest span{font-variant-numeric:tabular-nums;color:#aebcf0;white-space:nowrap}#missions .quest .bar{height:8px;border-radius:4px;background:#0e1226;overflow:hidden}#missions .quest .bar i{display:block;height:100%;background:#79dcff}#missions .quest.done span{color:#a6ff7a}#missions .quest.done .bar i{background:#6fd96a}
+#missions .quest{background:#1b2140;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:7px}#missions .quest>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;font-weight:700;color:#fff}#missions .quest span{font-variant-numeric:tabular-nums;color:#aebcf0;white-space:nowrap}#missions .quest .bar{height:8px;border-radius:4px;background:#3b4782;overflow:hidden}#missions .quest .bar i{display:block;height:100%;background:#79dcff}#missions .quest.done span{color:#a6ff7a}#missions .quest.done .bar i{background:#6fd96a}
 /* mute the music: next to full screen in the menus, just under the top bar in a run, and in the corner of every full page */
 #mute{right:12px;top:8px;width:44px;height:40px;display:grid;place-items:center;z-index:9;border-color:#4d5d99}#mute .cut{display:none;stroke:#ff7d8c}#mute.off{color:#8794c4}#mute.off .cut{display:inline}
 #stage:has(#full:not([hidden])) #mute{right:64px}#stage:has(#hud:not([hidden])) #mute{right:0;top:var(--top);border-color:transparent;background:none}#stage:has(#hud:not([hidden])) #badge{right:44px;top:calc(var(--top) + 7px)}
@@ -335,7 +335,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #stage #deck.plates{padding:0 142px 0 20px;gap:16px;overflow:visible}#stage #deck.plates #ups{flex:1 1 0;gap:8px;border:0;padding:12px 0;overflow:visible;justify-content:center;min-width:0}#stage #deck.plates #ups button{flex:1 1 0;min-width:0;max-width:112px}
 #stage #deck.plates.tight #ups{gap:6px}#stage #deck.plates.tight #ups button{font-size:13px;padding:0}#stage #deck.plates.tight #ups button i{font-size:11px}#stage #deck.plates.tight #ups button span{font-size:15px}
 #stage #deck.plates #tows{border:0;padding-left:0}#stage #deck.plates.bare #ups button b{display:none}#stage #deck.plates.thin{gap:10px}#stage #deck.plates.thin #ups{gap:4px}#stage #deck.plates.thin #ups button{font-size:10.5px;letter-spacing:-.2px}#stage #deck.plates.thin #ups button i{display:none}#stage #deck.plates.thin #ups button span{font-size:14px}#stage #deck.plates.thin #ups button::before{display:none}
-#stage #deck.plates #tabs{order:3;border:0;padding:0;flex:none}#stage #deck.plates #lotR{width:58px;height:94px;padding:0;border-radius:15px;background:#080a18;border:2.5px solid #6f8dff;font-size:17px;font-weight:800;color:#eaf1ff;box-shadow:0 6px 0 -1px #1b2558,0 0 16px #6f8dff55;transform:translateY(-4px)}
+#stage #deck.plates #tabs{order:3;border:0;padding:0;flex:none;overflow:visible}#stage #deck.plates #lotR{width:58px;height:94px;padding:0;border-radius:15px;background:#080a18;border:2.5px solid #6f8dff;font-size:17px;font-weight:800;color:#eaf1ff;box-shadow:0 6px 0 -1px #1b2558,0 0 16px #6f8dff55;transform:translateY(-4px)}
 #stage #tows button,#stage #kinds button,#stage #ulDeck button{background:#080a18;border:2px solid #3b4a8c;border-radius:13px;color:#eaf1ff}#stage :is(#tows,#kinds) .want:not(.on){border-color:#ffd35c;box-shadow:0 0 12px rgba(255,211,92,.4)}#stage #ulDeck button{border-color:#c79bff;box-shadow:0 0 12px #c79bff66}#stage :is(#tows,#kinds,#ulDeck) button.on{border-color:#fff;background:#1b2350}
 #stage #deck.plates #tows.crowd{display:grid;grid-template-rows:44px 44px;grid-auto-flow:column;gap:5px;overflow:visible}#stage #deck.plates #tows.crowd #spots{grid-row:1/3}#stage #deck.plates #tows.crowd button{height:44px;min-width:46px;padding:0 5px;flex-direction:row;gap:3px}#stage #deck.plates #tows.crowd button[hidden]{display:none}#stage #deck.plates #tows.crowd canvas{width:24px;height:24px}#stage #deck.plates #tows.crowd i{font-size:12px}
 #stage #tower.ups{gap:10px}#stage #tUps{gap:10px;max-width:620px;padding:12px 0}#stage #tUps button{flex:1 1 0;min-width:0}#stage #tower.ups #tUps button em{all:unset;order:2;font-size:12px;font-weight:600;color:#c9d6ff;white-space:nowrap}#stage #tower.ups #tUps button i{position:absolute;right:8px;top:6px}#stage :is(#deck.plates #ups,#tUps) button[data-key]::before{content:attr(data-key);position:absolute;left:7px;top:5px;font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--c) 60%,#7f8bb5)}#stage #deck.plates.tight #ups button[data-key]::before{left:4px;top:3px}#stage #deck.plates #lotR::before{content:'X';position:absolute;left:7px;top:5px;font-size:11.5px;color:#7f8bb5}
@@ -438,7 +438,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #wall:has(.pack) #winfo{display:none}.wb.card,.wb.pack{padding:0;border:0;background:none;box-shadow:none;overflow:visible}.wb.card:hover,.wb.pack:hover{background:none;translate:0 calc(-4*var(--u))}.wb.card.sel{filter:drop-shadow(0 0 calc(9*var(--u)) var(--c))}.wb.card.on::before{content:"";position:absolute;inset:calc(-3*var(--u)) calc(-1*var(--u));border-radius:calc(12*var(--u));box-shadow:0 0 calc(16*var(--u)) calc(3*var(--u)) #7dff9e;opacity:.75}.wb.card canvas{position:relative!important}.wb.card small{position:absolute;bottom:calc(-20*var(--u));left:50%;transform:translateX(-50%);font-size:max(11px,calc(13*var(--u)));font-weight:800;color:#7dff9e;white-space:nowrap}
 .wb.pack small{position:absolute;top:calc(100% - 12*var(--u));left:50%;transform:translateX(-50%);padding:.1em .7em;border-radius:1em;background:#080a18;border:2px solid var(--c);font-size:max(12px,calc(15*var(--u)));font-weight:800;white-space:nowrap}.wb.pack.up:is(.new,.level) canvas{animation:cardin .4s cubic-bezier(.2,1.6,.4,1)}.wb.pack.new small{background:#7dff9e;color:#06230f;border-color:#7dff9e}.wb.pack.level small{background:#ffe95c;color:#2a2200;border-color:#ffe95c}.wb.pack.up.epic{filter:drop-shadow(0 0 calc(18*var(--u)) #ff6cf0)}@keyframes cardin{from{scale:1.14}}
 .wb .two{display:grid;gap:.15em;text-align:left}.wb.wide .two .cost{font-size:1em}.wb.money{gap:calc(10*var(--u));padding:calc(12*var(--u))}.wb.money>b{font-size:calc(34*var(--u));font-weight:900}.wb.money>span{font-size:calc(20*var(--u));font-weight:800;color:var(--c)}.wb.money small{font-size:max(12px,calc(15*var(--u)));color:#b9c6ee;line-height:1.3}.wb.money .to{color:#fff;font-weight:800;border-top:2px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:.5em;width:80%}.coin.big{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
-#gemsN{color:#ff9cc8}#questsR{position:relative!important}#questsR::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:linear-gradient(90deg,#7dff9e calc(var(--f,0)*100%),#33406f 0)}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
+#gemsN{color:#ff9cc8}#questsR{position:relative!important}#side #questsR{height:62px;width:62px;margin-left:-8px}#questsR small{font-size:10.5px;font-weight:700;color:#7dff9e;white-space:nowrap}@container (max-height:559.9px){#side #questsR{height:40px;width:46px;margin-left:0}#questsR small{display:none}}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
 #missions{background:#070a18!important}#missions :is(.week,.quest){background:#0c1026;border:2px solid #34437c}#missions .quest{font:inherit;color:#fff;text-align:left}#missions .quest .pays{font-weight:800;color:#ff9cc8;font-size:15px}#missions .quest.can{border-color:#7dff9e;box-shadow:0 0 16px rgba(125,255,158,.35);cursor:pointer}#missions .quest.can .pays{color:#7dff9e}#missions .quest.got{opacity:.55}#missions .more{color:#aebcf0;font-size:14px;margin:10px 4px 16px}#missions .box{width:96px;margin-left:-48px;font-size:16px}#missions .road{margin-right:52px}
 #purse.three{font-size:max(13px,calc(21*var(--u)));gap:.55em}.wb.turn{font-size:calc(20*var(--u));font-weight:800}.wb.money .g svg{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
 /* the closed bar on a big screen: four emblems, one open row */
@@ -470,6 +470,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 #turretH{position:absolute;left:50%;transform:translateX(-50%);z-index:4;width:calc(330*var(--u));display:grid;justify-items:center;gap:calc(7*var(--u));text-align:center;pointer-events:none;text-shadow:0 0 8px #04050d,0 2px 3px #04050d}#turretH[hidden]{display:none}#turretH em{font-style:normal;font-weight:900;font-size:max(12px,calc(18*var(--u)));color:var(--c);margin-bottom:calc(-4*var(--u))}#turretH b{font-size:max(14px,calc(25*var(--u)));font-weight:900;line-height:1.1}#turretH p{display:flex;gap:calc(5*var(--u));margin:0}#turretH i{width:calc(25*var(--u));height:calc(9*var(--u));border-radius:9px;background:#1b2140;box-shadow:0 0 0 1.5px #3a4785}#turretH i.on{background:var(--c);box-shadow:0 0 calc(8*var(--u)) var(--c)}#turretH span{font-size:max(13px,calc(22*var(--u)));font-weight:900}#turretH small{font-size:max(11px,calc(14*var(--u)));font-weight:700;color:#b9c6ee;line-height:1.25}
 #shop .shut .cost{font-size:max(9px,calc(14*var(--u)));white-space:normal;text-align:center;line-height:1.05}#tower b small{font-size:.75em;font-weight:700;color:#b9c6ee;margin-left:.6em}#after .xpt{margin-top:calc(26*var(--v))}#after .xps{text-align:left}#after .xps .fact{padding:0}#after .xps .fact{align-items:center;gap:calc(8*var(--v))}#after .xps span{flex:1;text-align:left}
 @container (max-width:959.9px) or (max-height:559.9px){#tower b small{display:none}}
+.wb.card.veiled canvas{filter:blur(calc(5*var(--u))) brightness(1.9)}.wt.told{width:calc(226*var(--u));margin-left:calc(-113*var(--u));transform:none;white-space:normal;text-align:center;display:grid;gap:calc(3*var(--u));font-size:max(11px,calc(14*var(--u)));line-height:1.2;color:#cdd8fb}.wt.told b{color:#fff;font-size:1.1em}.wt.told em{font-style:normal;color:#7dff9e}.wt.told.one{width:calc(520*var(--u));margin-left:calc(-260*var(--u));font-size:max(13px,calc(20*var(--u)))}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -530,7 +531,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0502","v":"0.1.34.0","notes":"Turrets earn experience by beating enemies. It pays for turret upgrades instead of coins. Turret levels up to 50, with a grander look every 10 levels. New upgrade at turret level 10: critical hits. Special upgrades open at turret level 25. Everything you bought stays."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0508","v":"0.1.35.0","notes":"Drawn cards show what they do and how many more you need. Cards you don't have yet are blurred. Clearer texts for Auto-buy, Away pay, Crater and your next unlock. Quest bars are easier to see. Small layout fixes."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -861,7 +862,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       awaySpeed: {
         group: 'economy',
         name: 'Away pay',
-        blurb: 'While the game is closed, the orb earns # of the coins it earns while you play.',
+        blurb: 'While the game is closed, the orb keeps earning coins for you, only slower: # of what it would earn in the same time with you playing.',
         cost: 1e6,
         up: 3.5,
         max: 10,
@@ -1435,7 +1436,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         {
           id: 'crater',
           name: 'Crater',
-          blurb: 'Breaks the path for 4 seconds. Enemies crossing it are slowed.',
+          blurb: 'Each cannonball leaves a crater on the road where it lands. For 4 seconds, enemies walking over it are slowed.',
           best: 'Best for giving other towers more time',
         },
       ],
@@ -1741,7 +1742,11 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           max: 3,
           secs: [21600, 86400, 259200],
           cost: [1e8, 2e10, 1e12],
-          text: ['Automatic runs buy the cheapest upgrade you ticked', 'They can also buy in the order you set', 'They can also split your cash by shares'],
+          text: [
+            'Automatic runs spend your cash for you. In the Auto panel you tick the upgrades you want, and the cheapest of them is always bought next',
+            'Adds a second way to buy: you put the upgrades in an order, and the first one on your list that you can pay for is bought',
+            'Adds a third way to buy: you split your cash, for example half for damage and half for health, and each part buys its own upgrade',
+          ],
         },
         faster: {
           tab: 'general',
@@ -8975,7 +8980,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       else on.push(id);
       return true;
     },
-    text: (id, l) => D.cards[id].text.replace('#', G.rules.cardText(id, l)),
+    text: (id, l) => D.cards[id].text.replace('#', G.rules.cardText(id, l)).replace(/\b1 turrets/, '1 turret'),
     dayOf,
   });
 })();
@@ -14751,7 +14756,7 @@ G.home = M => {
     VAULT = [24.5, 12.7],
     TUB = [26.9, 12.7], // these stand in one row, evenly spaced
     FLOOR = 0.61, // how far under its middle each of them stands on the ground
-    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.35, 9.8, 1.1], [30.35, 7.35, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
+    KEEP = [[20.4, 5.4, 0.8], [BOARD[0], 12.9, 1], [DECK[0], 12.9, 1], [30.85, 9.8, 1.1], [30.85, 7.35, 1.1], [LAB[0], 12.9, 1.1], [BOMB[0], 12.9, 1.1], [VAULT[0], 12.9, 1.3], [TUB[0], 13.2, 1.5], [25.6, 13.4, 1], [23.1, 13.4, 1]]; // prettier-ignore
   for (const y of [6.7, 8.7, 10.7]) for (const x of [18.8, 20.4, 22]) KEEP.push([x, y, 1.1]);
   const yard = n => {
     const cols = n > 12 ? 5 : n > 9 ? 4 : 3,
@@ -14941,11 +14946,12 @@ G.home = M => {
     }
     // on the right, one above the other
     const mods = G.mods.open(s),
+      SIDEX = 30.85, // their right edges line up with the Play button
       SIDE = mods ? [6.85, 8.85, 10.85] : [7.25, 0, 9.7];
     if (mods)
       objs.mods = {
         slow: 'mods',
-        x: 30.35,
+        x: SIDEX,
         y: app.roomy ? SIDE[1] : 9.7,
         r: 0.7,
         name: 'Modules',
@@ -14967,7 +14973,7 @@ G.home = M => {
       };
     if (app.roomy && G.duel.shown(s))
       objs.arena = {
-        x: 30.35,
+        x: SIDEX,
         y: SIDE[0],
         r: mods ? 0.6 : 0.7,
         name: 'Challenge',
@@ -14979,7 +14985,7 @@ G.home = M => {
     if (app.roomy && s.past.length)
       objs.log = {
         slow: 'log',
-        x: 30.35,
+        x: SIDEX,
         y: SIDE[2],
         r: mods ? 0.65 : 0.75,
         name: 'Log book',
@@ -18156,12 +18162,14 @@ G.makeRoots = M => {
         .sort((a, b) => a.wave - b.wave)[0],
       next =
         u && (!k || u.wave <= k.wave)
-          ? [u.wave, `Next: ${u.goal} at wave `]
+          ? [u.wave, u.goal]
           : k
-            ? [k.wave, `Next: ${k.id === 'song' ? 'a new song' : k.id === 'horde' ? 'a horde look' : k.id === 'orb' ? 'an orb look' : 'a map look'} at wave `]
-            : [Math.ceil((b + 1) / 10) * 10, 'Next goal: wave '];
+            ? [k.wave, k.id === 'song' ? 'a new song' : `a new look for the ${k.id === 'horde' ? 'enemies' : k.id === 'orb' ? 'orb' : 'map'}`]
+            : [Math.ceil((b + 1) / 10) * 10, ''];
     const [w, t] = next;
-    $('goal').firstElementChild.textContent = t + w.toLocaleString('en-US');
+    $('goal').firstElementChild.textContent = t
+      ? `Next unlock at wave ${w.toLocaleString('en-US')}: ${t}`
+      : `Next goal: reach wave ${w.toLocaleString('en-US')}`;
     $('goal').querySelector('i').style.width = Math.min(100, (b / w) * 100) + '%';
   }
 
@@ -22207,16 +22215,17 @@ G.makeRoots = M => {
     box.scrollTop = was;
   }
   app.missions = paint;
-  // the button in a run: its ring shows how many of the quests are done
+  // the button in a run: it says how many of the quests are done
   const side = d => {
     const b = $('questsR'),
       l = d.quests.list,
       n = l.filter(q => q.done).length;
     b.hidden = !M.open(d);
-    b.style.setProperty('--f', l.length ? n / l.length : 0);
+    b.lastChild.hidden = !l.length;
+    b.lastChild.textContent = `${n} of ${l.length} done`;
     b.classList.toggle('wait', M.waiting(d) > 0);
   };
-  $('questsR').innerHTML = app.home.svg('quests') + '<span>Quests</span>';
+  $('questsR').innerHTML = app.home.svg('quests') + '<span>Quests</span><small></small>';
   $('questsR').onclick = paint;
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;
@@ -22493,20 +22502,37 @@ G.makeRoots = M => {
       ART.flip(g, q, () => face(g, p.id, p.now), 0);
       if (q < 1) return requestAnimationFrame(go);
       b.classList.add('up', D.cards[p.id].rare, ...(p.was ? (p.now > p.was ? ['level'] : []) : ['new']));
-      b.append(el('small', '', !p.was ? 'New!' : p.now > p.was ? `Level ${p.now}` : (([a, n]) => `${a} of ${n}`)(C.towards(app.save, p.id) || ['Top', 'top'])));
+      if (!p.was || p.now > p.was) b.append(el('small', '', !p.was ? 'New!' : `Level ${p.now}`));
+      says(i);
       G.sound.play(!p.was || D.cards[p.id].rare === 'epic' ? 'gift' : p.now > p.was ? 'big' : 'tick');
       if (packs.every(p => p.up)) $('wall').querySelector('[data-w="all"] span').textContent = 'Done';
     };
     requestAnimationFrame(go);
   }
+  // where the drawn cards lie, with room under each for what it does
+  const spot = n => ({
+    w: n > 1 ? 118 : 220,
+    h: (n > 1 ? 118 : 220) * 1.38,
+    x: i => (n > 1 ? 640 + ((i % 5) - 2) * 244 : 640),
+    y: i => (n > 1 ? 150 + Math.floor(i / 5) * 272 : 262),
+  });
+  function says(i) {
+    const p = packs[i],
+      { h, x, y } = spot(packs.length),
+      to = C.towards(app.save, p.id);
+    words(
+      x(i),
+      y(i) + h / 2 + 12,
+      `<b>${D.cards[p.id].name}</b><span>${C.text(p.id, p.now)}</span><em>${to ? `${to[0]}/${to[1]} to level ${p.now + 1}` : 'Top level'}</em>`,
+      'told' + (packs.length > 1 ? '' : ' one'),
+    );
+  }
   function opened() {
     const n = packs.length,
-      cols = n > 1 ? 5 : 1,
-      w = n > 1 ? 168 : 230,
-      h = w * 1.38;
+      { w, h, x, y } = spot(n);
     words(640, 34, n > 1 ? 'Ten cards' : 'A new card', 'head');
     packs.forEach((p, i) =>
-      plate('pack.' + i, 640 + ((i % cols) - (cols - 1) / 2) * (w + 26), n > 1 ? 190 + Math.floor(i / cols) * (h + 24) : 320, w, h, {
+      plate('pack.' + i, x(i), y(i), w, h, {
         col: ART.RARE[D.cards[p.id].rare],
         cls: 'pack',
         name: 'A card',
@@ -22520,6 +22546,7 @@ G.makeRoots = M => {
         go: () => flip(i),
       }),
     );
+    packs.forEach((p, i) => p.up && says(i));
     plate('all', 640, 648, 220, 62, {
       col: '#7dff9e',
       cls: 'turn',
@@ -22554,18 +22581,18 @@ G.makeRoots = M => {
         wide = Math.min(cols, ids.length - row * cols);
       const b = plate('card.' + id, 640 + ((i % cols) - (wide - 1) / 2) * step, 162 + row * 172, w, w * 1.4, {
         col: l ? ART.RARE[q.rare] : GREY,
-        cls: 'card' + (on[id] ? ' on' : ''),
-        name: q.name,
+        cls: 'card' + (on[id] ? ' on' : '') + (l ? '' : ' veiled'),
+        name: l ? q.name : 'A card you don’t have yet',
         note: l ? `${RARE[q.rare]}, level ${l}${to ? `, ${to[0]} of ${to[1]} for the next` : ', the top'}` : RARE[q.rare],
         icon: ART.CARDS[id][1],
-        text: C.text(id, l || 1),
+        text: l ? C.text(id, l) : 'You see what it does once you have it.',
         more: far
           ? q.got
             ? `Comes with ${q.by}.`
             : `Joins the others at wave ${q.wave} in ${D.maps[q.map].name.replace(/^The /, 'the ')}. The first one is yours then.`
           : l
             ? `${to ? `Next: ${C.text(id, l + 1)} ` : ''}${on[id] ? 'In use. Click to take it off.' : 'Click to use it.'}`
-            : 'You don’t have this one yet.',
+            : 'It can come out of any card you buy.',
         data: { card: id },
         pic: art(w, w * 1.4, (c, g) => {
           g.translate(c.width / 2, c.height / 2);
