@@ -466,6 +466,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wb.socket{gap:0;border-width:max(1.5px,calc(2*var(--u)));box-shadow:none}.wb.socket.here{border-width:max(3px,calc(4*var(--u)));box-shadow:0 0 calc(20*var(--u)) var(--c)}.wb.socket small{font-size:max(12px,calc(14*var(--u)));color:#b9c6ee}.wb.socket b{font-size:max(12px,calc(16*var(--u)))}
 .wb.line{grid-auto-flow:column;justify-content:start;text-align:left;gap:calc(9*var(--u));padding:0 calc(10*var(--u));border-width:max(1.5px,calc(2*var(--u)));box-shadow:none;border-radius:calc(9*var(--u));font-size:max(12px,calc(15*var(--u)))}.wb.line>svg{font-size:calc(17*var(--u));color:#5a679c;filter:none}.wb.line.kept{background:color-mix(in srgb,#ffe95c 12%,#080a18)}.wb.line.kept>svg{color:#ffe95c}
 .wb.act{box-shadow:none;grid-auto-flow:column;gap:calc(9*var(--u));border-radius:calc(12*var(--u))}.wb.act>svg{font-size:calc(22*var(--u))}.wt.gear b{font-size:calc(22*var(--u));color:#fff}.wt.gear{white-space:normal;text-align:left;line-height:1.3;width:calc(470*var(--u));font-size:max(12px,calc(16*var(--u)));color:#cdd8fb}.dust,.die{color:#c79bff}.die{color:#ff9a7a}.ic1{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.25em}#wall .ic1 svg{width:100%;height:100%;font-size:inherit;color:inherit;filter:none}.wb.act .cost{display:flex;align-items:center}
+svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!important;fill:none!important;stroke:#c6ff5e!important;stroke-width:2.6!important;filter:none!important;stroke-linejoin:round;stroke-linecap:round;vertical-align:-.16em;margin-right:.3em}
+#turretH{position:absolute;left:50%;transform:translateX(-50%);z-index:4;width:calc(330*var(--u));display:grid;justify-items:center;gap:calc(7*var(--u));text-align:center;pointer-events:none;text-shadow:0 0 8px #04050d,0 2px 3px #04050d}#turretH[hidden]{display:none}#turretH em{font-style:normal;font-weight:900;font-size:max(12px,calc(18*var(--u)));color:var(--c);margin-bottom:calc(-4*var(--u))}#turretH b{font-size:max(14px,calc(25*var(--u)));font-weight:900;line-height:1.1}#turretH p{display:flex;gap:calc(5*var(--u));margin:0}#turretH i{width:calc(25*var(--u));height:calc(9*var(--u));border-radius:9px;background:#1b2140;box-shadow:0 0 0 1.5px #3a4785}#turretH i.on{background:var(--c);box-shadow:0 0 calc(8*var(--u)) var(--c)}#turretH span{font-size:max(13px,calc(22*var(--u)));font-weight:900}#turretH small{font-size:max(11px,calc(14*var(--u)));font-weight:700;color:#b9c6ee;line-height:1.25}
+#shop .shut .cost{font-size:max(9px,calc(14*var(--u)));white-space:normal;text-align:center;line-height:1.05}#tower b small{font-size:.75em;font-weight:700;color:#b9c6ee;margin-left:.6em}#after .xpt{margin-top:calc(26*var(--v))}#after .xps{text-align:left}#after .xps .fact{padding:0}#after .xps .fact{align-items:center;gap:calc(8*var(--v))}#after .xps span{flex:1;text-align:left}
+@container (max-width:959.9px) or (max-height:559.9px){#tower b small{display:none}}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -488,7 +492,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="base" class="cover" hidden>
 <canvas id="homeFx" aria-hidden="true"></canvas>
 <div id="homeS"></div><div id="yard" hidden>Turrets</div>
-<div id="shop"></div>
+<div id="shop"></div><div id="turretH" hidden></div>
 <button id="homeB" class="pl" aria-label="Back" hidden></button>
 <div id="over"><p id="overText"></p></div>
 
@@ -526,7 +530,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0449","v":"0.1.33.0","notes":"The menu, the vault and the card and module screens run much smoother."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0502","v":"0.1.34.0","notes":"Turrets earn experience by beating enemies. It pays for turret upgrades instead of coins. Turret levels up to 50, with a grander look every 10 levels. New upgrade at turret level 10: critical hits. Special upgrades open at turret level 25. Everything you bought stays."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -691,7 +695,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       turrets: {
         name: 'Turret upgrades',
         open: 'turret upgrades',
-        intro: 'New: click a turret to make that kind stronger, faster and further reaching.',
+        intro: 'New: turrets earn experience by beating enemies. Click one to spend it.',
         note: 'Each one counts for every tower of that kind, for good. In a run, tap a tower to add more levels with cash.',
       },
       forms: {
@@ -4080,31 +4084,48 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
-    kinds: { arrow: 1, cannon: 3, frost: 6, storm: 100, fire: 100, ants: 5000, squirrel: 10000, gnome: 20000, goblin: 40000, orc: 80000 },
+    kinds: { arrow: 1, cannon: 1, frost: 1, storm: 1, fire: 1, ants: 1, squirrel: 1, gnome: 1, goblin: 1, orc: 1 },
+    // experience: each kind earns its own by beating enemies, and pays for its upgrades with it
+    xp: {
+      wave: 50, // an enemy of wave w is worth 1 + w / wave times its pay
+      tiers: [1, 2, 4, 8], // times this on each map
+      then: 4, // and this many times more on every map after those
+      half: 0.5, // for a kind that hit it without beating it
+      each: 6, // upgrades for one turret level
+      most: 50, // the highest turret level
+      dmg: 0.005, // damage from each turret level
+      look: 10, // a grander look every so many levels
+      crit: { opens: 10, each: 0.005, times: 2, max: 40, cost: 5000, ease: 22, up: 1.64 },
+      more: { opens: 25, cost: 5e7, up: { 2: 30, 3: 10, 4: 6, 5: 4 } }, // the special upgrade. up: by how many levels it has
+    },
     stats: {
-      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 3, ease: 20, up: 1.2, run: [10, 1.108] },
-      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 6, ease: 30, up: 1.5, run: [10, 1.35] },
-      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 3, ease: 30, up: 1.45, run: [8, 1.173] },
+      dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 20, ease: 14, up: 1.17, run: [10, 1.108] },
+      speed: { short: 'Speed', word: 'speed', blurb: 'attacks more often', each: 0.0075, max: 60, cost: 35, ease: 24, up: 1.415, run: [10, 1.35] },
+      range: { short: 'Range', word: 'range', blurb: 'reaches further', each: 0.011, max: 60, cost: 20, ease: 24, up: 1.375, run: [8, 1.173] },
     },
   };
-  // The special upgrade of each kind: coins only. add: what a level adds to the tower's own numbers. It shows after `needs` other upgrades of that kind
-  D.turret.needs = 3;
+  // The special upgrade of each kind: experience only. add: what a level adds to the tower's own numbers. It opens at a turret level
   D.turret.through = [1.5, 0.5]; // Piercing: how much further an arrow flies, and how far beside its line it still hits
   D.turret.more = {
-    arrow: { name: 'Piercing', blurb: 'Arrows fly on through whoever they hit.', max: 2, cost: 3e10, up: 10, add: { pierce: 1 } },
-    cannon: { name: 'Bigger blast', blurb: 'Each blast is wider and hits more enemies.', max: 3, cost: 3e10, up: 4, add: { hits: 1, splash: 0.2 / 3 } },
-    frost: { name: 'Deep chill', blurb: 'Slows enemies more.', max: 5, cost: 1e10, up: 3, add: { slow: 0.02 } },
-    storm: { name: 'More jumps', blurb: 'Lightning jumps to more enemies.', max: 4, cost: 4e10, up: 3, add: { hits: 1 } },
-    fire: { name: 'Spreading flames', blurb: 'Fire spreads to more enemies and burns longer.', max: 2, cost: 3e10, up: 10, add: { spread: 1, burn: 1.5 } },
-    ants: { name: 'Bigger crew', blurb: 'More ants run out of each Ant Tower.', max: 3, cost: 6e10, up: 4, add: { crew: 1 } },
-    squirrel: { name: 'Bouncier nuts', blurb: 'Nuts bounce to more enemies.', max: 3, cost: 6e10, up: 4, add: { hits: 1 } },
-    gnome: { name: 'Bigger mushrooms', blurb: 'Each mushroom bursts wider and hits more enemies.', max: 5, cost: 3e10, up: 3, add: { hits: 1, burst: 0.04 } },
-    goblin: { name: 'Bigger gang', blurb: 'More goblins run out together.', max: 3, cost: 8e10, up: 4, add: { raid: 1 } },
-    orc: { name: 'Bigger club', blurb: 'Holds more enemies and hits more of them.', max: 4, cost: 8e10, up: 3, add: { most: 1, hits: 0.5 } },
+    arrow: { name: 'Piercing', blurb: 'Arrows fly on through whoever they hit.', max: 2, add: { pierce: 1 } },
+    cannon: { name: 'Bigger blast', blurb: 'Each blast is wider and hits more enemies.', max: 3, add: { hits: 1, splash: 0.2 / 3 } },
+    frost: { name: 'Deep chill', blurb: 'Slows enemies more.', max: 5, add: { slow: 0.02 } },
+    storm: { name: 'More jumps', blurb: 'Lightning jumps to more enemies.', max: 4, add: { hits: 1 } },
+    fire: { name: 'Spreading flames', blurb: 'Fire spreads to more enemies and burns longer.', max: 2, add: { spread: 1, burn: 1.5 } },
+    ants: { name: 'Bigger crew', blurb: 'More ants run out of each Ant Tower.', max: 3, add: { crew: 1 } },
+    squirrel: { name: 'Bouncier nuts', blurb: 'Nuts bounce to more enemies.', max: 3, add: { hits: 1 } },
+    gnome: { name: 'Bigger mushrooms', blurb: 'Each mushroom bursts wider and hits more enemies.', max: 5, add: { hits: 1, burst: 0.04 } },
+    goblin: { name: 'Bigger gang', blurb: 'More goblins run out together.', max: 3, add: { raid: 1 } },
+    orc: { name: 'Bigger club', blurb: 'Holds more enemies and hits more of them.', max: 4, add: { most: 1, hits: 0.5 } },
   };
   for (const k in D.turret.more) {
-    const { name, blurb, max, cost, up } = D.turret.more[k];
-    D.stats['more.' + k] = { group: 'turrets', more: k, name, short: name, blurb, max, cost, up, got: k };
+    const { name, blurb, max } = D.turret.more[k],
+      { cost, up, opens } = D.turret.xp.more;
+    D.stats['more.' + k] = { group: 'turrets', more: k, xp: k, opens, after: D.turret.after, name, short: name, blurb, max, cost, up: up[max], got: k };
+  }
+  for (const k in D.turret.kinds) {
+    const { opens, max, cost, ease, up } = D.turret.xp.crit;
+    D.stats['crit.' + k] = { group: 'turrets', crit: k, xp: k, opens, after: D.turret.after, name: 'Critical hits', short: 'Critical hits', blurb: 'A chance to hit twice as hard.', max, cost, ease, up, got: k }; // prettier-ignore
   }
   for (const k in D.turret.kinds) if (D.stats['kind.' + k]) D.stats['kind.' + k].name = `Max ${D.towers[k].short.replace(/s$/, '')} turrets`;
   for (const k in D.turret.kinds)
@@ -4118,7 +4139,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         turret: k,
         name: `${n} ${word}`,
         blurb: `Every ${n} ${blurb}.`,
-        cost: t.cost * D.turret.kinds[k],
+        xp: k,
         after: D.turret.after,
         got: k,
       };
@@ -4167,6 +4188,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         z = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1));
       return Math.round(n / z) * z;
     }, // two round digits
+    // ---- turret experience
+    turretUps: (s, k) => ['dmg', 'speed', 'range'].reduce((n, u) => n + (s[`up.${k}.${u}`] || 0), (s['crit.' + k] || 0) + (s['more.' + k] || 0)),
+    turretLevel: (s, k) => Math.min(D.turret.xp.most, Math.floor(G.rules.turretUps(s, k) / D.turret.xp.each)),
+    // what an enemy is worth. au: a golden one
+    xp: (type, w, map, au = 1) => {
+      const X = D.turret.xp,
+        i = Object.keys(D.maps).indexOf(map),
+        l = X.tiers.length;
+      return D.enemies[type].pay * au * (1 + w / X.wave) * (i < l ? X.tiers[Math.max(0, i)] : X.tiers[l - 1] * X.then ** (i - l + 1));
+    },
     statCost: (k, l) => {
       const s = D.stats[k],
         P = s.prices,
@@ -4289,7 +4320,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     if (D.stats[k].turret) {
       const e = D.turret.stats[k.split('.')[2]].each;
       G.rules.stat[k] = l => 1 + e * l;
-    } else if (D.stats[k].more) G.rules.stat[k] = l => l;
+    } else if (D.stats[k].crit) G.rules.stat[k] = l => D.turret.xp.crit.each * l;
+    else if (D.stats[k].more) G.rules.stat[k] = l => l;
 })();
 </script>
 <script>
@@ -4854,12 +4886,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         const out = {
             ...T,
             hz,
-            dmg: T.dmg * f('dmg') * (1 + (this.mo['kind.' + type] || 0)),
+            dmg: T.dmg * f('dmg') * (1 + D.turret.xp.dmg * U.turretLevel(this.S.perm, type)) * (1 + (this.mo['kind.' + type] || 0)),
             rate: T.rate * hz,
             range: T.range * f('range') * this.lab('reach') * (this.cd.longSight || 1) * (this.tw1.sight || 1),
           },
           add = D.turret.more[type]?.add;
         for (const q in add) out[q] = (T[q] || 0) + add[q] * this.lv('more.' + type);
+        out.crit = U.stat['crit.' + type](this.lv('crit.' + type));
         return out;
       })(D.towers[type]));
     }
@@ -5471,11 +5504,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       }
       if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle);
       if (this.S.mod) d *= this.modHurt(e, by);
+      const kind = D.towers[by] && !D.towers[by].ult,
+        crit = kind && by !== 'pebble' && this.tw(by).crit;
+      if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
+      const big = crit > 0 && this.rnd() < crit;
+      if (big) d *= D.turret.xp.crit.times;
       const off = Math.min(d, e.hp),
         sum = (this.S.dealt ??= {});
       sum[by] = (sum[by] || 0) + off; // what each thing did in this run, for its results
       this.dealt && (this.dealt[by] = (this.dealt[by] || 0) + off);
-      if (this.tells && by !== 'tap' && by !== 'bomb') this.ev.push({ k: 'hit', x: e.x, y: e.y, d: off }); // for damage numbers
+      if (this.tells && by !== 'tap' && by !== 'bomb') this.ev.push({ k: 'hit', x: e.x, y: e.y, d: off, ...(big && { big: by }) }); // for damage numbers
       e.hp -= d;
       this.rest = -e.hp; // what it didn't need
       if (by !== 'fire' && by !== 'lens' && by !== 'oak') e.flash = 0.1;
@@ -5505,7 +5543,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: this.mo.cells ? this.about(e.cell * (1 + this.mo.cells)) : e.cell });
         if (e.mod) this.ev.push({ k: 'mod', x: e.x, y: e.y });
         if (S.dig && e.type !== 'basic') this.dig(e);
-        if (!this.duel) S.coins += coins;
+        if (!this.duel) {
+          S.coins += coins;
+          if (e.hb) this.learn(e, by);
+        }
         S.cash += pay;
         S.earned += pay;
         S.kills++;
@@ -5514,6 +5555,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
         if (this.mo.spill && this.rest > 0 && (by === 'orb' || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
       }
+    }
+    // experience for the kind that beat it, and half for every other kind that hit it
+    learn(e, by) {
+      const S = this.S,
+        X = (S.xp ??= {}),
+        n = U.xp(e.type, e.w, S.map, e.au || 1),
+        own = by === 'pebble' ? 'arrow' : by;
+      let hit = e.hb;
+      if (hit & (1 << KINDS.indexOf('pebble'))) hit |= 1 << KINDS.indexOf('arrow');
+      for (const k in D.turret.kinds) if (hit & (1 << KINDS.indexOf(k))) X[k] = (X[k] || 0) + (k === own ? n : n * D.turret.xp.half);
     }
     // ---- modules
     // what the equipped ones add to one hit
@@ -5524,9 +5575,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       let q = e.type === 'basic' ? 1 : 1 + (M.special || 0);
       if (M.lone && turret) q *= 1 + M.lone * 10 * this.lonely;
       if (M.mixed) {
-        if (turret) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by));
         let n = 0;
-        for (let b = e.hb || 0; b; b >>= 1) n += b & 1;
+        for (let b = (e.hb || 0) | (turret ? 1 << KINDS.indexOf(by) : 0); b; b >>= 1) n += b & 1;
         q *= 1 + M.mixed * n;
       }
       if (M.home && (e.x - this.F.ox) ** 2 + (e.y - this.F.oy) ** 2 < N.home.reach ** 2) q *= 1 + M.home;
@@ -7533,6 +7583,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     cards: { own: {}, on: [], slots: 1, dry: 0, under: 'arrow', gave: {}, first: 0 },
     labs: { lv: {}, part: {}, jobs: [], cells: 0, at: 0, auto: true, as: 0, rooms: 0, tab: 'general' },
     count: {},
+    txp: {}, // turret experience of each kind, not spent yet
+    xpRate: {}, // and how much of it a second of play brings, lately. Maps keep their own
     recent: [],
     week: { id: 0, n: 0, took: [] },
     quests: { day: 0, list: [], sum: 0 },
@@ -8066,6 +8118,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         shards += G.rules.shards(w, tierOf(r.map));
       }
     m.lump = Math.max(m.lump, m.best);
+    // turret experience, and how fast each kind earns it, kept like the coins' pace
+    const xp = r.xp || {};
+    d.txp ??= {};
+    for (const k in xp) if (Number.isFinite(xp[k])) d.txp[k] = (d.txp[k] || 0) + xp[k];
+    if (r.t > 20)
+      for (const o of [d, m]) {
+        const R = (o.xpRate ??= {});
+        for (const k of new Set([...Object.keys(R), ...Object.keys(xp)])) R[k] = Math.max((R[k] || 0) * 0.9, (xp[k] || 0) / r.t);
+      }
     for (const k in r.up || {}) m.topUp[k] = Math.max(m.topUp[k] || 0, r.up[k]);
     const T = d.totals;
     T.kills += r.kills || 0;
@@ -8102,6 +8163,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ...(r.dust && { dust: r.dust }),
         ...(r.dice && { dice: r.dice }),
         gold: r3(r.goldCoins),
+        xp: each(r.xp),
       };
     // what the log book shows beside the results: the towers that stood, the cards, and the levels that cash bought
     const set = {};
@@ -8239,6 +8301,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       d.coins += n;
       d.ever += n;
       d.backEver = (d.backEver || 0) + n;
+    },
+    // turret experience per second of game time from the maps that keep running. No coin bonus counts here
+    xpRate: d => {
+      const o = {};
+      for (const m of back.working(d)) for (const k in d.maps[m].xpRate || {}) o[k] = (o[k] || 0) + d.maps[m].xpRate[k] * back.share(d);
+      return o;
+    },
+    learn(d, secs, o = back.xpRate(d)) {
+      for (const k in o) if (o[k] * secs > 0) (d.txp ??= {})[k] = (d.txp[k] || 0) + o[k] * secs;
     },
     // coins per second of game time from one map
     pays: (d, m) => (d.maps[m]?.rate || 0) * back.share(d),
@@ -8689,12 +8760,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       d.seen = now;
       d.awayNew = 1;
       if (secs < A.least || n < 1) return null;
+      const paid = goals.awaySecs(secs, most) * fast,
+        xp = {};
+      for (const [part, R] of [[own, d.xpRate], [share, back.xpRate(d)]]) for (const k in R || {}) if (R[k] * part * paid >= 1) xp[k] = (xp[k] || 0) + R[k] * part * paid; // prettier-ignore
+      back.learn(d, 1, xp);
       d.coins += n;
       d.ever += n;
       d.backEver = (d.backEver || 0) + older;
       return {
         secs,
         coins: n,
+        xp,
         older,
         fast,
         share: own,
@@ -9276,7 +9352,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 // It Started With Ants: the "Lit world" art set. Plain canvas drawing, no pictures to load.
 // Every function draws around 0,0 in tile units, so scale the canvas first. Enemies and aiming turrets face right.
 //   ART.enemy(g, who, kind, step)      who: ant squirrel gnome | kind: basic fast tank ranger shielder | step: walk cycle 0..1
-//   ART.turret(g, type, level, t, aim) level 1..3 | t: seconds | aim: angle
+//   ART.turret(g, type, level, t, aim, rank) level 1..3: its power in this run | t: seconds | aim: angle | rank 0..5: one for every 10 of its permanent levels
 //   ART.ultimate(g, id, level, t, aim, how)  ballista midas turncoat lens pot; same scale as a turret, a third bigger. Also ART.hole, bolt, goldring, traitor, roadshroom, beam, moon, moonlight, tide, pot, snowball, steam, cling, antboom
 //   ART.orb(g, level, t, health)       level 1..5 | health 0..1
 //   ART.coin(g, tier, t)               tier 0..7, one for every 1,000x
@@ -9349,13 +9425,45 @@ const GUN = {
     g.beginPath(); g.moveTo(-.27, -.12); g.lineTo(0, -.2); g.lineTo(.27, -.12); g.lineTo(.23, .2); g.lineTo(0, .4); g.lineTo(-.23, .2); g.closePath(); both(g); dot(g, 0, .08, .08); g.stroke(); },
 };
 const AIMS = { pebble: 1, arrow: 1, cannon: 1 };
-A.turret = (g, type, level = 1, t = 0, aim = 0) => {
-  const col = A.TOWER[type]; g.save(); pen(g, col, .05);
-  if (level > 2) { g.save(); g.rotate(t * .25); for (let i = 0; i < 6; i++) { g.rotate(TAU / 6); g.beginPath(); g.moveTo(.86, -.12); g.lineTo(1, 0); g.lineTo(.86, .12); g.closePath(); both(g); } g.restore(); }
-  dot(g, 0, 0, .78); both(g); if (level > 1) { g.lineWidth = .035; dot(g, 0, 0, .69); g.stroke(); g.fillStyle = col; for (let i = 0; i < 6; i++) { dot(g, C(i * TAU / 6 + TAU / 12) * .78, S(i * TAU / 6 + TAU / 12) * .78, .065); g.fill(); } }
-  g.lineWidth = .028; g.setLineDash([.2, .12]); dot(g, 0, 0, .6); g.lineDashOffset = -t * .3; g.stroke(); g.setLineDash([]);
-  pen(g, col, .06); if (AIMS[type]) g.rotate(aim); GUN[type](g, level, t); g.restore();
+// What a kind gains with its permanent levels: a first piece from rank 1 and a second from rank 3. back: the part behind the weapon. The pen is set to the piece's color
+const TRIM = {
+  // a bow, then its string and tips
+  arrow(g, two, back) { if (!back) return; g.beginPath(); g.arc(-.16, 0, .56, -1.12, 1.12); g.stroke(); if (two) { line(g, [.085, -.504], [-.3, 0], [.085, .504]); for (const s of [-1, 1]) { dot(g, .085, s * .504, .06); both(g); } } },
+  // bands round the barrel, then wheels
+  cannon(g, two, back) { if (back) { if (two) for (const s of [-1, 1]) { oval(g, -.04, s * .4, .24, .09); both(g); } } else for (const x of [.24, .35]) line(g, [x, -.16], [x, .16]); },
+  // a crystal on every arm, then a star of ice between them
+  frost(g, two, back) { if (back) return; for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * TAU / 6); g.beginPath(); for (const [x, y] of [[.4, 0], [.48, -.07], [.6, 0], [.48, .07]]) g.lineTo(x, y); g.closePath(); both(g); if (two) { g.rotate(TAU / 12); line(g, [.4, -.1], [.54, 0], [.4, .1]); } g.restore(); } },
+  // three charged balls going round, then sparks jumping between them
+  storm(g, two, back, t) { if (!back) return; g.save(); g.rotate(-t * .5); const P = [0, 1, 2].map(i => [C(i * TAU / 3) * .56, S(i * TAU / 3) * .56]); if (two) for (let i = 0; i < 3; i++) { const [a, b] = P[i], [c, d] = P[(i + 1) % 3], f = k => .06 * S(t * 11 + i * 2 + k * 5); line(g, [a, b], [a + (c - a) * .35 + f(1), b + (d - b) * .35 + f(2)], [a + (c - a) * .65 + f(3), b + (d - b) * .65 + f(4)], [c, d]); } for (const p of P) { dot(g, ...p, .075); both(g); } g.restore(); },
+  // a bowl to burn in, then embers and handles
+  fire(g, two, back, t) { if (back) { if (two) for (const s of [-1, 1]) { g.beginPath(); g.arc(s * .43, .3, .1, 0, TAU); g.stroke(); } return; } g.beginPath(); g.moveTo(-.42, .2); g.quadraticCurveTo(-.34, .54, 0, .55); g.quadraticCurveTo(.34, .54, .42, .2); g.quadraticCurveTo(0, .4, -.42, .2); g.closePath(); both(g); if (two) { g.fillStyle = g.strokeStyle; for (let i = 0; i < 4; i++) { const k = (t * .5 + i * .27) % 1; dot(g, [-.34, .3, -.24, .38][i] + S(t * 3 + i) * .03, .05 - k * .55, .035 * (1 - k) + .012); g.fill(); } } },
+  // a wall of stones at the foot, then a tower on each side
+  ants(g, two, back) { if (back) { if (two) for (const s of [-1, 1]) { g.beginPath(); for (const [x, y] of [[.3, .32], [.32, -.12], [.42, -.28], [.52, -.12], [.54, .32]]) g.lineTo(s * x, y); g.closePath(); both(g); } return; } for (const s of [-1, 1]) for (const [x, y, q] of [[.24, .33, .1], [.44, .33, .11]]) { g.beginPath(); g.ellipse(s * x, y + .05, q, .08, 0, 0, TAU); both(g); } },
+  // two oak leaves, then a wreath of them
+  squirrel(g, two, back) { if (!back) return; const leaf = (a, r) => { g.save(); g.rotate(a); g.translate(0, r); g.rotate(-.5 * Math.sign(a)); g.beginPath(); g.moveTo(0, -.16); g.quadraticCurveTo(.13, 0, 0, .17); g.quadraticCurveTo(-.13, 0, 0, -.16); both(g); g.restore(); }; for (const s of [-1, 1]) { leaf(s * .55, .48); if (two) { leaf(s * 1.15, .5); leaf(s * 1.75, .5); } } },
+  // grass round the stem, then spores above
+  gnome(g, two, back, t) { if (back) { if (two) { g.fillStyle = g.strokeStyle; for (let i = 0; i < 6; i++) { const a = -TAU / 4 + (i - 2.5) * .42, r = .54 + .03 * S(t * 2 + i * 2); dot(g, C(a) * r, S(a) * r, .034 + (i % 2) * .014); g.fill(); } } return; } g.beginPath(); for (const x of [-.36, -.24, .2, .32]) { g.moveTo(x - .05, .42); g.lineTo(x - .07, .27); g.lineTo(x, .42); g.lineTo(x + .06, .24); g.lineTo(x + .06, .42); } g.moveTo(-.44, .43); g.lineTo(.44, .43); g.stroke(); },
+  // rings in the ears, then a stolen crown
+  goblin(g, two, back) { if (back) return; for (const s of [-1, 1]) { dot(g, s * .44, -.06, .07); g.stroke(); } if (two) { g.beginPath(); for (const [x, y] of [[-.2, -.3], [-.24, -.54], [-.1, -.43], [0, -.6], [.1, -.43], [.24, -.54], [.2, -.3]]) g.lineTo(x, y); g.closePath(); both(g); } },
+  // horns on the shield, then tusks below it
+  orc(g, two, back) { if (back) return; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * .24, -.13); g.quadraticCurveTo(s * .46, -.1, s * .5, -.32); g.quadraticCurveTo(s * .3, -.2, s * .16, -.17); g.closePath(); both(g); if (two) { g.beginPath(); g.moveTo(s * .2, .24); g.quadraticCurveTo(s * .4, .3, s * .4, .06); g.stroke(); dot(g, s * .15, .09, .028); g.stroke(); } } },
 };
+const GOLD = '#ffe2a0', tints = {}, tint = (type, k) => tints[type + k] ??= blend(DARK, A.TOWER[type], k);
+A.turret = (g, type, level = 1, t = 0, aim = 0, rank = 0) => {
+  const col = A.TOWER[type], own = TRIM[type]; g.save();
+  if (rank > 4) { const G = g.createRadialGradient(0, 0, .7, 0, 0, 1.2); G.addColorStop(0, tint(type, 1).replace(')', ',.6)').replace('rgb', 'rgba')); G.addColorStop(1, tint(type, 1).replace(')', ',0)').replace('rgb', 'rgba')); g.fillStyle = G; g.globalAlpha = .85 + .15 * S(t * 2); dot(g, 0, 0, 1.2); g.fill(); g.globalAlpha = 1; } // light all round it
+  pen(g, col, .05);
+  if (level > 2) { g.save(); g.rotate(t * .25); for (let i = 0; i < 6; i++) { g.rotate(TAU / 6); g.beginPath(); g.moveTo(.86, -.12); g.lineTo(1, 0); g.lineTo(.86, .12); g.closePath(); both(g); } g.restore(); }
+  if (rank > 1) { g.save(); g.rotate(TAU / 24); for (let i = 0; i < 12; i++) { g.rotate(TAU / 12); g.lineWidth = .05; g.strokeStyle = rank > 3 ? GOLD : col; line(g, [.8, -.07], [.88, -.05], [.88, .05], [.8, .07]); } g.restore(); g.strokeStyle = col; } // a toothed collar
+  if (rank) g.fillStyle = tint(type, [0, .1, .13, .16, .19, .26][rank]);
+  g.lineWidth = rank > 1 ? .065 : .05; dot(g, 0, 0, .78); both(g); if (level > 1) { g.lineWidth = .035; dot(g, 0, 0, .69); g.stroke(); g.fillStyle = col; for (let i = 0; i < 6; i++) { dot(g, C(i * TAU / 6 + TAU / 12) * .78, S(i * TAU / 6 + TAU / 12) * .78, .065); g.fill(); } }
+  if (rank > 3) { g.strokeStyle = GOLD; g.lineWidth = .03; dot(g, 0, 0, .735); g.stroke(); g.strokeStyle = col; }
+  g.lineWidth = .028; g.setLineDash([.2, .12]); dot(g, 0, 0, .6); g.lineDashOffset = -t * .3; g.stroke(); g.setLineDash([]);
+  if (AIMS[type]) g.rotate(aim); const trim = back => { if (!rank || !own) return; pen(g, rank > 2 ? GOLD : blendTo(type), .045, tint(type, .2)); own(g, rank > 2, back, t); };
+  trim(true); pen(g, col, .06, rank > 4 ? tint(type, .42) : rank > 2 ? tint(type, .22) : DARK); GUN[type](g, level, t); trim(false); g.restore();
+  if (rank > 4) { g.save(); g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const a = t * .7 + i * TAU / 3, k = .1 + .04 * S(t * 5 + i * 2), x = C(a) * .88, y = S(a) * .88; g.beginPath(); for (let q = 0; q < 8; q++) { const b = q * TAU / 8, z = q % 2 ? k * .25 : k; g.lineTo(x + S(b) * z, y - C(b) * z); } g.closePath(); g.fill(); } g.restore(); }
+};
+const pale = {}, blendTo = type => pale[type] ??= blend(A.TOWER[type], '#ffffff', .45);
 
 // ---------- the ultimates: eight-sided and bigger than any turret. how: ballista = how far it is wound up, lens = its heat, turncoat = how close the next giant is, both 0..1 ----------
 A.ULT = { ballista: '#8f7bff', midas: '#ffcf3f', turncoat: '#4be8a4', oak: '#7fdc5a', wall: '#ffab5e', lens: '#ffdc9c', pot: '#ff4fd8' }; A.MOON = '#a9c8ff';
@@ -11201,7 +11309,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     return { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, T };
   };
   // a turret as it looks everywhere: on the map, in your hand and on buttons. One tile wide, around 0,0
-  G.drawTower = (g, type, level = 1, t = 0, aim = 0) => {
+  G.drawTower = (g, type, level = 1, t = 0, aim = 0, rank = G.turretRank?.(type) || 0) => {
     const ult = D.towers[type].ult,
       z = ult ? 0.5 : 0.66;
     g.save();
@@ -11210,7 +11318,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.scale(1.75, 1.75);
       ART.moon(g, level, t);
     } else if (ult) ART.ultimate(g, type, level, t, aim, 0.6);
-    else ART.turret(g, type, level, t, aim);
+    else ART.turret(g, type, level, t, aim, rank);
     g.restore();
   };
   const usedRows = m => {
@@ -11540,7 +11648,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.pushes = 0;
       const boom = ev.find(e => e.k === 'boom');
       for (const e of ev) {
-        if (e.k === 'hit') this.hit('any', e.x, e.y, e.d);
+        if (e.k === 'hit') this.hit(e.big ? 'crit' : 'any', e.x, e.y, e.d, '', ART.TOWER[e.big]);
         if (e.k === 'die') {
           if (this.show.cash) this.pop('cash', e.x, e.y, e.pay);
           if (this.show.coins) this.pop('coins', e.x, e.y, e.coins);
@@ -11728,7 +11836,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     // small numbers where ants fall. Ones close together join up, so a big crowd makes a few big numbers.
     // a damage number. Taps in the same second add up, and at most 12 show at once: the largest ones
-    hit(kind, x, y, n, more = '') {
+    hit(kind, x, y, n, more = '', col = '') {
       if (!(n > 0)) return;
       const H = this.hits,
         o =
@@ -11743,11 +11851,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         return;
       }
       if (H.length >= 12) {
-        const i = H.reduce((a, p, i) => (p.kind === 'any' && (a < 0 || p.n < H[a].n) ? i : a), -1);
-        if (i < 0 || (kind === 'any' && H[i].n >= n)) return;
+        const i = H.reduce((a, p, i) => ((p.kind === 'any' || p.kind === 'crit') && (a < 0 || p.n < H[a].n) ? i : a), -1);
+        if (i < 0 || ((kind === 'any' || kind === 'crit') && H[i].n >= n)) return;
         H.splice(i, 1);
       }
-      H.push({ kind, x, y, n, more, t: 0 });
+      H.push({ kind, x, y, n, more, col, t: 0 });
     }
     drawHits(g, dt) {
       this.hits = this.hits.filter(p => (p.t += dt) < (p.kind === 'tap' ? 1.6 : p.kind === 'boom' ? 1.2 : 0.7));
@@ -11759,7 +11867,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       for (const p of this.hits) {
         const end = p.kind === 'tap' ? 1.6 : p.kind === 'boom' ? 1.2 : 0.7,
           up = p.kind === 'tap' ? Math.max(0, p.t - 1) * 1.2 : p.t * 0.4,
-          px = p.kind === 'boom' ? 15 : p.kind === 'tap' ? 10 : 7.5,
+          px = p.kind === 'boom' ? 15 : p.kind === 'tap' ? 10 : p.kind === 'crit' ? 12 * (1 + 0.5 * Math.max(0, 1 - p.t * 8)) : 7.5,
           t = G.num(Math.max(1, Math.round(p.n)));
         g.save();
         g.translate(p.x, p.y - (p.kind === 'boom' ? 0 : 0.65) - up);
@@ -11768,7 +11876,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.font = `800 ${px}px Ants Text, system-ui, sans-serif`;
         g.lineWidth = px * 0.28;
         g.strokeStyle = 'rgba(8,10,24,.85)';
-        g.fillStyle = p.kind === 'boom' ? '#ffd98a' : p.kind === 'tap' ? '#9ff2ff' : '#ffffff';
+        g.fillStyle = p.kind === 'boom' ? '#ffd98a' : p.kind === 'tap' ? '#9ff2ff' : p.col || '#ffffff';
         g.strokeText(t, 0, 0);
         g.fillText(t, 0, 0);
         if (p.more) {
@@ -13025,11 +13133,19 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]);
       if (fi >= 0) {
-        g.fillStyle = '#fff';
-        for (let i = 0; i <= fi; i++) {
+        g.lineCap = 'round';
+        for (const [w, c] of [
+          [0.2, 'rgba(6,8,20,.85)'],
+          [0.12, '#fff'],
+        ]) {
+          g.strokeStyle = c;
+          g.lineWidth = w;
           g.beginPath();
-          g.arc(t.c + 0.12 + i * 0.16, t.r + 0.08, 0.06, 0, TAU);
-          g.fill();
+          for (let i = 0; i <= fi; i++) {
+            g.moveTo(t.c + 0.12 + i * 0.16, t.r + 0.08);
+            g.lineTo(t.c + 0.121 + i * 0.16, t.r + 0.08);
+          }
+          g.stroke();
         }
       } // one dot or two: which form it has
       if (sel) {
@@ -14502,6 +14618,8 @@ G.home = M => {
   const { app, R, $, D, U } = M,
     ART = globalThis.ART,
     N = G.neon,
+    XP = (ART.XP =
+      '<svg class="xp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.700 5v10L12 22l-8.700-5V7z"/><path d="M7.500 14.500L12 9.500l4.500 5"/></svg>'), // turret experience
     TAU = Math.PI * 2,
     F = G.field('map1'),
     MID = 0.43, // how high on the screen an opened thing stands
@@ -14547,6 +14665,7 @@ G.home = M => {
     range: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8M12 1v5M12 18v5M1 12h5M18 12h5',
     more: 'M12 2.500a9.500 9.500 0 100 19 9.500 9.500 0 000-19M12 7.500v9M7.500 12h9',
     pace: ART.ICONS.faster,
+    crit: 'M12 5.500a6.500 6.500 0 100 13 6.500 6.500 0 000-13M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6',
     special: 'M12 2.500l2.900 6.200 6.600.900-4.800 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700-4.800-4.700 6.600-.900z',
     form: ART.ICONS.forms,
     ult: ART.ICONS.ultimates,
@@ -14574,6 +14693,7 @@ G.home = M => {
       bombPower: '#ffb03b',
       bombWait: '#ffe95c',
       special: '#ff9df0',
+      crit: '#ffae57',
       range: '#6fdcff',
       more: '#7dff9e',
       pace: '#6fdcff',
@@ -14611,11 +14731,13 @@ G.home = M => {
             ? 'more'
             : q.startsWith('more.')
               ? 'special'
-              : q.startsWith('up.')
-                ? q.split('.')[2]
-                : q === 'orbDmg'
-                  ? 'dmg'
-                  : q,
+              : q.startsWith('crit.')
+                ? 'crit'
+                : q.startsWith('up.')
+                  ? q.split('.')[2]
+                  : q === 'orbDmg'
+                    ? 'dmg'
+                    : q,
     word = q => WORD[q] || (q.startsWith('kind.') ? D.stats[q].name : q.startsWith('form.') ? 'Form' : D.stats[q].short || D.stats[q].name);
   // the same picture, color and short name for an upgrade everywhere, also in a run
   const look = q => ({ pic: svg(icon(q)).replace('<svg', '<svg class="ic"'), col: COL[icon(q)] || '#a9c8ff', word: word(q) });
@@ -14739,7 +14861,7 @@ G.home = M => {
   // everything you can click, from what the save has opened
   function setObjs() {
     const s = app.save,
-      ups = q => [`up.${q}.dmg`, `up.${q}.speed`, `up.${q}.range`, `more.${q}`, `kind.${q}`],
+      ups = q => [`up.${q}.dmg`, `up.${q}.speed`, `up.${q}.range`, `crit.${q}`, `more.${q}`, `kind.${q}`],
       power = Math.min(1, Math.log10(Math.max(1, U.stat.orbDmg(lvl('orbDmg')))) / 3),
       early = !Object.keys(D.turret.kinds).some(q => s.got[q] || only(ups(q)).length), // only the little turret from the very start
       list = [];
@@ -15568,12 +15690,16 @@ G.home = M => {
     const s = app.save;
     say($('coinsNow'), price(Math.floor(coins())));
     if (!at) {
+      $('turretH').hidden = true;
       for (const b of $('homeS').children) {
         const o = objs[b.dataset.o];
         b.classList.toggle(
           'can',
           !M.locked() &&
-            !!(o.can?.() || o.stats?.some(q => (D.stats[q] ? !D.stats[q].form && M.lot(q).n && M.lot(q).cost <= s.coins : M.ultCost(q) <= s.rare))),
+            !!(
+              o.can?.() ||
+              o.stats?.some(q => (D.stats[q] ? !D.stats[q].form && !M.low(q) && M.lot(q).n && M.lot(q).cost <= M.purse(q) : M.ultCost(q) <= s.rare))
+            ),
         );
       }
       return;
@@ -15593,19 +15719,29 @@ G.home = M => {
       }
       const ult = q.startsWith('ult.'),
         { n, cost: v } = ult ? { n: M.ultCost(q) < 1e9 ? 1 : 0, cost: M.ultCost(q) } : M.lot(q),
-        have = ult ? s.rare : s.coins,
-        poor = !n || v > have || M.locked();
+        have = ult ? s.rare : M.purse(q),
+        low = !ult && M.low(q),
+        poor = !n || low || v > have || M.locked();
+      c.classList.toggle('shut', !!low);
       c.classList.toggle('poor', poor);
       c.classList.toggle('full', !n);
       b.classList.toggle('no', poor);
-      c.style.setProperty('--f', n ? clamp(have / v, 0, 1) : 1);
+      c.style.setProperty('--f', low ? 0 : n ? clamp(have / v, 0, 1) : 1);
       {
         const [, id, i] = q.split('.');
         b.lastChild.textContent = ult ? `${s.ults[id][+i]}/${D.ult.levels}` : `${G.num(lvl(q))}/${G.num(D.stats[q].max)}`;
       }
-      say(cost, !n ? 'Full' : ult ? SHARD + v : price(v));
-      b.setAttribute('aria-label', n ? `Buy ${b.children[1].textContent} for ${G.num(Math.ceil(v))}` : b.children[1].textContent + ', full');
+      say(cost, !n ? 'Full' : low ? 'Turret level ' + low : ult ? SHARD + v : D.stats[q].xp ? XP + G.num(Math.ceil(v)) : price(v));
+      b.setAttribute(
+        'aria-label',
+        low
+          ? `${b.children[1].textContent}, opens at turret level ${low}`
+          : n
+            ? `Buy ${b.children[1].textContent} for ${G.num(Math.ceil(v))}`
+            : b.children[1].textContent + ', full',
+      );
     }
+    grown(o.tower);
     const T = sel
       ? M.tell(sel)
       : o.offer
@@ -15624,6 +15760,23 @@ G.home = M => {
     b.firstChild.textContent = T.now || '';
     b.lastChild.textContent = T.next || '';
     c.textContent = T.why || '';
+  }
+
+  // under an opened turret: its level, the steps to the next one, and the experience it can spend
+  function grown(q) {
+    const E = $('turretH'),
+      X = D.turret.xp;
+    E.hidden = !q || !D.turret.kinds[q] || !objs[at].stats.some(k => D.stats[k]?.xp);
+    if (E.hidden) return;
+    const n = U.turretUps(app.save.stats, q),
+      l = U.turretLevel(app.save.stats, q),
+      on = l >= X.most ? X.each : n % X.each;
+    E.style.setProperty('--c', ART.TOWER[q]);
+    E.style.top = app.h * MID + 100 * u + 'px';
+    say(
+      E,
+      `<em>${D.towers[q].name}</em><b>${l >= X.most ? 'Highest level' : 'Level ' + l}</b><p>${Array.from({ length: X.each }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join('')}</p><span>${XP}${G.num(app.save.txp?.[q] || 0)}</span><small>Beaten enemies pay this turret experience. Enemies it only hit pay half.</small>`,
+    );
   }
 
   // the button for Target priority, beside an orb or a turret that shoots
@@ -16790,6 +16943,14 @@ G.makeAfter = M => {
       line('Dice found', r.dice ? num(r.dice) : ''),
       line('Extra coins from gold', r.gold ? num(r.gold) : ''),
     );
+    // turret experience, a line for every kind that earned some
+    const xp = Object.keys(D.turret.kinds).filter(k => r.xp?.[k] >= 1 && app.save.got[k]);
+    if (xp.length) {
+      const all = el('div', 'xps');
+      for (const k of xp)
+        add(all, add(el('p', 'fact'), tower(k, 24), el('span', '', D.towers[k].name), Object.assign(el('b'), { innerHTML: '+' + ART.XP + num(r.xp[k]) })));
+      add(left, el('h4', 'xpt', 'Turret experience'), all);
+    }
     const foot = el('div', 'foot');
     if (o.auto) add(foot, repeat(true), until(o.auto), button('Main menu', o.auto.home, 'mid home'), button('Next run', o.auto.go, 'go'));
     else if (o.past) add(foot, button('Back', o.past === 'log' ? done : list, 'go'));
@@ -17387,6 +17548,8 @@ G.makeRoots = M => {
     locked: () => locked(),
     open: k => open(k),
     lot: k => shopLot(k),
+    purse: k => purse(k),
+    low: k => tooLow(k),
     buy: k => buy(k),
     hold: (b, f) => hold(b, f),
     forms: kind => formsOf(kind),
@@ -17426,13 +17589,21 @@ G.makeRoots = M => {
           why: 'Two ways for this turret to fight. Click to see both.',
         };
       const { n, cost } = shopLot(q),
-        short = Math.ceil(cost - app.save.coins);
+        short = Math.ceil(cost - purse(q)),
+        low = tooLow(q);
       return {
-        name: t.turret || t.more ? `${D.towers[t.turret || t.more].name}: ${t.short.toLowerCase()}` : t.name,
+        name: t.xp ? `${D.towers[t.xp].name}: ${t.short.toLowerCase()}` : t.name,
         level: `level ${G.num(l)} of ${G.num(t.max)}`,
         now: effect(q, l, true),
         next: n ? effect(q, l + n, true) : '',
-        why: (locked() ? 'Locked during a run. ' : n && short > 0 ? `${G.num(short)} more coins needed. ` : '') + blurb(q),
+        why:
+          (locked()
+            ? 'Locked during a run. '
+            : low
+              ? `Opens at turret level ${low}. `
+              : n && short > 0
+                ? `${G.num(short)} more ${t.xp ? 'experience' : 'coins'} needed. `
+                : '') + blurb(q),
       };
     },
   }));
@@ -18868,6 +19039,7 @@ G.makeRoots = M => {
     backAt = now;
     const s = app.save;
     if (!s || app.locked) return;
+    if (secs) G.back.learn(s, secs * app.pace);
     const r = G.back.rate(s) * app.pace;
     if (!r) return;
     backOwed += r * secs;
@@ -19107,6 +19279,7 @@ G.makeRoots = M => {
           : g.less
             ? `After 2 days your orb earned half${g.less > 1 ? ', after a week a quarter' : ''}.`
             : `At ${pct(g.share)} of your best recent pace${g.fast > 1 ? `, ${g.fast}x speed` : ''}.`) +
+        (Object.keys(g.xp || {}).some(k => app.save.got[k]) ? ' Your turrets earned experience too.' : '') +
         (G.duel.waits(app.save) ? ' A challenge is open today.' : ''),
       true,
     );
@@ -19198,6 +19371,7 @@ G.makeRoots = M => {
     'more.goblin': [own('goblin'), ' goblins'],
     'more.orc': [l => `Holds ${own('orc')(l)}, hits ${3 + Math.floor(l / 2)}`],
   });
+  for (const k in D.turret.kinds) show['crit.' + k] = [l => Math.round(U.stat['crit.' + k](l) * 1000) / 10 + '%', ' chance'];
   const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret);
   for (const k of TUP)
     show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
@@ -19305,12 +19479,18 @@ G.makeRoots = M => {
     const t = D.stats[k];
     return (
       app.save.stats[k] > 0 ||
-      ((!t.more || Object.keys(D.turret.stats).reduce((n, u) => n + (app.save.stats[`up.${t.more}.${u}`] || 0), 0) >= D.turret.needs) &&
-        (!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) &&
+      ((!t.form || U.count(app.save.stats['kind.' + t.form] || 0) >= D.form.needs) &&
         (bought() >= (t.after || 0) || app.save.told['group.' + t.group]) &&
         (!t.got || app.save.got[t.got]))
     );
   });
+  // turret upgrades are paid with the experience of that kind, everything else with coins
+  const purse = k => (D.stats[k].xp ? app.save.txp?.[D.stats[k].xp] || 0 : app.save.coins),
+    tooLow = k => {
+      const t = D.stats[k];
+      return t.opens && U.turretLevel(app.save.stats, t.xp) < t.opens ? t.opens : 0; // the turret level it opens at
+    };
+  G.turretRank = k => (D.turret.kinds[k] && app.save ? Math.floor(U.turretLevel(app.save.stats, k) / D.turret.xp.look) : 0); // how grand a kind looks
   let hintT = 0,
     hintKeep = false;
   const hint = (t, away) => {
@@ -19474,7 +19654,7 @@ G.makeRoots = M => {
     const s = app.save,
       t = D.stats[k],
       l = s.stats[k] || 0;
-    return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run ? lotNow('shop') : 1, s.coins);
+    return U.lot(q => U.statCost(k, q), l, (t.max || 1e9) - l, t.run || t.crit ? lotNow('shop') : 1, purse(k));
   };
   $('lotS').onclick = () => {
     nextLot('shop');
@@ -19485,13 +19665,22 @@ G.makeRoots = M => {
       l = s.stats[k] || 0,
       { n, cost } = shopLot(k);
     if (!n || shut()) return false;
-    if (s.coins < cost) {
-      hint(`You need ${G.num(Math.ceil(cost - s.coins))} more coins for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`);
+    const kind = D.stats[k].xp,
+      low = tooLow(k);
+    if (low) {
+      hint(`Opens at turret level ${low}.`);
       return false;
     }
-    s.coins -= cost;
-    s.spent += cost;
-    G.missions.add(s, 'spend', cost);
+    if (purse(k) < cost) {
+      hint(`You need ${G.num(Math.ceil(cost - purse(k)))} more ${kind ? 'experience' : 'coins'} for ${n > 1 ? n + ' levels of ' : ''}${D.stats[k].name}.`);
+      return false;
+    }
+    if (kind) s.txp[kind] -= cost;
+    else {
+      s.coins -= cost;
+      s.spent += cost;
+      G.missions.add(s, 'spend', cost);
+    }
     s.stats[k] = l + n;
     if (k === 'pace') {
       s.pace = U.stat.pace(l + n);
@@ -20140,6 +20329,10 @@ G.makeRoots = M => {
     const T = D.towers[t.type],
       fee = app.sim.moveFee;
     $('tower').querySelector('b').textContent = T.name;
+    if (D.turret.kinds[t.type])
+      $('tower')
+        .querySelector('b')
+        .append(Object.assign(document.createElement('small'), { textContent: 'Level ' + U.turretLevel(app.save.stats, t.type) }));
     const fo = (D.forms[t.type] || []).find(f => app.sim.fm[f.id]);
     $('tower').querySelector('span').textContent = fo ? `${fo.name}. ${fo.blurb}` : T.blurb;
     $('tMove').textContent = (t.pot ? 'Take out' : 'Move') + (app.arranging ? '' : ' ' + dollars(fee));
@@ -20284,9 +20477,14 @@ G.makeRoots = M => {
       b.innerHTML = '<div><b></b><span></span> <i></i></div>';
       b.querySelector('b').textContent = D.towers[k].short;
       c.width = c.height = 60;
-      g.translate(30, 30);
-      g.scale(66, 66);
-      G.drawTower(g, k, 1, 0, -0.6);
+      b.repaint = () => {
+        b.rank = G.turretRank(k);
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, 60, 60);
+        g.setTransform(66, 0, 0, 66, 30, 30);
+        G.drawTower(g, k, 1, 0, -0.6);
+      };
+      b.repaint();
       b.prepend(c);
       $('tows').append(b);
       b.onclick = () => {
@@ -20344,6 +20542,7 @@ G.makeRoots = M => {
     $('deck').classList.toggle('many', kinds > 2);
     $('tows').classList.toggle('crowd', kinds > 4);
     for (const b of $('tows').querySelectorAll('button')) {
+      if (b.repaint && b.rank !== G.turretRank(b.dataset.tower)) b.repaint();
       const k = b.dataset.tower,
         w = s.why(k),
         free = R.placing?.free;
