@@ -568,7 +568,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.2344","v":"0.1.46.0","notes":"Perks: from wave 200 on you pick one every 200 waves, for the rest of that run. New labs for them. Every lab has a Repeat switch. The Colossus is weaker at higher levels: giants used to pay for the next giant, so he grew without end."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.2350","v":"0.1.47.0","notes":"Shape the nest: from wave 2,500 in the ant nest on, dig the road wider or fill it in before a run, on every map."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1571,7 +1571,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     autoTap: 1 / 3,
     // Shape the nest (src/dig.js). from, map: the best wave that opens it. waves: each gives a map one more piece. wide: how wide a dug tile is. free: the narrowest way that has to stay open, share: and at least this much of what is there now. orb, gate: how close pieces may get
     shape: {
-      off: true,
+      off: false,
       from: 2500,
       map: 'map1',
       waves: [100, 250, 500, 500, 1000, 1000, 2000, 2000, 2000, 3500, 3500, 3500],
@@ -2548,6 +2548,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         does: 'Press its button, then click the crowd. Every enemy in the blast gets hurt.',
         now: 'New: the Bomb! Press its button, then click the crowd.',
       },
+      { id: 'shape', wave: 2500, goal: 'shaping the nest', does: 'Before a run, dig the road wider or fill it in, on every map.' },
       { id: 'stay', wave: 15, goal: 'towers that stay', does: 'Your turrets stay where they are when a run ends.' },
       { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', does: 'Research makes things a little stronger for good, also while the game is closed.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', does: 'Buy a faster game speed in the vault and keep it for good.' },
@@ -21623,6 +21624,7 @@ G.makeShape = M => {
     mods: 'ultimates',
     mine: 'pickaxe',
     perks: 'perks',
+    shape: 'pickaxe',
   };
   const picOf = id => (D.maps[id] ? 'maps' : NEWS[id.replace(/[.\d].*$/, '')]) || 'milestones',
     // an unlock in words: its name, what it does, and its picture
@@ -21651,6 +21653,11 @@ G.makeShape = M => {
         'swap',
       );
     else if (M.lanes) add(M.lanes.wave, `The ${M.lanes.name} opens`, 'In every run, about half the horde takes it from this wave on.', 'signpost');
+    if (G.dig.open(app.save))
+      for (const w of new Set(D.shape.waves)) {
+        const n = D.shape.waves.filter(q => q === w).length;
+        add(w, `${n} ${n === 1 ? 'piece' : 'pieces'} for shaping`, 'Dig the road wider or fill it in on this map.', 'pickaxe');
+      }
     if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.', 'ultimates');
     for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.', 'looks');
     for (const q of D.songs)
