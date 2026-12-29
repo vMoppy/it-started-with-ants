@@ -438,7 +438,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #wall:has(.pack) #winfo{display:none}.wb.card,.wb.pack{padding:0;border:0;background:none;box-shadow:none;overflow:visible}.wb.card:hover,.wb.pack:hover{background:none;translate:0 calc(-4*var(--u))}.wb.card.sel{filter:drop-shadow(0 0 calc(9*var(--u)) var(--c))}.wb.card.on::before{content:"";position:absolute;inset:calc(-3*var(--u)) calc(-1*var(--u));border-radius:calc(12*var(--u));box-shadow:0 0 calc(16*var(--u)) calc(3*var(--u)) #7dff9e;opacity:.75}.wb.card canvas{position:relative!important}.wb.card small{position:absolute;bottom:calc(-20*var(--u));left:50%;transform:translateX(-50%);font-size:max(11px,calc(13*var(--u)));font-weight:800;color:#7dff9e;white-space:nowrap}
 .wb.pack small{position:absolute;top:calc(100% - 12*var(--u));left:50%;transform:translateX(-50%);padding:.1em .7em;border-radius:1em;background:#080a18;border:2px solid var(--c);font-size:max(12px,calc(15*var(--u)));font-weight:800;white-space:nowrap}.wb.pack.up:is(.new,.level) canvas{animation:cardin .4s cubic-bezier(.2,1.6,.4,1)}.wb.pack.new small{background:#7dff9e;color:#06230f;border-color:#7dff9e}.wb.pack.level small{background:#ffe95c;color:#2a2200;border-color:#ffe95c}.wb.pack.up.epic{filter:drop-shadow(0 0 calc(18*var(--u)) #ff6cf0)}@keyframes cardin{from{scale:1.14}}
 .wb .two{display:grid;gap:.15em;text-align:left}.wb.wide .two .cost{font-size:1em}.wb.money{gap:calc(10*var(--u));padding:calc(12*var(--u))}.wb.money>b{font-size:calc(34*var(--u));font-weight:900}.wb.money>span{font-size:calc(20*var(--u));font-weight:800;color:var(--c)}.wb.money small{font-size:max(12px,calc(15*var(--u)));color:#b9c6ee;line-height:1.3}.wb.money .to{color:#fff;font-weight:800;border-top:2px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:.5em;width:80%}.coin.big{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
-#gemsN{color:#ff9cc8}#questsR{position:relative!important}#side #questsR{height:62px;width:62px;margin-left:-8px}#questsR small{font-size:10.5px;font-weight:700;color:#7dff9e;white-space:nowrap}@container (max-height:559.9px){#side #questsR{height:40px;width:46px;margin-left:0}#questsR small{display:none}}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
+#gemsN{color:#ff9cc8}#questsR{position:relative!important}#questsR span{font-size:9.7px;letter-spacing:-.03em;white-space:nowrap}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
 #missions{background:#070a18!important}#missions :is(.week,.quest){background:#0c1026;border:2px solid #34437c}#missions .quest{font:inherit;color:#fff;text-align:left}#missions .quest .pays{font-weight:800;color:#ff9cc8;font-size:15px}#missions .quest.can{border-color:#7dff9e;box-shadow:0 0 16px rgba(125,255,158,.35);cursor:pointer}#missions .quest.can .pays{color:#7dff9e}#missions .quest .pays{display:flex;align-items:center;gap:.3em}#missions .swap{margin-left:auto;background:none;border:0;color:#8f9cd0;font:inherit;font-size:15px;padding:2px 6px;cursor:pointer}#missions .swap:hover{color:#fff}#missions .more:first-of-type{margin:-4px 4px 10px}#missions .more{color:#aebcf0;font-size:14px;margin:10px 4px 16px}#missions .box{width:96px;margin-left:-48px;font-size:16px}#missions .road{margin-right:52px}
 #purse.three{font-size:max(13px,calc(21*var(--u)));gap:.55em}.wb.turn{font-size:calc(20*var(--u));font-weight:800}.wb.money .g svg{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
 /* the closed bar on a big screen: four emblems, one open row */
@@ -491,6 +491,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 #turretH small.xp{font-size:max(11px,calc(15*var(--u)));font-weight:800;color:#dfe6ff;margin-top:calc(-3*var(--u))}
 #side #labsR{position:relative}#labsR.idle::after{content:"";position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#ff4a55;box-shadow:0 0 6px #ff4a55}
 .wb.flip span{font-size:calc(14.5*var(--u));letter-spacing:-.01em}
+#facts{position:absolute;left:148px;top:60px;width:430px;display:flex;flex-wrap:wrap;gap:2px 13px;font-size:14px;color:#eaf1ff;text-shadow:0 0 4px #04050d,0 0 4px #04050d,0 1px 2px #04050d}#facts span{display:flex;align-items:center;gap:4px}#facts i{display:flex}#facts svg{width:16px;height:16px;fill:none;stroke:#7fdcff;stroke-width:2.2}#facts .foes svg{stroke:#ff7a86}#facts .foes b{color:#ffc3c8}#facts canvas{width:20px;height:20px}
+#bossB{position:absolute;left:50%;top:62px;width:min(420px,34%);transform:translateX(-10%);display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3;font-size:15px;color:#ffd6f0;text-shadow:0 0 4px #04050d,0 1px 2px #04050d}#bossB[hidden]{display:none}#bossB>b{white-space:nowrap}#bossB>span{position:relative;flex:1;height:22px;border-radius:11px;background:#080a18;border:2px solid #ff3fb4;box-shadow:0 0 12px #ff3fb466;overflow:hidden}#bossB i{position:absolute;inset:0;background:#c22a86;transform-origin:0 50%}#bossB em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff}
+#stage:has(#bossB:not([hidden])):not(:has(.cover:not([hidden]))) #toast{top:94px}
+@container (max-width:959.9px){#facts{display:none}#bossB{left:50%;top:52px;transform:translateX(-50%)}}
+#facts canvas{position:static;inset:auto}
+#missions .bmaps{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}#missions .quest.gone{opacity:.45;filter:grayscale(1)}#missions .quest.gone .pays{color:#fff}#facts .dot{width:11px;height:11px;border-radius:50%;background:#dff6ff;box-shadow:0 0 7px 2px #58c8ff;margin:0 3px}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -503,7 +509,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <button id="bomb" aria-label="Bomb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="bombI"/></svg><b>Bomb</b><span></span></button>
 <button id="autoB" class="panel" aria-label="Automatic runs" hidden>Auto</button>
 <button id="pace" class="panel" aria-label="Game speed" hidden></button>
-<div id="side"><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button><button id="questsR" class="panel" aria-label="Quests" hidden></button><button id="statsR" class="panel" aria-label="Stats"></button></div><div id="foe" hidden></div><div id="stats" class="panel" hidden></div>
+<div id="side"><button id="menuR" class="panel" aria-label="Main menu"></button><button id="labsR" class="panel" aria-label="Labs" hidden></button><button id="questsR" class="panel" aria-label="Quests" hidden></button><button id="statsR" class="panel" aria-label="Stats"></button></div><div id="foe" hidden></div><div id="facts"></div><div id="bossB" hidden><b></b><span><i></i><em></em></span></div><div id="stats" class="panel" hidden></div>
 <button id="pauseB" class="panel" aria-label="Pause"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><rect x="1" width="5" height="18" rx="1.5"/><rect x="10" width="5" height="18" rx="1.5"/></svg></button>
 </div>
 <button id="full" class="panel" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button>
@@ -551,7 +557,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1742","v":"0.1.42.1","notes":"No more sound when a boss comes. The main menu runs much lighter. Up to 20 Walking Chests wait for you. Red dot on Labs while a lab is free."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.1758","v":"0.1.43.0","notes":"Zooming in no longer freezes the game. A boss has its health bar at the top. Under the orb's health: enemy health and attack, and damage per shot. Range counts the small squares of the path. Collected quests stay, with a timer."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1103,6 +1109,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       },
     },
     // every: which waves bring a boss. share: its health is this part of the whole wave's, and at least `least` basic enemies'. hold: how long it stays frozen or held, pull: how far it is dragged, next to a basic one. wave: how many whole waves it pays
+    tile: 2, // players count in the small squares of the path's grid: so many for one of the map's own tiles
     boss: { every: 10, share: 0.3, least: 12, hold: 0.25, pull: 0.25, wave: 1 },
     special: { from: 8, most: 0.4, flatAt: 2000, power: 0.6 },
     towers: {
@@ -1486,7 +1493,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       storm: [
         { id: 'chain', name: 'Long Chain', blurb: 'Lightning jumps further, and later to more enemies.', best: 'Best when enemies are spread out' },
-        { id: 'clap', name: 'Thunderclap', blurb: 'Every 10th strike hits everything within 2 tiles.', best: 'Best against tight crowds' },
+        { id: 'clap', name: 'Thunderclap', blurb: 'Every 10th strike hits everything within 4 tiles.', best: 'Best against tight crowds' },
       ],
       fire: [
         { id: 'wild', name: 'Wildfire', blurb: 'Burning enemies burst when beaten and hurt the ones around them.', best: 'Best against tight crowds' },
@@ -1503,7 +1510,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       squirrel: [
         { id: 'hard', name: 'Hard Nuts', blurb: 'Nuts hit harder with every bounce.', best: 'Best when enemies are spread out' },
-        { id: 'acorn', name: 'Acorn Bomb', blurb: 'Every 10th nut bursts and hits everything within 2 tiles.', best: 'Best against tight crowds' },
+        { id: 'acorn', name: 'Acorn Bomb', blurb: 'Every 10th nut bursts and hits everything within 4 tiles.', best: 'Best against tight crowds' },
       ],
       gnome: [
         {
@@ -9019,11 +9026,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         took: !!d.week.took[i],
       })),
     waiting: d => (missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length + d.quests.list.filter(q => q.done).length : 0),
-    // the gems of a finished quest. It leaves the board
+    // the gems of a finished quest. Its place (p) stays taken, greyed out in `gone`, until new quests come
     collect(d, i) {
       const q = d.quests.list[i];
       if (!q?.done) return 0;
       d.quests.list.splice(i, 1);
+      (d.quests.gone ??= []).push({ k: q.k, kind: q.kind, goal: q.goal, p: q.p });
       d.quests.sum++;
       if (G.mods?.open(d)) d.mods.dust += D.modules.dust.quest;
       return G.cards.pay(d, D.gems.quest);
@@ -9060,7 +9068,14 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         q = Z.list[i];
       if (!q || q.done || !missions.canSwap(d, now)) return null;
       Z.swap = dayOf(now);
-      return (Z.list[i] = missions.fresh(d, S, q.kind || q.k));
+      return (Z.list[i] = { ...missions.fresh(d, S, q.kind || q.k), p: q.p });
+    },
+    // seconds until the place of a collected quest gets a new one: two at a time, the first collected first
+    again: (d, q, now = Date.now()) => missions.next(d, now) + Math.floor((d.quests.gone || []).indexOf(q) / MQ.pair) * MQ.every,
+    // how many are done, and how many there are, collected ones too
+    score: d => {
+      const n = (d.quests.gone || []).length;
+      return [d.quests.list.filter(q => q.done).length + n, d.quests.list.length + n];
     },
     // seconds until the next pair. 0: it waits for room
     next: (d, now = Date.now()) => Math.max(0, (d.quests.at - now) / 1000),
@@ -9107,9 +9122,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           d.week.n++;
           out.done.push(q);
         }
+      const gone = (Z.gone ??= []),
+        spot = () => [0, 1, 2, 3, 4, 5, 6, 7].find(p => ![...Z.list, ...gone].some(q => q.p === p));
+      for (const q of Z.list) q.p ??= spot();
       const add = n => {
         for (; n > 0; n--) {
-          Z.list.push(missions.fresh(d, S));
+          Z.list.push({ ...missions.fresh(d, S), p: gone.shift()?.p ?? spot() });
           out.fresh++;
         }
       };
@@ -12245,7 +12263,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       cut++;
     return Object.assign(A, { halo, q, hw, cut, hh: (hw * (q - cut * 2)) / q });
   };
-  N.shades = (px, who, kind, dpr) => SHADES.map((s, i) => N.sheet(px, who, kind, tone(ART.KIND[kind], s), dpr, !i, !i)); // only the first is drawn at every step of its health, the others borrow those
+  N.shade = (px, who, kind, dpr, i) => N.sheet(px, who, kind, tone(ART.KIND[kind], SHADES[i]), dpr, !i, !i); // only the first is drawn at every step of its health, the others borrow those
 
   // ---- the grid: points joined by springs, so every blast rolls through it as a wave
   const GAP = 0.5;
@@ -12601,27 +12619,30 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   };
   // All of a horde's drawings packed close together in one picture: no empty edges to draw over and over, and a graphics card can draw the whole crowd in one go.
   // Gives each sheet its place: k (the picture), x, y (first step), w, h (one step) and ox, oy (from its corner to its middle)
+  // the part of its square that a sheet really uses
+  function box(A) {
+    const { c, s } = A,
+      W = c.width,
+      d = c.getContext('2d').getImageData(0, 0, W, s * A.rows).data;
+    let l = s,
+      r = 0,
+      t = s,
+      b = 0;
+    for (let y = 0; y < s * A.rows; y++)
+      for (let x = 0; x < W; x++)
+        if (d[(y * W + x) * 4 + 3] > 3) {
+          const u = x % s,
+            v = y % s;
+          if (u < l) l = u;
+          if (u > r) r = u;
+          if (v < t) t = v;
+          if (v > b) b = v;
+        }
+    A.box = r < l ? [0, 0, 1, 1] : [Math.max(0, l - 1), Math.max(0, t - 1), Math.min(s, r + 2), Math.min(s, b + 2)];
+    return A;
+  }
   function pack(list) {
-    const cut = list.map(A => {
-      const { c, s } = A,
-        W = c.width,
-        d = c.getContext('2d').getImageData(0, 0, W, s * A.rows).data;
-      let l = s,
-        r = 0,
-        t = s,
-        b = 0;
-      for (let y = 0; y < s * A.rows; y++)
-        for (let x = 0; x < W; x++)
-          if (d[(y * W + x) * 4 + 3] > 3) {
-            const u = x % s,
-              v = y % s;
-            if (u < l) l = u;
-            if (u > r) r = u;
-            if (v < t) t = v;
-            if (v > b) b = v;
-          }
-      return r < l ? [0, 0, 1, 1] : [Math.max(0, l - 1), Math.max(0, t - 1), Math.min(s, r + 2), Math.min(s, b + 2)];
-    });
+    const cut = list.map(A => A.box || box(A).box);
     let y = 0,
       wide = 1;
     const at = cut.map(([l, t, r, b], i) => {
@@ -12729,6 +12750,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.time = 0;
       this.placing = null;
       this.wear = {};
+      this.turn = 0;
       this.slow = 0;
       this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
@@ -12863,7 +12885,29 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // the fingers are still again: paint the map and the horde sharp at this size
     sharpen() {
       this.loose = null;
-      this.paintGround(true);
+      if (!this.zoom) {
+        if (this.all?.shown !== [this.T, this.X, this.Y].join()) return this.paintGround(true);
+        this.land = this.all;
+        this.bg = this.all.bg;
+        this.shown = this.all.shown;
+        return this.dress();
+      }
+      const D = this.closer(),
+        A = this.all,
+        k = this.T * this.dpr,
+        z = this.T / this.base.T, // the bigger picture is q times the whole map, the screen shows it z times
+        x = (this.X - this.base.X * z) * this.dpr,
+        y = (this.Y - this.base.Y * z) * this.dpr,
+        L = (this.land = { ...A, rest: null, k, x: this.X * this.dpr, y: this.Y * this.dpr });
+      for (const n of ['bg', 'walls']) {
+        const c = (L[n] = mk(this.cv.width, this.cv.height)),
+          g = c.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(D[n], x, y, (D[n].width * z) / D.q, (D[n].height * z) / D.q);
+      }
+      this.bg = L.bg;
+      this.dress();
+      this.shown = L.shown = [this.T, this.X, this.Y].join();
     }
     // how big the horde is drawn before it is stamped. Very close up it stops growing and gets stretched instead, to save memory
     size() {
@@ -12875,26 +12919,94 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       const w = this.wear.orb || '';
       this.orbSkin = w && D.maps[w].skin;
       const who = this.wear.horde || this.sim.map.look || 'ant',
-        px = (this.px = this.size()),
-        unit = (px / 0.62) * 3.78, // pixels for an enemy one tile in radius
-        Z = (this.sheets[who + Math.round(px)] ??= {});
-      if (!Z.ants) {
-        Z.ants = {};
-        for (const k in D.enemies) if (k !== 'boss') Z.ants[k] = N.shades(unit * D.enemies[k].r, who, k, this.dpr);
-        Z.giant = N.sheet(unit * 0.38, who, 'tank', '#4be8a4', this.dpr, true);
-        pack([...Object.values(Z.ants).flat(), Z.giant]);
-        const boss = N.sheet(unit * D.enemies.boss.r, who, 'boss', ART.KIND.boss, this.dpr, true, true); // on a picture of its own: one big picture for all draws slower
-        pack([boss]);
-        Z.ants.boss = [boss, boss, boss];
+        px = this.size(),
+        key = who + Math.round(px);
+      if (!this.sheets[key]) {
+        // drawing them takes half a second. Zoomed in, the ones for the whole map stay on until the bigger ones are ready, a small piece in each picture
+        if (this.zoom && this.who === who && this.ants) {
+          if (this.sewing?.key !== key) this.sewing = { key, of: this.sheets, work: this.sew(who, px) };
+          return;
+        }
+        for (const it = this.sew(who, px); ; ) {
+          const q = it.next();
+          if (q.done) {
+            this.sheets[key] = q.value;
+            break;
+          }
+        }
       }
+      const Z = this.sheets[key];
+      this.px = px;
       this.ants = Z.ants;
       this.giantArt = Z.giant;
+      this.crewArt = Z.crew;
       this.who = who;
-      this.crewArt ??= {};
-      if (this.crewArt.px !== px) {
-        this.crewArt = { px, a: N.sheet(unit * 0.17, 'ant', 'basic', '#fff0d8', this.dpr), b: N.sheet(unit * 0.17, 'goblin', 'fast', '#f3ffb8', this.dpr) };
-        pack([this.crewArt.a, this.crewArt.b]);
+    }
+    *sew(who, px) {
+      const unit = (px / 0.62) * 3.78, // pixels for an enemy one tile in radius
+        dpr = this.dpr,
+        ants = {},
+        some = [];
+      for (const k in D.enemies) {
+        if (k === 'boss') continue;
+        ants[k] = [];
+        for (let i = 0; i < 3; i++) {
+          some.push((ants[k][i] = box(N.shade(unit * D.enemies[k].r, who, k, dpr, i))));
+          yield;
+        }
       }
+      const giant = box(N.sheet(unit * 0.38, who, 'tank', '#4be8a4', dpr, true));
+      yield;
+      pack([...some, giant]);
+      yield;
+      const boss = box(N.sheet(unit * D.enemies.boss.r, who, 'boss', ART.KIND.boss, dpr, true, true)); // on a picture of its own: one big picture for all draws slower
+      yield;
+      pack([boss]);
+      ants.boss = [boss, boss, boss];
+      const crew = { a: N.sheet(unit * 0.17, 'ant', 'basic', '#fff0d8', dpr), b: N.sheet(unit * 0.17, 'goblin', 'fast', '#f3ffb8', dpr) };
+      pack([crew.a, crew.b]);
+      return { ants, giant, crew };
+    }
+    // ---- zoomed in, the ground comes from one bigger picture of the whole map, so moving about never has to paint it again. It's painted once, a tile in each few pictures
+    closer() {
+      const W = this.cv.width,
+        H = this.cv.height,
+        light = this.orbSkin?.light?.[1] || '70,170,255',
+        key = [this.base.T, this.base.X, this.base.Y, W, H, light, JSON.stringify(this.wear)].join(),
+        old = this.deep;
+      if (old?.key === key && old.F === this.sim.F) return old;
+      const q = Math.max(1, Math.min(3, Math.sqrt(9e6 / (W * H))));
+      return (this.deep = { key, F: this.sim.F, light, q, n: 0, w: Math.ceil((W * q) / 4), h: Math.ceil((H * q) / 4) });
+    }
+    // one of its 16 tiles
+    piece(D) {
+      const { q, w, h, n } = D,
+        P = 70, // painted past its sides, so the glow of the lines doesn't stop there
+        c = n % 4,
+        r = Math.floor(n / 4),
+        z = q * this.dpr,
+        { T, X, Y } = this.base,
+        base = { ...this.base, T: T * z, X: X * z, Y: Y * z },
+        cv = { width: w + P * 2, height: h + P * 2 },
+        V = { T: T * z, dpr: 1, X: X * z - c * w + P, Y: Y * z - r * h + P, w: this.w * z, h: this.h * z, cv, base, wear: this.wear, sim: this.sim },
+        Z = N.paint(V, D.light);
+      for (const k of ['bg', 'walls']) (D[k] ??= mk(w * 4, h * 4)).getContext('2d').drawImage(Z[k], P, P, w, h, c * w, r * h, w, h);
+      D.n++;
+    }
+    // called in every picture while the map is zoomed in and nobody moves it
+    refine() {
+      if (this.sewing && (this.sewing.of !== this.sheets || !this.zoom)) this.sewing = null;
+      const D = this.closer();
+      if (++this.turn % 3) return;
+      if (D.n < 16) return this.piece(D);
+      if (this.loose != null) return this.sharpen();
+      const S = this.sewing;
+      if (!S) return;
+      const q = S.work.next();
+      if (!q.done) return;
+      this.sheets[S.key] = q.value;
+      this.sewing = null;
+      this.dress();
     }
     // a run begins: the camera pulls back from the orb until the whole map shows
     pullBack(secs = 0.9) {
@@ -13422,7 +13534,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
     draw(al, dt) {
       if (this.fly) this.land2(dt);
-      if (this.loose != null && !this.fingers && this.time - this.loose > 0.3) this.sharpen();
+      if (this.zoom && !this.home && !this.fly) {
+        if (!this.fingers && (this.loose == null || this.time - this.loose > 0.12)) this.refine();
+      } else if (this.loose != null && !this.fingers && this.time - this.loose > 0.3) this.sharpen();
       let g = this.g;
       const { dpr, T, sim } = this,
         S = sim.S,
@@ -13862,13 +13976,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             g.fill();
             g.stroke();
           }
+      // a boss has its bar at the top of the screen (src/stats.js)
       for (const e of S.enemies)
-        if (e.type === 'boss') {
-          g.save();
-          g.translate(e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al);
-          ART.healthArc(g, 0.95, Math.max(0, e.hp / e.mhp), '#ffd6f0');
-          g.restore();
-        } else if ((e.type === 'tank' || e.type === 'shielder') && e.hp < e.mhp) {
+        if ((e.type === 'tank' || e.type === 'shielder') && e.hp < e.mhp) {
           // the arc of the big ones goes away 2 seconds after the last hit
           const o = this.hurtAt.get(e) || { hp: e.mhp, t: -9 };
           if (e.hp < o.hp - e.mhp * 0.001) o.t = time;
@@ -18903,8 +19013,8 @@ G.makeRoots = M => {
   const most = () => Math.floor(app.sim.ult('oak', 0) / STEP + 1e-6),
     far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const show = t => {
-    const n = Math.round(pts.length * STEP * 10) / 10;
-    box.querySelector('b').textContent = `${n} of ${Math.floor(most() * STEP)} tiles`;
+    const n = Math.round(pts.length * STEP * D.tile * 10) / 10;
+    box.querySelector('b').textContent = `${n} of ${Math.floor(most() * STEP * D.tile)} tiles`;
     box.querySelector('span').textContent =
       t ||
       (pts.length ? (pts.length >= most() ? 'That is as long as they get.' : 'Drag on from any root.') : 'Hold and drag along the road, starting at the tree.');
@@ -20152,7 +20262,7 @@ G.makeShape = M => {
             : T.dmg
               ? [`Hits for ${per(d)}, ${per(r)} times a second${T.hits > 1 ? `, up to ${T.hits} enemies each time` : ''}.`]
               : []),
-        `Reaches ${per(T.range)} tiles. You have ${s.countOf(k)} of ${s.limit(k)}.`,
+        `Reaches ${per(T.range * D.tile)} tiles, the small squares on the path. You have ${s.countOf(k)} of ${s.limit(k)}.`,
       ];
     }
     const t = D.stats[k],
@@ -21447,7 +21557,7 @@ G.makeShape = M => {
   });
   const TUP = Object.keys(D.stats).filter(k => D.stats[k].turret);
   for (const k of TUP)
-    show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
+    show[k] = k.endsWith('range') ? [l => per(D.towers[D.stats[k].turret].range * D.tile * U.stat[k](l)), ' tiles'] : [l => '+' + pct(U.stat[k](l) - 1)];
   const formLv = id => app.save.stats['form.' + id] || 0,
     // coins to put a form in use: nothing the first time
     swapCost = id => (app.save.tried[id] && formLv(id) ? Math.ceil(U.statCost('form.' + id, formLv(id) - 1) * D.form.swap) : 0),
@@ -21471,7 +21581,7 @@ G.makeShape = M => {
     slotsHere = () => 1 + (map().best >= D.ult.secondSlot) + !!app.save.got[D.ult.thirdSlot];
   const ultVal = (id, k, l) => {
     const s = D.ults[id].stats[k],
-      v = U.ultStat(id, k, l);
+      v = U.ultStat(id, k, l) * (/^ tiles/.test(s.unit) ? D.tile : 1);
     return s.whole ? String(v) : s.to < 3 ? v.toFixed(2) : v >= 20 ? v.toFixed(0) : v.toFixed(v % 1 ? 1 : 0);
   };
   let picking = null;
@@ -23794,7 +23904,7 @@ G.makeShape = M => {
       return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : m ? `${m} min` + (s % 60 ? ` ${s % 60} s` : '') : `${s} s`;
     };
   const num = (q, v) => (q.show ? pct(q.show === 'over' ? v - 1 : v) : String(Math.round(v * 1000) / 1000)),
-    at = (k, l) => num(N.list[k], D.ult[N.list[k].knob] + L.per(k) * l);
+    at = (k, l) => num(N.list[k], (D.ult[N.list[k].knob] + L.per(k) * l) * (/# tiles/.test(N.list[k].text) ? D.tile : 1));
   const does = (k, l, more) => {
     const q = N.list[k];
     if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
@@ -24082,9 +24192,21 @@ G.makeShape = M => {
       road,
     );
     if (M.asks(d)) {
-      const list = el('div', 'bmaps');
-      for (const [n, q] of d.quests.list.entries()) {
-        const can = q.done,
+      const list = el('div', 'bmaps'),
+        gone = d.quests.gone || [];
+      for (const q of [...d.quests.list, ...gone].sort((a, b) => a.p - b.p)) {
+        if (gone.includes(q)) {
+          const c = el('div', 'quest gone'),
+            head = el('div'),
+            when = el('div', 'pays');
+          head.append(el('b', '', M.text(q)), el('span', '', 'Collected'));
+          c.append(head, el('div', 'bar'), when);
+          list.append(c);
+          rows.push(() => (when.textContent = `New quest in ${time(M.again(d, q))}`));
+          continue;
+        }
+        const n = d.quests.list.indexOf(q),
+          can = q.done,
           c = el(can ? 'button' : 'div', 'quest' + (can ? ' done can' : '')),
           head = el('div'),
           num = el('span'),
@@ -24132,7 +24254,7 @@ G.makeShape = M => {
           (more.textContent =
             M.next(d) > 0 ? `Next ${D.missions.quests.pair} quests in ${time(M.next(d))}.` : 'Board full. New quests come when there is room.'),
       );
-      box.append(el('h3', '', 'Daily quests'), more, ...(d.quests.list.length ? [list] : []));
+      box.append(el('h3', '', 'Daily quests'), more, ...(list.firstChild ? [list] : []));
     }
     if (!app.roomy && G.duel.shown(d)) {
       const b = el('button', 'mid', 'Challenge'); // on big screens it stands at home
@@ -24150,14 +24272,12 @@ G.makeShape = M => {
   // the button in a run: it says how many of the quests are done
   const side = d => {
     const b = $('questsR'),
-      l = d.quests.list,
-      n = l.filter(q => q.done).length;
+      [n, all] = M.score(d);
     b.hidden = !M.open(d);
-    b.lastChild.hidden = !l.length;
-    b.lastChild.textContent = `${n} of ${l.length} done`;
+    b.lastChild.textContent = all ? `${n}/${all} Dailies` : 'Quests';
     b.classList.toggle('wait', M.waiting(d) > 0);
   };
-  $('questsR').innerHTML = app.home.svg('quests') + '<span>Quests</span><small></small>';
+  $('questsR').innerHTML = app.home.svg('quests') + '<span>Quests</span>';
   $('questsR').onclick = paint;
   sheet.querySelector('header .mid').onclick = () => {
     sheet.hidden = true;
@@ -25977,6 +26097,7 @@ G.makeShape = M => {
     app = G.app,
     ART = globalThis.ART,
     D = G.data,
+    U = G.rules,
     R = app.view,
     W = app.wall,
     { plate, words, put, svg, el } = W.kit,
@@ -26080,6 +26201,63 @@ G.makeShape = M => {
     box.style.left = R.X + e.x * R.T + 'px';
     box.style.top = R.Y + (e.y - D.enemies[e.type].r) * R.T - 10 + 'px';
   }
+  // ---- under the orb's health: what enemies of this wave have, and what one shot of the orb and of each kind of turret does
+  let kinds = '';
+  const short = v => (v < 10 ? Math.round(v * 100) / 100 : v < 100 ? Math.round(v * 10) / 10 : num(v)) + '';
+  function facts() {
+    const s = app.sim,
+      w = Math.max(1, s.S.wave),
+      list = [
+        ['hp', 'Health of an ordinary enemy now', U.enemyHp(w, s.map) * D.enemies.basic.hp * s.tough, '', 'foes'],
+        ['dmg', 'What one hit of an ordinary enemy takes from the orb now', s.blow({ w, type: 'basic' }), '', 'foes'],
+        ['orb', 'What one shot of the orb does', D.orb.dmg * s.power('orbDmg') * (s.cd.brightStar || 1), ''],
+      ];
+    for (const k of new Set(s.S.towers.map(t => t.type))) {
+      const T = D.turret.kinds[k] && s.tw(k);
+      if (!T?.dmg) continue;
+      const each = T.burn || T.crew;
+      list.push([
+        k,
+        `What one ${T.name} does ${T.burn ? 'a second to a burning enemy' : T.crew ? 'a second with each ant' : 'with one hit'}`,
+        T.dmg * s.dmg * (T.crew ? T.hz * s.stat('speed') : 1),
+        each ? '/s' : '',
+      ]);
+    }
+    const box = $('facts'),
+      key = list.map(q => q[0]).join();
+    if (key !== kinds) {
+      kinds = key;
+      box.replaceChildren(
+        ...list.map(([k, tip, , , c]) => {
+          const e = add(el('span', c || ''), k === 'orb' ? el('i', 'dot') : D.towers[k] ? tower(k, 24) : svgOf(k), el('b'));
+          e.title = tip;
+          return e;
+        }),
+      );
+    }
+    list.forEach((q, i) => {
+      const t = short(q[2]) + q[3],
+        b = box.children[i].lastChild;
+      if (b.textContent !== t) b.textContent = t;
+    });
+  }
+  const svgOf = k => {
+    const e = el('i');
+    e.innerHTML = svg(k);
+    return e;
+  };
+  // ---- a boss: its own bar at the top, for the one that is closest to falling
+  function boss(run) {
+    const l = run ? app.sim.S.enemies.filter(e => e.type === 'boss' && e.hp > 0) : [],
+      box = $('bossB');
+    box.hidden = !l.length;
+    if (!l.length) return;
+    const e = l.reduce((a, b) => (b.hp / b.mhp < a.hp / a.mhp ? b : a)),
+      [name, bar] = box.children;
+    name.textContent = l.length > 1 ? `Boss, 1 of ${l.length}` : 'Boss';
+    bar.children[0].style.transform = `scaleX(${Math.max(0, e.hp / e.mhp)})`;
+    bar.children[1].textContent = `${num(Math.max(1, Math.ceil(e.hp)))} / ${num(Math.ceil(e.mhp))}`;
+  }
   let n = 0;
   setInterval(() => {
     if (!app.save || !app.sim || document.hidden) return;
@@ -26087,7 +26265,11 @@ G.makeShape = M => {
     app.sim.tells = run && app.save.set.hits === 2;
     label();
     if (!run && !$('stats').hidden && !app.playing) toggle(false);
-    if (run && ++n % 8 === 0) paint();
+    boss(run);
+    if (run && ++n % 8 === 0) {
+      facts();
+      paint();
+    }
   }, 60);
 
   // ---- the log book
