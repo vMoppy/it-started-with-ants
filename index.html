@@ -240,9 +240,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @container (max-width:959.9px) or (max-height:559.9px){.mrew .gem{font-size:20px!important}.mrew .gem small{font-size:13px}.mile.rare{min-height:86px}}
 .mrew .coin{justify-self:end}
 #load{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0d18;color:#79dcff;font-size:26px}#load[hidden]{display:none}#load span{width:220px;height:8px;border-radius:4px;background:#2a3152;overflow:hidden}#load i{display:block;height:100%;background:#79dcff;transform:scaleX(0);transform-origin:0 50%}#load p{font-size:15px;color:#aab6e8}
-#missions .list{margin-top:10px;overflow-y:auto}#missions .week{background:#1b2140;border-radius:14px;padding:14px 18px 12px;margin-bottom:12px}#missions .week>p{font-size:16px;font-weight:700;color:#fff}#missions .week>small{font-size:14px;color:#aebcf0}#missions .road{position:relative;height:96px;margin:10px 34px 0 6px}#missions .road>span{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:6px;background:#3b4782;overflow:hidden}#missions .road>span i{display:block;height:100%;background:#6fd96a;border-radius:6px}
+#missions .list{margin-top:10px;overflow-y:auto}#missions .week{background:#1b2140;border-radius:14px;padding:14px 18px 12px;margin-bottom:12px}#missions .week>p{font-size:16px;font-weight:700;color:#fff}#missions .week>small{font-size:14px;color:#aebcf0}#missions .road{position:relative;height:96px;margin:10px 34px 0 6px}#missions .road>span{position:absolute;left:0;right:0;top:70px;height:12px;border-radius:6px;background:#1a2145;overflow:hidden}#missions .road>span i{display:block;height:100%;background:#6fd96a;border-radius:6px}
 #missions .box{position:absolute;top:0;width:72px;margin-left:-36px;height:62px;border-radius:12px;border:2px solid #3b4780;background:#232b55;color:#d9b8ff;display:grid;place-content:center;font-weight:800;font-size:18px;line-height:1.1}#missions .box small{font-size:12px;font-weight:600;color:#aebcf0}#missions .box::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:20px;background:#3b4780}#missions .box.can{border-color:#6fd96a;background:#2c4a3c;color:#fff;box-shadow:0 0 18px rgba(111,217,106,.45)}#missions .box.can small{color:#a6ff7a}#missions .box.took{opacity:.5}
-#missions .quest{background:#1b2140;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:7px}#missions .quest>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;font-weight:700;color:#fff}#missions .quest span{font-variant-numeric:tabular-nums;color:#aebcf0;white-space:nowrap}#missions .quest .bar{height:8px;border-radius:4px;background:#3b4782;overflow:hidden}#missions .quest .bar i{display:block;height:100%;background:#79dcff}#missions .quest.done span{color:#a6ff7a}#missions .quest.done .bar i{background:#6fd96a}
+#missions .quest{background:#1b2140;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:7px}#missions .quest>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;font-weight:700;color:#fff}#missions .quest span{font-variant-numeric:tabular-nums;color:#aebcf0;white-space:nowrap}#missions .quest .bar{height:8px;border-radius:4px;background:#1a2145;overflow:hidden}#missions .quest .bar i{display:block;height:100%;background:#79dcff}#missions .quest.done span{color:#a6ff7a}#missions .quest.done .bar i{background:#6fd96a}
 /* mute the music: next to full screen in the menus, just under the top bar in a run, and in the corner of every full page */
 #mute{right:12px;top:8px;width:44px;height:40px;display:grid;place-items:center;z-index:9;border-color:#4d5d99}#mute .cut{display:none;stroke:#ff7d8c}#mute.off{color:#8794c4}#mute.off .cut{display:inline}
 #stage:has(#full:not([hidden])) #mute{right:64px}#stage:has(#hud:not([hidden])) #mute{right:0;top:var(--top);border-color:transparent;background:none}#stage:has(#hud:not([hidden])) #badge{right:44px;top:calc(var(--top) + 7px)}
@@ -439,7 +439,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wb.pack small{position:absolute;top:calc(100% - 12*var(--u));left:50%;transform:translateX(-50%);padding:.1em .7em;border-radius:1em;background:#080a18;border:2px solid var(--c);font-size:max(12px,calc(15*var(--u)));font-weight:800;white-space:nowrap}.wb.pack.up:is(.new,.level) canvas{animation:cardin .4s cubic-bezier(.2,1.6,.4,1)}.wb.pack.new small{background:#7dff9e;color:#06230f;border-color:#7dff9e}.wb.pack.level small{background:#ffe95c;color:#2a2200;border-color:#ffe95c}.wb.pack.up.epic{filter:drop-shadow(0 0 calc(18*var(--u)) #ff6cf0)}@keyframes cardin{from{scale:1.14}}
 .wb .two{display:grid;gap:.15em;text-align:left}.wb.wide .two .cost{font-size:1em}.wb.money{gap:calc(10*var(--u));padding:calc(12*var(--u))}.wb.money>b{font-size:calc(34*var(--u));font-weight:900}.wb.money>span{font-size:calc(20*var(--u));font-weight:800;color:var(--c)}.wb.money small{font-size:max(12px,calc(15*var(--u)));color:#b9c6ee;line-height:1.3}.wb.money .to{color:#fff;font-weight:800;border-top:2px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:.5em;width:80%}.coin.big{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
 #gemsN{color:#ff9cc8}#questsR{position:relative!important}#side #questsR{height:62px;width:62px;margin-left:-8px}#questsR small{font-size:10.5px;font-weight:700;color:#7dff9e;white-space:nowrap}@container (max-height:559.9px){#side #questsR{height:40px;width:46px;margin-left:0}#questsR small{display:none}}#questsR.wait{box-shadow:0 0 12px #7dff9e;border-color:#7dff9e}
-#missions{background:#070a18!important}#missions :is(.week,.quest){background:#0c1026;border:2px solid #34437c}#missions .quest{font:inherit;color:#fff;text-align:left}#missions .quest .pays{font-weight:800;color:#ff9cc8;font-size:15px}#missions .quest.can{border-color:#7dff9e;box-shadow:0 0 16px rgba(125,255,158,.35);cursor:pointer}#missions .quest.can .pays{color:#7dff9e}#missions .quest.got{opacity:.55}#missions .more{color:#aebcf0;font-size:14px;margin:10px 4px 16px}#missions .box{width:96px;margin-left:-48px;font-size:16px}#missions .road{margin-right:52px}
+#missions{background:#070a18!important}#missions :is(.week,.quest){background:#0c1026;border:2px solid #34437c}#missions .quest{font:inherit;color:#fff;text-align:left}#missions .quest .pays{font-weight:800;color:#ff9cc8;font-size:15px}#missions .quest.can{border-color:#7dff9e;box-shadow:0 0 16px rgba(125,255,158,.35);cursor:pointer}#missions .quest.can .pays{color:#7dff9e}#missions .quest .pays{display:flex;align-items:center;gap:.3em}#missions .swap{margin-left:auto;background:none;border:0;color:#8f9cd0;font:inherit;font-size:15px;padding:2px 6px;cursor:pointer}#missions .swap:hover{color:#fff}#missions .more:first-of-type{margin:-4px 4px 10px}#missions .more{color:#aebcf0;font-size:14px;margin:10px 4px 16px}#missions .box{width:96px;margin-left:-48px;font-size:16px}#missions .road{margin-right:52px}
 #purse.three{font-size:max(13px,calc(21*var(--u)));gap:.55em}.wb.turn{font-size:calc(20*var(--u));font-weight:800}.wb.money .g svg{width:calc(96*var(--u));height:calc(96*var(--u));margin:calc(12*var(--u))}
 /* the closed bar on a big screen: four emblems, one open row */
 #stage #emb{display:flex;gap:14px;flex:none;overflow:visible}#emb[hidden],#pinB[hidden],#stage #deck #tows[hidden]{display:none}#stage #emb button{all:unset;position:relative;width:56px;height:56px;cursor:pointer;border-radius:50%;transition:transform .1s}#stage #emb button[hidden]{display:none}#stage #emb button:hover{transform:scale(1.07)}#stage #emb button:active{transform:scale(.95)}#stage #emb button:focus-visible{outline:3px solid #fff}#emb canvas{position:absolute;left:50%;top:50%;width:106px;height:106px;transform:translate(-50%,-50%);pointer-events:none}#emb small{position:absolute;right:-3px;bottom:-4px;font-size:12px;font-weight:800;color:#9fb0e6;text-shadow:0 0 4px #04050d,0 0 4px #04050d}
@@ -472,6 +472,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 @container (max-width:959.9px) or (max-height:559.9px){#tower b small{display:none}}
 .wb.card.veiled canvas{filter:blur(calc(5*var(--u))) brightness(1.9)}.wt.told{width:calc(226*var(--u));margin-left:calc(-113*var(--u));transform:none;white-space:normal;text-align:center;display:grid;gap:calc(3*var(--u));font-size:max(11px,calc(14*var(--u)));line-height:1.2;color:#cdd8fb}.wt.told b{color:#fff;font-size:1.1em}.wt.told em{font-style:normal;color:#7dff9e}.wt.told.one{width:calc(520*var(--u));margin-left:calc(-260*var(--u));font-size:max(13px,calc(20*var(--u)))}
 #wall canvas.nest{position:absolute;border-radius:calc(12*var(--u));box-shadow:0 0 0 calc(2.5*var(--u)) #4a55a8,0 0 calc(22*var(--u)) #4a55a866;cursor:pointer;touch-action:none}img.ore{width:1.5em;height:1.5em;vertical-align:-.42em;margin-right:.15em}#winfo span img.ore{font-size:calc(38*var(--u))}.wt.more{display:flex;align-items:center;gap:calc(6*var(--u))}.wt.more small{display:inline}.wt.more b{color:#fff}.wt.head2{font-size:calc(30*var(--u));font-weight:900;transform:translate(-50%,-50%);top:0}.wt.mhead{font-size:calc(23*var(--u));font-weight:900;color:#fff;transform:translate(-50%,-50%)}.wt.msay{color:#b9c6ee;font-size:max(12px,calc(15*var(--u)));line-height:1.35}.wt.mgot{display:grid;gap:calc(9*var(--u));font-size:calc(21*var(--u));color:#ffd98a}.wt.mgot b{color:#fff}.wt.mgot small{white-space:normal;width:calc(250*var(--u))}.wt.maway{color:#ffd98a;transform:translate(-50%,-50%);font-size:max(12px,calc(15*var(--u)))}.cnt{display:inline!important;color:#9fb0e6;font-size:.82em!important}.wb.metal{gap:calc(3*var(--u));align-content:center}.wb.metal canvas{margin:0 auto}.wb.metal small{color:#b9c6ee}.wb.ob{padding:0 calc(6*var(--u));font-size:max(10px,calc(14.5*var(--u)));line-height:1.12}.wb.ob img.ore{width:1.25em;height:1.25em;vertical-align:-.27em}.wb.ob .two{gap:calc(1*var(--u))}
+.wt.mrow{width:calc(560*var(--u));text-align:left!important}.wt.mrow span{color:#cfd8ff;margin-left:.6em}.wt.mrow .yes{color:#7dff9e}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -532,7 +533,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0525","v":"0.1.37.0","notes":"New: the ant mine, from wave 50 on map 5. Your own ants dig for ore, also while the game is closed. Build rooms, buy ore upgrades and turn turrets into metal."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.0536","v":"0.1.38.0","notes":"Quests: two new ones every 8 hours, up to 8 on the board, five weekly rewards. Four new cards, and War Drum, Last Stand, Bubble and Understudy work better. New: the Mining Turret, with the ant mine. The second lab costs less. Auto-buy is now called Auto-spend."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -863,7 +864,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       awaySpeed: {
         group: 'economy',
         name: 'Away pay',
-        blurb: 'While the game is closed, the orb keeps earning coins for you, only slower: # of what it would earn in the same time with you playing.',
+        blurb: "How much your game earns while it's closed. Now an hour away pays # of what an hour of playing pays.",
         cost: 1e6,
         up: 3.5,
         max: 10,
@@ -1530,6 +1531,18 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     // The ant mine (src/mine.js): times are seconds for one ant, prices are in ore and grow with the layer the ore comes from. off: true hides it and what it does, what players own stays
     mine: {
       off: false,
+      miner: {
+        rate: 5,
+        by: 0.1,
+        most: 20,
+        cost: 5e10,
+        up: 2.5,
+        first: [
+          [0.8, 0.2],
+          [0.5, 0.5],
+        ],
+        then: [0.8, 0.2],
+      }, // the Mining Turret. rate: ore an hour, by: more for each level, first: shares of ore 1 and 2 on the first maps. Map t after those: `then` of ore t - 1 and t
       wide: 24, // blocks from side to side
       door: 12, // where the way in is
       rows: 30, // in the first layer, and `more` in every one after it
@@ -1698,7 +1711,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         ult: [['up', '+# @', [1, 2, 3, 4, 5]]],
       },
       reroll: { cost: 10, lock: 10 },
-      dust: { one: 60, day: 40, quest: 8, quests: 10, melt: [4, 12, 40, 130] }, // one in 60 special enemies
+      dust: { one: 60, day: 40, quest: 6, melt: [4, 12, 40, 130] }, // one in 60 special enemies
       dice: { one: 60, day: 60 },
       chest: { one: 20, ten: 180, odds: [0.68, 0.22, 0.04, 0.06], by: 30 }, // Common, Rare, Epic, unique. A unique with the 30th at the latest
       drop: { every: [5400, 9000], rare: 0.2 }, // seconds of play
@@ -1738,23 +1751,29 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
     // Weekly missions: every finished daily quest fills the bar, and a box pays Orb Shards at so many quests. They open with map number `map`.
     // on: false hides the daily quests again. They open together with gems.
-    // aDay: new ones each day, never two of a kind. wait: how many days' worth can wait. A target is `minutes` of play at the speed of the last `runs` runs, and at least `least`
+    // pair: how many come together, every `every` seconds, also while the game is closed. most: places on the board. start: how many a new player gets. A target is `minutes` of play at the speed of the last `runs` runs, and at least `least`
     missions: {
       map: 4,
       boxes: [
-        { at: 7, pay: 5 },
-        { at: 13, pay: 10 },
-        { at: 18, pay: 15 },
+        { at: 7, pay: 2 },
+        { at: 14, pay: 4 },
+        { at: 21, pay: 6 },
+        { at: 28, pay: 8 },
+        { at: 35, pay: 10 },
       ],
       quests: {
         on: true,
-        aDay: 3,
-        wait: 3,
+        pair: 2,
+        every: 28800,
+        most: 8,
+        start: 4,
         minutes: 10,
         runs: 5,
         special: ['tank', 'shielder', 'ranger', 'fast'],
         kinds: {
           kills: { text: 'Defeat # enemies', least: 50 },
+          turrets: { text: 'Defeat # enemies with your turrets', least: 20 },
+          orb: { text: 'Defeat # enemies with your orb', least: 20 },
           special: { text: 'Defeat # @', least: 5, names: { tank: 'tanks', shielder: 'shielders', ranger: 'shooters', fast: 'fast enemies' } },
           coins: { text: 'Earn # coins in runs', least: 100 },
           waves: { text: 'Survive # waves', least: 5 },
@@ -1768,7 +1787,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     labs: {
       cell: 'Cell',
       cells: 'Cells',
-      prices: [5e6, 1e9, 5e10, 2e12],
+      prices: [3e6, 1e9, 5e10, 2e12],
       autoRooms: 2,
       ultRooms: 3,
       drops: [
@@ -1812,15 +1831,15 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         },
         autoBuy: {
           tab: 'general',
-          name: 'Auto-buy',
+          name: 'Auto-spend',
           got: 'again.map1',
           max: 3,
           secs: [21600, 86400, 259200],
           cost: [1e8, 2e10, 1e12],
           text: [
-            'Automatic runs spend your cash for you. In the Auto panel you tick the upgrades you want, and the cheapest of them is always bought next',
-            'Adds a second way to buy: you put the upgrades in an order, and the first one on your list that you can pay for is bought',
-            'Adds a third way to buy: you split your cash, for example half for damage and half for health, and each part buys its own upgrade',
+            'When runs restart by themselves, your cash buys upgrades without you. It takes the cheapest one you ticked',
+            'You choose the order in which it buys',
+            'You split your cash, for example 60% on damage and 40% on health',
           ],
         },
         faster: {
@@ -2233,7 +2252,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', does: 'Research makes things a little stronger for good, also while the game is closed.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', does: 'Buy a faster game speed in the vault and keep it for good.' },
       { id: 'shots', wave: 30, goal: 'More shots for the orb', does: 'The orb can shoot at several enemies at once. Buy it at the orb.' },
-      { id: 'quests', wave: 35, goal: 'daily quests', does: 'Three small goals a day. They pay gems.' },
+      { id: 'quests', wave: 35, goal: 'daily quests', does: 'Small goals, two new ones every 8 hours. They pay gems.' },
       { id: 'cannon', wave: 40, goal: 'the Cannon' },
       { id: 'again.map1', wave: 50, goal: 'automatic runs', does: 'Press Auto at the top of a run, and the next one starts by itself.' },
       { id: 'head1', wave: 75, head: 0.25, goal: 'a Head start', does: 'Runs begin with 25% of the most levels you bought with cash in one run.' },
@@ -2331,6 +2350,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         goal: 'the ant mine',
         does: 'Your own ants dig for ore, also while the game is closed. Ore makes all turrets stronger.',
       },
+      { id: 'miner', map: 'map5', wave: 50, goal: 'the Mining Turret' },
       { id: 'mods2', map: 'map5', wave: 350, goal: 'two more module slots', does: 'One for coins and cash, one for your Ultimate Towers.' },
       { id: 'squirrel', map: 'map2', wave: 600, goal: 'the Squirrel Tower' },
       { id: 'gnome', map: 'map3', wave: 400, goal: 'the Gnome Tower' },
@@ -4108,9 +4128,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     from: 'map2', // the free ones and the Walking Chest come with this unlock. Until then floating gems take `slow` times as long
     float: { pay: 2, every: [300, 660], slow: 2, stay: 25 },
     free: { pay: 5, every: 1200 },
-    quest: 6, // for one daily quest
-    quests: 7, // more for all of a day's three
-    boxes: [10, 15, 25], // in the weekly boxes, with their Orb Shards
+    quest: 4, // for one daily quest
+    boxes: [5, 10, 10, 15, 20], // in the weekly boxes, with their Orb Shards
     waves: { 50: 20, 100: 30, 250: 40, 500: 50, 1000: 60, 2000: 80, 3000: 100 }, // once on every map
     more: 0.25, // a map pays this much more than the one before
     // for each step of an achievement, by how many steps it has. about 3,000 in all
@@ -4133,7 +4152,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     ten: 180,
     odds: { common: 0.7, rare: 0.25, epic: 0.05 },
     epicBy: 40,
-    start: ['heavyHitter', 'quickHands', 'thickShell', 'coinPurse'],
+    start: ['heavyHitter', 'quickHands', 'thickShell', 'padding', 'coinPurse'],
     copies: [1, 5, 12, 23, 39, 61, 90],
     slots: [50, 100, 200, 300, 400, 500, 600, 750, 1000, 1200, 1400, 1600, 1800, 2500], // the price of the second slot, the third...
   };
@@ -4144,11 +4163,15 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     quickHands: card('common', 'Quick Hands', 1.03, 1.2, 'x', 'The orb and your turrets attack # as fast.'),
     thickShell: card('common', 'Thick Shell', 1.06, 1.4, 'x', 'Orb health #.'),
     greenThumb: card('common', 'Green Thumb', 1.1, 1.7, 'x', 'Orb Health Regen #.'),
+    padding: card('common', 'Padding', 0.03, 0.15, '%', 'Your orb takes # less damage.'),
+    sharpEdges: card('common', 'Sharp Edges', 1.1, 1.7, 'x', 'Turret damage #.', { got: 'arrow', by: 'the Arrow Tower' }),
     longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Turret range #.'),
     coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
     pocketMoney: card('common', 'Pocket Money', 5, 35, 'n', 'Start with the cash of the first # waves.'),
     loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.', { got: 'bomb', by: 'the Bomb' }),
     brightStar: card('common', 'Bright Star', 1.1, 1.7, 'x', "Damage of the orb's own shots #.", { map: 'map2', wave: 150 }),
+    keenEye: card('rare', 'Keen Eye', 0.03, 0.15, '%', 'The orb and your turrets have a # chance to hit twice as hard.'),
+    overcharge: card('rare', 'Overcharge', 1.06, 1.4, 'x', 'Your orb attacks # as fast.'),
     crowdControl: card('rare', 'Crowd Control', 0.1, 0.6, '%', 'The more enemies on the map, the more damage. Up to +# with 400.'),
     bountyBoard: card('rare', 'Bounty Board', 1.2, 2.2, 'x', 'Special enemies pay # coins.'),
     secondWind: card('rare', 'Second Wind', 0.1, 0.4, '%', 'Once a run, a deadly hit leaves # health, and nothing hurts the orb for 3 seconds.'),
@@ -4156,18 +4179,25 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.', { got: 'stay', by: 'turrets that stay' }),
     coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', 'Every 60 seconds all enemies freeze for #. Tanks half as long.'),
     luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
-    warDrum: card('rare', 'War Drum', 1.15, 1.6, 'x', 'On every 10th wave your turrets attack # as fast.', { map: 'map5', wave: 100 }),
-    waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', 'A # chance that the next wave comes as soon as only a tenth of this one is left.'),
-    biggerHorde: card('epic', 'Bigger Horde', 1.05, 1.35, 'x', 'Every wave brings # as many enemies.'),
-    understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One more turret of a kind you choose, above every limit. It hits with # of the damage.', {
+    warDrum: card('rare', 'War Drum', 1.06, 1.4, 'x', 'Your turrets attack # as fast.', { map: 'map5', wave: 100 }),
+    waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', "After each wave there's a # chance that the next one starts early, once nearly everyone is beaten."),
+    biggerHorde: card(
+      'epic',
+      'Bigger Horde',
+      0.05,
+      0.35,
+      '%',
+      "All waves are # bigger. When the map is full, the enemies that don't fit still pay their coins.",
+    ),
+    understudy: card('epic', 'Understudy', 0.4, 1, '%', 'One extra turret of a kind you choose, above your limit. Everything it does is # as strong.', {
       got: 'arrow',
       by: 'the Arrow Tower',
     }),
-    lastStand: card('epic', 'Last Stand', 0.2, 0.8, '%', 'Turrets hit harder the more health the orb has lost, up to +#.'),
-    bubble: card('epic', 'Bubble', 3, 10, 's', 'Below half health nothing hurts the orb for #. Ready again 45 seconds later.', { map: 'map4', wave: 150 }),
+    lastStand: card('epic', 'Last Stand', 0.15, 0.6, '%', 'While your orb is below half health, the orb and your turrets hit # harder.'),
+    bubble: card('epic', 'Bubble', 0.03, 0.15, '%', "Every 60 seconds a new bubble soaks up damage, up to # of your orb's health.", { map: 'map4', wave: 150 }),
   };
   D.pastRuns = 50; // how many runs the log book keeps
-  D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, drum: 10, rush: 0.1, bubbleAt: 0.5, bubbleWait: 45 };
+  D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, rush: 0.1, last: 0.5, bubble: 60 };
   // Turret upgrades: three stats for each kind of tower, like the other stats but priced by kind. each: what a level adds to the tower's own number
   D.turret = {
     after: 25,
@@ -4243,7 +4273,20 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const { cost, up, max } = D.form;
       D.stats['form.' + f.id] = { group: 'forms', name: f.name, blurb: f.blurb, cost, up, max, form: k, is: f.id };
     }
+  // digs: it never shoots. While its map runs it digs ore for the ant mine (D.mine.miner)
+  const digger = {
+    name: 'Mining Turret',
+    short: 'Miner',
+    blurb: "Digs ore for your ant mine while its map runs. It doesn't shoot.",
+    cost: 120,
+    dmg: 0,
+    rate: 1,
+    range: 0,
+    digs: true,
+    color: '#7f8cff',
+  };
   for (const k in D.ults) D.towers[k] = { ult: true, cost: D.ult.cash, rate: 1, range: D.ults[k].range || 3, ...D.ults[k] }; // they stand on the map like towers
+  D.towers.miner = digger;
   // Formulas from Appendix A of the overview
   const many = m => m?.crowd || 1,
     sixth = l => Math.min(50, Math.floor(l / 6)); // taps and Bombs grow wider once every 6 levels
@@ -4885,7 +4928,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (l) this.fm[id] = l;
       } // form in use -> its level
       this.mods = { dmg: 1, taken: 1 };
-      this.fury = [1, 1]; // Crowd Control for all damage, Last Stand for turrets. Brought up to date in step()
+      this.fury = [1, 1]; // Crowd Control for all damage, Last Stand for turrets and the orb. Brought up to date in step()
       this.tws = {};
       this.ev = [];
       this.byId = new Map(this.S.enemies.map(e => [e.id, e]));
@@ -5035,7 +5078,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         this.mods.dmg *
         (this.cd.heavyHitter || 1) *
         this.fury[0] *
-        (k === 'dmg' ? this.fury[1] : 1)
+        (k === 'dmg' ? this.fury[1] * (this.cd.sharpEdges || 1) : k === 'orbDmg' ? this.fury[1] : 1)
       );
     }
     get dmg() {
@@ -5142,7 +5185,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       }
     }
     limit(type) {
-      return type === 'pebble' ? 1 : U.count(this.lv('kind.' + type)) + (type === this.double ? 1 : 0);
+      return type === 'pebble' || D.towers[type].digs ? 1 : U.count(this.lv('kind.' + type)) + (type === this.double ? 1 : 0);
     }
     get slots() {
       if (this.duel?.most) return this.duel.most;
@@ -5201,7 +5244,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     }
     // whether this one could go in right now, money aside
     canMelt(type, from) {
-      return this.potFree > 0 && !D.towers[type].ult && type !== 'pebble' && !from?.pot;
+      return this.potFree > 0 && !D.towers[type].ult && !D.towers[type].digs && type !== 'pebble' && !from?.pot;
     }
     // one turret of a layout. What was in the pot goes back in, or beside it when there's no room for it any more
     stand(t) {
@@ -5251,19 +5294,20 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         weak = t.under ? this.cd.understudy || 1 : 1,
         pot = !P ? 1 : t.pot ? 1 + (this.ult('pot', 1) - 1) * this.lab('ult') : near ? 1 + this.ult('pot', 3) / 100 : 1,
         heat = pot * weak;
-      if (heat === 1) return T;
-      const k = `${t.type}|${heat}|${t.pot ? 1 : 0}`;
+      if (heat === 1 && weak === 1) return T;
+      const k = `${t.type}|${heat}|${weak}|${t.pot ? 1 : 0}`;
       return (this.tws[k] ??= {
         ...T,
         heat,
+        weak, // what the Understudy's turret does besides damage is weaker too: slowing, stealing, its own health
         dmg: T.dmg * heat,
         range: T.range * (t.pot ? D.ult.potReach : 1),
-        slow: (T.slow || 0) * (t.pot ? D.ult.potChill : 1),
+        slow: (T.slow || 0) * (t.pot ? D.ult.potChill : 1) * weak,
       });
     }
     // why a tower can't be bought right now, or '' if it can
     gone(type) {
-      return this.fed.has(D.towers[type].ult ? 'ults' : type);
+      return this.fed.has(D.towers[type].ult ? 'ults' : type) || (!!this.duel && !!D.towers[type].digs); // no ore in a challenge
     }
     why(type) {
       const S = this.S;
@@ -5612,7 +5656,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (this.fm.brittle && e.slT > this.S.t) d *= U.form.brittle(this.fm.brittle);
       if (this.S.mod) d *= this.modHurt(e, by);
       const kind = D.towers[by] && !D.towers[by].ult,
-        crit = kind && by !== 'pebble' && this.tw(by).crit;
+        crit = ((kind && by !== 'pebble' && this.tw(by).crit) || 0) + ((kind || by === 'orb') && this.cd.keenEye ? this.cd.keenEye : 0);
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
       if (big) d *= D.turret.xp.crit.times;
@@ -5636,20 +5680,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         const T = D.enemies[e.type],
           au = (e.au || 1) * this.ringed(e),
           pay = this.pig(this.purse(e)),
-          coins =
-            U.coins(e.w, this.map) *
-            T.pay *
-            au *
-            this.stat('coin') *
-            (1 + S.boost.all + S.boost.coin) *
-            this.gain('coin') *
-            (this.cd.coinPurse || 1) *
-            (e.type === 'basic' ? 1 : this.cd.bountyBoard || 1) *
-            this.sevens(e) *
-            this.pay *
-            (this.S.mod ? this.modCoins(e) : 1) *
-            (e.glow ? 1 + this.tool('glow') : 1) *
-            this.tolled(e);
+          coins = this.worth(e) * au * (this.S.mod ? this.modCoins(e) : 1) * (e.glow ? 1 + this.tool('glow') : 1) * this.tolled(e);
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
         if (S.ults.turncoat) this.fallen(e);
@@ -5663,6 +5694,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         S.cash += pay;
         S.earned += pay;
         S.kills++;
+        if (kind || by === 'orb') (S.by ??= { turrets: 0, orb: 0 })[kind ? 'turrets' : 'orb']++;
         (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1;
         this.byId.delete(e.id);
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
@@ -5753,8 +5785,19 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     }
     // Lucky Seven: every 7th wave pays more
     // War Drum: every 10th wave
-    drum() {
-      return this.cd.warDrum && this.no && this.no % D.card.drum === 0 ? this.cd.warDrum : 1;
+    // the coins of an enemy of this wave and kind, before what only the one on the map can add
+    worth(e) {
+      return (
+        U.coins(e.w, this.map) *
+        D.enemies[e.type].pay *
+        this.stat('coin') *
+        (1 + this.S.boost.all + this.S.boost.coin) *
+        this.gain('coin') *
+        (this.cd.coinPurse || 1) *
+        (e.type === 'basic' ? 1 : this.cd.bountyBoard || 1) *
+        this.sevens(e) *
+        this.pay
+      );
     }
     sevens(e) {
       return this.cd.luckySeven && (this.duel ? this.no : e.w) % D.card.seven === 0 ? this.cd.luckySeven : 1;
@@ -5881,7 +5924,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       if (S.wave > 1) {
         l.most = Math.max(l.most, S.towers.length);
         for (const t of S.towers) {
-          if (!l.kinds.includes(t.type)) l.kinds.push(t.type);
+          if (!l.kinds.includes(t.type) && !D.towers[t.type].digs) l.kinds.push(t.type);
           if (!this.map.feat?.(Math.round(t.c), Math.round(t.r))) l.out = 1;
         }
       }
@@ -5893,7 +5936,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             this.ev.push({ k: 'unlock', what: u.id });
           }
       if (!S.open && S.wave >= (this.map.lanes?.wave ?? 1e9)) this.openUp();
-      const f = U.waveSize(S.wave, this.map) * (this.cd.biggerHorde || 1) + S.carry,
+      const f = U.waveSize(S.wave, this.map) * (1 + (this.cd.biggerHorde || 0)) + S.carry,
         n = Math.floor(f + 1e-9);
       S.carry = f - n;
       S.rush = this.cd.waveRush && this.rnd() < this.cd.waveRush ? n : 0;
@@ -5906,7 +5949,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         S.pig = 0;
         this.ev.push({ k: 'pig', n: c });
       }
-      S.queue.push({ w: S.wave, n });
+      S.queue.push({ w: S.wave, n, ...(this.cd.biggerHorde && { x: Math.round(n - n / (1 + this.cd.biggerHorde)) }) }); // x: how many of them the card adds
       S.calm = 0;
       const lost = S.queue.reduce((a, q) => a + q.n, 0) - 2 * n;
       let extra = lost;
@@ -5915,6 +5958,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         const cut = Math.min(extra, q.n);
         q.n -= cut;
         extra -= cut;
+        // Bigger Horde: those of its own that find no room pay their coins all the same
+        const paid = this.duel ? 0 : Math.min(cut, q.x || 0);
+        for (let i = 0; i < paid; i++) S.coins += this.worth({ w: q.w, type: this.kind(q.w) });
+        if (paid) q.x -= paid;
       } // at most one wave waits behind the new one
       S.come = S.queue.reduce((a, q) => a + q.n, 0);
       if (lost > 5 && S.enemies.length >= this.cap - 5)
@@ -6059,10 +6106,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
-            const hit = this.blow(e) * (S.safe > S.t ? 0 : 1);
-            const held = Math.min(S.shell || 0, hit); // Overgrowth's shield
+            const hit = this.blow(e) * (S.safe > S.t ? 0 : 1) * (1 - (this.cd.padding || 0)),
+              film = Math.min(S.film || 0, hit), // the Bubble card
+              held = Math.min(S.shell || 0, hit - film); // Overgrowth's shield
+            if (film) S.film -= film;
             if (held) S.shell -= held;
-            S.hp -= hit - held;
+            S.hp -= hit - film - held;
             S.took = (S.took || 0) + hit;
             S.last = e.type;
             this.ev.push({ k: 'orbhit', x: e.x, y: e.y, far: !!T.stops });
@@ -6325,7 +6374,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const S = this.S,
         F = this.F,
         O = D.orb,
-        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')) * (this.cd.quickHands || 1) * this.drum(); // what cash buys in a run is for the orb alone; every turret has its own
+        fast = U.stat.speed(this.noStat.has('speed') ? 0 : this.lv('speed')) * (this.cd.quickHands || 1) * (this.cd.warDrum || 1); // what cash buys in a run is for the orb alone; every turret has its own
       S.orbCd -= DT;
       if (S.orbCd <= 0) {
         // one shot for each of the nearest enemies, never two at the same one
@@ -6339,7 +6388,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
           if (jumps) Object.assign(S.shots[S.shots.length - 1], { left: jumps, seen: [e.id] });
         }
-        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed') / (this.cd.quickHands || 1)) : 0;
+        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed') / (this.cd.quickHands || 1) / (this.cd.overcharge || 1)) : 0;
       }
       this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
       const mix = this.pot ? this.recipes : [],
@@ -6352,6 +6401,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           this.ultimate(t);
           continue;
         }
+        if (T.digs) continue;
         t.cd -= DT;
         const quick = (t.pot ? fast * (1 + this.tool('stir')) : fast) * (this.mo.spark && this.near(t) ? 1 + this.mo.spark : 1);
         if (T.crew) {
@@ -6742,7 +6792,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (!e.rob) {
           e.rob = m.rich = 1;
           if (this.fm.sabo) e.soft = 1 - U.form.sabo(this.fm.sabo);
-          const pay = this.purse(e) * (this.fm.pick ? U.form.pick(this.fm.pick) : 1);
+          const pay = this.purse(e) * (T.weak || 1) * (this.fm.pick ? U.form.pick(this.fm.pick) : 1);
           S.cash += pay;
           S.earned += pay;
           S.robbed = (S.robbed || 0) + pay;
@@ -7531,16 +7581,16 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         C = this.cd,
         N = D.card;
       if (C.crowdControl) this.fury[0] = 1 + C.crowdControl * Math.min(1, S.enemies.length / N.crowd);
-      if (C.lastStand) this.fury[1] = 1 + C.lastStand * Math.max(0, Math.min(1, 1 - S.hp / this.maxHp));
+      if (C.lastStand) this.fury[1] = S.hp < this.maxHp * N.last ? 1 + C.lastStand : 1;
       if (C.coldSnap && (S.snap = (S.snap ?? N.snap) - DT) <= 0) {
         S.snap += N.snap;
         for (const e of S.enemies) e.frz = Math.max(e.frz || 0, S.t + C.coldSnap * (e.type === 'tank' ? 0.5 : 1));
         this.ev.push({ k: 'snap' });
       }
-      if (C.bubble && S.hp < this.maxHp * N.bubbleAt && S.hp > 0 && !(S.bubble > S.t) && !(S.safe > S.t)) {
-        S.safe = S.t + C.bubble;
-        S.bubble = S.safe + N.bubbleWait;
-        this.ev.push({ k: 'bubble' });
+      // a new bubble takes the old one's place, so they don't add up
+      if (C.bubble && (S.filmT = (S.filmT ?? 0) - DT) <= 0) {
+        S.filmT += N.bubble;
+        S.film = C.bubble * this.maxHp;
       }
       // Wave Rush: only a tenth of the newest wave is left, so the next one starts
       if (S.rush && !S.queue.some(q => q.n > 0) && Math.round(S.t * 30) % 6 === 0) {
@@ -7700,7 +7750,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     xpRate: {}, // and how much of it a second of play brings, lately. Maps keep their own
     recent: [],
     week: { id: 0, n: 0, took: [] },
-    quests: { day: 0, list: [], sum: 0 },
+    quests: { at: 0, swap: 0, list: [], sum: 0 },
     duel: { league: 0, day: 0, map: '', tw: [], tries: 0, best: 0, paid: 0, up: 0, was: '', run: null }, // the solo challenge (src/duel.js)
     // modules (src/mods.js). list: basic ones, own: unique ones, on: what is in each slot, lv: slot levels, dry: modules since the last unique one, wait: seconds of play until the next one drops
     mods: { list: [], own: {}, on: {}, lv: {}, dust: 0, dice: 0, dry: 0, n: 0, first: 0, day: 0, today: {}, wait: 0 },
@@ -8504,7 +8554,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       },
     });
   // ---- weekly missions and daily quests. The save keeps: count (everything done in played runs, ever), recent (what the last runs did, and how long they took), week (id, n: quests finished, took: boxes opened),
-  // quests (day: the last day that brought new ones, list of { k, kind, goal, from: the count when it began, done }). A run keeps `told`, what has been counted already, and `secs`, the seconds really played
+  // quests (at: when the next pair comes, in milliseconds. swap: the last day one was swapped. list of { k, kind, goal, from: the count when it began, done }). A run keeps `told`, what has been counted already, and `secs`, the seconds really played
   const M = D.missions,
     MQ = M.quests,
     dayOf = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5),
@@ -8515,6 +8565,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     coins: S.coins || 0,
     waves: Math.max(0, (S.wave || 0) - 1),
     buys: S.buys || 0,
+    turrets: S.by?.turrets || 0,
+    orb: S.by?.orb || 0,
   });
   const tidy = n => {
     const z = 10 ** Math.floor(Math.log10(Math.max(1, n))),
@@ -8560,21 +8612,52 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         full: d.week.n >= b.at,
         took: !!d.week.took[i],
       })),
-    waiting: d => (missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length + d.quests.list.filter(q => q.done && !q.got).length : 0),
-    // the gems of a finished quest, taken from the board. Every third one ends a day's worth, however long it waited, and pays more
+    waiting: d => (missions.open(d) ? missions.boxes(d).filter(b => b.full && !b.took).length + d.quests.list.filter(q => q.done).length : 0),
+    // the gems of a finished quest. It leaves the board
     collect(d, i) {
       const q = d.quests.list[i];
-      if (!q?.done || q.got) return 0;
-      q.got = 1;
-      const all = ++d.quests.sum % MQ.aDay === 0;
-      if (G.mods?.open(d)) d.mods.dust += D.modules.dust.quest + (all ? D.modules.dust.quests : 0);
-      return G.cards.pay(d, D.gems.quest + (all ? D.gems.quests : 0));
+      if (!q?.done) return 0;
+      d.quests.list.splice(i, 1);
+      d.quests.sum++;
+      if (G.mods?.open(d)) d.mods.dust += D.modules.dust.quest;
+      return G.cards.pay(d, D.gems.quest);
     },
-    // the three notes on the board at home: how far (0 to 1), 2 done, 3 collected
+    // the three notes on the board at home: how far (0 to 1), 2 done, 3 an empty place
     notes(d) {
-      const l = d.quests.list.map(q => (q.got ? 3 : q.done ? 2 : missions.has(d, q) / q.goal));
-      return [...l.filter(n => n === 2), ...l.filter(n => n < 1), ...l.filter(n => n === 3 || n === 1), 3, 3, 3].slice(0, MQ.aDay);
+      const l = d.quests.list.map(q => (q.done ? 2 : missions.has(d, q) / q.goal));
+      return [...l.sort((a, b) => b - a), 3, 3, 3].slice(0, 3);
     },
+    // a new quest of a kind that isn't on the board, as long as there is one. not: a kind it mustn't be
+    fresh(d, S, not) {
+      const id = q => q.kind || q.k,
+        used = d.quests.list.map(id),
+        rec = d.recent.length ? d.recent : null,
+        can = Object.keys(MQ.kinds)
+          .flatMap(k => (k === 'special' ? MQ.special.map(kind => ({ k, kind })) : [{ k }]))
+          // not what the last runs never had: no tanks yet, or an orb that beats nobody
+          .filter(
+            q =>
+              id(q) !== not &&
+              (q.k !== 'special' || missions.goal(d, S, q.k, q.kind) > MQ.kinds.special.least) &&
+              (!rec || !(q.k in { turrets: 1, orb: 1 }) || rec.some(r => r[q.k] > 0)),
+          ),
+        times = q => used.filter(u => u === id(q)).length,
+        least = Math.min(...can.map(times)),
+        l = can.filter(q => times(q) === least),
+        q = l[Math.floor(G.cards.luck(d, 'quest') * l.length)];
+      return { ...q, goal: missions.goal(d, S, q.k, q.kind), from: d.count[id(q)] || 0 };
+    },
+    // once a day a quest can make way for another kind
+    canSwap: (d, now = Date.now()) => d.quests.swap !== dayOf(now),
+    swap(d, i, S, now = Date.now()) {
+      const Z = d.quests,
+        q = Z.list[i];
+      if (!q || q.done || !missions.canSwap(d, now)) return null;
+      Z.swap = dayOf(now);
+      return (Z.list[i] = missions.fresh(d, S, q.kind || q.k));
+    },
+    // seconds until the next pair. 0: it waits for room
+    next: (d, now = Date.now()) => Math.max(0, (d.quests.at - now) / 1000),
     take(d, i) {
       const b = missions.boxes(d)[i];
       if (!b || !b.full || b.took) return 0;
@@ -8597,6 +8680,14 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       const day = dayOf(now),
         week = weekOf(day),
         Z = d.quests;
+      // until v0.1.37.0 three came a day, and 18 a week filled the bar
+      if (Z.day) {
+        d.week.n *= 2;
+        Z.list = Z.list.filter(q => !q.got);
+        Z.at = now;
+        Z.swap = 0;
+      }
+      delete Z.day;
       if (d.week.id !== week) {
         if (week > d.week.id) {
           for (const b of missions.boxes(d)) out.paid += missions.take(d, b.i);
@@ -8604,31 +8695,36 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         } else d.week.id = week;
       } // a clock that went back changes nothing else
       if (!missions.asks(d)) return out;
-      if (Z.day > day + 1) Z.day = day;
       for (const q of Z.list)
         if (!q.done && missions.has(d, q) >= q.goal) {
           q.done = day;
           d.week.n++;
           out.done.push(q);
         }
-      if (day > Z.day) {
-        const days = Z.day ? Math.min(MQ.wait, day - Z.day) : 1;
-        Z.day = day;
-        Z.list.forEach((q, i) => (out.gems += missions.collect(d, i))); // whatever was left on the board
-        Z.list = Z.list.filter(q => !q.done);
-        for (let i = 0; i < days && Z.list.length + MQ.aDay <= MQ.aDay * MQ.wait; i++) {
-          const used = Z.list.map(q => q.k),
-            mix = Object.keys(MQ.kinds)
-              .map(k => [used.filter(u => u === k).length + G.cards.luck(d, 'quest') * 0.9, k])
-              .sort((a, b) => a[0] - b[0])
-              .slice(0, MQ.aDay); // the kinds that wait least often come first
-          for (const [, k] of mix) {
-            const can = k === 'special' ? MQ.special.filter(s => missions.goal(d, S, k, s) > MQ.kinds.special.least) : [],
-              kind = k === 'special' ? can[Math.floor(G.cards.luck(d, 'quest') * can.length)] || 'fast' : '';
-            Z.list.push({ k, ...(kind && { kind }), goal: missions.goal(d, S, k, kind), from: d.count[kind || k] || 0 });
-            out.fresh++;
-          }
+      const add = n => {
+        for (; n > 0; n--) {
+          Z.list.push(missions.fresh(d, S));
+          out.fresh++;
         }
+      };
+      if (!Z.at) {
+        add(MQ.start);
+        Z.at = now + MQ.every * 1000;
+      }
+      Z.at = Math.min(Z.at, now + MQ.every * 1000); // a clock that went back
+      while (now >= Z.at) {
+        // finished ones make room, the oldest first
+        while (Z.list.length + MQ.pair > MQ.most && Z.list.some(q => q.done))
+          out.gems += missions.collect(
+            d,
+            Z.list.findIndex(q => q.done),
+          );
+        if (Z.list.length + MQ.pair > MQ.most) {
+          Z.at = now; // full: one pair waits, never more
+          break;
+        }
+        add(MQ.pair);
+        Z.at += MQ.every * 1000;
       }
       return out;
     },
@@ -9650,18 +9746,66 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return sum;
     },
     // up to now, in real time. Closed for longer than the pantries last, the ants stop
-    now(d, now = Date.now()) {
+    // playing: a run with a Mining Turret goes on right now
+    now(d, now = Date.now(), playing = false) {
       if (!mine.open(d)) return null;
       const M = mine.start(d),
         secs = Math.max(0, (now - M.at) / 1000);
       M.at = now;
-      const s = mine.dig(d, Math.min(secs, mine.hours(d) * 3600));
-      if (secs > N.long && s.blocks) {
+      const s = mine.dig(d, Math.min(secs, mine.hours(d) * 3600)),
+        long = secs > N.long,
+        found = mine.turrets(d, long ? G.goals.awaySecs(secs, G.goals.awayMost(d)) : secs, [...G.back.working(d), ...(long || playing ? [d.map] : [])]);
+      if (long && Object.keys(found).length) {
+        const A = (M.away ??= { blocks: 0, ore: {} });
+        A.found ??= {};
+        for (const n in found) A.found[n] = (A.found[n] || 0) + found[n];
+      }
+      if (long && s.blocks) {
         const A = (M.away ??= { blocks: 0, ore: {} });
         A.blocks += s.blocks;
         for (const n in s.ore) A.ore[n] = (A.ore[n] || 0) + s.ore[n];
       }
       return s;
+    },
+    // ---- the Mining Turret: one on each map, it digs while that map runs
+    miner: d => N.miner.rate * (1 + N.miner.by * (d.mine.miner || 0)), // ore an hour
+    minerCost: d => N.miner.cost * N.miner.up ** (d.mine.miner || 0),
+    // ore -> its share on a map
+    mix: m => {
+      const t = Object.keys(D.maps).indexOf(m) + 1,
+        first = N.miner.first[t - 1],
+        [a, b] = first || N.miner.then;
+      return first ? { 1: a, 2: b } : { [t - 1]: a, [t]: b };
+    },
+    mines: (d, m) => !!d.maps[m]?.towers?.some(t => t.type === 'miner'),
+    // whole ore goes into the store, the rest waits in M.bits. Gives back what came
+    turrets(d, secs, maps) {
+      const M = d.mine,
+        out = {};
+      if (!d.got.miner || !(secs > 0)) return out;
+      M.bits ??= {};
+      for (const m of new Set(maps)) {
+        if (!mine.mines(d, m)) continue;
+        const mix = mine.mix(m);
+        for (const n in mix) {
+          const v = (M.bits[n] || 0) + (mine.miner(d) * mix[n] * secs) / 3600,
+            w = Math.floor(v + 1e-9);
+          M.bits[n] = Math.max(0, v - w);
+          if (w) {
+            M.ore[n] = (M.ore[n] || 0) + w;
+            out[n] = (out[n] || 0) + w;
+          }
+        }
+      }
+      return out;
+    },
+    train(d) {
+      const c = mine.minerCost(d);
+      if ((d.mine.miner || 0) >= N.miner.most || d.coins < c) return false;
+      d.coins -= c;
+      d.spent += c;
+      d.mine.miner = (d.mine.miner || 0) + 1;
+      return true;
     },
     // ---- flags
     flag(d, k) {
@@ -9885,7 +10029,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 const TAU = Math.PI * 2, A = globalThis.ART = {}, S = Math.sin, C = Math.cos;
 const DARK = '#080a18';
 A.KIND = { basic: '#ff9142', fast: '#ffe95c', tank: '#ff4058', ranger: '#b98bff', shielder: '#5ef2ff' };
-A.TOWER = { pebble: '#b9c4e6', arrow: '#6fdcff', cannon: '#ffcf4d', frost: '#a9c8ff', storm: '#d79bff', fire: '#ff7b42', ants: '#ffa262', squirrel: '#e8a860', gnome: '#ff8fd0', goblin: '#a9d84f', orc: '#4fe0a8' };
+A.TOWER = { pebble: '#b9c4e6', arrow: '#6fdcff', cannon: '#ffcf4d', frost: '#a9c8ff', storm: '#d79bff', fire: '#ff7b42', ants: '#ffa262', squirrel: '#e8a860', gnome: '#ff8fd0', goblin: '#a9d84f', orc: '#4fe0a8', miner: '#7f8cff' };
 const pen = (g, col, w, fill = DARK) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.fillStyle = fill; };
 const both = g => { g.fill(); g.stroke(); }, dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }, oval = (g, x, y, a, b, q = 0) => { g.beginPath(); g.ellipse(x, y, a, b, q, 0, TAU); };
 const poly = (g, n, r, a = 0) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo(C(a + i * TAU / n) * r, S(a + i * TAU / n) * r); g.closePath(); };
@@ -9939,6 +10083,14 @@ const GUN = {
   gnome(g, l) { const one = (x, y, k) => { g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.moveTo(-.1, .02); g.lineTo(-.14, .38); g.lineTo(.14, .38); g.lineTo(.1, .02); g.closePath(); both(g); g.beginPath(); g.moveTo(-.44, .04); g.lineTo(-.3, -.28); g.lineTo(0, -.44); g.lineTo(.3, -.28); g.lineTo(.44, .04); g.closePath(); both(g); dot(g, -.13, -.14, .06); g.stroke(); dot(g, .12, -.2, .07); g.stroke(); g.restore(); }; if (l > 2) one(.27, .14, .62); if (l > 1) one(-.27, .14, .62); one(0, 0, l > 1 ? .86 : 1); },
   // a goblin's face over its loot: more coins with each level
   goblin(g, l) { for (let i = 0; i < l; i++) { dot(g, (i - (l - 1) / 2) * .24, .4, .09); both(g); } for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * .2, -.24); g.lineTo(s * .56, -.38); g.lineTo(s * .42, -.08); g.lineTo(s * .18, .02); g.closePath(); both(g); } g.beginPath(); g.moveTo(-.2, -.26); g.lineTo(0, -.36); g.lineTo(.2, -.26); g.lineTo(.18, .02); g.lineTo(0, .22); g.lineTo(-.18, .02); g.closePath(); both(g); line(g, [-.12, -.13], [-.04, -.07]); line(g, [.12, -.13], [.04, -.07]); },
+  // a drill turning into the ground over a pile of ore: a longer drill, more ore and a lamp with each level
+  miner(g, l, t) {
+    const n = 2 + l, h = .5 + l * .035, y0 = -.16, w = .24; g.save(); g.fillStyle = '#e9ecff'; for (let i = 0; i < 4; i++) { const k = (t * 1.3 + i * .25) % 1, s = i % 2 ? 1 : -1; dot(g, s * (.1 + k * .3), .32 - S(k * Math.PI) * .22, .03 * (1 - k * .6)); g.fill(); } g.restore();
+    for (const [x, y, r] of [[-.33, .36, .1], [.33, .37, .09], [-.18, .42, .075]].slice(0, l)) { g.save(); g.translate(x, y); poly(g, 6, r, x * 9); both(g); g.restore(); }
+    g.beginPath(); g.moveTo(-w, y0); g.lineTo(w, y0); g.lineTo(0, y0 + h); g.closePath(); both(g); // the drill, its thread running down
+    g.save(); g.clip(); g.lineWidth *= .7; for (let i = -1; i <= n; i++) { const y = y0 + (i + (t * 1.6) % 1) * h / n; line(g, [-.3, y - .03], [.3, y + .08]); } g.restore();
+    g.beginPath(); g.moveTo(-.3, y0); g.lineTo(-.24, -.42); g.lineTo(.24, -.42); g.lineTo(.3, y0); g.closePath(); both(g); if (l > 1) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * .27, -.34); g.lineTo(s * .44, -.28); g.lineTo(s * .44, -.02); g.stroke(); }
+    dot(g, 0, -.29, .06); if (l > 2) g.fillStyle = '#fff'; both(g); },
   // an orc's club over his shield: the shield gets spikes, then a second club crosses the first
   orc(g, l) { const club = s => { g.save(); g.rotate(s * .72); line(g, [0, .5], [0, -.06]); g.beginPath(); g.moveTo(-.06, -.04); g.lineTo(-.15, -.34); g.lineTo(-.08, -.52); g.lineTo(.08, -.52); g.lineTo(.15, -.34); g.lineTo(.06, -.04); g.closePath(); both(g); for (const q of [-1, 1]) line(g, [q * .14, -.32], [q * .23, -.36]); g.restore(); };
     club(1); if (l > 2) club(-1); if (l > 1) for (let i = 0; i < 5; i++) { const a = TAU / 4 + (i - 2) * .62, x = C(a) * .29, y = .1 + S(a) * .29; line(g, [x, y], [x + C(a) * .12, y + S(a) * .12]); }
@@ -10531,6 +10683,8 @@ Object.assign(A.ICONS, {
   feather: 'M21 3C13 3 6.500 7.500 6.500 14.500v3h3C16.500 17.500 21 11 21 3zM3 21.500L15 9M8 12.500h5M11 9.500h5', flake: 'M12 1.500v21M2.900 6.750l18.200 10.500M21.100 6.750L2.900 17.250M9 3.500l3 3 3-3M9 20.500l3-3 3 3M3 11l4-1.200-1-4M21 13l-4 1.200 1 4M21 11l-4-1.200 1-4M3 13l4 1.200-1 4', seven: 'M5 7V3h14.500C14.500 9 12 14.500 11.500 21.500H7C7.500 15.500 9.500 11 13 7z',
   rush: 'M1.500 9c2.500-4 5-4 7.500 0s5 4 7.500 0M1.500 16c2.500-4 5-4 7.500 0s5 4 7.500 0M17.500 6.500L22.500 12l-5 5.500', horde: 'M12 1.500l3 4-3 4-3-4zM5.500 7l2.700 3.700-2.700 3.700-2.700-3.700zM18.500 7l2.700 3.700-2.700 3.700-2.700-3.700zM12 22v-9.500M8 16.500l4-4 4 4M5.500 21v-3.500M18.500 21v-3.500', understudy: 'M2.500 4.500C6 6 9.500 6 13 4.500V10c0 4-2 6.500-5.200 8-3.300-1.500-5.300-4-5.300-8zM5.500 9h1M9 9h1M5.500 12.500c1.500 1.500 3 1.500 4.500 0M15.500 7.500c2 .5 4 .3 6-.5v5.500c0 4-2 6.500-5.300 8-1.500-.7-2.700-1.500-3.600-2.700M17 12h1.500',
   lastStand: 'M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM13.500 3L10 8.500l4 3-3.500 4 2 5.500', bubble: `${ring(10.5, 13, 8)}${ring(20, 4.5, 2)}M5.500 13a5 5 0 015-5M14.500 1.800v.2`, drum: 'M3 8.500c0-2 4-3.500 9-3.500s9 1.500 9 3.500S17 12 12 12 3 10.500 3 8.500zM3 8.500v8.500c0 2 4 3.500 9 3.500s9-1.500 9-3.500V8.500M3 10l4.500 9.500L12 12l4.500 7.500L21 10M14 7l6-5M10 7L4 2',
+  edges: 'M3 3l1 5L15.500 19.500l3.500-3.500L8 4zM14 21l7-7M17.500 17.500l4 4M21 3l-1 5-4 4M21 3l-5 1-3.500 3.500M8.500 13.500L5 17M3 14l7 7M6.500 17.500l-4 4', padding: 'M5 5.500c4-1.300 10-1.300 14 0 1.300 4 1.300 9 0 13-4 1.300-10 1.300-14 0-1.300-4-1.300-9 0-13zM5 5.500L2.500 3M19 5.500L21.500 3M5 18.500L2.500 21M19 18.500l2.500 2.500M12 9.500v5M9.500 12h5M8 8.500l.1.100M16 8.500l.1.100M8 15.500l.1.100M16 15.500l.1.100',
+  keenEye: `M1.500 12C5 6.500 8.500 4.500 12 4.500S19 6.500 22.500 12c-3.500 5.500-7 7.500-10.500 7.500S5 17.500 1.500 12zM12 7.500l1.300 3.200 3.200 1.300-3.200 1.300L12 16.500l-1.300-3.200L7.500 12l3.200-1.300zM12 1v3.500M12 19.500V23`, overcharge: `${ring(12, 12, 6)}M13 7.800L9.800 12.500h4.400L11 16.200M12 3V1M12 23v-2M3 12H1M23 12h-2M4.200 7.500a9 9 0 013.300-3.300M16.500 4.200a9 9 0 013.300 3.300M19.800 16.500a9 9 0 01-3.300 3.300M7.500 19.800a9 9 0 01-3.300-3.300`,
   quests: 'M3 4h18v13H3zM6 17l-1.500 5M18 17l1.500 5M6 7h3.500v5.500H6zM10.800 8h3v5.500h-3zM15 7h3.200v5H15z',
 });
 // ---------- the challenge flag: a pole with a swallow-tailed flag, one bar for each league. on: 0 hangs still, 1 waves ----------
@@ -10577,8 +10731,8 @@ A.gem = (g, t = 0) => {
 // ---------- cards ----------
 A.RARE = { common: '#8fc2ff', rare: '#ffc861', epic: '#ff6cf0' };
 // what each one shows: rarity, icon, the picture's color
-A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], pocketMoney: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'],
-  crowdControl: ['rare', 'crowd', '#ff9142'], bountyBoard: ['rare', 'bounty', '#ffd98a'], secondWind: ['rare', 'secondWind', '#ff7aa8'], luckyFind: ['rare', 'clover', '#7dff9e'], lightFeet: ['rare', 'feather', '#dfe8ff'], coldSnap: ['rare', 'flake', '#a9dcff'], luckySeven: ['rare', 'seven', '#ffe95c'], warDrum: ['rare', 'drum', '#ff8a5c'],
+A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], pocketMoney: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'], sharpEdges: ['common', 'edges', '#ff7b8e'], padding: ['common', 'padding', '#b9b4ff'],
+  crowdControl: ['rare', 'crowd', '#ff9142'], bountyBoard: ['rare', 'bounty', '#ffd98a'], secondWind: ['rare', 'secondWind', '#ff7aa8'], luckyFind: ['rare', 'clover', '#7dff9e'], lightFeet: ['rare', 'feather', '#dfe8ff'], coldSnap: ['rare', 'flake', '#a9dcff'], luckySeven: ['rare', 'seven', '#ffe95c'], warDrum: ['rare', 'drum', '#ff8a5c'], keenEye: ['rare', 'keenEye', '#ffe95c'], overcharge: ['rare', 'overcharge', '#5ef2ff'],
   waveRush: ['epic', 'rush', '#5ef2ff'], biggerHorde: ['epic', 'horde', '#ff9142'], understudy: ['epic', 'understudy', '#d79bff'], lastStand: ['epic', 'lastStand', '#ff5e6e'], bubble: ['epic', 'bubble', '#79dcff'] };
 const plate = (g, w, h, c) => shape(g, [-w + c, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c], [-w, -h + c]);
 A.card = (g, id, level = 1, t = 0) => {
@@ -13176,6 +13330,24 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.scale(z, z);
         N.orb(g, 1 + Math.min(4, Math.floor(power * 5)), time, hp, this.orbSkin?.body, k * z);
         this.cardRing?.(g, S.cards, 1.35, 0.35);
+        if (S.film > 0 && sim.cd.bubble) {
+          // the Bubble card: a thin soap bubble that gets clearer as it's used up
+          const part = Math.min(1, S.film / (sim.cd.bubble * sim.maxHp)),
+            r = 1.24 + 0.012 * Math.sin(time * 2.3);
+          g.lineCap = 'round';
+          g.fillStyle = `rgba(140,225,255,${0.09 * part})`;
+          g.strokeStyle = `rgba(170,235,255,${0.12 + 0.6 * part})`;
+          g.lineWidth = 0.035;
+          g.beginPath();
+          g.arc(0, 0, r, 0, TAU);
+          g.fill();
+          g.stroke();
+          g.strokeStyle = `rgba(255,255,255,${0.1 + 0.75 * part})`;
+          g.lineWidth = 0.06;
+          g.beginPath();
+          g.arc(0, 0, r - 0.1, -2.7 + 0.1 * Math.sin(time), -2.1 + 0.1 * Math.sin(time));
+          g.stroke();
+        }
         if (S.shell > 0 && sim.mo.over) {
           // Overgrowth: the health above full, as a green ring that empties
           const part = Math.min(1, S.shell / (sim.mo.over * sim.maxHp));
@@ -13783,7 +13955,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.translate(x, y);
       if (t.cd > 1 / T.rate + 0.1) g.globalAlpha = 0.5; // busy, or held
       g.scale(1 - back, 1 - back);
-      G.drawTower(g, t.type, 1 + Math.min(2, Math.floor(power * 3)), this.time + t.c, t.a);
+      G.drawTower(g, t.type, 1 + Math.min(2, Math.floor(power * 3)), T.digs ? (this.sim.S.t > 0 && !this.sim.S.over ? this.sim.S.t : 0) : this.time + t.c, t.a);
       g.restore();
       if (sel) {
         g.strokeStyle = '#fff';
@@ -19593,7 +19765,7 @@ G.makeRoots = M => {
       : !lv
         ? 'The next run starts by itself.'
         : lv < need[A.mode]
-          ? `The next run starts by itself. This way of buying needs level ${need[A.mode]} of Auto-buy in the labs, so nothing is bought.`
+          ? `The next run starts by itself. This way of buying needs level ${need[A.mode]} of Auto-spend in the labs, so nothing is bought.`
           : 'The next run starts by itself, and ' + how;
     $('autoN').hidden = !!lv;
     $('autoM').hidden = P.querySelector('.ticks').hidden = !lv;
@@ -19615,7 +19787,7 @@ G.makeRoots = M => {
       b.classList.toggle('on', b.dataset.mode === A.mode);
       b.setAttribute('aria-checked', b.dataset.mode === A.mode);
       b.disabled = lv < need[b.dataset.mode];
-      b.title = b.disabled ? `Level ${need[b.dataset.mode]} of Auto-buy in the labs` : '';
+      b.title = b.disabled ? `Level ${need[b.dataset.mode]} of Auto-spend in the labs` : '';
       b.onclick = () => {
         A.mode = b.dataset.mode;
         set();
@@ -22782,10 +22954,11 @@ G.makeRoots = M => {
     return e;
   };
   const time = s => {
-    const d = Math.floor(s / 86400),
-      h = Math.floor(s / 3600) % 24,
-      m = Math.ceil(s / 60) % 60;
-    return d ? `${d} ${d === 1 ? 'day' : 'days'} ${h} h` : h ? `${h} h ${m} min` : `${Math.max(1, m)} min`;
+    const all = Math.ceil(s / 60),
+      d = Math.floor(all / 1440),
+      h = Math.floor(all / 60) % 24,
+      m = all % 60;
+    return d ? `${d} ${d === 1 ? 'day' : 'days'} ${h} h` : h ? `${h} h${m ? ` ${m} min` : ''}` : `${Math.max(1, m)} min`;
   };
   // what a box holds, in words
   const says = b => [b.gems && `${b.gems} gems`, b.pay && `${b.pay} Orb Shards`].filter(Boolean).join(' and ');
@@ -22839,8 +23012,8 @@ G.makeRoots = M => {
     if (M.asks(d)) {
       const list = el('div', 'bmaps');
       for (const [n, q] of d.quests.list.entries()) {
-        const can = q.done && !q.got,
-          c = el(can ? 'button' : 'div', 'quest' + (q.done ? ' done' : '') + (can ? ' can' : q.got ? ' got' : '')),
+        const can = q.done,
+          c = el(can ? 'button' : 'div', 'quest' + (can ? ' done can' : '')),
           head = el('div'),
           num = el('span'),
           line = el('div', 'bar'),
@@ -22862,21 +23035,32 @@ G.makeRoots = M => {
             paint();
             sheet.querySelector('header p').textContent = `+${g} gems.`;
           };
+        else if (M.canSwap(d)) {
+          const x = el('button', 'swap', '✕');
+          x.title = 'Swap it for another quest, once a day';
+          x.setAttribute('aria-label', x.title);
+          x.onclick = () => {
+            M.swap(d, n, app.playing && !app.sim.S.over && !app.sim.S.duel ? app.sim.S : null);
+            G.sound.play('tick');
+            app.persist();
+            paint();
+          };
+          c.lastChild.append(x);
+        }
         list.append(c);
         rows.push(() => {
           const h = q.done ? q.goal : M.has(d, q);
-          num.textContent = q.got ? 'Collected' : q.done ? 'Done' : `${G.num(h)} / ${G.num(q.goal)}`;
+          num.textContent = q.done ? 'Done' : `${G.num(h)} / ${G.num(q.goal)}`;
           i.style.width = (h / q.goal) * 100 + '%';
         });
       }
-      const sum = d.quests.sum % D.missions.quests.aDay;
-      box.append(
-        el('h3', '', 'Daily quests'),
-        list,
-        Object.assign(el('p', 'more'), {
-          innerHTML: `Every third one you collect pays <i class="gem"></i>${D.gems.quests} ${G.mods.open(d) ? `and ${D.modules.dust.quests} Stardust ` : ''}more (${sum} of ${D.missions.quests.aDay}). New ones come at midnight, and yours wait up to ${D.missions.quests.wait} days.`,
-        }),
+      const more = el('p', 'more');
+      rows.push(
+        () =>
+          (more.textContent =
+            M.next(d) > 0 ? `Next ${D.missions.quests.pair} quests in ${time(M.next(d))}.` : 'Board full. New quests come when there is room.'),
       );
+      box.append(el('h3', '', 'Daily quests'), more, ...(d.quests.list.length ? [list] : []));
     }
     if (!app.roomy && G.duel.shown(d)) {
       const b = el('button', 'mid', 'Challenge'); // on big screens it stands at home
@@ -24262,7 +24446,7 @@ G.makeRoots = M => {
   }
 
   // ---- the parts of the wall
-  const TABS = { nest: ['The nest', 'pickaxe'], ore: ['Ore upgrades', 'coins'], forge: ['Metal turrets', 'merge'] };
+  const TABS = { nest: ['The nest', 'pickaxe'], ore: ['Ore upgrades', 'coins'], forge: ['Metal turrets', 'merge'], miner: ['Mining Turret', 'tower'] };
   function side(d) {
     const x = 1108;
     if (picked !== null && X.dug(d, picked)) {
@@ -24418,6 +24602,53 @@ G.makeRoots = M => {
       return 'metal.' + kinds[0];
     },
   };
+  PLACE.miner = d => {
+    const maps = G.back.maps(d),
+      l = d.mine.miner || 0,
+      full = l >= N.miner.most,
+      c = X.minerCost(d),
+      can = !full && d.coins >= c,
+      ph = n => +n.toFixed(1),
+      e = art(210, 210, (c, g) => {
+        g.translate(c.width / 2, c.height / 2);
+        g.scale(c.width / 1.3, c.width / 1.3);
+        G.drawTower(g, 'miner', 1);
+      });
+    e.style.position = 'absolute';
+    put(e, 300, 270, 210, 210);
+    words(300, 392, `<b>${ph(X.miner(d))} ore an hour</b><small>on every map it stands on</small>`, 'wm');
+    plate('train', 300, 480, 250, 84, {
+      col: full ? '#7dff9e' : can ? '#ffc861' : GREY,
+      cls: 'wide' + (can || full ? '' : ' off'),
+      name: 'Dig faster',
+      note: `level ${l} of ${N.miner.most}`,
+      icon: 'up',
+      text: `Every level adds ${N.miner.by * N.miner.rate} ore an hour.`,
+      html: `${svg('up')}<span class="two"><span>Dig faster <small class="cnt">${l}/${N.miner.most}</small></span><span class="cost">${full ? 'Full' : `<i class="coin"></i>${num(c)}`}</span></span>`,
+      go: () => {
+        if (full) return;
+        if (!X.train(d)) return no(`You need ${num(Math.ceil(c - d.coins))} more coins.`);
+        done('big');
+      },
+    });
+    words(820, 104, 'You place it like any turret, one on each map. It takes one of your turret places.', 'wm maway');
+    const step = Math.min(78, 460 / maps.length);
+    maps.forEach((m, i) => {
+      const on = X.mines(d, m),
+        runs = m === d.map ? 'Digs while you play here' : G.back.working(d).includes(m) ? 'Digs all the time' : 'This map isn’t running',
+        mix = X.mix(m),
+        y = 160 + i * step;
+      words(
+        820,
+        y - 18,
+        `<b>${D.maps[m].name}</b> <span>${Object.keys(mix)
+          .map(n => `${ore(n)}${ph(X.miner(d) * mix[n])}`)
+          .join(' ')} an hour</span><small class="${on ? 'yes' : ''}">${on ? runs : 'No Mining Turret here'}</small>`,
+        'wm mrow',
+      );
+    });
+    return 'train';
+  };
   const cap = t => t[0].toUpperCase() + t.slice(1),
     SHORT = { dmg: 'damage', speed: 'attack speed', range: 'range', crit: 'critical hits', tank: 'tanks', ranger: 'shooters', shielder: 'shields', fast: 'fast ones', full: 'first hits', near: 'near the orb' }; // prettier-ignore
   W.add('mine', () => {
@@ -24425,12 +24656,17 @@ G.makeRoots = M => {
     X.now(d);
     words(210, 34, 'The ant mine', 'more head2');
     Object.keys(TABS).forEach((k, i) =>
-      plate('mtab.' + k, 560 + i * 208, 40, 196, 44, {
+      plate('mtab.' + k, 480 + i * 196, 40, 188, 44, {
         col: k === tab ? '#ffb06a' : '#6f8dff',
         cls: 'wide tab' + (k === tab ? ' here' : ''),
         name: TABS[k][0],
         icon: TABS[k][1],
-        text: { nest: 'Where your ants dig.', ore: 'Better picks for your ants, and stronger turrets.', forge: 'Turn a kind of turret into metal.' }[k],
+        text: {
+          nest: 'Where your ants dig.',
+          ore: 'Better picks for your ants, and stronger turrets.',
+          forge: 'Turn a kind of turret into metal.',
+          miner: 'It digs ore on your maps.',
+        }[k],
         html: `${svg(TABS[k][1])}<span>${TABS[k][0]}</span>`,
         go: () => {
           if (tab === k) return;
@@ -24443,7 +24679,12 @@ G.makeRoots = M => {
     const A = d.mine.away;
     const first = PLACE[tab](d);
     if (A && tab === 'nest') {
-      words(480, 76, `While you were away your ants dug ${many(A.blocks, 'block')}${Object.keys(A.ore).length ? ` and found ${pay(A.ore)}` : ''}.`, 'wm maway');
+      words(
+        480,
+        76,
+        `While you were away${A.blocks ? ` your ants dug ${many(A.blocks, 'block')}${Object.keys(A.ore).length ? ` and found ${pay(A.ore)}` : ''}` : ''}${A.found ? `${A.blocks ? ', and' : ''} your Mining Turrets dug ${pay(A.found)}` : ''}.`,
+        'wm maway',
+      );
       W.kit.ticks.push(() => (d.mine.away = null)); // said once
     }
     if (tab === 'nest')
@@ -24467,7 +24708,8 @@ G.makeRoots = M => {
   setInterval(() => {
     const d = app.save;
     if (!d || app.locked || !X.open(d)) return;
-    const s = X.now(d);
+    const S = app.playing && !app.paused && app.sim?.S,
+      s = X.now(d, Date.now(), !!S && !S.over && !S.duel && S.map === d.map && S.towers.some(t => t.type === 'miner'));
     if (s?.blocks && W.now === 'mine' && tab !== 'forge' && !grab) build();
   }, 1000);
 })();
