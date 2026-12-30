@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0222","v":"0.1.51.0","notes":"Six new researches for Ultimate Towers: Firm grip for the Gravity Ballista, Wide gold for Midas, Hotter glass for the Magnifying Glass, Steady tide for the Moon, Long ladle for the Melting Pot and Thick stones for the Wall. In the labs, the researches of one tower now stand together. The Old Oak uses your turret or orb damage, whichever is higher."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0245","v":"0.1.52.0","notes":"Everything works together better. Clicks get stronger with the Orb damage you buy in a run, and they can hit critically. The orb gets attack speed and range from perks, labs, cards and modules too. Frozen enemies can't hit your orb, and slowed ones hit slower. In a run you can always buy more damage, health and regen. Presets remember your perk choices. The ant mine's ore helps the orb and clicks too. New quests for bosses, perks and the Bomb."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -745,7 +745,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
       spawnOver: 7, // seconds a wave takes to come in, evenly. The rest is calm
     }, // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
     orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, bounce: 1.6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
-    spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3 }, // dmg is a share of the orb's damage; wait is the shortest time between taps that count
+    noTop: ['dmg', 'orbDmg', 'hp', 'regen'], // in a run cash can always buy more of these, whatever their permanent top
+    spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3, follow: 0.5 }, // follow: how much of the Orb damage bought in this run counts for clicks too (1 is all of it, too strong on day 60). dmg is a share of the orb's damage; wait is the shortest time between taps that count
     // dmg is times the orb's damage, on top the nearest `hits` lose a share of their full health (U.stat.bombShare): tanks and bosses only a part of it, and a boss never more than `most` of its health in one drop.
     // chain: whoever is beaten bursts for a share of its own health. xp: how much more experience its enemies bring than a turret's. skills and kinds: like a turret's, see src/skills.js
     bomb: {
@@ -807,7 +808,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         group: 'attack',
         name: 'Orb damage',
         short: 'Orb',
-        blurb: 'The orb hits harder.',
+        blurb: 'The orb hits harder. In a run, clicks get stronger with it too.',
         cost: 1.5,
         ease: 15,
         up: 1.005,
@@ -1204,7 +1205,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       frost: {
         name: 'Frost Tower',
         short: 'Frost',
-        blurb: 'Slows every enemy in range by 20%. More Frosts slow them more.',
+        blurb: 'Slows every enemy in range by 20%, and its hits too. More Frosts slow them more.',
         cost: 60,
         dmg: 3.6,
         rate: 0.8,
@@ -1688,7 +1689,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       },
       chambers: [{ gems: 30 }, { card: 1 }, { cells: 40 }],
       queen: { gems: 100, card: 1 },
-      // what a level of each ore's upgrade adds for all turrets
+      // what a level of each ore's upgrade adds. Damage is for turrets, the orb, clicks and Bombs, not for Ultimate Towers
       ores: [
         { gives: 'dmg', by: 0.0025 },
         { gives: 'speed', by: 0.0015 },
@@ -1698,7 +1699,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         { gives: 'range', by: 0.001 },
         { gives: 'dmg', by: 0.0025 },
         { gives: 'shielder', by: 0.01 },
-        { gives: 'dmg', by: 0.0025 },
+        { gives: 'hp', by: 0.0025 },
         { gives: 'full', by: 0.01 },
         { gives: 'dmg', by: 0.0025 },
         { gives: 'crit', by: 0.001 },
@@ -1706,22 +1707,24 @@ body:has(.modpage) :is(#mute,#full){display:none}
         { gives: 'ranger', by: 0.01 },
         { gives: 'dmg', by: 0.0025 },
         { gives: 'fast', by: 0.01 },
-        { gives: 'dmg', by: 0.0025 },
+        { gives: 'regen', by: 0.0025 },
         { gives: 'speed', by: 0.0015 },
         { gives: 'dmg', by: 0.0025 },
         { gives: 'near', by: 0.01 },
       ],
       says: {
-        dmg: 'turret damage',
-        speed: 'turret attack speed',
-        range: 'turret range',
-        crit: 'critical hit chance for all turrets',
-        tank: 'turret damage to tanks',
-        ranger: 'turret damage to enemies that shoot',
-        shielder: 'turret damage to enemies with shields',
-        fast: 'turret damage to fast enemies',
-        full: 'turret damage to enemies at full health',
-        near: 'turret damage close to the orb',
+        dmg: 'damage',
+        speed: 'attack speed',
+        range: 'range',
+        crit: 'critical hit chance',
+        hp: 'orb health',
+        regen: 'orb health regen',
+        tank: 'damage to tanks',
+        ranger: 'damage to enemies that shoot',
+        shielder: 'damage to enemies with shields',
+        fast: 'damage to fast enemies',
+        full: 'damage to enemies at full health',
+        near: 'damage close to the orb',
       },
       near: 5, // tiles from the orb
       metals: [
@@ -1753,10 +1756,18 @@ body:has(.modpage) :is(#mute,#full){display:none}
           grows: true,
           does: { hits: ['x', 1.1] },
         },
-        haste: { name: 'Quick turrets', text: 'Turrets attack # faster.', show: '%', icon: 'speed', most: 5, grows: true, does: { haste: ['x', 1.04] } },
+        haste: {
+          name: 'Quicker attacks',
+          text: 'Turrets and the orb attack # faster.',
+          show: '%',
+          icon: 'speed',
+          most: 5,
+          grows: true,
+          does: { haste: ['x', 1.04] },
+        },
         crit: {
           name: 'Lucky hits',
-          text: 'Turrets and the orb hit twice as hard # more often.',
+          text: 'Turrets, the orb and clicks hit twice as hard # more often.',
           show: '%',
           icon: 'range',
           most: 5,
@@ -1790,7 +1801,15 @@ body:has(.modpage) :is(#mute,#full){display:none}
         slot: { name: 'One more turret', text: 'One more turret place in this run.', icon: 'more', most: 2, does: { places: ['+', 1] } },
         rush: { name: 'Faster time', text: 'The game runs 1x faster, even above your top speed.', icon: 'pace', most: 1, does: { speed: ['+', 1] } },
         soon: { name: 'Next one sooner', text: 'Perks come 25 waves sooner.', icon: 'bombWait', most: 3, does: { gap: ['+', -25] } },
-        reach: { name: 'Longer reach', text: 'Turrets reach # further.', show: '%', icon: 'range', most: 5, grows: true, does: { reach: ['x', 1.03] } },
+        reach: {
+          name: 'Longer reach',
+          text: 'Turrets and the orb reach # further.',
+          show: '%',
+          icon: 'range',
+          most: 5,
+          grows: true,
+          does: { reach: ['x', 1.03] },
+        },
         bounce: { name: 'Extra bounce', text: "The orb's shots jump to 1 more enemy.", icon: 'bounce', most: 2, does: { bounce: ['+', 1] } },
         slow: { name: 'Heavy air', text: 'Enemies move # slower.', show: '%', icon: 'bombWait', most: 5, grows: true, does: { foeSpeed: ['x', 0.98] } },
         free: {
@@ -1979,7 +1998,16 @@ body:has(.modpage) :is(#mute,#full){display:none}
           ult: 'moon',
           text: 'Every tide freezes everyone it touches for # seconds.',
         },
-        legs: { type: 'def', two: true, name: 'Heavy Legs', from: 1.5, to: 3, x: true, most: 0.8, text: 'Everything that slows enemies slows them # as much.' },
+        legs: {
+          type: 'def',
+          two: true,
+          name: 'Heavy Legs',
+          from: 1.5,
+          to: 3,
+          x: true,
+          most: 0.8,
+          text: 'Everything that slows enemies slows them # as much. They hit slower too.',
+        },
         gild: { type: 'eco', two: true, name: 'Soft Gold', from: 0.1, to: 0.4, ult: 'midas', text: 'Golden enemies take # more damage.' },
       },
       stars: [1, 2, 4, 7, 11], // copies for each star
@@ -1991,8 +2019,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
         atk: [
           ['kind', '+# @ damage', [0.04, 0.07, 0.11, 0.16, 0.24, 0.36]],
           ['dmg', '+# orb damage', [0.02, 0.04, 0.07, 0.11, 0.16, 0.24]],
-          ['haste', '+# turret attack speed', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
-          ['reach', '+# turret range', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
+          ['haste', '+# attack speed', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
+          ['reach', '+# range', [0.01, 0.015, 0.02, 0.03, 0.04, 0.06]],
           ['special', '+# damage to special enemies', [0.02, 0.03, 0.05, 0.08, 0.12, 0.18]],
           ['bomb', '+# Bomb damage', [0.05, 0.1, 0.18, 0.28, 0.4, 0.6]],
           ['tap', '+# click damage', [0.05, 0.1, 0.18, 0.28, 0.4, 0.6]],
@@ -2142,6 +2170,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
           waves: { text: 'Survive # waves', least: 5 },
           buys: { text: 'Buy # upgrades with cash', least: 5 },
           spend: { text: 'Spend # coins on permanent stats', least: 100, like: 'coins' },
+          boss: { text: 'Defeat # bosses', least: 1 },
+          perks: { text: 'Pick # perks', least: 1 },
+          bomb: { text: 'Defeat # enemies with the Bomb', least: 20 },
         },
       },
     },
@@ -2386,23 +2417,23 @@ body:has(.modpage) :is(#mute,#full){display:none}
         },
         haste: {
           tab: 'attack',
-          name: 'Turret attack speed',
+          name: 'Attack speed',
           per: 0.003,
           max: 50,
           first: 300,
           grow: 2,
           p: [5e3, 2e7, 8e9, 1e12],
-          text: '×# attack speed for every turret',
+          text: '×# attack speed for the orb and every turret',
         },
         reach: {
           tab: 'attack',
-          name: 'Turret range',
+          name: 'Range',
           per: 0.002,
           max: 50,
           first: 600,
           grow: 2,
           p: [1e4, 5e7, 1.5e10, 2e12],
-          text: '×# range for every turret',
+          text: '×# range for the orb and every turret',
         },
         hp: { tab: 'defence', name: 'Orb health', per: 0.005, max: 100, first: 10, grow: 2.6, p: [100, 3e4, 1.5e8, 2e10, 1e14], text: '×# health for the orb' },
         regen: {
@@ -2945,7 +2976,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         map: 'map5',
         wave: 50,
         goal: 'the ant mine',
-        does: 'Your own ants dig for ore, also while the game is closed. Ore makes all turrets stronger.',
+        does: 'Your own ants dig for ore, also while the game is closed. Ore makes turrets, the orb and clicks stronger.',
       },
       { id: 'miner', map: 'map5', wave: 50, goal: 'the Mining Turret' },
       { id: 'mods2', map: 'map5', wave: 350, goal: 'two more module slots', does: 'One for coins and cash, one for your Ultimate Towers.' },
@@ -4773,12 +4804,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
     greenThumb: card('common', 'Green Thumb', 1.1, 1.7, 'x', 'Orb Health Regen #.'),
     padding: card('common', 'Padding', 0.03, 0.15, '%', 'Your orb takes # less damage.'),
     sharpEdges: card('common', 'Sharp Edges', 1.1, 1.7, 'x', 'Turret damage #.', { got: 'arrow', by: 'the Arrow Tower' }),
-    longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Turret range #.'),
+    longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Range # for turrets and the orb.'),
     coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
     deepPockets: card('common', 'Deep Pockets', 1.1, 1.7, 'x', 'Cash from enemies #.'),
     loadedSpring: card('common', 'Loaded Spring', 0.04, 0.25, '%', 'The Bomb is ready # sooner.', { got: 'bomb', by: 'the Bomb' }),
     brightStar: card('common', 'Bright Star', 1.1, 1.7, 'x', "Damage of the orb's own shots #.", { map: 'map2', wave: 150 }),
-    keenEye: card('rare', 'Keen Eye', 0.03, 0.15, '%', 'The orb and your turrets have a # chance to hit twice as hard.'),
+    keenEye: card('rare', 'Keen Eye', 0.03, 0.15, '%', 'The orb, your turrets and your clicks have a # chance to hit twice as hard.'),
     overcharge: card('rare', 'Overcharge', 1.06, 1.4, 'x', 'Your orb attacks # as fast.'),
     crowdControl: card('rare', 'Crowd Control', 0.1, 0.6, '%', 'The more enemies on the map, the more damage. Up to +# with 400.'),
     bountyBoard: card('rare', 'Bounty Board', 1.2, 2.2, 'x', 'Special enemies pay # coins.'),
@@ -4790,7 +4821,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     }),
     luckyFind: card('rare', 'Lucky Find', 0.03, 0.15, '%', 'A # chance that something you buy with cash is free.'),
     lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.', { got: 'stay', by: 'turrets that stay' }),
-    coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', 'Every 60 seconds all enemies freeze for #. Tanks half as long.'),
+    coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', "Every 60 seconds all enemies freeze for # and can't hit. Tanks half as long."),
     luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
     warDrum: card('rare', 'War Drum', 1.06, 1.4, 'x', 'Your turrets attack # as fast.', { map: 'map5', wave: 100 }),
     waveRush: card('epic', 'Wave Rush', 0.1, 0.5, '%', "After each wave there's a # chance that the next one starts early, once nearly everyone is beaten."),
@@ -4806,7 +4837,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       got: 'arrow',
       by: 'the Arrow Tower',
     }),
-    lastStand: card('epic', 'Last Stand', 0.15, 0.6, '%', 'While your orb is below half health, the orb and your turrets hit # harder.'),
+    lastStand: card('epic', 'Last Stand', 0.15, 0.6, '%', 'While your orb is below half health, the orb, your turrets and your clicks hit # harder.'),
     bubble: card('epic', 'Bubble', 0.03, 0.15, '%', "Every 60 seconds a new bubble soaks up damage, up to # of your orb's health.", { map: 'map4', wave: 150 }),
   };
   D.pastRuns = 50; // how many runs the log book keeps
@@ -6028,6 +6059,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       return t?.run ? Math.min(this.most(k), this.lv(k) + (this.S.up[k] || 0)) : this.lv(k);
     }
     most(k) {
+      if (D.noTop.includes(k)) return Infinity;
       return U.most(k, this.S.boost.mine?.metal);
     }
     stat(k) {
@@ -6086,7 +6118,19 @@ body:has(.modpage) :is(#mute,#full){display:none}
       return 1 + (this.S.boost.gain?.[k] || 0);
     }
     get maxHp() {
-      return D.orb.hp * this.pt('hp') * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp') * (this.cd.thickShell || 1);
+      return (
+        D.orb.hp * this.ore('hp') * this.pt('hp') * this.stat('hp') * (1 + this.S.boost.all) * this.gain('hp') * this.lab('hp') * (this.cd.thickShell || 1)
+      );
+    }
+    // what the ant mine adds. Turrets have theirs in tw()
+    ore(k) {
+      return 1 + (this.S.boost.mine?.[k] || 0);
+    }
+    // clicks get stronger with the Orb damage that was bought in this run
+    get follow() {
+      const l = this.lvl('orbDmg'),
+        was = Math.min(l, this.lv('orbDmg'));
+      return l > was ? (U.stat.orbDmg(l) / U.stat.orbDmg(was)) ** D.spark.follow : 1;
     }
     // damage of turrets, the orb, taps and Bombs: a stat and a research each
     power(k) {
@@ -6101,7 +6145,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         this.fury[0] *
         this.pt('all') *
         (k === 'bombPower' ? this.pt('bomb') : 1) *
-        (k === 'dmg' ? this.fury[1] * (this.cd.sharpEdges || 1) : k === 'orbDmg' ? this.fury[1] : 1)
+        (k === 'dmg' ? this.fury[1] * (this.cd.sharpEdges || 1) : k === 'orbDmg' ? this.fury[1] : k === 'tap' ? this.fury[1] * this.follow : 1)
       );
     }
     get dmg() {
@@ -6630,7 +6674,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const ev = { k: 'spark', x, y, r: rad, to: hit.map(e => [e.x, e.y]) },
         was = S.dealt?.tap || 0;
       this.ev.push(ev);
-      for (const e of hit) this.hurt(e, D.orb.dmg * P.dmg * this.power('tap'), 'tap');
+      const d = D.orb.dmg * P.dmg * this.power('tap') * this.ore('dmg');
+      for (const e of hit) {
+        this.hurt(e, d, 'tap');
+        if (this.big) ev.big = 1;
+      }
       ev.d = (S.dealt?.tap || 0) - was;
       this.sweep();
       return true;
@@ -6703,7 +6751,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
       near.sort((p, q) => p[0] - q[0]);
       const was = S.dealt?.bomb || 0,
-        d = D.orb.dmg * B.dmg * this.power('bombPower') * part,
+        d = D.orb.dmg * B.dmg * this.power('bombPower') * this.ore('dmg') * part,
         share = this.stat('bombShare') * this.lab('bomb') * this.pt('bomb') * part,
         rows = [];
       for (const [far, e] of near) {
@@ -6779,16 +6827,19 @@ body:has(.modpage) :is(#mute,#full){display:none}
       if (this.S.mod) d *= this.modHurt(e, by);
       if (this.pk.x.hits && (by === 'orb' || by === 'tap' || by === 'bomb' || (D.towers[by] && !D.towers[by].ult))) d *= this.pk.x.hits;
       const kind = D.towers[by] && !D.towers[by].ult,
+        own = by === 'orb' || by === 'tap', // the orb and clicks
         K = kind && (this.sk[by === 'pebble' ? 'arrow' : by] || null), // its skills
         crit =
           ((kind && this.tw(by === 'pebble' ? 'arrow' : by).crit) || 0) +
-          ((kind || by === 'orb') && this.cd.keenEye ? this.cd.keenEye : 0) +
-          (kind || by === 'orb' ? this.pp('crit') : 0);
+          ((kind || own) && this.cd.keenEye ? this.cd.keenEye : 0) +
+          (kind || own ? this.pp('crit') : 0) +
+          (own ? this.S.boost.mine?.crit || 0 : 0);
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
+      this.big = big;
       if (big) d *= D.turret.xp.times;
       if (kind) d *= this.skilled(e, by === 'pebble' ? 'arrow' : by, K);
-      const O = kind && this.S.boost.mine;
+      const O = (kind || own) && this.S.boost.mine;
       if (O)
         d *=
           (1 + (O[e.type] || 0)) *
@@ -6839,7 +6890,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         this.byId.delete(e.id);
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
         if (this.mo.sun && by === 'lens') this.burst(e.x, e.y, e.mhp * this.mo.sun, 'sun', D.modules.uni.sun, e);
-        if (this.mo.spill && this.rest > 0 && (by === 'orb' || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
+        if (this.mo.spill && this.rest > 0 && (own || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
       }
     }
     // ---- turret skills
@@ -7274,7 +7325,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
     }
     // health the orb grows back in a second
     get mend() {
-      return this.stat('regen') * this.pt('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1);
+      return (
+        this.stat('regen') * this.ore('regen') * this.pt('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1)
+      );
     }
     // what one hit of an enemy takes away
     blow(e) {
@@ -7336,11 +7389,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
         dy /= l;
         let gx = dx * cw - dy * sw,
           gy = dx * sw + dy * cw;
+        const slow = e.frz > S.t || e.hu > S.t ? 0 : e.slT > S.t ? 1 - (this.mo.legs ? Math.min(D.modules.uni.legs.most, e.sl * this.mo.legs) : e.sl) : 1; // frozen and held enemies don't hit, slowed ones hit that much slower
         const at = od < (T.stops || reach + T.r + 0.5) && !(T.stops && F.last && F.far(e.x, e.y) > F.last);
         if (at && !(e.gd > S.t) && !(e.wash > 0) && attackers < this.jam) {
           attackers++;
           if (e.cd < 0) e.cd = 0.7;
-          if ((e.cd -= DT) <= 0) {
+          if ((e.cd -= DT * slow) <= 0) {
             e.cd += D.orb.hitEvery;
             const hit = this.blow(e) * (S.safe > S.t ? 0 : 1) * (1 - (this.cd.padding || 0)),
               film = Math.min(S.film || 0, hit), // the Bubble card
@@ -7359,9 +7413,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
             }
           }
         }
-        const slow = e.frz > S.t || e.hu > S.t ? 0.001 : e.slT > S.t ? 1 - (this.mo.legs ? Math.min(D.modules.uni.legs.most, e.sl * this.mo.legs) : e.sl) : 1,
-          eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * slow * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
-        const sp = (at ? (T.stops ? 0 : 0.35) : 1) * e.spd * slow * eager,
+        const eager = 0.35 + 0.65 * Math.min(1, (e.mv ?? 1) / (e.spd * (slow || 0.001) * 0.6)); // ants stuck in a jam stop shoving, so a pile spreads out instead of crushing together
+        const sp = (at ? (T.stops ? 0 : 0.35) : 1) * e.spd * (slow || 0.001) * eager,
           m = DT * 7;
         if (e.wash > 0 && !this.out(e)) {
           e.wash -= D.ult.tideSpeed * DT;
@@ -7655,15 +7708,29 @@ body:has(.modpage) :is(#mute,#full){display:none}
         // one shot for each of the nearest enemies, never two at the same one
         const n = 'orb' in this.tw1 ? 0 : this.stat('shots'),
           jumps = this.stat('bounce') + this.pp('bounce'),
-          d = O.dmg * this.power('orbDmg') * (this.cd.brightStar || 1),
+          d = O.dmg * this.power('orbDmg') * this.ore('dmg') * (this.cd.brightStar || 1),
           first = this.order('orb'),
-          to = !n ? [] : n > 1 ? this.closest(F.ox, F.oy, O.range, n, first) : [this.nearest(F.ox, F.oy, O.range, first)].filter(Boolean);
+          far = O.range * this.lab('reach') * this.pt('reach') * this.ore('range') * (this.cd.longSight || 1),
+          to = !n ? [] : n > 1 ? this.closest(F.ox, F.oy, far, n, first) : [this.nearest(F.ox, F.oy, far, first)].filter(Boolean);
         for (const e of to) {
           const a = Math.atan2(e.y - F.oy, e.x - F.ox);
           this.shoot('orb', F.ox + Math.cos(a) * O.size * 0.8, F.oy + Math.sin(a) * O.size * 0.8, e, d, 13);
           if (jumps) Object.assign(S.shots[S.shots.length - 1], { left: jumps, seen: [e.id] });
         }
-        S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed') / (this.cd.quickHands || 1) / (this.cd.overcharge || 1)) : 0;
+        S.orbCd = to.length
+          ? Math.max(
+              0,
+              S.orbCd +
+                1 /
+                  O.rate /
+                  this.stat('speed') /
+                  this.lab('haste') /
+                  this.pt('haste') /
+                  this.ore('speed') /
+                  (this.cd.quickHands || 1) /
+                  (this.cd.overcharge || 1),
+            )
+          : 0;
       }
       this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
       if (this.pals) this.neighbours();
@@ -10104,6 +10171,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
     buys: S.buys || 0,
     turrets: S.by?.turrets || 0,
     orb: S.by?.orb || 0,
+    boss: S.kinds?.boss || 0,
+    perks: S.perks?.n || 0,
+    bomb: S.bombKills || 0,
   });
   const tidy = n => {
     const z = 10 ** Math.floor(Math.log10(Math.max(1, n))),
@@ -10177,6 +10247,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
             q =>
               id(q) !== not &&
               (q.k !== 'special' || missions.goal(d, S, q.k, q.kind) > MQ.kinds.special.least) &&
+              (!(q.k in { boss: 1, perks: 1, bomb: 1 }) || rec?.some(r => r[q.k] > 0)) && // never a push into a way to play they don't use
               (!rec || !(q.k in { turrets: 1, orb: 1 }) || rec.some(r => r[q.k] > 0)),
           ),
         times = q => used.filter(u => u === id(q)).length,
@@ -15160,7 +15231,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           }
           for (const t of e.to) {
             this.zaps.push({ x: e.x, y: e.y - 0.25, tx: t[0], ty: t[1], t: 0 });
-            this.burst(t[0], t[1], '#e8f4ff', 3, 1.5, 0.045);
+            this.burst(t[0], t[1], e.big ? '#ffe95c' : '#e8f4ff', e.big ? 9 : 3, e.big ? 3 : 1.5, e.big ? 0.07 : 0.045);
           }
         } else if (e.k === 'jump') this.zaps.length < 60 && this.zaps.push({ x: e.x, y: e.y, tx: e.to[0], ty: e.to[1], t: 0.04, ray: this.orbCol() });
         else if (e.k === 'place') this.ring(e.x, e.y, 1, '185,196,230', 0.4, 0.1);
@@ -18281,6 +18352,7 @@ G.home = M => {
     tower: 'M6 21h12M8 21l1-8.500h6l1 8.500M6.500 12.500V5h2.800v2.300h1.400V5h2.600v2.300h1.400V5h2.800v7.500z',
     up: 'M12 20V5M5.500 11L12 4.500l6.500 6.500',
   };
+  ART.ICONS.perks ??= I.perks; // the quest board draws it too
   const svg = q => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[q] || ART.ICONS[q]}"/></svg>`;
   const COL = {
       dmg: '#ff6b5e',
@@ -21469,6 +21541,22 @@ G.makePresets = M => {
           .map(q => (q.uni ? D.modules.uni[q.kind || q.id].name : `${G.mods.names[q.r]} ${D.modules.types[q.t].name}`))
           .join(', ') || 'No modules',
     },
+    perks: {
+      name: 'Perks',
+      open: s => G.perks.open(s),
+      take: ({ perks: { first, order, ban, auto } }) => copy({ first: first || '', order, ban: ban || [], auto: !!auto }),
+      put: (s, x) => Object.assign(s.perks, copy(x)),
+      same: (s, x) => flat(x) === flat(PARTS.perks.take(s)),
+      tell(s, x) {
+        const list = [
+          x.first && D.perks.list[x.first] && 'First ' + D.perks.list[x.first].name,
+          x.order.length && many(x.order.length, 'priority').replace(/ys$/, 'ies'),
+          x.ban.length && many(x.ban.length, 'perk') + ' banned',
+          x.auto && 'Auto pick',
+        ].filter(Boolean);
+        return list.join(', ') || 'Nothing chosen before the run';
+      },
+    },
     auto: {
       name: 'Auto',
       open: () => true,
@@ -21531,7 +21619,7 @@ G.makePresets = M => {
     },
   };
   const IDS = Object.keys(PARTS),
-    SHOWN = ['turrets', 'forms', 'skills', 'cards', 'mods', 'auto', 'aim', 'meal'],
+    SHOWN = ['turrets', 'forms', 'skills', 'cards', 'mods', 'perks', 'auto', 'aim', 'meal'],
     list = () => app.save.presets,
     // the preset that holds a part of preset i
     home = (i, k) => {
@@ -21612,6 +21700,7 @@ G.makePresets = M => {
         cards: 'M4.500 6.500l9-2.500 3.500 13-9 2.500zM15 5l4.500 1.500-2.500 10',
         mods: 'M12 3l7.500 4.500v9L12 21l-7.500-4.500v-9zM12 8.500l3 1.800v3.400l-3 1.800-3-1.800v-3.400z',
         auto: 'M20 12a8 8 0 11-2.500-5.800M20 3v4.500h-4.500M10 9l5 3-5 3z',
+        perks: 'M12 3l2.700 5.700 6.200.8-4.500 4.300 1.100 6.200L12 17l-5.500 3 1.100-6.200L3.100 9.500l6.200-.8z',
         aim: 'M12 5a7 7 0 100 14 7 7 0 000-14M12 2v5M12 17v5M2 12h5M17 12h5',
         skills: 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 16.500l8 4 8-4',
         forms: 'M5 5h6v6H5zM16.500 13.500l3.500 6.500h-7zM14 8h5m-2.500-2.500L19 8l-2.500 2.500M10 16H5m2.500 2.500L5 16l2.500-2.500',
@@ -22519,7 +22608,7 @@ G.makeShape = M => {
     }
     const t = D.stats[k],
       l = inRun ? s.lvl(k) : st[k] || 0,
-      max = l >= (t.max || 1e9),
+      max = l >= (inRun ? s.most(k) : t.max || 1e9),
       eff = inRun ? upText : effect,
       out = [
         `${t.name}, level ${l}`,
@@ -22534,7 +22623,7 @@ G.makeShape = M => {
           : []),
       );
     if (k === 'orbDmg') out.push(`The orb hits for ${per(D.orb.dmg * (inRun ? s.power(k) : U.stat[k](l)))}.`);
-    if (k === 'speed') out.push(`The orb shoots ${per(D.orb.rate * fast)} times a second.`);
+    if (k === 'speed') out.push(`The orb shoots ${per(D.orb.rate * fast * (inRun ? s.lab('haste') * s.pt('haste') * s.ore('speed') : 1))} times a second.`);
     if (k === 'cash' || k === 'coin') {
       const w = inRun ? S.wave : map().best || 1,
         m = D.maps[app.save.map];
@@ -24916,7 +25005,7 @@ G.makeShape = M => {
         poor(b);
         if (!app.roomy)
           once('what.' + k, () =>
-            say(D.stats[k].blurb + (l >= D.stats[k].max ? ' It is at the top level.' : ' Now ' + upText(k, l).replace(' › ', ', next ') + '.'), 4),
+            say(D.stats[k].blurb + (l >= app.sim.most(k) ? ' It is at the top level.' : ' Now ' + upText(k, l).replace(' › ', ', next ') + '.'), 4),
           );
       }
       ups();
@@ -24974,7 +25063,7 @@ G.makeShape = M => {
       b.hidden = !mine.length && !tow.length;
       if (b.hidden) continue;
       any = true;
-      const can = mine.some(q => s.lvl(q) < D.stats[q].max && s.S.cash >= s.cost(q)) || tow.some(q => q.classList.contains('want')),
+      const can = mine.some(q => s.lvl(q) < s.most(q) && s.S.cash >= s.cost(q)) || tow.some(q => q.classList.contains('want')),
         auto = mine.some(buys) || (k === 'turrets' && buys('turrets')),
         px = Math.round(56 * app.scale * Math.min(2, devicePixelRatio || 1)),
         key = [grp === k, can, auto, px, can || auto ? Math.floor(R.time * 5) : 0].join();
@@ -25043,7 +25132,7 @@ G.makeShape = M => {
         'can',
         g === 'towers'
           ? Object.keys(D.towers).some(k => !D.towers[k].ult && D.towers[k].cost && !s.why(k))
-          : mine.some(u => s.lvl(u.dataset.up) < D.stats[u.dataset.up].max && s.S.cash >= s.cost(u.dataset.up)),
+          : mine.some(u => s.lvl(u.dataset.up) < s.most(u.dataset.up) && s.S.cash >= s.cost(u.dataset.up)),
       );
     }
     if (!told && s.S.cash >= s.cost('orbDmg')) once('ups', () => say('Cash! Upgrades last until the orb falls.', 5));
@@ -25069,7 +25158,8 @@ G.makeShape = M => {
         full = l >= s.most(k),
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
       b.children[0].textContent = app.roomy ? H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
-      const lv = `${G.num(l)}/${app.roomy || (app.w < 760 && slim) ? G.num(D.stats[k].max).replace(/,000$/, 'K') : G.num(D.stats[k].max)}`;
+      const top = s.most(k);
+      const lv = top === Infinity ? G.num(l) : `${G.num(l)}/${app.roomy || (app.w < 760 && slim) ? G.num(top).replace(/,000$/, 'K') : G.num(top)}`;
       b.children[1].textContent = slim || app.roomy ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
       b.classList.toggle('long', slim && !app.roomy && lv.length > (tight || app.w < 760 ? 5 : 7));
       b.children[2].textContent = app.roomy
@@ -26421,7 +26511,18 @@ G.makeShape = M => {
     ART = globalThis.ART,
     TAU = Math.PI * 2,
     app = G.app;
-  const HUE = { kills: '#ff9142', turrets: '#6fdcff', orb: '#5b9dff', coins: '#ffcf4d', waves: '#4be8a4', buys: '#b8ff5c', spend: '#ff8fd0' },
+  const HUE = {
+      kills: '#ff9142',
+      turrets: '#6fdcff',
+      orb: '#5b9dff',
+      coins: '#ffcf4d',
+      waves: '#4be8a4',
+      buys: '#b8ff5c',
+      spend: '#ff8fd0',
+      boss: ART.KIND.boss,
+      perks: '#ffe95c',
+      bomb: '#ffb03b',
+    },
     BOX = ['#5ef2ff', '#7dff9e', '#ffe95c', '#ff9142', '#ff4f8b'],
     RARE = ['common', 'rare', 'epic', 'legendary', 'mythic'];
   const now = () => performance.now() / 1000,
@@ -26469,8 +26570,9 @@ G.makeShape = M => {
       g.beginPath();
       for (const [x, y] of [[-8, -30], [12, -50], [32, -30]]) g.lineTo(x, y); // prettier-ignore
       g.stroke();
-    } else {
-      const kind = q.kind || 'basic',
+    } else if (k === 'perks' || k === 'bomb') ART.glyph(g, k, HUE[k], 100, 1.7);
+    else {
+      const kind = q.kind || (k === 'boss' ? k : 'basic'),
         s = 70 / Math.max(...ART.reach('ant', kind));
       g.scale(s, s);
       ART.enemy(g, 'ant', kind, 0.1, 0.06);
