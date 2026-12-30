@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1015","v":"0.1.53.2","notes":"New sounds for Ultimate Towers, enemies, coins, shortcuts and for opening cards and modules."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1105","v":"0.1.54.0","notes":"Tap damage and Bomb damage go up to level 6,000. Attack speed, Armour, Backlash, Coin bonus and Cash bonus have more levels, for coins. The Bomb is ready twice as fast and hits more enemies as you level it. Regen, clicks and the orb are stronger. Ultimate Towers start weaker and end much stronger, and their research does more."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -752,7 +752,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       hits: 60,
       radius: 2.5,
       dmg: 12,
-      wait: 180,
+      wait: 90,
       fuse: 0.3,
       push: 5,
       tank: 0.5,
@@ -836,7 +836,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         blurb: 'The orb and your towers shoot more often.',
         cost: 3,
         up: 1.21,
-        max: 100,
+        max: 150,
+        runMax: 100, // cash stops here, coins go on
+        steep: 1.3, // from there on, each level costs this many times more
         run: [20, 1.1],
       },
       shots: {
@@ -891,7 +893,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         blurb: 'Every hit on the orb hurts less.',
         cost: 6,
         up: 1.21,
-        max: 100,
+        max: 130,
+        runMax: 100, // cash stops here, coins go on
+        steep: 1.3, // from there on, each level costs this many times more
         run: [15, 1.1],
         after: 10,
       },
@@ -902,7 +906,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         blurb: "Every enemy that hits your orb takes damage, measured against the orb's full health.",
         cost: 6e4,
         up: 1.246,
-        max: 50,
+        max: 100,
+        runMax: 50, // cash stops here, coins go on
+        steep: 1.3, // from there on, each level costs this many times more
         run: [100, 1.15],
         got: 'backlash',
       },
@@ -914,7 +920,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         cost: 8,
         ease: 20,
         up: 1.215,
-        max: 100,
+        max: 200,
+        runMax: 100, // cash stops here, coins go on
+        steep: 1.3, // from there on, each level costs this many times more
         run: [20, 1.1],
         after: 25,
       },
@@ -925,7 +933,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         blurb: 'Every beaten enemy pays more cash.',
         cost: 6,
         up: 1.224,
-        max: 100,
+        max: 150,
+        runMax: 100, // cash stops here, coins go on
+        steep: 1.3, // from there on, each level costs this many times more
         run: [15, 1.1],
         after: 25,
       },
@@ -1060,10 +1070,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
         name: 'Tap damage',
         short: 'Tap',
         blurb: 'Your taps hit harder. Every 6 levels they also reach a bit wider.',
-        cost: 15,
-        up: 1.062,
-        max: 520,
-        run: [40, 1.075],
+        cost: 9,
+        ease: 15,
+        up: 1.005,
+        max: 6000,
+        run: [25, 1.08],
+        lots: 10,
         after: 50,
       },
       bombPower: {
@@ -1071,10 +1083,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
         name: 'Bomb damage',
         short: 'Bomb',
         blurb: "Bombs hit harder. At first they take half of an enemy's health, at level 50 all of it.",
-        cost: 15,
-        up: 1.062,
-        max: 520,
-        run: [40, 1.075],
+        cost: 9,
+        ease: 15,
+        up: 1.005,
+        max: 6000,
+        run: [25, 1.08],
+        lots: 10,
         got: 'bomb',
       },
       bombWait: {
@@ -1334,9 +1348,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
         range: 7,
         stats: [
           { id: 'wait', name: 'Cooldown', from: 6, to: 3, unit: ' seconds' },
-          { id: 'pull', name: 'Pull size', from: 2.5, to: 5, unit: ' tiles' },
+          { id: 'pull', name: 'Pull size', from: 2, to: 5, unit: ' tiles' },
           { id: 'roll', name: 'Roll distance', from: 4, to: 12, unit: ' tiles' },
-          { id: 'dmg', name: 'Damage', from: 22, to: 150, unit: '' },
+          { id: 'dmg', name: 'Damage', from: 14, to: 260, unit: '' },
         ],
       },
       midas: {
@@ -1359,7 +1373,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         color: '#ffdc9c',
         range: 5,
         stats: [
-          { id: 'heat', name: 'Heat', from: 30, to: 55, unit: 'x damage a second' },
+          { id: 'heat', name: 'Heat', from: 18, to: 90, unit: 'x damage a second' },
           { id: 'focus', name: 'Focus', from: 40, to: 60, unit: '% hotter a second' },
           { id: 'keep', name: 'Afterglow', from: 20, to: 40, unit: '% heat kept' },
           { id: 'beams', name: 'Extra beams', from: 0, to: 3, unit: '', whole: true },
@@ -1373,7 +1387,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         sky: true, // it circles the orb and takes no spot on the map
         stats: [
           { id: 'light', name: 'Moonlight', from: 4, to: 6, unit: ' tiles' },
-          { id: 'shelter', name: 'Shelter', from: 20, to: 45, unit: '% softer hits' },
+          { id: 'shelter', name: 'Shelter', from: 10, to: 40, unit: '% softer hits' },
           { id: 'tide', name: 'Tide', from: 5, to: 8, unit: ' tiles' },
           { id: 'wait', name: 'Time between tides', from: 15, to: 9, unit: ' seconds' },
         ],
@@ -1386,7 +1400,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         range: 2.5, // turrets this close get the Splash
         stats: [
           { id: 'size', name: 'Size', from: 2, to: 4, unit: ' turrets', whole: true },
-          { id: 'heat', name: 'Heat', from: 1.4, to: 1.9, unit: 'x damage' },
+          { id: 'heat', name: 'Heat', from: 1.25, to: 2.1, unit: 'x damage' },
           { id: 'spice', name: 'Spice', from: 100, to: 150, unit: '% recipe strength' },
           { id: 'splash', name: 'Splash', from: 5, to: 15, unit: '% more damage nearby' },
         ],
@@ -1398,7 +1412,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         color: '#7fdc5a',
         stats: [
           { id: 'len', name: 'Longest roots', from: 10, to: 28, unit: ' tiles' },
-          { id: 'thorns', name: 'Thorns', from: 4, to: 7, unit: 'x damage a second' },
+          { id: 'thorns', name: 'Thorns', from: 3, to: 9, unit: 'x damage a second' },
           { id: 'grip', name: 'Grip', from: 20, to: 45, unit: '% slower' },
           { id: 'grow', name: 'Growth', from: 0.12, to: 0.5, unit: ' tiles a minute' },
         ],
@@ -1424,7 +1438,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         color: '#5ff0b0',
         stats: [
           { id: 'kills', name: 'Kills needed', from: 100, to: 40, unit: '', whole: true },
-          { id: 'power', name: "Giant's strength", from: 0.15, to: 0.8, unit: 'x' },
+          { id: 'power', name: "Giant's strength", from: 0.2, to: 1.4, unit: 'x' },
           { id: 'time', name: 'Time it fights', from: 20, to: 40, unit: ' seconds' },
           { id: 'most', name: 'Giants at once', from: 1, to: 4, unit: '', whole: true },
         ],
@@ -1438,7 +1452,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       levels: 15,
       hottest: 4, // the Magnifying Glass gets this many times as hot
       sideBeam: 0.25, // an extra beam, against the first
-      moonSlow: 0.3, // how much slower enemies walk in its light,
+      moonSlow: 0.2, // how much slower enemies walk in its light,
       tideTank: 0.25, // tanks are washed this much as far
       tideAgain: 0.8, // each further tide washes the same enemy this much as far, so nobody is held back for good
       tideSpeed: 9, // tiles a second
@@ -1514,7 +1528,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       warcry: 0, // how much more damage turrets do to enemies close to a giant
       cryReach: 2, // tiles, for both
       glow: 0, // how much more an enemy pays once the Magnifying Glass has touched it
-      wallWait: 150, // seconds from the moment the Wall is up to the next one
+      wallWait: 120, // seconds from the moment the Wall is up to the next one
       wallClose: 4, // seconds it takes to grow in from both sides
       wallTouch: 0.003, // each enemy that touches it costs it this share of its health a second
       wallTough: 0, // Thick stones: how much less it takes
@@ -1799,7 +1813,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         },
         slot: { name: 'One more turret', text: 'One more turret place in this run.', icon: 'more', most: 2, does: { places: ['+', 1] } },
         rush: { name: 'Faster time', text: 'The game runs 1x faster, even above your top speed.', icon: 'pace', most: 1, does: { speed: ['+', 1] } },
-        soon: { name: 'Next one sooner', text: 'Perks come 25 waves sooner.', icon: 'bombWait', most: 3, does: { gap: ['+', -25] } },
+        soon: { name: 'Next one sooner', text: 'Perks come 40 waves sooner.', icon: 'bombWait', most: 3, does: { gap: ['+', -40] } },
         reach: {
           name: 'Longer reach',
           text: 'Turrets and the orb reach # further.',
@@ -1923,7 +1937,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           every: 20,
           text: 'A fifth of your cash goes into the pig. Every 20 waves it breaks and pays # as much.',
         },
-        twin: { type: 'ult', name: 'Twin Stars', from: 0.05, to: 0.15, text: 'Each different Ultimate Tower on the map makes all of them # stronger.' },
+        twin: { type: 'ult', name: 'Twin Stars', from: 0.04, to: 0.1, text: 'Each different Ultimate Tower on the map makes all of them # stronger.' },
         spark: { type: 'ult', name: 'Shared Spark', from: 0.1, to: 0.4, reach: 6, text: 'Turrets near an Ultimate Tower attack # faster.' },
         old: {
           type: 'ult',
@@ -2537,7 +2551,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         ballHits: {
           ult: 'ballista',
           knob: 'ballHits',
-          to: 20,
+          to: 28,
           name: 'Heavier ball',
           tab: 'ultimates',
           max: 25,
@@ -2587,7 +2601,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         moonSlow: {
           ult: 'moon',
           knob: 'moonSlow',
-          to: 0.35,
+          to: 0.3,
           show: 'pct',
           name: 'Stronger moonlight',
           tab: 'ultimates',
@@ -2600,7 +2614,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         tideTank: {
           ult: 'moon',
           knob: 'tideTank',
-          to: 0.35,
+          to: 0.5,
           show: 'pct',
           name: 'Stronger tide',
           tab: 'ultimates',
@@ -2624,7 +2638,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         stir: {
           ult: 'pot',
           knob: 'stir',
-          to: 0.2,
+          to: 0.3,
           show: 'pct',
           name: 'Stirring',
           tab: 'ultimates',
@@ -2637,7 +2651,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         pullWeak: {
           ult: 'ballista',
           knob: 'pullWeak',
-          to: 0.75,
+          to: 1,
           show: 'pct',
           name: 'Firm grip',
           tab: 'ultimates',
@@ -2662,7 +2676,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         hottest: {
           ult: 'lens',
           knob: 'hottest',
-          to: 5,
+          to: 6,
           name: 'Hotter glass',
           tab: 'ultimates',
           max: 25,
@@ -2699,7 +2713,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         wallTough: {
           ult: 'wall',
           knob: 'wallTough',
-          to: 0.3,
+          to: 0.4,
           show: 'pct',
           name: 'Thick stones',
           tab: 'ultimates',
@@ -2724,7 +2738,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         timber: {
           ult: 'turncoat',
           knob: 'timber',
-          to: 0.08,
+          to: 0.12,
           show: 'pct',
           name: 'Timber',
           tab: 'ultimates',
@@ -2775,7 +2789,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         rootStart: {
           ult: 'oak',
           knob: 'rootStart',
-          to: 0.2,
+          to: 0.4,
           show: 'pct',
           name: 'Good soil',
           tab: 'ultimates',
@@ -2788,7 +2802,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         rootWide: {
           ult: 'oak',
           knob: 'rootWide',
-          to: 0.7,
+          to: 0.8,
           name: 'Wide roots',
           tab: 'ultimates',
           max: 25,
@@ -5002,7 +5016,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
   D.towers.miner = digger;
   // Formulas from Appendix A of the overview
   const many = m => m?.crowd || 1,
-    sixth = l => Math.min(50, Math.floor(l / 6)); // taps and Bombs grow wider once every 6 levels
+    sixth = l => Math.min(50, Math.floor(l / 6)); // taps grow wider once every 6 levels
   G.rules = {
     // a bigger crowd (crowd on a map) is no stronger one: each enemy has less health, hits softer and pays less by the same share
     waveSize: (w, m) =>
@@ -5062,7 +5076,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const s = D.stats[k],
         P = s.prices,
         n = P ? Math.min(l, P.length - 1) : 0,
-        c = (P ? P[n] : s.cost) * (s.ease ? (1 + l / s.ease) ** 2 : 1) * Math.pow(s.up, l - n);
+        c = (P ? P[n] : s.cost) * (s.ease ? (1 + l / s.ease) ** 2 : 1) * Math.pow(s.up, l - n) * (s.steep && l > s.runMax ? (s.steep / s.up) ** (l - s.runMax) : 1);
       return c < 1e6 ? Math.round(c) : c;
     },
     // several levels at once. want: how many, or 'max' for all that `purse` can pay (at least one, so there is a price to show)
@@ -5142,16 +5156,16 @@ body:has(.modpage) :is(#mute,#full){display:none}
     // what each permanent upgrade does at level l
     stat: {
       dmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
-      orbDmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
+      orbDmg: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.0015, l),
       shots: l => 1 + l,
       bounce: l => l,
       speed: l => 1 + 0.012 * l,
       hp: l => Math.pow(1 + l / 30, 1.5) * Math.pow(1.00147, l),
-      regen: l => 0.2 * l * Math.sqrt(1 + l / 500) * Math.pow(1.0015, l),
+      regen: l => 0.35 * l * Math.sqrt(1 + l / 1500) * Math.pow(1.0015, l),
       armour: l => 1 - 0.006 * l,
       coin: l => 1 + 0.02 * l,
       cash: l => 1 + 0.03 * l,
-      tap: l => 1.034 ** l,
+      tap: l => (1 + l / 48) ** 2.5 * 1.0021 ** l,
       tapHits: l => D.spark.hits + (sixth(l) >= 16) + (sixth(l) >= 32),
       tapRadius: l => D.spark.radius + 0.0125 * sixth(l),
       pace: l => (l ? D.speeds.list[l - 1] : 1),
@@ -5170,10 +5184,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
       'kind.gnome': l => 1 + l,
       'kind.goblin': l => 1 + l,
       'kind.orc': l => 1 + l,
-      bombPower: l => 1.034 ** l,
-      bombHits: l => Math.floor(D.bomb.hits + 0.375 * sixth(l)),
-      bombShare: l => Math.min(1, 0.5 + 0.01 * l) + 0.001 * Math.max(0, l - 50),
-      bombWait: l => D.bomb.wait * (1 - 0.01 * l),
+      bombPower: l => (1 + l / 37) ** 1.85 * 1.0026 ** l,
+      bombHits: l => Math.floor(D.bomb.hits + Math.min(300, 0.3 * l)),
+      bombShare: l => Math.min(1, 0.5 + 0.01 * l) + Math.min(0.47, 0.0005 * Math.max(0, l - 50)),
+      bombWait: l => D.bomb.wait * (1 - 0.012 * l),
     },
   };
   for (const k in D.stats)
@@ -6094,7 +6108,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
       return t?.run ? Math.min(this.most(k), this.lv(k) + (this.S.up[k] || 0)) : this.lv(k);
     }
     most(k) {
-      return U.most(k, this.S.boost.mine?.metal);
+      const m = U.most(k, this.S.boost.mine?.metal),
+        c = D.stats[k].runMax; // some levels are for coins only
+      return c ? Math.min(m, Math.max(c, this.lv(k))) : m;
     }
     stat(k) {
       return U.stat[k](this.lvl(k === 'tapHits' || k === 'tapRadius' ? 'tap' : k === 'bombHits' || k === 'bombShare' ? 'bombPower' : k));
@@ -9241,7 +9257,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 17,
+  const VERSION = 18,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -9355,6 +9371,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     14: newSkills,
     15: newModules,
     16: keepSongs,
+    17: manyLevels,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -9368,6 +9385,29 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const p = d.run.perm;
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
+    }
+    return d;
+  }
+  // v0.1.54.0: Tap and Bomb damage have 6,000 levels instead of 520. Everyone gets the lowest level that is at least as strong as theirs
+  function manyLevels(d) {
+    const now = { tap: l => (1 + l / 48) ** 2.5 * 1.0021 ** l, bombPower: l => (1 + l / 37) ** 1.85 * 1.0026 ** l },
+      fit = (k, l) => {
+        if (!(l > 0)) return 0;
+        const goal = 1.034 ** Math.min(l, 520) * (1 - 1e-9);
+        let a = l; // never fewer levels than before
+        while (a < 6000 && now[k](a) < goal) a++;
+        return a;
+      },
+      all = o => (isObj(o) ? { ...o, ...Object.fromEntries(Object.keys(now).filter(k => o[k] > 0).map(k => [k, fit(k, o[k])])) } : o),
+      // levels on top of the permanent ones. s: those, as they were
+      extra = (s, o) => (isObj(o) ? { ...o, ...Object.fromEntries(Object.keys(now).filter(k => o[k] > 0).map(k => [k, fit(k, (s?.[k] || 0) + o[k]) - fit(k, s?.[k] || 0)])) } : o),
+      old = d.stats;
+    d.stats = all(old);
+    for (const m of Object.values(isObj(d.maps) ? d.maps : {})) if (isObj(m) && isObj(m.topUp)) m.topUp = extra(old, m.topUp);
+    if (isObj(d.run)) {
+      const p = d.run.perm;
+      d.run.up = extra(p, d.run.up);
+      d.run.perm = all(p);
     }
     return d;
   }
@@ -24991,7 +25031,7 @@ G.makeShape = M => {
         poor(b);
         if (!app.roomy)
           once('what.' + k, () =>
-            say(D.stats[k].blurb + (l >= app.sim.most(k) ? ' It is at the top level.' : ' Now ' + upText(k, l).replace(' › ', ', next ') + '.'), 4),
+            say(D.stats[k].blurb + (l >= app.sim.most(k) ? (l < D.stats[k].max ? " Cash can't raise it further, coins can." : ' It is at the top level.') : ' Now ' + upText(k, l).replace(' › ', ', next ') + '.'), 4),
           );
       }
       ups();
