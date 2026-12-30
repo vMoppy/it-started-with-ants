@@ -572,7 +572,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0019","v":"0.1.48.0","notes":"Drawing cards has new animations: one, ten, and a special one for Epics. A click or space skips it. Again draws more right away."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0031","v":"0.1.49.0","notes":"New turret skills: one of its own for every turret, a Hunter skill, Coins per kill, Good Neighbours. Tank hunter, Finisher, Weaken and Harder critical hits are gone, their points are back. Specials open at turret level 8."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -4666,14 +4666,57 @@ body:has(.modpage) :is(#mute,#full){display:none}
       look: 10, // a grander look every so many levels
       times: 2, // how hard a critical hit is
       // max: levels, each: what one adds, opens: the turret level. Each level costs one point, only the special more: points, by how many levels it has
+      // own and hunt are different for each kind: D.turret.own and D.turret.prey
       skills: {
+        own: { opens: 2, max: 10 },
+        more: { opens: 8, points: { 2: [10, 10], 3: [6, 7, 7], 4: [5, 5, 5, 5], 5: [4, 4, 4, 4, 4] } },
+        hunt: { opens: 5, max: 10 },
         crit: { name: 'Critical hits', text: 'A chance to hit twice as hard.', max: 20, each: 0.01, opens: 1 },
-        tank: { name: 'Tank hunter', text: 'Hits tanks and bosses harder.', max: 10, each: 0.03, opens: 3 },
-        finish: { name: 'Finisher', text: 'Hits harder below half health.', max: 10, each: 0.04, opens: 5 },
-        more: { opens: 10, points: { 2: [10, 10], 3: [6, 7, 7], 4: [5, 5, 5, 5], 5: [4, 4, 4, 4, 4] } },
-        weaken: { name: 'Weaken', text: 'Enemies it hit do less damage to the orb.', max: 10, each: 0.005, opens: 15 },
-        power: { name: 'Harder critical hits', text: 'Critical hits do more damage.', max: 10, each: 0.05, opens: 20 },
+        coins: { name: 'Coins per kill', text: 'Enemies it beats drop more coins.', max: 10, each: 0.005, opens: 3 },
+        pals: {
+          name: 'Good Neighbours',
+          text: 'Hits harder for every other kind of turret nearby.',
+          max: 10,
+          each: 0.005,
+          opens: 12,
+          most: 2,
+          reach: 3,
+          say: 'a kind',
+        },
       },
+    },
+    // each: what a level adds. most, half, gap: see the places in sim.js that use them
+    own: {
+      arrow: { name: 'Same Spot', text: 'Hits harder for every arrow already stuck in an enemy.', each: 0.005, most: 10, say: 'an arrow' },
+      cannon: { name: 'Direct Hit', text: 'The enemy it aims at takes more damage.', each: 0.04 },
+      frost: { name: 'Lingering Chill', text: 'Enemies stay slow for a moment after they leave.', each: 0.05, secs: true },
+      storm: { name: 'Forked Lightning', text: 'Sometimes a second, weaker bolt strikes too.', each: 0.02, half: 0.5, chance: true },
+      fire: { name: 'Heating Up', text: 'The longer an enemy burns, the more it hurts.', each: 0.005, most: 10, gap: 0.5, say: 'a second' },
+      ants: { name: 'Hold Still', text: 'Enemies held by ants take more damage from every turret.', each: 0.015 },
+      squirrel: { name: 'Long Throw', text: 'Nuts hit harder the further they fly.', each: 0.02, say: 'at most' },
+      gnome: { name: 'Quick Regrowth', text: 'Sometimes a mushroom grows back at once.', each: 0.01, chance: true },
+      goblin: { name: 'Loose Change', text: 'Robbed enemies drop more coins.', each: 0.005 },
+      orc: { name: 'Payback', text: 'Hits back at everyone who hits him.', each: 0.02, say: 'of his damage' },
+    },
+    // what each kind hunts. shield: shielders and everyone they shield
+    hunts: {
+      arrow: 'boss',
+      fire: 'boss',
+      cannon: 'tank',
+      orc: 'tank',
+      frost: 'fast',
+      ants: 'fast',
+      storm: 'shield',
+      gnome: 'shield',
+      squirrel: 'ranger',
+      goblin: 'ranger',
+    },
+    prey: {
+      boss: { name: 'Boss Hunter', text: 'Hits bosses harder.', each: 0.05 },
+      tank: { name: 'Tank Hunter', text: 'Hits tanks harder.', each: 0.02 },
+      fast: { name: 'Fast Hunter', text: 'Hits fast enemies harder.', each: 0.05 },
+      shield: { name: 'Shield Hunter', text: 'Hits shielders harder, and everyone they shield.', each: 0.05 },
+      ranger: { name: 'Shooter Hunter', text: 'Hits shooters harder.', each: 0.05 },
     },
     stats: {
       dmg: { short: 'Damage', word: 'damage', blurb: 'hits harder', each: 0.029, max: 150, cost: 3, ease: 20, up: 1.2, run: [10, 1.108] },
@@ -5646,9 +5689,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       this.umod = 1; // Twin Stars and Old Friends, brought up to date in step()
       this.perked();
       this.sk = this.S.skills || {};
-      this.weaks = Object.keys(this.sk).flatMap(k =>
-        this.sk[k].weaken ? [[(1 << KINDS.indexOf(k)) | (k === 'arrow' ? 1 << KINDS.indexOf('pebble') : 0), this.sk[k].weaken]] : [],
-      );
+      this.pals = Object.values(this.sk).some(k => k.pals) ? new Map() : null;
       this.cd = {}; // card in use -> its number
       for (const k in this.S.cards) if (D.cards[k]) this.cd[k] = U.card(k, this.S.cards[k]);
       if (!o.state) this.S.hp = this.maxHp;
@@ -6098,11 +6139,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
     twOf(t) {
       const T = this.tw(t.type),
         P = this.pot;
-      if ((!P && !t.under) || T.ult) return T;
+      const pals = this.pals && !T.ult ? this.friendly(t) : 1;
+      if ((!P && !t.under && pals === 1) || T.ult) return T;
       const near = !t.pot && (t.c - P?.c) ** 2 + (t.r - P?.r) ** 2 < D.ults.pot.range ** 2,
         weak = t.under ? this.cd.understudy || 1 : 1,
         pot = !P ? 1 : t.pot ? 1 + (this.ult('pot', 1) - 1) * this.might('pot') : near ? 1 + this.ult('pot', 3) / 100 : 1,
-        heat = pot * weak;
+        heat = pot * weak * pals;
       if (heat === 1 && weak === 1) return T;
       const k = `${t.type}|${heat}|${weak}|${t.pot ? 1 : 0}`;
       return (this.tws[k] ??= {
@@ -6473,11 +6515,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
           (kind || by === 'orb' ? this.pp('crit') : 0);
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
-      if (big) d *= D.turret.xp.times + (K?.power || 0) * D.turret.xp.skills.power.each;
-      if (K) {
-        if (K.tank && (e.type === 'tank' || e.type === 'boss')) d *= 1 + K.tank * D.turret.xp.skills.tank.each;
-        if (K.finish && e.hp < e.mhp / 2) d *= 1 + K.finish * D.turret.xp.skills.finish.each;
-      }
+      if (big) d *= D.turret.xp.times;
+      if (kind) d *= this.skilled(e, by === 'pebble' ? 'arrow' : by, K);
       const O = kind && this.S.boost.mine;
       if (O)
         d *=
@@ -6498,7 +6537,14 @@ body:has(.modpage) :is(#mute,#full){display:none}
         const T = D.enemies[e.type],
           au = (e.au || 1) * this.ringed(e),
           pay = this.pig(this.purse(e)),
-          coins = this.worth(e) * au * (this.S.mod ? this.modCoins(e) : 1) * (e.glow ? 1 + this.tool('glow') : 1) * this.tolled(e);
+          coins =
+            this.worth(e) *
+            au *
+            (this.S.mod ? this.modCoins(e) : 1) *
+            (e.glow ? 1 + this.tool('glow') : 1) *
+            this.tolled(e) *
+            (e.rob ? 1 + this.own('goblin') : 1) *
+            (K?.coins ? 1 + K.coins * D.turret.xp.skills.coins.each : 1);
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
         if (S.ults.turncoat && (by !== 'turncoat' || (this.mo.family && this.rnd() < this.mo.family))) this.fallen(e); // his own don't count, or every giant would pay for the next one
@@ -6521,6 +6567,60 @@ body:has(.modpage) :is(#mute,#full){display:none}
         if (this.mo.sun && by === 'lens') this.burst(e.x, e.y, e.mhp * this.mo.sun, 'sun', D.modules.uni.sun, e);
         if (this.mo.spill && this.rest > 0 && (by === 'orb' || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
       }
+    }
+    // ---- turret skills
+    // Good Neighbours: the turrets of other kinds near a spot, one for each kind
+    around(type, c, r, but) {
+      const N = D.turret.xp.skills.pals,
+        out = {};
+      if (c === SKY) return [];
+      for (const t of this.S.towers)
+        if (t !== but && t.type !== type && D.turret.kinds[t.type]) {
+          const d = (t.c - c) ** 2 + (t.r - r) ** 2;
+          if (d <= N.reach ** 2 + 1e-9 && !(out[t.type]?.[0] <= d)) out[t.type] = [d, t];
+        }
+      return Object.values(out)
+        .sort((a, b) => a[0] - b[0])
+        .slice(0, N.most)
+        .map(q => q[1]);
+    }
+    friendly(t) {
+      const l = this.sk[t.type]?.pals;
+      if (!l) return 1;
+      let v = this.pals.get(t);
+      if (v === undefined) this.pals.set(t, (v = 1 + l * D.turret.xp.skills.pals.each * this.around(t.type, t.c, t.r, t).length));
+      return v;
+    }
+    // counted again only when a turret came, went or stands somewhere else
+    neighbours() {
+      let h = 0;
+      for (const t of this.S.towers) h = (Math.imul(h, 31) + t.c * 34 + t.r * 1190 + KINDS.indexOf(t.type)) | 0;
+      if (h !== this.palsAt) {
+        this.palsAt = h;
+        this.pals.clear();
+      }
+    }
+    // what a kind's own skill gives at its level in this run
+    own(k) {
+      return (this.sk[k]?.own || 0) * D.turret.own[k].each;
+    }
+    // what skills add to one hit of a turret. K: the skills of its kind
+    skilled(e, by, K) {
+      const t = this.S.t,
+        W = D.turret.own;
+      let d = e.ha > t ? 1 + this.own('ants') : 1; // Hold Still counts for every turret
+      if (!K) return d;
+      if (K.own) {
+        if (by === 'arrow') {
+          d *= 1 + this.own(by) * Math.min(W.arrow.most, e.ar || 0);
+          e.ar = (e.ar || 0) + 1;
+        } else if (by === 'fire' && e.bt > t) d *= 1 + this.own(by) * Math.min(W.fire.most, t - (e.b0 ?? t));
+      }
+      if (K.hunt) {
+        const p = D.turret.hunts[by];
+        if (e.type === p || (p === 'shield' && (e.type === 'shielder' || e.sh > t))) d *= 1 + K.hunt * D.turret.prey[p].each;
+      }
+      return d;
     }
     // experience for the kind that beat it, and half for every other kind that hit it
     learn(e, by) {
@@ -6910,12 +7010,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
     get mend() {
       return this.stat('regen') * this.pt('regen') * this.lab('regen') * this.gain('regen') * (this.cd.greenThumb || 1) * (this.tw1.regen || 1);
     }
-    // Weaken: how much of an enemy's strength is left. Of the kinds that hit it only the strongest counts
-    weak(e) {
-      let n = 0;
-      if (e.hb) for (const [b, l] of this.weaks) if (e.hb & b && l > n) n = l;
-      return 1 - n * D.turret.xp.skills.weaken.each;
-    }
     // what one hit of an enemy takes away
     blow(e) {
       return (
@@ -6982,7 +7076,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           if (e.cd < 0) e.cd = 0.7;
           if ((e.cd -= DT) <= 0) {
             e.cd += D.orb.hitEvery;
-            const hit = this.blow(e) * (S.safe > S.t ? 0 : 1) * (1 - (this.cd.padding || 0)) * this.weak(e),
+            const hit = this.blow(e) * (S.safe > S.t ? 0 : 1) * (1 - (this.cd.padding || 0)),
               film = Math.min(S.film || 0, hit), // the Bubble card
               held = Math.min(S.shell || 0, hit - film); // Overgrowth's shield
             if (film) S.film -= film;
@@ -7143,7 +7237,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const C = S.craters,
         cs = this.fm.crater ? U.form.crater(this.fm.crater) : 0,
         R = this.tw('cannon').splash ** 2;
-      if (!F.length && !C.length) return;
+      const late = this.own('frost'); // Lingering Chill
+      if (!F.length && !C.length && !late) return;
       for (const e of S.enemies) {
         let n = 0;
         for (const t of F) {
@@ -7151,6 +7246,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
           if ((e.x - t.c - 0.5) ** 2 + (e.y - t.r - 0.5) ** 2 < Q.range * Q.range) n += Q.slow / T.slow;
         }
         const pit = cs && C.some(c => (e.x - c.x) ** 2 + (e.y - c.y) ** 2 < R) ? cs : 0;
+        if (n) {
+          e.slF = S.t + late;
+          e.slN = n;
+        } else if (late && e.slF > S.t) n = e.slN;
         if (n || pit) {
           e.sl = Math.max(e.gripT > S.t ? e.grip : 0, Math.min(D.slowAll, Math.min(D.slowMost, n * T.slow) + pit)); // roots and Frost don't add up
           e.slT = S.t + 0.22;
@@ -7158,7 +7257,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
     }
     // lightning: from the tower to the nearest ant, then on to whoever is closest
-    arc(t, x, y, e, T) {
+    arc(t, x, y, e, T, fork) {
       const L = this.fm.chain,
         hits = T.hits + (L ? U.form.chainHits(L) : 0),
         jump = T.jump * (L ? U.form.chain(L) : 1),
@@ -7183,12 +7282,29 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
       for (const o of hit) this.hurt(o, d, t.type);
       this.ev.push({ k: 'arc', pts });
-      if (this.fm.clap && (t.n = (t.n || 0) + 1) % D.form.clapEvery === 0) {
+      if (!fork && this.sk.storm?.own) this.fork(t, x, y, hit, T);
+      if (!fork && this.fm.clap && (t.n = (t.n || 0) + 1) % D.form.clapEvery === 0) {
         const R = D.form.clapRadius;
         for (const o of this.S.enemies)
           if (o.hp > 0 && (o.x - first.x) ** 2 + (o.y - first.y) ** 2 < R * R) this.hurt(o, d * U.form.clap(this.fm.clap), t.type);
         this.ev.push({ k: 'clap', x: first.x, y: first.y });
       }
+    }
+    // Forked Lightning: a second bolt at someone the first one missed
+    fork(t, x, y, hit, T) {
+      const p = this.own('storm');
+      if (!p || this.rnd() >= p) return;
+      let b = null,
+        m = T.range ** 2;
+      for (const o of this.S.enemies) {
+        if (o.hp <= 0 || this.out(o) || hit.has(o)) continue;
+        const q = (o.x - x) ** 2 + (o.y - y) ** 2;
+        if (q < m) {
+          m = q;
+          b = o;
+        }
+      }
+      if (b) this.arc(t, x, y, b, { ...T, dmg: T.dmg * D.turret.own.storm.half }, true);
     }
     // Target priority: { kind of enemy: its place } for the orb or a kind of turret, or null for simply the closest. A turret without a choice of its own follows the orb
     order(type) {
@@ -7284,6 +7400,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         S.orbCd = to.length ? Math.max(0, S.orbCd + 1 / O.rate / this.stat('speed') / (this.cd.quickHands || 1) / (this.cd.overcharge || 1)) : 0;
       }
       this.pot = S.ults.pot ? S.towers.find(t => t.type === 'pot') : null;
+      if (this.pals) this.neighbours();
       const mix = this.pot ? this.recipes : [],
         R = D.ult.recipes,
         spice = mix.length ? (this.ult('pot', 2) / 100) * this.might('pot') : 1;
@@ -7348,7 +7465,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           this.shoot(t.type, x + Math.cos(t.a) * 0.35, y + Math.sin(t.a) * 0.35, e, T.dmg * this.dmg, T.speed);
           const s = S.shots[S.shots.length - 1];
           if (T.pierce) s.pierce = T.pierce;
-          if (T.bounce) Object.assign(s, { left: T.hits - 1, seen: [e.id] });
+          if (T.bounce) Object.assign(s, { left: T.hits - 1, seen: [e.id], ...(this.sk.squirrel?.own && { o: [x, y, T.range] }) });
           if (spark) Object.assign(s, { left: this.about(R.sparks.jumps * spice), hop: R.sparks.hop, seen: [e.id] });
           if (t.pot && T.bounce && mix.includes('fireball')) s.lights = T.heat * R.fireball.dmg * spice;
           if (t.pot && t.type === 'cannon' && mix.includes('boom')) s.cling = R.boom.dmg * spice;
@@ -7374,6 +7491,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     light(e, pass, heat = 1) {
       const S = this.S;
       if (e.hp <= 0 || e.bt > S.t) return;
+      if (!(e.bt > S.t - D.turret.own.fire.gap)) e.b0 = S.t; // burning since
       e.bt = S.t + this.tw('fire').burn;
       e.bn = pass;
       e.bh = heat;
@@ -7483,6 +7601,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           m.cd = 0;
           if (!(e.hw > S.t)) {
             e.hu = S.t + T.hold * this.firm(e);
+            e.ha = e.hu; // held by ants until then
             e.hw = e.hu + T.free;
           }
         }
@@ -7543,8 +7662,13 @@ body:has(.modpage) :is(#mute,#full){display:none}
           if (q < T.burst * T.burst) near.push([q, e]);
         }
         near.sort((a, b) => a[0] - b[0]);
-        m.x0 = 1;
-        gone++;
+        if (this.sk.gnome?.own && this.rnd() < this.own('gnome')) {
+          m.at = S.t + T.ripe;
+          m.born = S.t;
+        } else {
+          m.x0 = 1;
+          gone++;
+        }
         let slept = 0;
         const d = T.dmg * this.dmg * (this.fm.caps ? 1 + U.form.caps(this.fm.caps) * this.grown(m) : 1);
         for (const [, e] of near.slice(0, T.hits)) {
@@ -7606,13 +7730,17 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const held = near.slice(0, T.most + (W ? U.form.phalanx(W) : 0));
       t.held = held.length;
       if (held.length) t.face = held[0][1].x < x ? -1 : 1;
+      const back = this.own('orc'); // Payback
+      let hitters = null;
       for (const [, e] of held) {
         e.hu = Math.max(e.hu || 0, S.t + 0.1);
         e.gd = S.t + 0.1; // busy with him
         if ((e.gcd = (e.gcd ?? 0.7) - DT) > 0) continue;
         e.gcd += D.orb.hitEvery;
         t.hp -= this.blow(e) / max;
+        if (back) (hitters ??= []).push(e);
       }
+      if (hitters) for (const e of hitters) this.hurt(e, T.dmg * this.dmg * back, 'orc');
       t.hp = Math.min(1, t.hp + (this.mend / this.maxHp) * DT);
       if (t.cd <= 0) {
         t.cd = 0;
@@ -8385,7 +8513,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         else S.craters.push({ x: s.tx, y: s.ty, t: N.craterTime });
       }
       for (const [, e] of near.slice(0, T.hits)) {
-        this.hurt(e, d, s.kind);
+        this.hurt(e, s.kind === 'cannon' && e.id === s.to ? d * (1 + this.own('cannon')) : d, s.kind);
         if (s.kind === 'frost' && m.freeze && !(e.frW > S.t) && this.rnd() < U.form.freeze(m.freeze) && this.ev.push({ k: 'ice', x: e.x, y: e.y }))
           for (const o of S.enemies)
             if (o.hp > 0 && !(o.frW > S.t) && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 < N.freezeSize ** 2) {
@@ -8424,7 +8552,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           if (e) e.inc -= s.d;
           const T = this.tw(s.kind);
           if (T?.splash) this.splash(s, T);
-          else if (e) this.hurt(e, s.d, s.kind);
+          else if (e) this.hurt(e, s.o ? s.d * (1 + this.own('squirrel') * Math.min(1, Math.hypot(e.x - s.o[0], e.y - s.o[1]) / s.o[2])) : s.d, s.kind);
           if (s.lights && e) this.light(e, this.tw('fire').spread, s.lights);
           if (s.cling) {
             (this.S.cling ??= []).push({ to: s.to, x: s.tx, y: s.ty, t: D.ult.recipes.boom.fuse, d: s.d * s.cling });
@@ -8591,7 +8719,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 14,
+  const VERSION = 15,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -8700,6 +8828,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     11: deepPockets,
     12: labBoosts,
     13: labRepeat,
+    14: newSkills,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -8714,6 +8843,17 @@ body:has(.modpage) :is(#mute,#full){display:none}
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.49.0: four turret skills went. Points are a turret's level minus what is spent, so theirs come back by themselves. skillsBack: say so once
+  function newSkills(d) {
+    const drop = all => {
+      let n = 0;
+      if (isObj(all)) for (const k in all) if (isObj(all[k])) for (const id of ['tank', 'finish', 'weaken', 'power']) if (id in all[k]) n += delete all[k][id];
+      return n;
+    };
+    if (drop(d.skills)) d.skillsBack = 1;
+    for (const p of Array.isArray(d.presets) ? d.presets : []) drop(p?.own?.skills);
     return d;
   }
   // v0.1.46.0: every lab has a Repeat switch of its own, in place of one for all of them that came with the second lab
@@ -11350,6 +11490,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
   const skills = (G.skills = {
     on: () => X.on,
     ids: Object.keys(X.skills),
+    // what a skill of this kind is called, says and adds
+    row: (k, id) => ({
+      ...X.skills[id],
+      ...(id === 'more' ? D.turret.more[k] : id === 'own' ? D.turret.own[k] : id === 'hunt' ? D.turret.prey[D.turret.hunts[k]] : null),
+    }),
     level: (d, k) => (X.on ? U.turretLevel(d.txp?.[k] || 0) : 0),
     // on the way to the next level: how much it has, and how much that takes. null at the top
     towards(d, k) {
@@ -12146,7 +12291,19 @@ A.ICONS = {
   sleep: 'M19.500 15A8.500 8.500 0 119.500 4a7 7 0 0010 11zM14.500 3.500h6l-6 6h6', signpost: 'M12 2v20M12 4h7l2.500 2.500L19 9h-7M12 11H5l-2.500 2.500L5 16h7', swap: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4', key: `${ring(7.5, 16.5, 4.5)}M10.800 13.200L20.500 3.500M16 8l3.500 3.500M13.500 10.500l2 2`,
 };
 // a turret's skills -> their icon in ART.ICONS. special: one for each kind
-A.SKILL = { crit: 'skCrit', tanks: 'skTanks', finish: 'skFinish', weaken: 'skWeaken', critPower: 'skCritPower', special: { arrow: 'spPierce', cannon: 'spBlast', frost: 'spChill', storm: 'spJumps', fire: 'spSpread', ants: 'spCrew', squirrel: 'spBounce', gnome: 'spBurst', goblin: 'spGang', orc: 'spClub' } };
+// turret skills: own is each kind's second skill, hunt the prey it hits harder, pals Good Neighbours, coins Coins per kill. The hunters share four corners, so they read as one family
+{ const n = v => +v.toFixed(2), flame = (x, b, h) => `M${x} ${n(b - h)}c${n(h * .1)} ${n(h * .3)} ${n(h * .35)} ${n(h * .4)} ${n(h * .35)} ${n(h * .67)}a${n(h * .35)} ${n(h * .35)} 0 01${n(-h * .7)} 0c0 ${n(-h * .25)} ${n(h * .25)} ${n(-h * .37)} ${n(h * .35)} ${n(-h * .67)}z`, aim = 'M1.500 6V1.500H6M18 1.500h4.500V6M22.500 18v4.500H18M6 22.500H1.500V18';
+Object.assign(A.ICONS, {
+  owStuck: 'M1.500 2.500h4v19h-4zM5.500 12L19 5M5.500 12H19M5.500 12L19 19M19 5l.8-3M19 5l3.500 1M19 12l3-2.200M19 12l3 2.200M19 19l3.500-1M19 19l.8 3', owDirect: `${ring(8.5, 12, 4.6)}M17 1.500v6L14.500 9.500 17 12l-2.500 2.500 2.500 2v6M20 8.500l2.500-2M20.500 12H23M20 15.500l2.500 2M1.500 8.500H3M.800 12h1M1.500 15.500H3`,
+  owLinger: 'M4.500 1.500h15M4.500 22.500h15M6.500 1.500c0 5 3 7 4.500 10.500-1.500 3.500-4.500 5.500-4.500 10.500M17.500 1.500c0 5-3 7-4.500 10.500 1.500 3.500 4.500 5.500 4.500 10.500M12 14.800v5M9.800 16l4.400 2.600M14.200 16l-4.400 2.600', owFork: 'M12.500 1L6.500 9.500h5L3 22.500M3 22.500l.500-4.500M3 22.500l4-2M11.500 9.500L18 13h-3.500l6.500 8M21 21l-.300-3.500M21 21l-3.300-.800',
+  owHeat: `${flame(3.7, 21.5, 7)}${flame(10, 21.5, 11.5)}${flame(18, 21.5, 19)}`, owHold: `${ring(12, 9.5, 2.8)}M12 18C4.500 18 1.500 13.500 2.500 8.500 3.300 5 6 2.500 10 1.500 7.500 4.500 6 7.500 6.500 10.500c.5 2.500 2.500 4 5.500 4s5-1.500 5.500-4C18 7.500 16.500 4.500 14 1.500c4 1 6.700 3.500 7.500 7C22.500 13.500 19.500 18 12 18zM8.500 18l-2 4.500M15.500 18l2 4.500`,
+  owLong: 'M1.500 19.500c.2-2.200.7-4.200 1.500-6M4.700 10.300c1-1.500 2.100-2.700 3.500-3.600M11 5.300c1.300-.4 2.700-.4 4 0M14 12.500c0-4.500 9-4.500 9 0zM14.900 12.500c0 4.200 2 6.300 3.600 7.500 1.600-1.200 3.600-3.300 3.600-7.500M18.500 9V6.500M1.500 22.500h8', owRegrow: 'M5.500 11.500c0-8.500 13-8.500 13 0zM10 11.500v5.500h4v-5.500M9.500 7.500v.2M14 8.300v.2M3 14.500c1.500 9 14 10.500 18 2.500M21.700 21.500L21 17l-4.300 1.200',
+  owChange: `M8 1.500h8l-1.700 4H9.700zM9.700 5.500C5 8.500 2.500 11.500 2.500 15c0 3.300 2 5 5.500 5M14.300 5.500c4.700 3 7.200 6 7.200 9.500 0 3.300-2 5-5.500 5${ring(12, 13.500, 2.2)}${ring(12, 20.300, 2.2)}`, owPay: 'M1.500 5L7 3l5.500 2v3.500M12.500 15.500c-1 2.300-3 4-5.500 5.500-3.500-2-5.500-5-5.500-9.500V5M8 12h14.500M17.500 7l5 5-5 5M22 2l-5 2.500',
+  huBoss: aim + 'M5.800 17L4.800 8.500l3.700 2.800L12 5.500l3.500 5.800 3.700-2.800-1 8.500z', huTank: aim + 'M12 4.500l6.500 3.700v7.600L12 19.500l-6.500-3.700V8.200zM8.700 10.300h6.600M8.700 13.700h6.600', huFast: aim + 'M4.500 7l4.500 5-4.500 5M9.500 7l4.500 5-4.500 5M14.500 7l4.500 5-4.500 5', huShield: `${aim}M12 4.500l6.500 2.200v5c0 3.800-2.800 6.300-6.500 7.800-3.700-1.500-6.500-4-6.500-7.800v-5z${ring(12, 11.5, 2.2)}`, huRanger: aim + 'M9 4.500c7 2.500 7 12.500 0 15M9 4.500v15M4.500 12h14.500M16 9l3 3-3 3',
+  skPals: `${ring(5.3, 17.5, 3.8)}M12 1.500l4.300 7H7.700zM15 13.800h7.500v7.500H15zM9.500 11.200l-2 2.300M14.500 11.200l1.500 2M9.700 17.500H14.500`, skCoins: `${ring(14.5, 14.5, 7.7)}M14.500 10l1.300 3.200 3.200 1.300-3.200 1.300-1.300 3.200-1.300-3.200-3.200-1.300 3.200-1.300zM5 1.500v7M1.500 5h7`,
+}); }
+A.SKILL = { crit: 'skCrit', tanks: 'skTanks', finish: 'skFinish', weaken: 'skWeaken', critPower: 'skCritPower', pals: 'skPals', coins: 'skCoins', special: { arrow: 'spPierce', cannon: 'spBlast', frost: 'spChill', storm: 'spJumps', fire: 'spSpread', ants: 'spCrew', squirrel: 'spBounce', gnome: 'spBurst', goblin: 'spGang', orc: 'spClub' },
+  own: { arrow: 'owStuck', cannon: 'owDirect', frost: 'owLinger', storm: 'owFork', fire: 'owHeat', ants: 'owHold', squirrel: 'owLong', gnome: 'owRegrow', goblin: 'owChange', orc: 'owPay' }, hunt: { boss: 'huBoss', tank: 'huTank', fast: 'huFast', shield: 'huShield', ranger: 'huRanger' } };
 Object.assign(A.ICONS, {
   skCrit: `${ring(12, 12, 7.5)}M12 1.500v5M12 17.500v5M1.500 12h5M17.500 12h5M12 9.500l.8 1.700 1.700.8-1.700.8-.8 1.700-.8-1.700-1.700-.8 1.700-.8z`, skCritPower: 'M12 1.500l2.300 5.700 5.700-2.600-2.600 5.700L22.500 12l-5.100 1.700 2.600 5.700-5.700-2.600L12 22.500l-2.300-5.700L4 19.400l2.600-5.700L1.500 12l5.100-1.700L4 4.600l5.700 2.600zM12 9v6M9 12h6',
   skTanks: 'M4 6.500L2 2l5 2.500h7L19 2l-2 4.500v6l-2.500 3h-8l-2.500-3zM7.500 8.500l1.800 1M13.500 8.500l-1.800 1M22 22l-7.500-7.500M14.500 18.500v-4h4', skFinish: 'M12 21C5.500 16 3 13 3 9.300a4.700 4.700 0 019-2 4.700 4.700 0 019 2C21 13 18.500 16 12 21zM3.500 12.500l4-1.500 2.500 2.500 3.500-3 2.500 2.500 4.500-1.500M7.500 16.500h9M9.800 19h4.400',
@@ -15561,6 +15718,28 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.arc(x, y, P.type === 'midas' ? sim.ult('midas', 0) : (sim.reachOf(P.type) ?? sim.tw(P.type).range), 0, TAU);
         g.fill();
         g.stroke();
+        if (sim.pals && sim.sk[P.type]?.pals) {
+          // Good Neighbours: a line to everyone who counts
+          const L = sim.around(P.type, a.c, a.r, P.moving);
+          g.strokeStyle = 'rgba(125,255,158,.75)';
+          g.lineWidth = 0.045;
+          g.beginPath();
+          for (const t of L) {
+            const w = Math.atan2(t.r + 0.5 - y, t.c + 0.5 - x);
+            g.moveTo(x + Math.cos(w) * 0.5, y + Math.sin(w) * 0.5);
+            g.lineTo(t.c + 0.5 - Math.cos(w) * 0.5, t.r + 0.5 - Math.sin(w) * 0.5);
+          }
+          g.stroke();
+          g.font = '800 .36px Ants Text, system-ui, sans-serif';
+          g.textAlign = 'center';
+          g.lineWidth = 0.09;
+          g.strokeStyle = '#05060f';
+          g.fillStyle = '#7dff9e';
+          const s = `${L.length} of ${D.turret.xp.skills.pals.most} kinds nearby`,
+            ty = y < 1.4 ? y + 0.95 : y - 0.72;
+          g.strokeText(s, x, ty);
+          g.fillText(s, x, ty);
+        }
       }
       g.fillStyle = `rgba(${col},.38)`;
       g.strokeStyle = `rgb(${col})`;
@@ -21641,6 +21820,11 @@ G.makeShape = M => {
       delete s.paid;
       app.persist();
       setTimeout(() => hint(`Milestone gifts are now fewer and bigger.${got ? ` The old ones waiting for you were paid: ${got}.` : ''}`), 0);
+    }
+    if (s.skillsBack) {
+      delete s.skillsBack;
+      app.persist();
+      setTimeout(() => hint('Turret skills have changed. Points you spent on the old ones are back.'), 0);
     }
     shop();
     $('goalsB').hidden = app.roomy || !goalsOpen();
@@ -28156,7 +28340,7 @@ G.makeShape = M => {
 })();
 });</script>
 <script>G.later(() => {
-// The Skills page of a kind of turret: its level, the points, and six skills. The rules are G.skills in skills.js
+// The Skills page of a kind of turret: its level, the points, and its skills. The rules are G.skills in skills.js
 (() => {
   const G = globalThis.G,
     app = G.app,
@@ -28171,21 +28355,27 @@ G.makeShape = M => {
   let kind = 'arrow';
   const LOOK = {
       crit: ['crit', '#ffe95c'],
-      tank: ['tanks', '#ff4058'],
-      finish: ['finish', '#ff7aa8'],
-      weaken: ['weaken', '#b98bff'],
-      power: ['critPower', '#ffb03b'],
+      coins: ['coins', '#ffd24a'],
+      pals: ['pals', '#7dff9e'],
     },
-    look = id => (id === 'more' ? [ART.SKILL.special[kind], ART.TOWER[kind]] : [ART.SKILL[LOOK[id][0]], LOOK[id][1]]),
+    PREY = { boss: '#ff5c8a', tank: '#ff4058', fast: '#6ff2ff', shield: '#8fb4ff', ranger: '#ff9a4d' },
+    look = id =>
+      id === 'more'
+        ? [ART.SKILL.special[kind], ART.TOWER[kind]]
+        : id === 'own'
+          ? [ART.SKILL.own[kind], ART.TOWER[kind]]
+          : id === 'hunt'
+            ? [ART.SKILL.hunt[D.turret.hunts[kind]], PREY[D.turret.hunts[kind]]]
+            : [ART.SKILL[LOOK[id][0]], LOOK[id][1]],
     points = n => `${n} ${n === 1 ? 'point' : 'points'}`,
     // what a skill gives at level l
     gives = (id, l) => {
-      const by = X.skills[id].each * l;
+      const S = K.row(kind, id),
+        by = S.each * l;
+      if (S.secs) return `+${+by.toFixed(2)} seconds`;
       return id === 'more'
         ? app.effectOf('more.' + kind, l, true)
-        : id === 'power'
-          ? '×' + (X.times + by).toFixed(2)
-          : `${id === 'weaken' ? '-' : id === 'crit' ? '' : '+'}${+(by * 100).toFixed(1)}%`;
+        : `${id === 'crit' || S.chance ? '' : '+'}${+(by * 100).toFixed(1)}%${S.say ? ' ' + S.say : ''}`;
     };
   W.add('skills', () => {
     const d = app.save,
@@ -28232,10 +28422,9 @@ G.makeShape = M => {
       },
     });
     K.ids.forEach((id, i) => {
-      const S = X.skills[id],
-        more = D.turret.more[kind],
-        name = id === 'more' ? more.name : S.name,
-        text = id === 'more' ? more.blurb : S.text,
+      const S = K.row(kind, id),
+        name = S.name,
+        text = S.blurb || S.text,
         lv = K.lv(d, kind, id),
         most = K.most(kind, id),
         why = K.why(d, kind, id),
@@ -28248,7 +28437,7 @@ G.makeShape = M => {
       e.style.setProperty('--c', col);
       e.innerHTML = svg(icon);
       put(e, 500, y, 56, 56);
-      words(544, y - 26, `<b>${name}</b> <span>${lv}/${most}</span><small>${text}</small><small class="sknow">${lv || id === 'power' ? gives(id, lv) : ''}${lv && lv < most ? ' › ' : lv || id === 'power' ? (lv < most ? ' › ' : '') : 'Next: '}${lv < most ? gives(id, lv + 1) : ''}</small>`, 'skrow' + (live ? '' : ' dim')); // prettier-ignore
+      words(544, y - 26, `<b>${name}</b> <span>${lv}/${most}</span><small>${text}</small><small class="sknow">${lv ? gives(id, lv) : ''}${lv >= most ? '' : lv ? ' › ' : 'Next: '}${lv < most ? gives(id, lv + 1) : ''}</small>`, 'skrow' + (live ? '' : ' dim')); // prettier-ignore
       const say =
           why === 'full'
             ? 'It is at its top level.'
