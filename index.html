@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0252","v":"0.1.52.1","notes":"Fixed: runs on the goblin map could stop. Two new epic modules: Brick by Brick makes the Wall heal, stand longer and fall harder with every enemy beaten at it, and First Five makes your first five perks in a run stronger. Backlash opens at wave 125 on map 1. Stats keep their top inside a run again."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0254","v":"0.1.52.2","notes":"The Economy module slot opens together with Attack and Defence."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -2122,7 +2122,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           goal: 'modules',
           does: 'Special parts for your orb. Bosses drop them, and gems buy them. Your first one is a gift.',
         }, // the unlock, in place of the one on map 5
-        eco: 'map2', // the unlock that opens the Economy slot. The Ultimate slot comes with the first Ultimate Tower
+        // three slots open with it, the Ultimate slot with the first Ultimate Tower
         shares: [0.3, 0.4, 0.55, 0.75, 1], // how much of the most a day maps 1 to 5 give. After that it grows by `grow`
         quest: [2, 3, 4, 5, 6], // Stardust from a quest, by the furthest map open
         grow: 1.35, // Stardust and dice for every map after the first one that has them
@@ -11252,17 +11252,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const p = two.questPay(d, q);
       d.mods.dust[p.t] += p.n;
     },
-    // Attack and Defence with modules themselves, Economy with map 2, Ultimate with the first Ultimate Tower. Who had the old slots keeps them
-    open: (d, t) =>
-      !N.off && !!d.got.mods && (!t || t === 'atk' || t === 'def' || !!d.got.mods2 || (t === 'eco' ? !!d.got[Z.eco] : Object.keys(d.ults || {}).length > 0)),
+    // Attack, Defence and Economy with modules themselves, Ultimate with the first Ultimate Tower. Who had the old slots keeps them
+    open: (d, t) => !N.off && !!d.got.mods && (t !== 'ult' || !!d.got.mods2 || Object.keys(d.ults || {}).length > 0),
     types: d => TYPES.filter(t => two.open(d, t)),
     // why a slot is still shut
-    later: t =>
-      t === 'eco'
-        ? `Opens with ${D.maps[Z.eco].name.replace(/^The /, 'the ')}.`
-        : t === 'ult'
-          ? 'Opens with your first Ultimate Tower.'
-          : `Opens at wave ${Z.opens.wave} in ${D.maps.map1.name.replace(/^The /, 'the ')}.`,
+    later: t => (t === 'ult' ? 'Opens with your first Ultimate Tower.' : `Opens at wave ${Z.opens.wave} in ${D.maps.map1.name.replace(/^The /, 'the ')}.`),
     // switches between the old modules and these. The unlocks belong to it
     set(on) {
       N.v2 = on;
@@ -11270,9 +11264,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
         out = (rows.out ??= L.filter(u => u.id === 'mods' || u.id === 'mods2'));
       for (const u of [...out, Z.opens]) if (L.includes(u)) L.splice(L.indexOf(u), 1);
       L.push(...(on ? [Z.opens] : out));
-      const m = L.find(u => u.id === Z.eco);
-      rows.also ??= m.also;
-      m.also = rows.also + (on ? ' The Economy module slot, too.' : '');
     },
     tick: () => false, // only bosses drop them
     digs: d => two.open(d),
@@ -28623,17 +28614,7 @@ G.makeShape = M => {
       });
       b.append(
         el('b', '', m ? N.uni[m.id]?.name || T.name : T.name),
-        el(
-          'small',
-          '',
-          open
-            ? m
-              ? `${Z.rare[m.r]}${m.st ? ` ${m.st}★` : ''}, level ${X.level(d, t)}`
-              : `Slot level ${X.level(d, t)}`
-            : t === 'eco'
-              ? 'With map 2'
-              : 'With an Ultimate',
-        ),
+        el('small', '', open ? (m ? `${Z.rare[m.r]}${m.st ? ` ${m.st}★` : ''}, level ${X.level(d, t)}` : `Slot level ${X.level(d, t)}`) : 'With an Ultimate'),
       );
     });
   }
