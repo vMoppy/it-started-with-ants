@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0245","v":"0.1.52.0","notes":"Everything works together better. Clicks get stronger with the Orb damage you buy in a run, and they can hit critically. The orb gets attack speed and range from perks, labs, cards and modules too. Frozen enemies can't hit your orb, and slowed ones hit slower. In a run you can always buy more damage, health and regen. Presets remember your perk choices. The ant mine's ore helps the orb and clicks too. New quests for bosses, perks and the Bomb."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0252","v":"0.1.52.1","notes":"Fixed: runs on the goblin map could stop. Two new epic modules: Brick by Brick makes the Wall heal, stand longer and fall harder with every enemy beaten at it, and First Five makes your first five perks in a run stronger. Backlash opens at wave 125 on map 1. Stats keep their top inside a run again."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -745,7 +745,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
       spawnOver: 7, // seconds a wave takes to come in, evenly. The rest is calm
     }, // early waves come further apart (gap) with weaker ants (soft). Health also grows by 1 for every `deep` waves, up to deepMost times
     orb: { hp: 45, dmg: 2.5, rate: 1.5, range: 6, bounce: 1.6, size: 0.85, maxAttackers: 40, hitEvery: 2 },
-    noTop: ['dmg', 'orbDmg', 'hp', 'regen'], // in a run cash can always buy more of these, whatever their permanent top
     spark: { dmg: 0.3, hits: 2, radius: 0.6, wait: 0.3, follow: 0.5 }, // follow: how much of the Orb damage bought in this run counts for clicks too (1 is all of it, too strong on day 60). dmg is a share of the orb's damage; wait is the shortest time between taps that count
     // dmg is times the orb's damage, on top the nearest `hits` lose a share of their full health (U.stat.bombShare): tanks and bosses only a part of it, and a boss never more than `most` of its health in one drop.
     // chain: whoever is beaten bursts for a share of its own health. xp: how much more experience its enemies bring than a turret's. skills and kinds: like a turret's, see src/skills.js
@@ -1998,6 +1997,30 @@ body:has(.modpage) :is(#mute,#full){display:none}
           ult: 'moon',
           text: 'Every tide freezes everyone it touches for # seconds.',
         },
+        brick: {
+          type: 'def',
+          two: true,
+          name: 'Brick by Brick',
+          from: 0.002,
+          to: 0.006,
+          ult: 'wall',
+          reach: 2.5,
+          time: [0.2, 0.5], // seconds longer for each enemy, at most twice as long
+          fall: [0.005, 0.015], // how much harder it falls for each enemy, at most `most` times
+          most: 3,
+          text: 'Every enemy beaten at the Wall heals it by # and makes it stand longer. It also falls harder.',
+        },
+        five: {
+          type: 'atk',
+          two: true,
+          name: 'First Five',
+          from: 1.5,
+          to: 2,
+          x: true,
+          perks: true,
+          picks: 5,
+          text: 'Your first five perks in a run are # as strong.',
+        },
         legs: {
           type: 'def',
           two: true,
@@ -2894,6 +2917,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         does: 'Hold the mouse button on the map and it taps for you.',
         now: 'New: auto-tap! Hold on the map and it taps for you.',
       },
+      { id: 'backlash', wave: 125, goal: 'Backlash', does: 'Enemies that hit your orb get hurt. Buy it at the orb.' },
       { id: 'map2', wave: 150, goal: 'the second map', also: 'Free gems and the Walking Chest come with it.' },
       { id: 'storm', wave: 200, goal: 'the Storm Spire' },
       { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', does: 'Give something up before a run, and every enemy pays more.' },
@@ -2904,7 +2928,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
         goal: 'Restful nights',
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'backlash', wave: 300, goal: 'Backlash', does: 'Enemies that hit your orb get hurt. Buy it at the orb.' },
       { id: 'ants', wave: 600, goal: 'the Ant Tower' },
       { id: 'preset3', wave: 1000, goal: 'another preset', does: 'Save one more setup of turrets, and swap between them.' },
       { id: 'preset4', wave: 2000, goal: 'a fourth preset', does: 'Save one more setup of turrets, and swap between them.' },
@@ -5700,7 +5723,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 </script>
 <script>
 // Perks: every so many waves the player picks one for the rest of the run. Numbers and `off` in D.perks, what they change in sim.js (pt, pp), the screen in src/pick.js.
-// In a run S.perks = { n: picks made, got: { id: count }, offer: [ids], seed, own: levels of Fewer waves, strong: of Stronger perks, more: of More choices, ban: perks that never come, first, order, auto }
+// In a run S.perks = { n: picks made, got: { id: count }, log: [the first five], five: what First Five makes of them, offer: [ids], seed, own: levels of Fewer waves, strong: of Stronger perks, more: of More choices, ban: perks that never come, first, order, auto }
 (() => {
   const G = globalThis.G,
     D = G.data,
@@ -5753,7 +5776,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
     says(k, P) {
       const T = N.list[k],
         [how, v] = Object.values(T.does)[0],
-        by = Math.abs(how === 'x' ? v - 1 : v) * perks.grown(k, P);
+        five = P?.five && T.grows && (P.log?.length ?? P.n) < D.modules.uni.five.picks ? P.five : 1, // First Five: this pick would still count
+        by = Math.abs(how === 'x' ? v - 1 : v) * perks.grown(k, P) * five;
       return T.text.replace('#', +(by * 100).toFixed(1) + '%');
     },
     // picks of the same perk add up, different perks multiply
@@ -5761,10 +5785,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const o = { x: {}, p: {} };
       for (const k in P?.got || {}) {
         if (!N.list[k]) continue;
-        const g = perks.grown(k, P);
+        const g = perks.grown(k, P),
+          n = P.got[k],
+          more = P.five && N.list[k].grows ? n + (P.five - 1) * (P.log || []).filter(q => q === k).length : n; // the first five picks count for more with First Five
         for (const [w, [how, v]] of Object.entries(N.list[k].does))
-          if (how === 'x') o.x[w] = (o.x[w] ?? 1) * (1 + (v - 1) * g * P.got[k]);
-          else o.p[w] = (o.p[w] || 0) + v * (w === 'crit' || w === 'free' ? g : 1) * P.got[k];
+          if (how === 'x') o.x[w] = (o.x[w] ?? 1) * (1 + (v - 1) * g * more);
+          else o.p[w] = (o.p[w] || 0) + v * (w === 'crit' || w === 'free' ? g * more : n);
       }
       return o;
     },
@@ -5975,7 +6001,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
     }
     // ---- perks: what the picked ones change, and the next pick. `pt` multiplies, `pp` adds
     perked() {
-      this.pk = G.perks.sums(this.S.perks);
+      const P = this.S.perks;
+      if (P) P.five = this.mo.five || 0; // First Five
+      this.pk = G.perks.sums(P);
       this.tws = {};
     }
     pt(k) {
@@ -6001,6 +6029,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         P = S.perks;
       if (!P?.offer.includes(id) || S.over) return false;
       const was = this.maxHp;
+      if (P.n < D.modules.uni.five.picks) (P.log ??= []).push(id);
       P.n++;
       P.got[id] = (P.got[id] || 0) + 1;
       P.offer = [];
@@ -6059,7 +6088,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
       return t?.run ? Math.min(this.most(k), this.lv(k) + (this.S.up[k] || 0)) : this.lv(k);
     }
     most(k) {
-      if (D.noTop.includes(k)) return Infinity;
       return U.most(k, this.S.boost.mine?.metal);
     }
     stat(k) {
@@ -6677,7 +6705,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const d = D.orb.dmg * P.dmg * this.power('tap') * this.ore('dmg');
       for (const e of hit) {
         this.hurt(e, d, 'tap');
-        if (this.big) ev.big = 1;
+        if (this.wasBig) ev.big = 1;
       }
       ev.d = (S.dealt?.tap || 0) - was;
       this.sweep();
@@ -6836,7 +6864,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           (own ? this.S.boost.mine?.crit || 0 : 0);
       if (kind) e.hb = (e.hb || 0) | (1 << KINDS.indexOf(by)); // the kinds that hit it
       const big = crit > 0 && this.rnd() < crit;
-      this.big = big;
+      this.wasBig = big;
       if (big) d *= D.turret.xp.times;
       if (kind) d *= this.skilled(e, by === 'pebble' ? 'arrow' : by, K);
       const O = (kind || own) && this.S.boost.mine;
@@ -6889,6 +6917,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1;
         this.byId.delete(e.id);
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
+        if (this.mo.brick && this.toll?.up > 0) this.brick(e);
         if (this.mo.sun && by === 'lens') this.burst(e.x, e.y, e.mhp * this.mo.sun, 'sun', D.modules.uni.sun, e);
         if (this.mo.spill && this.rest > 0 && (own || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
       }
@@ -8485,6 +8514,23 @@ body:has(.modpage) :is(#mute,#full){display:none}
       });
     }
     // ---- the Wall. t.w: how it's doing. up: seconds it still stands, gap: how open the road still is while it grows in, wait: until the next one, hp: 0 to 1, heal: healed so far
+    // Brick by Brick: every enemy beaten close to the Wall heals it, and makes it stand longer and fall harder
+    brick(e) {
+      const w = this.toll,
+        N = D.modules.uni.brick,
+        by = this.mo.brick,
+        q = (by - N.from) / (N.to - N.from),
+        at = ([a, b]) => a + (b - a) * q;
+      if ((e.x - w.x) ** 2 + (e.y - w.y) ** 2 >= N.reach ** 2) return;
+      w.hp = Math.min(1, w.hp + by);
+      const more = Math.min(at(N.time), this.ult('wall', 1) - (w.more || 0));
+      if (more > 0) {
+        w.more = (w.more || 0) + more;
+        w.up += more;
+      }
+      w.fall = Math.min(N.most - 1, (w.fall || 0) + at(N.fall));
+      this.ev.push({ k: 'brick', x: w.x, y: w.y, dx: w.dx, dy: w.dy, half: w.half });
+    }
     tolled(e) {
       const w = this.toll;
       return w && (e.x - w.x) ** 2 + (e.y - w.y) ** 2 < this.tool('tollReach') ** 2 ? 1 + this.ult('wall', 3) / 100 : 1;
@@ -8502,7 +8548,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
           wait: w?.wait || 0,
           gap: 1,
           heal: 0,
-          ...(same && { up: w.up, hp: w.hp, gap: w.gap, heal: w.heal }),
+          more: 0,
+          fall: 0,
+          ...(same && { up: w.up, hp: w.hp, gap: w.gap, heal: w.heal, more: w.more || 0, fall: w.fall || 0 }),
           ...p,
           c: t.c,
           r: t.r,
@@ -8515,7 +8563,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       if (!w.up) {
         if (w.wait > 0) return;
         if ((w.gap -= DT / N.wallClose) <= 0) {
-          Object.assign(w, { up: this.ult('wall', 1), hp: 1, heal: 0, gap: 0, wait: this.tool('wallWait') });
+          Object.assign(w, { up: this.ult('wall', 1), hp: 1, heal: 0, more: 0, fall: 0, gap: 0, wait: this.tool('wallWait') });
           S.walls = (S.walls || 0) + 1;
           this.ev.push({ k: 'wallup', x: w.x, y: w.y });
         }
@@ -8569,7 +8617,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       pile.sort((a, b) => a[0] - b[0]);
       const k = S.kills;
       this.toll = w; // those it falls on still pay the toll
-      for (const [, e] of pile.slice(0, N.wallMost)) this.hurt(e, N.wallCrush * max, 'wall');
+      for (const [, e] of pile.slice(0, N.wallMost)) this.hurt(e, N.wallCrush * max * (1 + (w.fall || 0)), 'wall');
       S.crushed = (S.crushed || 0) + S.kills - k;
       this.ev.push({ k: 'crush', x: w.x, y: w.y, dx: w.dx, dy: w.dy, half: w.half, r: reach });
     }
@@ -10940,6 +10988,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
         tide: 'fullMoon',
         gild: 'softGold',
         legs: 'heavyLegs',
+        brick: 'heavyBricks',
+        five: 'perkCollector',
       })[id] || N.types[t].name.toLowerCase(),
     open: (d, t) => !N.off && (t ? !!d.got[N.types[t].open] : !!d.got.mods),
     types: d => TYPES.filter(t => mods.open(d, t)),
@@ -11330,7 +11380,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       return n;
     },
     // can a named one turn up in this player's chests?
-    may: (d, u) => !u.off && (!u.ult || !!d.ults[u.ult]),
+    may: (d, u) => !u.off && (!u.ult || !!d.ults[u.ult]) && (!u.perks || G.perks.open(d)),
     pull(d) {
       const t = pick(d, two.types(d), 'module'),
         [c, r] = Z.chest;
@@ -15080,6 +15130,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           this.ring(e.x, e.y, e.r, '255,190,120', 0.6, 0.25);
           this.shake = Math.max(this.shake, 1.4);
         }
+        if (e.k === 'brick') {
+          // new bricks flash somewhere along the Wall
+          const f = (Math.random() * 2 - 1) * e.half;
+          this.burst(e.x - e.dy * f, e.y + e.dx * f, '#ffe0b8', 4, 1.6, 0.09);
+        }
         if (e.k === 'timber') {
           this.ring(e.x, e.y, D.ult.cryReach, '95,240,176', 0.5, 0.25);
           this.blast(e.x, e.y, D.ult.cryReach, '#4be8a4');
@@ -16648,7 +16703,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       ART.wall(g, p.half, {
         gap: w ? w.gap : 0, // before a run it stands there complete
         hp: w ? w.hp || 1 : 1,
-        tall: w ? Math.min(1, w.heal / D.ult.wallFull) : 0,
+        tall: w ? Math.min(1, w.heal / D.ult.wallFull + (w.fall || 0) / 2) : 0,
         ready: w ? 1 - Math.max(0, w.wait) / this.sim.tool('wallWait') : 1,
         t: this.calm ? 0 : this.time,
       });
@@ -25159,7 +25214,7 @@ G.makeShape = M => {
         { n, cost } = s.lot(k, lots ? lotNow('run') : 1);
       b.children[0].textContent = app.roomy ? H.look(k).word : slim ? D.stats[k].short : D.stats[k].name;
       const top = s.most(k);
-      const lv = top === Infinity ? G.num(l) : `${G.num(l)}/${app.roomy || (app.w < 760 && slim) ? G.num(top).replace(/,000$/, 'K') : G.num(top)}`;
+      const lv = `${G.num(l)}/${app.roomy || (app.w < 760 && slim) ? G.num(top).replace(/,000$/, 'K') : G.num(top)}`;
       b.children[1].textContent = slim || app.roomy ? lv : `Lv ${lv}` + (n > 1 ? ' +' + G.num(n) : '');
       b.classList.toggle('long', slim && !app.roomy && lv.length > (tight || app.w < 760 ? 5 : 7));
       b.children[2].textContent = app.roomy
@@ -30026,6 +30081,8 @@ G.makeShape = M => {
       head = el('header');
     box.textContent = '';
     head.append(el('b', '', n ? 'Pick a perk' : 'Perks'), el('span', '', n > 1 ? `${n} waiting` : ''));
+    const F = D.modules.uni.five;
+    if (Q.five && Q.n <= F.picks) head.append(el('span', 'can', `${F.name}: ${Math.min(Q.n, F.picks)} of ${F.picks}`));
     const x = el('button', 'mid', 'Close');
     x.onclick = () => toggle(false);
     head.append(x);
