@@ -508,6 +508,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 .wb.socket small{white-space:nowrap}.wb.tile q.plus{right:auto;left:calc(-3*var(--u));background:var(--c);color:#080a18;font-weight:900;padding:0 .3em}.wb.line.slim{white-space:nowrap;font-size:max(11px,calc(12.6*var(--u)));padding:0 calc(7*var(--u));gap:calc(6*var(--u))}.wt.gear.cen{text-align:center;transform:translateX(-50%)}
 .wb.rep{z-index:3;grid-auto-flow:column;gap:calc(4*var(--u));padding:0 calc(6*var(--u));border-width:max(1.5px,calc(2*var(--u)));border-radius:calc(9*var(--u));box-shadow:none;background:#080a18;font-size:max(11px,calc(13.5*var(--u)));color:#a9b6e6}.wb.rep>svg{font-size:calc(14*var(--u));width:1em;height:1em;filter:none}.wb.rep.on{background:#ffe95c;color:#1c1703}.wb.rep.on>svg{color:#1c1703}
 #perksP .perk .price{color:#ff9d92;font-weight:600;line-height:1.3}
+.shd{display:inline-flex;vertical-align:-.2em;margin-right:.3em}#wall .shd svg{width:1.1em;height:1.1em;font-size:inherit;color:inherit;filter:none}#wall .shd svg+svg{width:.8em;height:.8em;margin:.3em 0 0 -.25em}
+#wall canvas.modpage{position:absolute;pointer-events:none}.wb.ghost{background:none!important;border:0;box-shadow:none!important;outline:0}#wall:has(.modpage) #winfo{left:calc(50% - 390*var(--u));width:calc(420*var(--u));height:auto;align-items:flex-start;bottom:auto;top:calc(50% + 120*var(--u))}.wt.modsum{transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:calc(6*var(--u)) calc(16*var(--u));width:calc(400*var(--u));font-size:max(12px,calc(16*var(--u)));font-weight:700;color:#dfe7ff}
+body:has(.modpage) :is(#mute,#full){display:none}
+#wall canvas.pull{position:absolute;pointer-events:none}.pulldark{position:fixed;inset:-50vh -50vw;background:#04050d;opacity:0;pointer-events:none}#wall:has(.pull) #winfo{display:none}.pullbar{display:block;position:relative;height:calc(6*var(--u));width:46%;margin:0 auto;background:linear-gradient(90deg,#7dff9e calc(var(--a)*100%),#ffffff calc(var(--a)*100%) calc(var(--b)*100%),#27305c 0);clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}.wt.pullnew{color:#0a0d20;background:#7dff9e;font-weight:900;font-size:max(11px,calc(15*var(--u)));text-shadow:none;padding:calc(2*var(--u)) calc(14*var(--u)) calc(2*var(--u)) calc(9*var(--u));clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%);transform:translateX(-50%) rotate(-7deg)}
 </style></head><body>
 <div id="load" hidden><b>It Started With Ants</b><span><i></i></span><p>Loading...</p></div>
 <main id="stage">
@@ -568,7 +572,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261229.2350","v":"0.1.47.0","notes":"Shape the nest: from wave 2,500 in the ant nest on, dig the road wider or fill it in before a run, on every map."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0019","v":"0.1.48.0","notes":"Drawing cards has new animations: one, ten, and a special one for Epics. A click or space skips it. Again draws more right away."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1838,6 +1842,82 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           until: 500,
           text: 'Every 25 waves your Ultimate Towers get # stronger, up to wave 500.',
         },
+        // only in the new kind of modules (two). ult: only in chests once the player owns that tower. perks: once perks are open. plain: the number as it is
+        land: {
+          type: 'ult',
+          two: true,
+          name: 'Hard Landing',
+          from: 0.5,
+          to: 2,
+          x: true,
+          ult: 'ballista',
+          reach: 1.5,
+          most: 30,
+          text: 'When the ball stops, it bursts for # its damage.',
+        },
+        second: {
+          type: 'ult',
+          two: true,
+          name: 'Second Helping',
+          from: 0.05,
+          to: 0.25,
+          ult: 'pot',
+          gap: 0.1,
+          text: 'The giant turret has a # chance to shoot twice.',
+        },
+        sap: {
+          type: 'ult',
+          two: true,
+          name: 'Sweet Sap',
+          from: 0.0001,
+          to: 0.0004,
+          ult: 'oak',
+          most: 30,
+          text: 'Every enemy on the roots heals your orb by # a second.',
+        },
+        sun: {
+          type: 'atk',
+          two: true,
+          name: 'Sunburst',
+          from: 0.08,
+          to: 0.3,
+          ult: 'lens',
+          reach: 1.5,
+          most: 15,
+          text: 'An enemy it burns down bursts for # of its health.',
+        },
+        family: {
+          type: 'atk',
+          two: true,
+          name: 'Family Business',
+          from: 0.3,
+          to: 0.7,
+          ult: 'turncoat',
+          text: '# of the enemies a giant beats count for the next one.',
+        },
+        tide: {
+          type: 'def',
+          two: true,
+          name: 'Full Moon',
+          from: 1,
+          to: 3,
+          plain: true,
+          ult: 'moon',
+          text: 'Every tide freezes everyone it touches for # seconds.',
+        },
+        bricks: { type: 'def', two: true, name: 'Heavy Bricks', from: 1.5, to: 4, x: true, ult: 'wall', text: 'The falling Wall hits # as hard.' },
+        gild: { type: 'eco', two: true, name: 'Soft Gold', from: 0.1, to: 0.4, ult: 'midas', text: 'Golden enemies take # more damage.' },
+        picks: {
+          type: 'atk',
+          two: true,
+          name: 'Perk Collector',
+          from: 0.004,
+          to: 0.015,
+          perks: true,
+          most: 20,
+          text: 'Your turrets get # stronger for each perk in this run.',
+        },
+        sticky: { type: 'def', two: true, name: 'Sticky Shots', from: 0.1, to: 0.25, secs: 1, text: 'Turret hits slow enemies by #.' },
       },
       stars: [1, 2, 4, 7, 11], // copies for each star
       spare: 60, // Stardust for a copy after the last star
@@ -1913,16 +1993,26 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         reroll: [10, 40, 160, 500, 1000, 1600, 2250, 3000], // by locked lines
         levels: 300,
         coins: [
-          [1, 1e9],
+          [1, 5e3],
+          [10, 5e6],
+          [20, 1e9],
           [40, 1e11],
           [100, 1e13],
           [140, 1e14],
           [200, 1e16],
           [300, 1e20],
         ],
+        opens: {
+          id: 'mods',
+          wave: 60,
+          goal: 'modules',
+          does: 'Special parts for your orb, one for attack and one for defence. Bosses drop them, and gems buy them.',
+        }, // the unlock, in place of the one on map 5
+        eco: 'map2', // the unlock that opens the Economy slot. The Ultimate slot comes with the first Ultimate Tower
+        shares: [0.3, 0.4, 0.55, 0.75, 1], // how much of the most a day maps 1 to 5 give. After that it grows by `grow`
+        quest: [2, 3, 4, 5, 6], // Stardust from a quest, by the furthest map open
         grow: 1.35, // Stardust and dice for every map after the first one that has them
         chest: [0.54, 0.4], // Common, Rare, and the rest is a named Epic
-        dropRare: 0.4,
         melt: [4, 12, 36, 108, 216, 648, 864],
         meltNamed: 150,
       },
@@ -2010,13 +2100,60 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       ],
       hours: [1, 6, 12, 24], // for how long a lab can be sped up at once
       wait: 48, // and how many hours can wait in one lab
-      tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates', perks: 'Perks' },
+      tabs: { general: 'General', attack: 'Attack', defence: 'Defence', economy: 'Coins and cash', ultimates: 'Ultimates', perks: 'Perks', modules: 'Modules' },
       // per: what each level adds, and levels add up. first: seconds of level 1, level L takes first * L ** grow. p: coins at the levels in `at`, climbing by a fixed factor between two of them.
       // These numbers come from tests with players (balance/labs/BUILD.md in the project's files): don't round them.
       // once: a single level that opens something, gone from the list when done. after: the research that has to be done first. got: what has to be unlocked first. stat: the upgrade and the levels of it that come first. secs and cost: a time and a price for each level, for research with only a few. down: makes something smaller.
       // Research for an ultimate (ult) changes one number of D.ult below (knob) from what it is there to `to` at the last level, and shows once a player owns that ultimate. show: how to write the number (pct, or over: percent above 1). off: built, but not in the game until its numbers are right
       at: [1, 10, 25, 50, 100],
       list: {
+        // modules: shown while the new modules are on. base: what it is without the research
+        modDrop: {
+          tab: 'modules',
+          got: 'map3',
+          name: 'Common drops',
+          base: 0.02,
+          per: 0.001,
+          max: 10,
+          first: 7200,
+          grow: 1.556,
+          p: [5e7, 5e11],
+          text: 'Bosses drop Common modules # of the time',
+        },
+        modRare: {
+          tab: 'modules',
+          got: 'map4',
+          once: true,
+          name: 'Rare drops',
+          max: 1,
+          first: 86400,
+          grow: 0,
+          p: [5e10],
+          text: 'Bosses can drop Rare modules too, 0.5% of the time',
+        },
+        modRarer: {
+          tab: 'modules',
+          got: 'map7',
+          after: 'modRare',
+          name: 'More rare drops',
+          base: 0.005,
+          per: 0.001,
+          max: 10,
+          first: 43200,
+          grow: 1.079,
+          p: [1e13, 5e15],
+          text: 'Bosses drop Rare modules # of the time',
+        },
+        modShatter: {
+          tab: 'modules',
+          got: 'map9',
+          name: 'Shattering',
+          per: 0.2,
+          max: 5,
+          secs: [259200, 432000, 691200, 1036800, 1555200],
+          cost: [1e15, 3e15, 1e16, 3e16, 1e17],
+          text: 'Shattered modules give # more Stardust',
+        },
         // perks: shown while perks are on. count: what # counts
         perkGap: {
           tab: 'perks',
@@ -6364,10 +6501,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
           coins = this.worth(e) * au * (this.S.mod ? this.modCoins(e) : 1) * (e.glow ? 1 + this.tool('glow') : 1) * this.tolled(e);
         if (e.type === 'tank') S.tanks = (S.tanks || 0) + 1;
         if (au > 1) S.goldCoins = (S.goldCoins || 0) + coins * (1 - 1 / au);
-        if (S.ults.turncoat && by !== 'turncoat') this.fallen(e); // his own don't count, or every giant would pay for the next one
+        if (S.ults.turncoat && (by !== 'turncoat' || (this.mo.family && this.rnd() < this.mo.family))) this.fallen(e); // his own don't count, or every giant would pay for the next one
         if (e.cell) this.ev.push({ k: 'cell', x: e.x, y: e.y, n: this.mo.cells ? this.about(e.cell * (1 + this.mo.cells)) : e.cell });
         if (e.mod) this.ev.push({ k: 'mod', x: e.x, y: e.y });
         if (S.dig && e.type !== 'basic') this.dig(e);
+        if (S.dig && e.type === 'boss' && D.modules.v2 && !this.duel)
+          this.ev.push({ k: 'loot', x: e.x, y: e.y, h: Math.imul(S.seed ^ Math.imul(e.w, 2654435761), 1597334677) >>> 0 }); // bosses may drop modules
         if (!this.duel) {
           S.coins += coins;
           if (e.hb) this.learn(e, by);
@@ -6379,6 +6518,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         (S.kinds ??= {})[e.type] = (S.kinds[e.type] || 0) + 1;
         this.byId.delete(e.id);
         this.ev.push({ k: 'die', x: e.x, y: e.y, a: e.a, type: e.type, by, pay, coins: this.duel ? 0 : coins });
+        if (this.mo.sun && by === 'lens') this.burst(e.x, e.y, e.mhp * this.mo.sun, 'sun', D.modules.uni.sun, e);
         if (this.mo.spill && this.rest > 0 && (by === 'orb' || (D.towers[by] && !D.towers[by].ult))) this.spill(e, this.rest);
       }
     }
@@ -6400,6 +6540,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         turret = D.towers[by] && !D.towers[by].ult;
       let q = e.type === 'basic' ? 1 : 1 + (M.special || 0);
       if (M.lone && turret) q *= 1 + M.lone * 10 * this.lonely;
+      if (M.gild && e.au > 1) q *= 1 + M.gild;
+      if (M.picks && turret) q *= 1 + M.picks * Math.min(N.picks.most, this.picked);
+      if (M.sticky && turret && !(e.slT > this.S.t && e.sl >= M.sticky)) Object.assign(e, { sl: M.sticky * this.firm(e), slT: this.S.t + N.sticky.secs });
       if (M.mixed) {
         let n = 0;
         for (let b = (e.hb || 0) | (turret ? 1 << KINDS.indexOf(by) : 0); b; b >>= 1) n += b & 1;
@@ -6407,6 +6550,21 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       }
       if (M.home && (e.x - this.F.ox) ** 2 + (e.y - this.F.oy) ** 2 < N.home.reach ** 2) q *= 1 + M.home;
       return q;
+    }
+    // perks taken in this run
+    get picked() {
+      let n = 0;
+      for (const k in this.S.perks?.got || {}) n += this.S.perks.got[k];
+      return n;
+    }
+    // Hard Landing and Sunburst: everyone around a spot gets hurt
+    burst(x, y, d, by, { reach, most }, but) {
+      let n = 0;
+      for (const o of [...this.S.enemies])
+        if (o !== but && o.hp > 0 && (o.x - x) ** 2 + (o.y - y) ** 2 < reach ** 2) {
+          this.hurt(o, d, by);
+          if (++n >= most) return;
+        }
     }
     // the part of the turret places that is empty
     get lonely() {
@@ -6461,7 +6619,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     // Stardust and Dice. They don't draw from the run's luck, so finding them changes nothing else
     dig(e) {
       const h = Math.imul(this.S.seed ^ Math.imul(e.id, 2654435761), 2246822507) >>> 0;
-      if (h % D.modules.dust.one === 0) this.ev.push({ k: 'dust', x: e.x, y: e.y });
+      if (h % D.modules.dust.one === 0) this.ev.push({ k: 'dust', x: e.x, y: e.y, h: h >>> 6 });
       if ((h >>> 12) % D.modules.dice.one === 0) this.ev.push({ k: 'dice', x: e.x, y: e.y });
     }
     // Lucky Seven: every 7th wave pays more
@@ -7139,20 +7297,22 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         if (T.digs) continue;
         t.cd -= DT;
         const quick = (t.pot ? fast * (1 + this.tool('stir')) : fast) * (this.mo.spark && this.near(t) ? 1 + this.mo.spark : 1);
+        // those that don't aim one shot at a time are that much faster instead
+        const twice = (t.pot && this.mo.second) || 0;
         if (T.crew) {
-          this.crew(t, T, quick);
+          this.crew(t, T, quick * (1 + twice));
           continue;
         }
         if (T.plant) {
-          this.garden(t, T, quick);
+          this.garden(t, T, quick * (1 + twice));
           continue;
         }
         if (T.guard) {
-          this.guard(t, T, quick);
+          this.guard(t, T, quick * (1 + twice));
           continue;
         }
         if (T.raid) {
-          this.raid(t, T, quick);
+          this.raid(t, T, quick * (1 + twice));
           continue;
         }
         if (t.cd > 0) continue;
@@ -7166,6 +7326,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         }
         t.cd += 1 / T.rate / quick;
         if (t.cd < 0) t.cd = 1 / T.rate / quick;
+        if (t.next2) {
+          t.cd = t.next2;
+          delete t.next2;
+        } else if (twice && this.rnd() < twice && t.cd > 0.2) {
+          t.next2 = t.cd - D.modules.uni.second.gap;
+          t.cd = D.modules.uni.second.gap;
+        }
         const spark = t.pot && t.type === 'arrow' && mix.includes('sparks');
         if (multi) {
           if (spark) for (const s of S.shots.slice(n0)) Object.assign(s, { left: this.about(R.sparks.jumps * spice), hop: R.sparks.hop, seen: [s.to] });
@@ -7755,6 +7922,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         e.sl = Math.max(e.slT > S.t ? e.sl : 0, this.tool('moonSlow'));
         e.slT = Math.max(e.slT || 0, S.t + 0.1);
         if (tide) {
+          if (this.mo.tide) e.frz = Math.max(e.frz || 0, S.t + this.mo.tide * this.firm(e));
           e.wash =
             this.ult('moon', 2) *
             this.might('moon') *
@@ -7904,7 +8072,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       pile.sort((a, b) => a[0] - b[0]);
       const k = S.kills;
       this.toll = w; // those it falls on still pay the toll
-      for (const [, e] of pile.slice(0, N.wallMost)) this.hurt(e, N.wallCrush * max, 'wall');
+      for (const [, e] of pile.slice(0, N.wallMost)) this.hurt(e, N.wallCrush * (this.mo.bricks || 1) * max, 'wall');
       S.crushed = (S.crushed || 0) + S.kills - k;
       this.ev.push({ k: 'crush', x: w.x, y: w.y, dx: w.dx, dy: w.dy, half: w.half, r: reach });
     }
@@ -8033,6 +8201,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       })());
       const d = this.ult('oak', 1) * this.dmg * this.might('oak') * 0.2,
         slow = this.ult('oak', 2) / 100;
+      let sap = 0;
       for (const e of S.enemies) {
         if (e.hp <= 0 || e.x < 0 || e.y < 0 || e.x >= this.F.C || !A[Math.floor(e.y * 4) * W + Math.floor(e.x * 4)]) continue;
         e.grip = slow * this.firm(e);
@@ -8040,7 +8209,9 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         e.sl = Math.max(e.slT > S.t ? e.sl : 0, e.grip);
         e.slT = Math.max(e.slT || 0, e.gripT);
         this.hurt(e, d, 'oak');
+        sap++;
       }
+      if (this.mo.sap) S.hp = Math.min(this.maxHp, S.hp + Math.min(sap, D.modules.uni.sap.most) * this.mo.sap * this.maxHp * 0.2);
     }
     // how far an ultimate reaches. The Magnifying Glass sees the whole map from its Turning stand
     reachOf(k) {
@@ -8118,6 +8289,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             }
           }
         }
+        if (this.mo.land) for (const b of S.balls) if (b.left <= 0) this.burst(b.x, b.y, d * this.mo.land, 'ballista', D.modules.uni.land);
         S.balls = S.balls.filter(b => b.left > 0);
       }
       if (S.gold.length) {
@@ -9156,6 +9328,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         cash: r3(r.earned),
         buys: r.buys || 0,
         cells: r.found || 0,
+        ...(r.mods && { mods: r.mods }),
         ...(r.dust && { dust: r.dust }),
         ...(r.dice && { dice: r.dice }),
         gold: r3(r.goldCoins),
@@ -9452,7 +9625,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.quests.list.splice(i, 1);
       (d.quests.gone ??= []).push({ k: q.k, kind: q.kind, goal: q.goal, p: q.p });
       d.quests.sum++;
-      if (G.mods?.open(d)) d.mods.dust += D.modules.dust.quest;
+      if (G.mods?.open(d)) G.mods.paid(d, q);
       return G.cards.pay(d, D.gems.quest);
     },
     // the three notes on the board at home: how far (0 to 1), 2 done, 3 an empty place
@@ -9588,11 +9761,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         d.labs.rooms = labs.rooms(d) + 1;
         return true;
       },
+      // is what it belongs to open?
+      reached: (d, k) => (N.list[k].tab !== 'modules' || (D.modules.v2 && G.mods.open(d))) && (!N.list[k].got || !!d.got[N.list[k].got]),
       tabShut: (d, t) => t === 'ultimates' && labs.rooms(d) < N.ultRooms,
       // the headings with what is in them: running, how many work now; can, a lab is free and something can be paid
       tabs: d =>
         Object.keys(N.tabs)
-          .filter(id => id !== 'perks' || G.perks.open(d))
+          .filter(id => (id !== 'perks' || G.perks.open(d)) && (id !== 'modules' || Object.keys(N.list).some(k => N.list[k].tab === id && labs.reached(d, k))))
           .map(id => {
             const list = Object.keys(N.list).filter(k => N.list[k].tab === id && labs.shown(d, k)),
               free = labs.free(d) >= 0;
@@ -9617,7 +9792,8 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       },
       shown(d, k) {
         const q = N.list[k];
-        if (q.off || (q.tab === 'perks' && !G.perks.open(d)) || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after))) return false;
+        if (q.off || !labs.reached(d, k) || (q.tab === 'perks' && !G.perks.open(d)) || (q.once && labs.lv(d, k) >= q.max) || (q.after && !labs.lv(d, q.after)))
+          return false;
         if (q.stat && !labs.lv(d, k) && (d.stats[q.stat[0]] || 0) < q.stat[1]) return false;
         return !labs.tabShut(d, q.tab) && (!q.got || !!d.got[q.got]) && (!q.ult || !!d.ults[q.ult]);
       },
@@ -10137,6 +10313,16 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
         twin: 'twinStars',
         spark: 'sharedSpark',
         old: 'oldFriends',
+        land: 'hardLanding',
+        second: 'secondHelping',
+        sap: 'sweetSap',
+        sun: 'sunburst',
+        family: 'familyBusiness',
+        tide: 'fullMoon',
+        bricks: 'heavyBricks',
+        gild: 'softGold',
+        picks: 'perkCollector',
+        sticky: 'stickyShots',
       })[id] || N.types[t].name.toLowerCase(),
     open: (d, t) => !N.off && (t ? !!d.got[N.types[t].open] : !!d.got.mods),
     types: d => TYPES.filter(t => mods.open(d, t)),
@@ -10257,7 +10443,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       let a = luck(d, 'module');
       if (d.mods.dry >= N.chest.by - 1 || a >= c + r + e) {
         d.mods.dry = 0;
-        return mods.giveUni(d, pick(d, Object.keys(N.uni).filter(k => N.uni[k].type === t), 'module')); // prettier-ignore
+        return mods.giveUni(d, pick(d, Object.keys(N.uni).filter(k => N.uni[k].type === t && !N.uni[k].two), 'module')); // prettier-ignore
       }
       d.mods.dry++;
       return mods.give(d, t, a < c ? 0 : a < c + r ? 1 : 2);
@@ -10333,6 +10519,10 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
             (mods.levelCost(d, t) && d.mods.dust >= mods.levelCost(d, t)),
         ),
     digs: (d, map) => mods.open(d) && Object.keys(D.maps).indexOf(map) + 1 >= N.from,
+    word: 'Stardust',
+    // what a finished quest gives, and giving it
+    questPay: () => ({ n: N.dust.quest, name: 'Stardust' }),
+    paid: d => void (d.mods.dust += N.dust.quest),
     // one Stardust or one die from a run, up to so many a day
     found(d, k, now = Date.now()) {
       const M = d.mods,
@@ -10370,16 +10560,55 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     { kinds, base, row, pct, pick, luck, dayOf } = one.kit,
     TYPES = one.TYPES,
     clone = v => JSON.parse(JSON.stringify(v));
+  const rows = {};
   const two = (G.mods2 = {
     TYPES,
     kinds,
     pct,
     names: Z.rare,
+    word: 'Stardust',
     price: one.price,
-    open: one.open,
-    types: one.types,
-    tick: one.tick,
-    digs: one.digs,
+    // four kinds of Stardust, one for each slot: save.mods.dust = { atk, def, eco, ult }
+    shards: t => `${N.types[t].name} Stardust`,
+    // which kind a find or a quest gives: any of the slots that are open
+    kindOf(d, h) {
+      const l = two.types(d);
+      return l[(h >>> 0) % l.length];
+    },
+    questPay(d, q) {
+      let h = 7;
+      for (const c of `${q.k}.${q.kind || ''}.${q.goal}.${q.p}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+      const t = two.kindOf(d, h >>> 9);
+      return { n: Z.quest[Math.min(Z.quest.length, G.back.maps(d).length) - 1], t, name: two.shards(t) };
+    },
+    paid(d, q) {
+      const p = two.questPay(d, q);
+      d.mods.dust[p.t] += p.n;
+    },
+    // Attack and Defence with modules themselves, Economy with map 2, Ultimate with the first Ultimate Tower. Who had the old slots keeps them
+    open: (d, t) =>
+      !N.off && !!d.got.mods && (!t || t === 'atk' || t === 'def' || !!d.got.mods2 || (t === 'eco' ? !!d.got[Z.eco] : Object.keys(d.ults || {}).length > 0)),
+    types: d => TYPES.filter(t => two.open(d, t)),
+    // why a slot is still shut
+    later: t =>
+      t === 'eco'
+        ? `Opens with ${D.maps[Z.eco].name.replace(/^The /, 'the ')}.`
+        : t === 'ult'
+          ? 'Opens with your first Ultimate Tower.'
+          : `Opens at wave ${Z.opens.wave} in ${D.maps.map1.name.replace(/^The /, 'the ')}.`,
+    // switches between the old modules and these. The unlocks belong to it
+    set(on) {
+      N.v2 = on;
+      const L = D.unlocks,
+        out = (rows.out ??= L.filter(u => u.id === 'mods' || u.id === 'mods2'));
+      for (const u of [...out, Z.opens]) if (L.includes(u)) L.splice(L.indexOf(u), 1);
+      L.push(...(on ? [Z.opens] : out));
+      const m = L.find(u => u.id === Z.eco);
+      rows.also ??= m.also;
+      m.also = rows.also + (on ? ' The Economy module slot, too.' : '');
+    },
+    tick: () => false, // only bosses drop them
+    digs: d => two.open(d),
     RARE: ['common', 'rare', 'rare', 'epic', 'epic', 'legendary', 'legendary', 'mythic', 'mythic', 'ancestral'], // as the drawings know them
     art: one.art,
     basic: (d, i) => d.mods.list.find(m => m.i === i),
@@ -10400,7 +10629,13 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     main: (d, m) => two.base(m) * (1 + two.used(d, m) * N.level.adds),
     step: m => Math.max(0, Math.floor((m.r - 3) / 2)), // Epic 0, Legendary 1, Mythic 2, Ancestral 3
     strength: (id, k) => N.uni[id].from + ((N.uni[id].to - N.uni[id].from) * k) / 3,
-    says: (id, k) => N.uni[id].text.replace('#', N.uni[id].x ? `x${+two.strength(id, k).toFixed(2)}` : pct(two.strength(id, k))),
+    says: (id, k) => N.uni[id].text.replace('#', two.amount(id, k)),
+    amount: (id, k) =>
+      N.uni[id].x || N.uni[id].plain
+        ? `${N.uni[id].x ? 'x' : ''}${+two.strength(id, k).toFixed(2)}`
+        : two.strength(id, k) < 0.001
+          ? +(two.strength(id, k) * 100).toFixed(3) + '%'
+          : pct(two.strength(id, k)),
     value: (t, [k, g]) => row(t, k)?.[2][g] || 0,
     line: one.line,
     worn(d) {
@@ -10471,26 +10706,21 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       while (d.mods.list.length > N.room) {
         const i = d.mods.list.findIndex(m => m.r === 0 && !m.lock && !two.equipped(d, m.i));
         if (i < 0) break;
-        d.mods.list.splice(i, 1);
-        d.mods.dust += Z.melt[0];
+        const m = d.mods.list.splice(i, 1)[0];
+        d.mods.dust[m.t] += two.dust(m, d);
         n++;
       }
       return n;
     },
-    first(d) {
-      if (!two.open(d) || d.mods.first) return null;
-      d.mods.first = 1;
-      const q = two.giveUni(d, luck(d, 'module') < 0.5 ? 'mixed' : 'over');
-      d.mods.on[q.t] ??= q.id;
-      return q;
-    },
+    // can a named one turn up in this player's chests?
+    may: (d, u) => !u.off && (!u.ult || !!d.ults[u.ult]) && (!u.perks || G.perks.open(d)),
     pull(d) {
       const t = pick(d, two.types(d), 'module'),
         [c, r] = Z.chest;
       let a = luck(d, 'module');
       if (d.mods.dry >= N.chest.by - 1 || a >= c + r) {
         d.mods.dry = 0;
-        return two.giveUni(d, pick(d, Object.keys(N.uni).filter(k => N.uni[k].type === t && !N.uni[k].off), 'module')); // prettier-ignore
+        return two.giveUni(d, pick(d, Object.keys(N.uni).filter(k => N.uni[k].type === t && two.may(d, N.uni[k])), 'module')); // prettier-ignore
       }
       d.mods.dry++;
       return two.give(d, t, a < c ? 0 : 1);
@@ -10501,9 +10731,21 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       d.gems -= c;
       return Array.from({ length: n }, () => two.pull(d));
     },
-    drop(d) {
-      d.mods.wait = 0;
-      return two.give(d, pick(d, two.types(d), 'drop'), luck(d, 'drop') < Z.dropRare ? 1 : 0);
+    // a boss is beaten. h: luck from the run's seed and the boss's wave. How likely it drops a Common, and a Rare
+    odd: d => [D.labs.list.modDrop.base + G.labs.of(d, 'modDrop'), G.labs.lv(d, 'modRare') ? D.labs.list.modRarer.base + G.labs.of(d, 'modRarer') : 0],
+    loot(d, h) {
+      const out = [];
+      if (!two.open(d)) return out;
+      // the first boss always drops one
+      if (!d.mods.first) {
+        d.mods.first = 1;
+        return [two.give(d, 'atk', 0)];
+      }
+      two.odd(d).forEach((c, r) => {
+        const a = Math.imul(h ^ (h >>> 15), 2246822519 + r * 1000002) >>> 0;
+        if ((a % 100000) / 100000 < c) out.push(two.give(d, two.kindOf(d, a >>> 17), r));
+      });
+      return out;
     },
     // ---- merging: the first one stays with its substats, the others are used up
     // what module m needs for its next step: { n, r: rarity, name: true if they have to be the same module }, or null at the top
@@ -10546,16 +10788,16 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return out.filter((q, i) => two.basic(d, q.id) && !out.slice(i + 1).some(o => o.id === q.id));
     },
     merges: d => TYPES.reduce((n, t) => n + [1, 2].reduce((a, r) => a + Math.floor(two.loose(d, t, r).length / 3), 0), 0),
-    // Stardust for breaking it down
-    dust: m => (m.id ? Z.meltNamed : Z.melt[m.r] || 0),
+    // Stardust of its own kind for shattering it
+    dust: (m, d) => Math.round((m.id ? Z.meltNamed : Z.melt[m.r] || 0) * (1 + G.labs.of(d, 'modShatter'))),
     melt(d, i) {
       const m = two.basic(d, i);
       if (!m || m.lock || two.equipped(d, i)) return 0;
       d.mods.list = d.mods.list.filter(q => q !== m);
-      d.mods.dust += two.dust(m);
-      return two.dust(m);
+      d.mods.dust[m.t] += two.dust(m, d);
+      return two.dust(m, d);
     },
-    // ---- levels of a slot: Stardust and coins
+    // ---- levels of a slot: its own Stardust and coins
     levelCost(d, t) {
       const l = two.level(d, t);
       if (l >= Z.levels) return null;
@@ -10569,12 +10811,12 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
     can(d, t) {
       const c = two.levelCost(d, t);
-      return !!c && d.mods.dust >= c.dust && d.coins >= c.coins;
+      return !!c && d.mods.dust[t] >= c.dust && d.coins >= c.coins;
     },
     levelUp(d, t) {
       const c = two.levelCost(d, t);
       if (!c || !two.open(d, t) || !two.can(d, t)) return false;
-      d.mods.dust -= c.dust;
+      d.mods.dust[t] -= c.dust;
       d.coins -= c.coins;
       d.spent += c.coins;
       d.mods.lv[t] = two.level(d, t) + 1;
@@ -10597,21 +10839,25 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
     },
     // ---- the rest
     wants: d => two.types(d).some(t => (!two.on(d, t) && d.mods.list.some(m => m.t === t)) || two.can(d, t)),
-    // Stardust or dice from a run. More on every map, both for each find and for a day. Gives how many
-    found(d, k, now = Date.now()) {
+    // Stardust or dice from a run. h: luck from the find, for the kind of Stardust. More on every map, both for each find and for a day. Gives how many
+    found(d, k, now = Date.now(), h = 0) {
       const M = d.mods,
         day = dayOf(now),
-        x = Z.grow ** Math.max(0, Object.keys(D.maps).indexOf(d.map) + 1 - N.from);
+        no = Object.keys(D.maps).indexOf(d.map),
+        x = Z.grow ** Math.max(0, no + 1 - Z.shares.length),
+        most = Math.round(N[k].day * (Z.shares[no] ?? 1) * x);
       if (M.day !== day) Object.assign(M, { day, today: {} });
-      const n = Math.min(Math.round(x), Math.round(N[k].day * x) - (M.today[k] || 0));
+      const n = Math.min(Math.round(x), most - (M.today[k] || 0));
       if (n <= 0) return 0;
       M.today[k] = (M.today[k] || 0) + n;
-      M[k] += n;
+      if (k === 'dust') M.dust[two.kindOf(d, h)] += n;
+      else M[k] += n;
       return n;
     },
     // ---- a save from before: every old module becomes one that's at least as good
     turn(d) {
       const M = d.mods;
+      if (!isNaN(M.dust)) M.dust = Object.fromEntries(TYPES.map(t => [t, Math.ceil(M.dust / 4)])); // Stardust until then: a quarter to each kind
       if (M.two) return d;
       const now = {},
         kept = t => ((M.lv[t] || 0) > 0 ? M.lv[t] : 0),
@@ -10636,6 +10882,7 @@ svg.xp{display:inline-block!important;width:1.05em!important;height:1.05em!impor
       return d;
     },
   });
+  if (N.v2) two.set(true);
   Object.defineProperty(G, 'mods', { configurable: true, get: () => (N.v2 ? two : one) });
 })();
 </script>
@@ -12075,7 +12322,7 @@ A.board = (g, notes = [0, 0, 0], t = 0) => {
 }
 </script>
 <script>
-// Modules in the neon look: the four types, twelve unique ones, the case they come in, Stardust and Dice. Load it after cards.js. Everything draws around 0,0.
+// Modules in the neon look: the four types, twenty-two unique ones, the case they come in, Stardust and Dice. Load it after cards.js. Everything draws around 0,0.
 //   ART.module(g, id, rarity, { stars, t, plain }) about 2 wide. id: a type (attack defence economy ultimate) for a basic one, or a unique one from ART.MODULES
 //                                                  rarity: common rare epic legendary mythic, or null for an empty socket. stars: 1..5, unique only
 //   ART.crate(g, open, rarity, t)                  the case, about 1.7 wide. open: 0 shut .. 1 open. rarity: the light that comes out
@@ -12093,11 +12340,18 @@ Object.assign(A.ICONS, {
   homeGround: `M1.500 11.500L12 2.500l10.500 9M4.500 9.500V21.500h15V9.500${ring(12, 14.5, 3.2)}`, overgrowth: `${ring(12, 14, 4)}M12 7.500C12 4.500 9.500 2 5.500 2c0 3.500 2.500 5.500 6.500 5.500zM12 7.500c0-2.500 2.500-4.500 6.500-4.500 0 3-2.500 4.500-6.500 4.500zM12 7.500V10M5.500 9a8.300 8.300 0 1013 0`, spikyShell: 'M18.500 18.500L23 16l-3.500-3.500c-.8-1.200-1.700-1.900-2.800-2.300L17.500 5.500l-4.200 2.700L11.500 3 9.200 8 4.500 6l1.200 4.800L1 12.500l3.300 2.800L2 18.500zM19 14.800v.2M7 18.500v3M15 18.500v3M9 14.500l1.500-2.500M13 14.500l1.300-2.300',
   crowdMoney: `${ring(12, 6, 4.5)}M12 4v4${ring(5, 14.5, 2.2)}${ring(19, 14.5, 2.2)}${ring(12, 15.8, 2.2)}M1.500 21.500a3.500 3 0 017-.3M8.500 22.500a3.500 3 0 017 0M15.500 21.200a3.500 3 0 017 .3`, earlyBird: 'M1.500 10.500L6.500 9C7 5.500 9.500 3.500 12.500 3.500c3.500 0 5.500 2.500 5.500 6l4.500 8.500-6-1c-1.500 2-3.200 2.500-5 2.500-4.500 0-6.500-4-5-10.500M10 19.500V22.500M13.500 19.200V22.500M11 7.700v.2M11 13c2 2.700 5 2 6-1', piggyBank: `M4.700 13C4.700 9.300 8 7 12 7c1.300 0 2.500.2 3.600.7L19 5.500v4.200c.8.8 1.400 1.700 1.700 2.600h1.800v4h-2c-.7 1.100-1.600 2-2.800 2.500v2.700h-3v-2H10v2H7v-3.200C5.500 17 4.700 15 4.700 13zM4.800 12.500c-2 .3-3.300-.8-3-2.800M17 11.700v.2M10 10h4${ring(12, 2.700, 1.600)}`,
   twinStars: 'M8 1.500l2 5.500 5.500 2L10 11l-2 5.500L6 11 .5 9 6 7zM17.500 12l1.300 4 4 1.300-4 1.400-1.300 4-1.300-4-4-1.400 4-1.300z', sharedSpark: `M13.500 1.500L6 12.500h5L9.500 22.500 18 10h-5z${ring(3, 19.500, 1.700)}${ring(21, 18.500, 1.700)}${ring(3.500, 5, 1.700)}`, oldFriends: `${ring(7.5, 15.5, 5.8)}${ring(16.5, 15.5, 5.8)}M12 7.500C9.500 5.600 8.500 4.500 8.500 3.300a1.800 1.800 0 013.500-.6 1.800 1.800 0 013.500.6c0 1.200-1 2.300-3.500 4.200z`,
+  // one for each Ultimate Tower, and two for everyone
+  hardLanding: `${ring(12, 10.5, 5)}M1.500 18.500h5.500l2.200-1.500 2.800 4.500 2.800-4.500 2.200 1.500h5.500M8.500 1.500v2.500M12 1v2M15.500 1.500v2.500M4.500 15L2 12.500M19.500 15l2.500-2.500`, secondHelping: 'M2 12.500h20c0 5-3.500 8.500-7 9.500H9c-3.500-1-7-4.500-7-9.500zM7.500 9.500V2.500M5 5l2.500-2.500L10 5M16.500 9.500V2.500M14 5l2.500-2.500L19 5',
+  sweetSap: 'M12 1.500C15 6.500 19 10.500 19 15.300a7 7 0 01-14 0C5 10.500 9 6.500 12 1.500zM12 19.200c-2.700-2-3.700-3.300-3.700-4.700a1.900 1.900 0 013.700-.7 1.900 1.900 0 013.700.7c0 1.400-1 2.700-3.700 4.700z', sunburst: `${ring(12, 12, 3.7)}M10.300 6L12 1l1.700 5zM10.300 18L12 23l1.700-5zM6 10.300L1 12l5 1.700zM18 10.300L23 12l-5 1.700zM6.600 9L4.500 4.500 9 6.600M17.400 9l2.100-4.500L15 6.600M6.600 15l-2.100 4.500L9 17.400M17.400 15l2.100 4.500-4.500-2.100`,
+  familyBusiness: 'M4.500 1.500C5 4.500 6.500 6 8.500 6.500h7c2-.5 3.500-2 4-5 2.800 4.500 2 8 .5 10V16l-8 6.500L4 16v-4.500C2.500 9.500 1.700 6 4.500 1.500zM8.300 9.500c.2 1.300.9 2 1.900 2.200h3.600c1-.2 1.700-.9 1.900-2.200 1.200 2 .9 3.600.2 4.500v2L12 19l-3.900-3v-2c-.7-.9-1-2.500.2-4.500z', fullMoon: `${ring(12, 8.5, 7)}${ring(15, 6.5, 2)}${ring(9.3, 10.8, 1.2)}M8 4.800v.2M13.500 12.300v.2M1.500 18.500c1.800-1.800 3.500-1.800 5.200 0s3.500 1.800 5.300 0 3.500-1.800 5.200 0 3.500 1.800 5.300 0M6 22.500c1.500-1.300 2.700-1.300 4 0s2.700 1.300 4 0 2.700-1.300 4 0`,
+  heavyBricks: 'M3.500 7.500L18 2l4 10.500L7.500 18zM4.800 11L19.300 5.500M6.200 14.500L20.700 9M11.700 4.400l1.300 3.500M8.700 9.500L10 13M16 6.800l1.300 3.500M14 11.500l1.300 3.500M1.500 22h21M3 15.500V19M19.500 16.500V19', softGold: 'M6.500 4h11l4.500 9.500c0 1.300-2.500 1.500-2.500 3.500v1a1.500 1.500 0 01-3 0c0-1.700-3-1.700-3 .5v2.500a1.500 1.500 0 01-3 0v-3.500c0-1.800-3-1.800-3-.5a1.400 1.400 0 01-2.800 0C4.700 15 2 14.800 2 13.500zM6.500 4L8 10.500h8L17.500 4M8 10.500L2 13.500M16 10.500l6 3',
+  perkCollector: 'M12 1.500l4.300 2.500v5L12 11.500 7.700 9V4zM6.500 11.800l4.300 2.500v5l-4.300 2.500-4.300-2.500v-5zM17.500 11.800l4.300 2.500v5l-4.300 2.500-4.300-2.500v-5zM12 8.300V4.700M10.300 6.300L12 4.700l1.700 1.600M6.500 15v3.600M4.700 16.800h3.600M16 16.800l1.200 1.300 2-2.600', stickyShots: `M10 3.500c1.500-2.500 4.500-1.500 4.500 1 0 2 2 2 3.500 1.200 2.500-1.200 4.500 1.800 2.300 3.500-1.500 1.200-.8 2.500.8 3 2.700 1 1.500 4.300-1.200 4-2-.2-2.700 1-2.200 2.500.8 2.700-2.700 3.800-4 1.300-.8-1.500-2.200-1.500-3.200-.2-1.800 2.200-5 .8-4.300-2 .4-1.700-.7-2.500-2.300-2.200C1 16 .2 12.700 2.700 11.800c1.600-.6 1.800-1.700.6-2.900C1.500 6.800 3.800 4.300 6 5.500c1.700.9 3.200-.3 4-2zM12.500 8.500L9 12l3.500 3.500M17 8.500L13.500 12l3.500 3.500`,
   stardust: 'M10 2.500l1.900 6L18 10.500l-6.100 1.900-1.900 6-1.900-6L2 10.500l6.100-2zM19 14l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1zM19 2.500v4M17 4.500h4M5 18.500v3M3.500 20h3', dice: `M12 1.500l9 5v11l-9 5-9-5v-11zM3 6.500l9 5 9-5M12 11.500v11M12 6.400v.2M7.500 12.500v.2M6 16.500v.2M16.500 14.700v.2`,
 });
 A.RARE = { ...A.RARE, legendary: '#ff7a3c', mythic: '#6dffd9', ancestral: '#b6ff5c' };
 // what each one shows: type, icon, the picture's color
-A.MODULES = { loneWolf: ['attack', '#a9c8ff'], mixedCompany: ['attack', '#ffe95c'], spillover: ['attack', '#ff7b5e'], homeGround: ['defence', '#79dcff'], overgrowth: ['defence', '#7dff9e'], spikyShell: ['defence', '#ff9a5c'], crowdMoney: ['economy', '#ffd35e'], earlyBird: ['economy', '#ffb35c'], piggyBank: ['economy', '#ff9cc6'], twinStars: ['ultimate', '#d79bff'], sharedSpark: ['ultimate', '#5ef2ff'], oldFriends: ['ultimate', '#ff7aa8'] };
+A.MODULES = { loneWolf: ['attack', '#a9c8ff'], mixedCompany: ['attack', '#ffe95c'], spillover: ['attack', '#ff7b5e'], homeGround: ['defence', '#79dcff'], overgrowth: ['defence', '#7dff9e'], spikyShell: ['defence', '#ff9a5c'], crowdMoney: ['economy', '#ffd35e'], earlyBird: ['economy', '#ffb35c'], piggyBank: ['economy', '#ff9cc6'], twinStars: ['ultimate', '#d79bff'], sharedSpark: ['ultimate', '#5ef2ff'], oldFriends: ['ultimate', '#ff7aa8'],
+  hardLanding: ['ultimate', '#ffb067'], secondHelping: ['ultimate', '#ff8a5c'], sweetSap: ['ultimate', '#ffc94d'], sunburst: ['attack', '#ffe27a'], familyBusiness: ['attack', '#ff9a5c'], fullMoon: ['defence', '#bfe6ff'], heavyBricks: ['defence', '#ff8f7a'], softGold: ['economy', '#ffd35e'], perkCollector: ['attack', '#7dffcf'], stickyShots: ['defence', '#b6f25c'] };
 const TYPE = { attack: 'modAttack', defence: 'modDefence', economy: 'modEconomy', ultimate: 'modUltimate' }, ORDER = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'];
 // the outline tells the type: an arrowhead, a shield, a coin, a star. k: its size
 const outline = (g, type, k = 1) => {
@@ -12139,6 +12393,214 @@ A.dice = (g, t = 0, roll = 0) => {
   // pips lie flat on each face: 1 on top, 3 on the left, 2 on the right, others after a throw
   const pip = (o, a, b, u, v) => { g.save(); g.transform(a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1], o[0], o[1]); g.fillStyle = '#fff'; dot(g, u, v, .115); g.fill(); g.restore(); }; const at = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.23, .23], [.5, .5], [.77, .77]] };
   for (const p of at[1]) pip(T, R, L, ...p); for (const p of at[3]) pip(L, M, LB, ...p); for (const p of at[2]) pip(M, R, B, ...p); g.strokeStyle = '#ffd9cc'; g.lineWidth = .035; shape(g, T, R, RB, B, LB, L); g.stroke(); g.restore(); };
+}
+</script>
+<script>
+// Pulling cards and modules: the card pack, the big chest, the back of a module, the shards of the four slots, and the whole show for one, ten and Epics. Load it after modules.js.
+//   ART.pack(g, { tear, leak, rarity, big, t })      a card pack, about 1.1 wide and 1.5 high. tear: 0 shut .. 1 open. leak: 0..1 light at the seams. big: the ten pack
+//   ART.bigCrate(g, open, rarity, t, leak)           the chest for ten modules, about 2.3 wide. ART.leak(g, k, rarity): the light at the seams of ART.crate
+//   ART.moduleBack(g, t)                             a module face down, as big as ART.module
+//   ART.shards(g, type, t)                           Attack, Defence, Economy, Ultimate Shards, about 0.9 wide. type: attack defence economy ultimate. ART.SHARDS: their colors
+//   ART.cracks(g, q, seed), ART.rays(g, k, t, col), ART.burst(g, q, col, seed)    pieces of the Epic show, about 1 around 0,0. q: 0..1 through it
+//   ART.show('cards' or 'mods', items, { from, fast, calm, face }) -> the show, see the end of this file
+{
+const TAU = Math.PI * 2, A = globalThis.ART, S = Math.sin, C = Math.cos, DARK = '#080a18';
+const pen = (g, col, w, fill = DARK) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.fillStyle = fill; };
+const both = g => { g.fill(); g.stroke(); };
+const dot = (g, x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); };
+const line = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+const shape = (g, ...p) => { g.beginPath(); for (const q of p) g.lineTo(...q); g.closePath(); };
+const spark = (g, x, y, r, a = 0) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = a + (i * TAU) / 8, k = i % 2 ? r * 0.24 : r; g.lineTo(x + S(q) * k, y - C(q) * k); } g.closePath(); g.fill(); };
+const cut = v => Math.max(0, Math.min(1, v)), part = (t, a, b) => cut((t - a) / (b - a)), ease = q => 1 - (1 - q) ** 3, soft = q => q * q * (3 - 2 * q), back = q => 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2;
+const rnd = n => { const v = S(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, mix = (a, b, q) => a + (b - a) * q;
+const hue = r => A.RARE[r] || A.RARE.common;
+const glow = (g, x, y, r, col, a) => { if (a <= 0) return; g.save(); g.globalAlpha *= Math.min(1, a); const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, col + 'ee'); G.addColorStop(0.35, col + '66'); G.addColorStop(1, col + '00'); g.fillStyle = G; dot(g, x, y, r); g.fill(); g.restore(); };
+
+// ---------- the card pack: foil with a saw edge at both ends and the orb on it. The top strip tears off from left to right ----------
+const N = 11, saw = (y, d) => Array.from({ length: N * 2 + 1 }, (_, i) => [-0.5 + i / (N * 2), y + (i % 2 ? d : 0)]);
+const body = (top, bottom) => [...top, ...bottom.reverse()];
+A.pack = (g, { tear = 0, leak = 0, rarity = 'common', big = 0, t = 0 } = {}) => {
+  const col = big ? '#ffc861' : '#7f8cff', lit = hue(rarity), rip = Array.from({ length: 13 }, (_, i) => [-0.5 + i / 12, -0.47 + (rnd(i + 3) - 0.5) * 0.07]);
+  g.save();
+  if (big) for (const s of [-1, 1]) { g.save(); g.translate(s * 0.13, 0.03); g.rotate(s * 0.13); pen(g, '#7f8cff', 0.03, '#0b0f2c'); shape(g, ...body(saw(-0.7, -0.045), saw(0.7, 0.045))); both(g); g.restore(); }
+  if (tear) { glow(g, 0, -0.5, 1.1, lit, tear); g.save(); const F = g.createLinearGradient(0, -0.4, 0, -1.6); F.addColorStop(0, lit); F.addColorStop(1, lit + '00'); g.fillStyle = F; g.globalAlpha = 0.45 * tear; for (let i = -2; i <= 2; i++) { shape(g, [i * 0.17 - 0.05, -0.42], [i * 0.17 + 0.05, -0.42], [i * 0.4 + 0.12, -1.6], [i * 0.4 - 0.12, -1.6]); g.fill(); } g.restore(); }
+  // the pack below the tear
+  pen(g, col, 0.035, '#0b0f2c'); shape(g, ...body(tear ? rip : saw(-0.7, -0.045), saw(0.7, 0.045))); both(g);
+  g.save(); g.clip(); const G = g.createLinearGradient(-0.5, -0.7, 0.5, 0.7); G.addColorStop(0, col + '55'); G.addColorStop(0.45, col + '0a'); G.addColorStop(0.55, '#ffffff22'); G.addColorStop(0.62, col + '10'); G.addColorStop(1, col + '44'); g.fillStyle = G; g.fillRect(-0.6, -0.8, 1.2, 1.6);
+  g.strokeStyle = col; g.globalAlpha = 0.4; g.lineWidth = 0.014; for (let i = 0; i < 16; i++) { const a = (i * TAU) / 16 + t * 0.1; line(g, [C(a) * 0.36, 0.06 + S(a) * 0.36], [C(a) * 0.95, 0.06 + S(a) * 0.95]); } g.restore();
+  g.lineWidth = 0.02; g.strokeStyle = col; line(g, [-0.49, 0.57], [0.49, 0.57]); if (!tear) line(g, [-0.49, -0.57], [0.49, -0.57]);
+  pen(g, col, 0.03, '#0b0f2c'); dot(g, 0, 0.06, 0.3); both(g); g.save(); g.translate(0, 0.06); g.scale(0.29, 0.29); A.orb(g, 2, t); g.restore();
+  if (big) { pen(g, col, 0.03, '#2a1c08'); shape(g, [0.2, 0.28], [0.6, 0.28], [0.6, 0.54], [0.2, 0.54]); both(g); g.strokeStyle = '#ffe9b8'; g.lineWidth = 0.04; line(g, [0.3, 0.36], [0.33, 0.34], [0.33, 0.48]); g.beginPath(); g.ellipse(0.46, 0.41, 0.045, 0.068, 0, 0, TAU); g.stroke(); }
+  if (tear) { // the strip that comes off
+    g.save(); g.translate(0.5 + 0.25 * tear, -0.55 - 0.55 * tear); g.rotate(1.5 * tear); g.translate(-0.5, 0.55); g.globalAlpha = cut(2.2 - 2.2 * tear); pen(g, col, 0.035, '#161c4a'); shape(g, ...body(saw(-0.7, -0.045), rip.slice())); both(g); g.restore(); g.strokeStyle = '#fff'; g.lineWidth = 0.022; g.globalAlpha = tear; line(g, ...rip);
+  } else if (leak) { glow(g, 0, -0.57, 0.8, lit, leak * 0.7); g.globalAlpha = leak; g.strokeStyle = lit; g.lineWidth = 0.07; line(g, ...rip.map(([x, y]) => [x, y - 0.1])); g.strokeStyle = '#fff'; g.lineWidth = 0.025; line(g, ...rip.map(([x, y]) => [x, y - 0.1])); }
+  g.restore();
+};
+// ---------- chests ----------
+A.leak = (g, k, rarity) => { if (!k) return; const col = hue(rarity); g.save(); glow(g, 0, -0.12, 1, col, k * 0.7); g.globalAlpha = k; g.lineCap = 'round'; for (const [c, w] of [[col, 0.09], ['#ffffff', 0.03]]) { g.strokeStyle = c; g.lineWidth = w; line(g, [-0.7, -0.11], [0.7, -0.11]); line(g, [0, -0.42], [0, -0.11]); } g.restore(); };
+const TYPES = [['attack', '#ff7b5e', 'modAttack'], ['defence', '#79dcff', 'modDefence'], ['economy', '#ffd35e', 'modEconomy'], ['ultimate', '#d79bff', 'modUltimate']];
+A.bigCrate = (g, open = 0, rarity = 'rare', t = 0, leak = 0) => { // twice as wide, gold edges, a round lock and a lamp for each of the ten
+  const col = '#ffc861', lit = hue(rarity), o = cut(open); g.save();
+  if (o) { glow(g, 0, -0.35, 1.9, lit, o); g.save(); const F = g.createLinearGradient(0, -0.2, 0, -2); F.addColorStop(0, lit); F.addColorStop(1, lit + '00'); g.fillStyle = F; g.globalAlpha = 0.4 * o; for (let i = -3; i <= 3; i++) { shape(g, [i * 0.2 - 0.06, -0.2], [i * 0.2 + 0.06, -0.2], [i * 0.5 + 0.16, -2], [i * 0.5 - 0.16, -2]); g.fill(); } g.restore(); }
+  pen(g, col, 0.055, o ? '#050713' : '#141b45'); shape(g, [-1.02, -0.14], [-0.74, -0.44], [0.74, -0.44], [1.02, -0.14]); both(g); if (o) { g.save(); g.globalAlpha = 0.85 * o; g.fillStyle = lit; shape(g, [-0.85, -0.16], [-0.66, -0.37], [0.66, -0.37], [0.85, -0.16]); g.fill(); g.restore(); }
+  pen(g, col, 0.055, '#10163a'); shape(g, [-1.08, -0.14], [1.08, -0.14], [1.08, 0.44], [0.86, 0.7], [-0.86, 0.7], [-1.08, 0.44]); both(g); g.strokeStyle = '#8fa4ff'; g.lineWidth = 0.03; line(g, [-1.06, 0.06], [1.06, 0.06]); for (const s of [-1, 1]) line(g, [s * 0.76, 0.06], [s * 0.76, 0.68]);
+  for (let i = 0; i < 10; i++) { const on = o || S(t * 9 - i * 0.7) > 0.3; g.fillStyle = on ? lit : '#2b3568'; dot(g, (i - 4.5) * 0.2, -0.04, 0.036); g.fill(); }
+  TYPES.forEach(([, c, icon], i) => { g.save(); g.translate((i - 1.5) * 0.36, 0.37); A.glyph(g, icon, c + '55', 0.3, 5); A.glyph(g, icon, c, 0.3, 2.2); g.restore(); });
+  for (const s of [-1, 1]) { g.save(); g.translate(s * 0.58, -0.3); g.translate(s * 0.55 * o, -0.2 * o); g.rotate(s * 1.15 * o); pen(g, col, 0.055, '#1b2454'); shape(g, [s * -0.58, -0.28], [s * 0.26, -0.28], [s * 0.54, 0.02], [s * 0.54, 0.16], [s * -0.58, 0.16]); both(g); g.strokeStyle = '#8fa4ff'; g.lineWidth = 0.025; line(g, [s * -0.42, -0.14], [s * 0.2, -0.14], [s * 0.36, 0.03]); g.restore(); }
+  if (!o) { if (leak) { g.save(); glow(g, 0, -0.14, 1.5, lit, leak * 0.7); g.globalAlpha = leak; for (const [c, w] of [[lit, 0.1], ['#ffffff', 0.035]]) { g.strokeStyle = c; g.lineWidth = w; line(g, [-1.05, -0.14], [1.05, -0.14]); line(g, [0, -0.56], [0, -0.14]); } g.restore(); }
+    pen(g, lit, 0.05, DARK); dot(g, 0, -0.2, 0.17); both(g); g.fillStyle = lit; spark(g, 0, -0.2, 0.12, t); }
+  g.restore();
+};
+A.moduleBack = (g, t = 0) => { // eight sides, so it gives nothing away about the type
+  const col = '#7f8cff', ring8 = r => shape(g, ...Array.from({ length: 8 }, (_, i) => [S((i + 0.5) * TAU / 8) * r, C((i + 0.5) * TAU / 8) * r])); g.save(); pen(g, col, 0.055, '#0b0f2c'); ring8(0.95); both(g); g.lineWidth = 0.022; g.globalAlpha = 0.8; ring8(0.82); g.stroke(); g.globalAlpha = 0.3;
+  for (let i = 0; i < 16; i++) { const a = (i * TAU) / 16; line(g, [C(a) * 0.46, S(a) * 0.46], [C(a) * 0.76, S(a) * 0.76]); } g.globalAlpha = 1; pen(g, col, 0.04, '#0b0f2c'); dot(g, 0, 0, 0.42); both(g); g.scale(0.41, 0.41); A.orb(g, 2, t); g.restore();
+};
+// ---------- the shards of the four slots: a chip of crystal in the slot's color with the slot's sign on it ----------
+A.SHARDS = Object.fromEntries(TYPES.map(([k, c]) => [k, c]));
+const DEEP = { attack: ['#7a2414', '#c4452c'], defence: ['#123f66', '#2a86b8'], economy: ['#5e4208', '#b8872a'], ultimate: ['#43206e', '#8648c4'] };
+A.shards = (g, type, t = 0) => {
+  const [, col, icon] = TYPES.find(q => q[0] === type) || TYPES[0], [lo, hi] = DEEP[type] || DEEP.attack; g.save(); glow(g, 0, 0, 0.52, col, 0.45);
+  for (const [x, y, r, a] of [[-0.33, 0.24, 0.15, -0.5], [0.35, 0.2, 0.17, 0.6]]) { g.save(); g.translate(x, y); g.rotate(a); pen(g, col, 0.035, lo); shape(g, [0, -r], [r * 0.6, -r * 0.1], [r * 0.2, r], [-r * 0.5, r * 0.3]); both(g); g.restore(); }
+  pen(g, col, 0.045, lo); const P = [[-0.06, -0.45], [0.25, -0.22], [0.27, 0.14], [0.04, 0.43], [-0.24, 0.2], [-0.28, -0.14]]; shape(g, ...P); both(g); g.fillStyle = hi; shape(g, P[0], P[1], [0.04, -0.1], P[5]); g.fill(); shape(g, P[5], [0.04, -0.1], [0, 0.16], P[4]); g.globalAlpha = 0.55; g.fill(); g.globalAlpha = 1; shape(g, ...P); g.stroke();
+  g.translate(0, 0.01); A.glyph(g, icon, '#0a0d20', 0.34, 5.5); A.glyph(g, icon, '#ffffff', 0.34, 2.4); g.fillStyle = '#fff'; g.globalAlpha = 0.6 + 0.4 * S(t * 3); spark(g, 0.2, -0.33, 0.09); g.restore();
+};
+// ---------- the Epic's pieces ----------
+A.rays = (g, k, t = 0, col = A.RARE.epic) => { if (k <= 0) return; g.save(); const G = g.createRadialGradient(0, 0, 0.1, 0, 0, 1); G.addColorStop(0, col + 'cc'); G.addColorStop(0.5, col + '44'); G.addColorStop(1, col + '00'); g.fillStyle = G; for (const [n, w, d, a] of [[9, 0.13, 0.35, 0.8], [13, 0.05, -0.22, 0.7]]) { g.globalAlpha = k * a; g.beginPath(); for (let i = 0; i < n; i++) { const q = (i * TAU) / n + t * d; g.moveTo(0, 0); g.lineTo(C(q - w), S(q - w)); g.lineTo(C(q + w), S(q + w)); g.closePath(); } g.fill(); } g.restore(); };
+A.cracks = (g, q, seed = 1) => { // lightning-like cracks from the middle out, cut off by the caller's clip
+  if (q <= 0) return; const col = A.RARE.epic, all = []; for (let i = 0; i < 7; i++) { let a = (i * TAU) / 7 + rnd(seed + i) * 0.6, x = 0, y = 0; const p = [[0, 0]]; for (let k = 0; k < 5; k++) { a += (rnd(seed * 7 + i * 5 + k) - 0.5) * 1.1; x += C(a) * 0.2; y += S(a) * 0.2; p.push([x, y]); } const n = q * 5, w = Math.floor(n), l = p.slice(0, w + 1); if (p[w + 1]) l.push([mix(p[w][0], p[w + 1][0], n - w), mix(p[w][1], p[w + 1][1], n - w)]); all.push(l); }
+  g.save(); g.lineCap = g.lineJoin = 'round'; for (const [c, w, a] of [[col, 0.12, 0.35], [col, 0.05, 1], ['#ffffff', 0.02, 1]]) { g.strokeStyle = c; g.lineWidth = w; g.globalAlpha = a; for (const l of all) line(g, ...l); } glow(g, 0, 0, 0.5 * q, col, q); g.restore();
+};
+A.burst = (g, q, col = A.RARE.epic, seed = 1, n = 34) => { if (q <= 0 || q >= 1) return; g.save(); g.lineCap = 'round'; const e = ease(q); for (let i = 0; i < n; i++) { const a = rnd(seed + i) * TAU, far = 0.35 + rnd(seed * 3 + i) * 0.75, r = 0.15 + far * e, l = 0.13 * (1 - q); g.globalAlpha = (1 - q) ** 0.7; g.strokeStyle = i % 4 ? col : '#ffffff'; g.lineWidth = 0.022 * (1.2 - q); line(g, [C(a) * r, S(a) * r + 0.12 * q * q], [C(a) * (r + l), S(a) * (r + l) + 0.12 * q * q]); if (i % 5 === 0) { g.fillStyle = '#fff'; spark(g, C(a) * r * 0.8, S(a) * r * 0.8, 0.045 * (1 - q), q * 3); } } g.globalAlpha = 1 - q; g.strokeStyle = col; g.lineWidth = 0.05 * (1 - q); dot(g, 0, 0, 0.2 + 0.9 * e); g.stroke(); g.restore(); };
+
+// ---------- the whole show, on the wall's field of 1280 by 720 ----------
+// items: [{ rarity, epic, front(g), name, text }] in the order they were pulled. front draws ART.card (or ART.module) around 0,0 at its own size
+// o: from [x, y] of the gem counter, fast: 1.5 from the third pull in a row, calm: less motion, face: the font
+// gives { long, at(g, t, clock, skipped), up: [when each one lies face up], spots: [[x, y, width]], sounds: [[when, name, n]] }
+// at() draws one moment. After `long` it draws the end state, so call it until then and put the wall's own buttons on top.
+// skipped: seconds since a click jumped to the end (pass t = long): Epics still flash for 0.4 seconds
+A.show = (kind, items, o = {}) => {
+  const n = items.length, ten = n > 1, mods = kind === 'mods', v = o.fast || 1, calm = !!o.calm, [fx, fy] = o.from || [640, 34];
+  const W = ten ? (mods ? 150 : 118) : mods ? 250 : 220, Z = mods ? W / 2.5 : W / 1.2, CX = 640, CY = ten ? 330 : 280; // Z: points for one unit of a picture
+  const spots = items.map((_, i) => (ten ? [640 + ((i % 5) - 2) * 244, 150 + Math.floor(i / 5) * 272, W] : [640, 262, W]));
+  const order = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'], best = items.reduce((a, q) => (order.indexOf(q.rarity) > order.indexOf(a) ? q.rarity : a), 'common');
+  const T = ten ? { shake: 0.5 / v, open: 1.2 / v, deal: 1.2 / v, land: 1.8 / v } : { shake: 0.3 / v, open: 0.8 / v, deal: 0.8 / v, land: 1.15 / v };
+  const turn = [], up = [], sounds = ten ? [[0.32 / v, 'thud'], [T.shake, 'shake', 2], [T.open, 'burst', 2]] : [[0, 'gems'], [T.shake, 'shake', 1], [T.open, 'burst', 1]];
+  const plain = items.map((q, i) => i).filter(i => !items[i].epic).sort((a, b) => order.indexOf(items[a].rarity) - order.indexOf(items[b].rarity)), epics = items.map((q, i) => i).filter(i => items[i].epic), D = 0.28 / v;
+  let now = T.land + (ten ? 0.05 : 0);
+  plain.forEach((i, k) => { turn[i] = [now, D]; up[i] = now + D; sounds.push([now + D / 2, 'note', items[i].rarity === 'common' ? k : k + 2]); now += ten ? 0.1 / v : D; });
+  if (ten && plain.length) now += D;
+  epics.forEach((i, k) => { const full = !k; turn[i] = [now, full ? 1.8 : 0.7, full]; up[i] = now + (full ? 1.15 : 0.45); sounds.push([now, 'epic', full ? 1 : 0]); now += full ? 1.8 : 0.7; });
+  const long = now + 0.25 / v;
+  const side = (g, i, face, clock) => (face ? items[i].front(g, clock) : mods ? A.moduleBack(g, clock) : A.cardBack(g, clock));
+  const clip = g => { if (mods) shape(g, ...Array.from({ length: 8 }, (_, i) => [S((i + 0.5) * TAU / 8) * 0.95, C((i + 0.5) * TAU / 8) * 0.95])); else { g.beginPath(); g.rect(-0.48, -0.68, 0.96, 1.36); } g.clip(); };
+  const flipped = (g, i, q, clock) => { const k = Math.abs(C(q * Math.PI)), b = 1 + 0.14 * S(q * Math.PI); g.save(); if (calm) { g.globalAlpha *= Math.max(0.02, k); } else g.scale(Math.max(0.02, k) * b, b); side(g, i, q >= 0.5, clock); g.restore(); };
+  const rest = (g, i, clock) => { const [x, y] = spots[i]; if (items[i].epic) glow(g, x, y, W * 1.05, A.RARE.epic, 0.5 + (calm ? 0 : 0.08 * S(clock * 2))); g.save(); g.translate(x, y); g.scale(Z, Z); side(g, i, true, clock); g.restore(); };
+  const box = (g, t, clock) => { // the pack or chest
+    const gone = part(t, T.open + 0.12 / v, T.open + (ten ? 0.5 : 0.4) / v); if (gone >= 1) return; const q = part(t, T.shake, T.open), drop = ten ? part(t, 0, 0.32 / v) : 1, open = ease(part(t, T.open, T.open + 0.18 / v)), hard = calm || t >= T.open ? 0 : ten ? 2 + 11 * q * q : 7 * Math.abs(S(q * TAU)) * (0.5 + 0.5 * q);
+    const squash = ten && !calm ? S(part(t, 0.32 / v, 0.5 / v) * Math.PI) * 0.12 : 0, s = (ten ? (mods ? 170 : 250) : mods ? 180 : 210) * (1 + 0.08 * q); g.save(); g.globalAlpha = (1 - gone) * (calm && ten ? drop : 1); g.translate(CX + S(clock * 71) * hard, CY + C(clock * 53) * hard * 0.5 - (calm ? 0 : 620 * (1 - drop * drop)) + gone * 90); g.rotate(S(clock * 59) * hard * 0.004); g.scale(s * (1 + squash), s * (1 - squash));
+    const leak = q ** 1.5; if (mods) { if (ten) A.bigCrate(g, open, best, clock, leak); else { A.crate(g, open, best, clock); if (!open) A.leak(g, leak, best); } } else A.pack(g, { tear: open, leak, rarity: best, big: ten ? 1 : 0, t: clock }); g.restore();
+    if (ten && !calm) { const d = part(t, 0.32 / v, 0.62 / v); if (d > 0 && d < 1) { g.save(); g.strokeStyle = '#8fa4ff'; g.globalAlpha = 1 - d; g.lineWidth = 6 * (1 - d); g.beginPath(); g.ellipse(CX, CY + 150, 120 + 320 * ease(d), 20 + 46 * ease(d), 0, 0, TAU); g.stroke(); g.restore(); } }
+  };
+  const epic = (g, i, t, clock) => {
+    const [a, d, full] = turn[i], q = t - a, [x, y] = spots[i], [inn, c0, c1, f0, f1, out] = full ? [0.3, 0.2, 0.72, 0.75, 1.15, 1.5] : [0.14, 0.06, 0.26, 0.26, 0.46, 0.52], m = soft(part(q, 0, inn)) * (1 - soft(part(q, out, d))), big = 1 + (full ? (ten ? 2.1 : 0.5) : 0.8) * m, X = mix(x, 640, m), Y = mix(y, full ? 300 : 330, m), hit = part(q, (f0 + f1) / 2, (f0 + f1) / 2 + (full ? 0.7 : 0.35));
+    g.save(); g.fillStyle = '#04050d'; g.globalAlpha = 0.72 * m; g.fillRect(-2000, -2000, 5280, 4720); g.restore();
+    g.save(); g.translate(X, Y); const R = W * big * (full ? 1.9 : 1.3); if (!calm) { g.save(); g.scale(R, R); A.rays(g, part(q, c0, c1) * (1 - part(q, out, d)), clock); g.restore(); } glow(g, 0, 0, R * 0.7, A.RARE.epic, 0.25 + 0.6 * part(q, c0, f1)); const z = Z * big; g.save(); g.scale(z, z); const f = soft(part(q, f0, f1)); if (!calm && f < 0.5) g.translate(S(clock * 67) * 0.012 * part(q, c0, c1), 0); flipped(g, i, f, clock);
+    if (f < 0.5) { g.save(); if (!calm) g.scale(Math.max(0.02, Math.abs(C(f * Math.PI))), 1); clip(g); A.cracks(g, part(q, c0, c1), i + 2); g.restore(); } g.restore();
+    if (hit > 0) { g.save(); g.scale(R * 0.62, R * 0.62); if (calm) { g.globalAlpha = 1 - hit; g.strokeStyle = A.RARE.epic; g.lineWidth = 0.04; dot(g, 0, 0, 0.5 + hit * 0.4); g.stroke(); } else A.burst(g, hit, A.RARE.epic, i + 5, full ? 46 : 22); g.restore(); } g.restore();
+    if (full && items[i].name) { const k = part(q, 1.02, 1.17) * (1 - part(q, out, out + 0.15)); if (k > 0) { g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.fillStyle = '#fff'; g.shadowColor = A.RARE.epic; g.shadowBlur = 18; const f = o.face || '"Ants Text",sans-serif'; g.font = `900 40px ${f}`; g.fillText(items[i].name, 640, 300 + W * big * (mods ? 0.44 : 0.7) + 48 + 10 * (1 - k)); g.shadowBlur = 0; g.font = `700 20px ${f}`; g.fillStyle = '#ffd6fa'; g.fillText(items[i].text || '', 640, 300 + W * big * (mods ? 0.44 : 0.7) + 80 + 10 * (1 - k)); g.restore(); } }
+  };
+  const at = (g, t, clock = t, skipped) => {
+    let live = -1; const flying = part(t, T.deal, T.land);
+    if (!ten && !calm) for (let i = 0; i < 6; i++) { const q = part(t, i * 0.025 / v, (0.2 + i * 0.025) / v); if (q <= 0 || q >= 1) continue; g.save(); g.translate(mix(fx, CX, soft(q)), mix(fy, CY, q * q) + S(i * 2) * 20 * (1 - q)); g.scale(34, 34); A.gem(g, clock + i); g.restore(); }
+    box(g, t, clock); if (t >= T.open && !calm) { const q = part(t, T.open, T.open + (ten ? 0.55 : 0.4) / v); g.save(); g.translate(CX, CY - 40); const s = ten ? 420 : 210; g.scale(s, s); A.burst(g, q, hue(best), 3, ten ? 60 : 24); g.restore(); }
+    if (flying > 0) for (let i = 0; i < n; i++) {
+      const [x, y] = spots[i], [a, d] = turn[i]; if (t >= a && items[i].epic && t < a + d) { live = i; continue; }
+      const own = ten ? part(t, T.deal + (i * 0.02) / v, T.deal + (0.4 + i * 0.02) / v) : flying, e = ease(own); if (own <= 0) continue;
+      if (t < T.land && e < 1) { const X = mix(CX, x, e), Y = mix(CY - 40, y, e) - (calm ? 0 : S(own * Math.PI) * (ten ? 60 : 130)); if (ten && !calm) { g.save(); g.lineCap = 'round'; for (const [c, w, al] of [[hue(best), 26, 0.35], ['#ffffff', 5, 0.8]]) { g.strokeStyle = c; g.lineWidth = w * (1 - own); g.globalAlpha = al * (1 - own); line(g, [mix(CX, X, 0.35), mix(CY - 40, Y, 0.35)], [X, Y]); } g.restore(); } g.save(); g.globalAlpha = calm ? e : 1; g.translate(calm ? x : X, calm ? y : Y); if (!calm) g.rotate((1 - e) * (i % 2 ? 2 : -2) * (ten ? 1 : 0.3)); const s = Z * (calm ? 1 : 0.35 + 0.65 * e); g.scale(s, s); side(g, i, false, clock); g.restore(); continue; }
+      const f = items[i].epic ? (t >= a + d ? 1 : 0) : part(t, a, a + d); if (f >= 1) rest(g, i, clock); else { g.save(); g.translate(x, y); g.scale(Z, Z); flipped(g, i, soft(f), clock); g.restore(); }
+      const r = part(t, a + d * 0.6, a + d * 0.6 + 0.32 / v); if (!items[i].epic && r > 0 && r < 1) { const k = items[i].rarity === 'common' ? 0.75 : 1; g.save(); g.strokeStyle = hue(items[i].rarity); g.globalAlpha = 1 - r; g.lineWidth = 7 * k * (1 - r); dot(g, x, y, W * (0.5 + 0.45 * k * ease(r))); g.stroke(); g.restore(); }
+    }
+    if (live >= 0) epic(g, live, t, clock);
+    if (skipped >= 0 && skipped < 0.4) for (const i of epics) { const [x, y] = spots[i], q = skipped / 0.4; glow(g, x, y, W * 1.6, A.RARE.epic, 1 - q); if (!calm) { g.save(); g.translate(x, y); g.scale(W, W); A.burst(g, Math.max(0.01, q), A.RARE.epic, i, 18); g.restore(); } }
+  };
+  return { long, at, up, spots, sounds: sounds.sort((a, b) => a[0] - b[0]), dark: t => (ten ? 0.75 * part(t, 0, 0.25 / v) : 0) };
+};
+}
+</script>
+<script>
+// The page of one module, drawn as a machine and not as a form: the module sits in a ring that counts its levels, and every small bonus hangs on a wire of its own. Load it after pulls.js.
+//   ART.modulePage(g, m, { t, hot, roll, up, calm, font }) draws it on the right part (x 480 to 1270) of the 1280 by 720 field and gives its places: [{ id, x, y, w, h }], x and y the middle
+//   m: { art, type, rarity, stars, name, what, plus, effect: [before, number, after], steps: [[rarity, 'Epic', '8%'], ...], step, main: '+14.5%', of: 'damage', versus,
+//        level, used, cap, price: { shards, coins, can } or null, lines: [{ grade: 0..5, word, value, name, lock }], next: 101 or 0, reroll: { cost, can, sure }, merge: { have, need, can } or null, shatter, on, kept }
+//   art: what ART.module takes (loneWolf or attack). hot: the id under the pointer. roll: 0..1 through a reroll. up: 0..1 through a level up
+{
+const TAU = Math.PI * 2, A = globalThis.ART, S = Math.sin, C = Math.cos, DIM = '#46507c', INK = '#080a18', WHITE = '#f4f7ff', TALK = '#aebbe6';
+const GRADE = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'], OPENS = [41, 101, 141, 161, 201, 241];
+const cut = v => Math.max(0, Math.min(1, v));
+A.modulePage = (g, m, { t = 0, hot = '', roll = 1, up = 1, calm = 0, font = '"Ants Text",sans-serif' } = {}) => {
+  const zones = [], col = A.RARE[m.rarity] || DIM, own = A.SHARDS[m.type], X = 668, Y = 372, R = 152;
+  const zone = (id, x, y, w, h) => (zones.push({ id, x, y, w, h }), hot === id);
+  const say = (s, x, y, size, c = WHITE, { a = 'left', w = 800, glow = 0 } = {}) => { g.save(); g.font = `${w} ${size}px ${font}`; g.textAlign = a; g.textBaseline = 'middle'; g.fillStyle = c; if (glow) { g.shadowColor = c; g.shadowBlur = glow; } g.fillText(s, x, y); const n = g.measureText(s).width; g.restore(); return n; };
+  const wide = (s, size, w = 800) => { g.save(); g.font = `${w} ${size}px ${font}`; const n = g.measureText(s).width; g.restore(); return n; };
+  const way = p => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); };
+  // a neon tube along points. k: how bright, 0..1
+  const tube = (p, c, k = 1, w = 3, shut) => { g.save(); g.lineCap = g.lineJoin = 'round'; for (const [q, l, a] of [[c, w * 4, 0.16 * k], [c, w, 0.35 + 0.65 * k], ['#ffffff', w * 0.35, 0.75 * k]]) { way(p); if (shut) g.closePath(); g.strokeStyle = q; g.lineWidth = l; g.globalAlpha = a; g.stroke(); } g.restore(); };
+  const gem = (x, y, r, c, full) => { g.save(); way([[x, y - r], [x + r, y], [x, y + r], [x - r, y]]); g.closePath(); g.fillStyle = full ? c : INK; g.fill(); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); g.restore(); };
+  const pic = (x, y, s, f) => { g.save(); g.translate(x, y); g.scale(s, s); f(); g.restore(); };
+  const sign = (k, x, y, s, c) => { g.save(); g.translate(x, y); A.glyph(g, k, c, s, 2); g.restore(); };
+
+  // the wall behind fades out towards the page, so it needs no frame
+  const F = g.createLinearGradient(440, 0, 540, 0); F.addColorStop(0, 'rgba(6,8,20,0)'); F.addColorStop(1, 'rgba(6,8,20,.97)'); g.fillStyle = F; g.fillRect(440, -400, 2400, 1520);
+  const L = g.createRadialGradient(X, Y, 40, X, Y, 226); L.addColorStop(0, col + '30'); L.addColorStop(1, col + '00'); g.fillStyle = L; g.fillRect(440, 40, 600, 680);
+
+  // ---- what it is
+  const n = say(m.name, 516, 42, 38, WHITE, { w: 900, glow: 10 }); say(m.what, 516 + n + 18, 46, 20, col);
+  if (m.effect) { const [a, b, c] = m.effect; let size = 19; while (wide(a + c, size, 700) + wide(b, size + 4, 900) > 724 && size > 13) size -= 0.5; let x = 516; x += say(a, x, 87, size, '#dce4ff', { w: 700 }); x += say(b, x, 86, size + 4, col, { w: 900 }); say(c, x, 87, size, '#dce4ff', { w: 700 });
+    // how strong it is now and what comes, on one tube
+    const x0 = 524, x1 = 1040, at = i => x0 + ((x1 - x0) * i) / (m.steps.length - 1); tube([[x0, 122], [x1, 122]], DIM, 0, 2); if (m.step) tube([[x0, 122], [at(m.step), 122]], col, 1, 3);
+    m.steps.forEach(([r, word, v], i) => { const c = i <= m.step ? A.RARE[r] : DIM, now = i === m.step; gem(at(i), 122, now ? 10 : 6, c, i <= m.step); say(v, at(i) + (now ? 16 : 12), 109, now ? 20 : 15, now ? WHITE : i < m.step ? c : '#8b96bd'); if (now) say(word, at(i) + 16, 136, 14, c); }); }
+  // ---- a plug that points at the slots: in or out
+  { const h = zone('equip', 1180, 42, 158, 50), c = m.on ? '#9fb0e8' : '#7dff9e', d = h && !calm ? -4 : 0, x = 1101 + d; const p = [[x, 42], [x + 22, 19], [1258 + d, 19], [1250 + d, 42], [1258 + d, 65], [x + 22, 65]]; way(p); g.closePath(); g.fillStyle = m.on ? '#12183a' : h ? '#1c5a38' : '#0f3524'; g.fill(); tube(p, c, h || !m.on ? 1 : 0.3, 3, 1); say(m.on ? 'Take out' : 'Equip', 1186 + d, 43, m.on ? 20 : 24, c, { a: 'center', w: 900 }); }
+
+  // ---- the ring: one tooth for each level it can use, a gem where a small bonus opens
+  const a0 = TAU * 0.375 + 0.12, a1 = TAU * 1.125 - 0.12, ang = l => a0 + ((a1 - a0) * l) / m.cap, full = m.used >= m.cap, new1 = Math.floor(m.used);
+  g.save(); g.lineCap = 'butt'; const big = m.cap > 120 ? 2 : 1, teeth = Math.round(m.cap / big);
+  for (let i = 1; i <= teeth; i++) { const l = i * big, on = l <= m.used, q = ang(l - big / 2), fresh = up < 1 && l > new1 - big && on; g.strokeStyle = on ? (fresh ? '#ffffff' : own) : '#27305c'; g.lineWidth = Math.min(9, ((a1 - a0) * R) / teeth * 0.62); const r0 = R - (on ? 9 : 6), r1 = R + (on ? 9 : 6) + (fresh ? 14 * (1 - up) : 0); g.beginPath(); g.moveTo(X + C(q) * r0, Y + S(q) * r0); g.lineTo(X + C(q) * r1, Y + S(q) * r1); g.stroke(); }
+  g.restore(); g.save(); g.globalAlpha = 0.22; g.strokeStyle = own; g.lineWidth = 26; g.beginPath(); g.arc(X, Y, R, a0, ang(m.used)); g.stroke(); g.restore();
+  for (const l of OPENS) if (l <= m.cap) { const q = ang(l); gem(X + C(q) * (R - 21), Y + S(q) * (R - 21), 5.5, l <= m.used ? WHITE : '#6a76a8', l <= m.used); }
+  pic(X, Y - 4, 108 * (1 + (calm ? 0 : 0.06 * S(cut(up) * Math.PI))), () => A.module(g, m.art, m.rarity, { stars: m.stars || 0, t }));
+  say(String(m.used), X, Y + R - 8, 40, WHITE, { a: 'center', w: 900, glow: 8 }); say(`of ${m.cap} levels`, X, Y + R + 20, 15, TALK, { a: 'center' });
+  // ---- what it gives, the biggest number of all
+  { const s = 46, w = wide(m.main, s, 900), v = wide(m.of, 21), x = X - (w + 12 + v) / 2; say(m.main, x, 591, s, own, { w: 900, glow: 14 }); say(m.of, x + w + 12, 597, 21, WHITE); if (m.versus) say(m.versus, X, 625, 15, TALK, { a: 'center' }); }
+  // ---- level up: the socket's color, cut like a wedge that pushes up
+  { const h = zone('level', X, 670, 330, 52), p = [[X - 165, 696], [X - 147, 652], [X - 20, 652], [X, 640], [X + 20, 652], [X + 147, 652], [X + 165, 696]], can = m.price?.can; if (m.price && !full) { way(p); g.closePath(); g.fillStyle = can ? (h ? '#1c5a38' : '#0f3524') : '#10152f'; g.fill(); tube(p, can ? '#7dff9e' : DIM, can ? (h ? 1 : 0.75) : 0, 3, 1); const c = can ? WHITE : '#9aa6d4'; const W = 84 + 26 + wide(m.price.shards, 17) + 14 + 24 + wide(m.price.coins, 17); let x = X - W / 2; x += say('Level up', x, 676, 19, can ? '#7dff9e' : '#9aa6d4', { w: 900 }) + 22; pic(x, 675, 25, () => A.shards(g, m.type, 0)); x += 15; x += say(m.price.shards, x, 676, 17, c) + 20; pic(x, 675, 15, () => A.coin(g, 0)); x += 15; say(m.price.coins, x, 676, 17, c); }
+    else say(m.price ? `Slot level ${m.level}. A rarer module can use more.` : 'Top level', X, 672, 16, TALK, { a: 'center' }); }
+
+  // ---- the small bonuses: a wire each, from the ring to the number. The better the grade, the brighter and thicker
+  const rows = m.lines.length + (m.next ? 1 : 0), gap = Math.min(70, 392 / Math.max(rows, 1)), top = Y - 12 - ((rows - 1) * gap) / 2, nx = 884;
+  const wire = i => { const y = top + i * gap, q = (i - (rows - 1) / 2) * 0.17, sx = X + C(q) * (R + 14), sy = Y - 4 + S(q) * (R + 14), k = nx - 16 - Math.abs(y - sy), b = Math.max(sx + 4, Math.min(k, nx - 24)); return [[sx, sy], [b - 4 + (Math.abs(y - sy) < 8 ? 4 : 0), sy], [Math.min(nx - 14, b + Math.abs(y - sy)), y], [nx - 8, y]]; };
+  const along = (p, q) => { const l = p.slice(1).map((v, i) => Math.hypot(v[0] - p[i][0], v[1] - p[i][1])); let d = q * l.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) { if (d <= l[i]) return [p[i][0] + ((p[i + 1][0] - p[i][0]) * d) / (l[i] || 1), p[i][1] + ((p[i + 1][1] - p[i][1]) * d) / (l[i] || 1)]; d -= l[i]; } return p.at(-1); };
+  if (!m.lines.length && !m.next) { say('A Common has no small bonuses.', nx - 10, Y - 14, 18, TALK); say('Rares and better do.', nx - 10, Y + 12, 18, TALK); }
+  m.lines.forEach((l, i) => {
+    const c = A.RARE[GRADE[l.grade]], y = top + i * gap, p = wire(i), h = zone('line.' + i, 1068, y, 396, gap - 4), k = [0.25, 0.5, 0.8, 1, 1, 1][l.grade], q = l.lock ? 1 : cut(roll * 1.25 - i * 0.03), wait = q < 0.8;
+    if (h) { const G = g.createLinearGradient(nx, 0, 1266, 0); G.addColorStop(0, c + '38'); G.addColorStop(1, c + '00'); g.fillStyle = G; g.fillRect(nx, y - gap / 2 + 3, 382, gap - 6); }
+    tube(p, l.lock ? '#ffd75e' : c, wait ? 0.1 : k, 2 + l.grade * 0.5);
+    if (wait && !calm) { const [x, Y1] = along(p, q / 0.8); g.save(); g.fillStyle = '#fff'; g.shadowColor = '#ff9a7a'; g.shadowBlur = 16; g.beginPath(); g.arc(x, Y1, 5, 0, TAU); g.fill(); g.restore(); }
+    gem(nx, y, 7 + l.grade * 0.7, c, 1); if (q >= 0.8 && q < 1 && !calm) { g.save(); g.globalAlpha = (1 - q) * 5; g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.arc(nx, y, 10 + (q - 0.8) * 90, 0, TAU); g.stroke(); g.restore(); }
+    const small = gap < 54, v = small ? 23 : 27; g.save(); if (wait) g.globalAlpha = 0.25; say(l.value, nx + 104, y, v, l.grade > 1 ? c : WHITE, { a: 'right', w: 900, glow: l.grade > 2 ? 10 : 0 }); let s = small ? 16 : 18; while (wide(l.name, s) > 196) s -= 0.5; say(l.name, nx + 118, y - (small ? 8 : 9), s); say(l.word, nx + 118, y + (small ? 10 : 12), 14, c); g.restore();
+    // the padlock is a clamp on the row's end: shut and gold, or an open dim one
+    const x = 1240, on = l.lock; g.save(); g.lineWidth = 2.6; g.lineCap = 'round'; g.strokeStyle = on ? '#ffd75e' : h ? '#c9d4ff' : '#5b6796'; g.fillStyle = on ? '#ffd75e' : INK; g.beginPath(); if (on) { g.moveTo(x - 5.5, y); g.lineTo(x - 5.5, y - 5); g.arc(x, y - 5, 5.5, Math.PI, 0); g.lineTo(x + 5.5, y); } else { g.moveTo(x + 5.5, y); g.lineTo(x + 5.5, y - 7); g.arc(x + 11, y - 7, 5.5, Math.PI, 0); g.lineTo(x + 16.5, y - 4); } g.stroke(); way([[x - 9, y], [x + 9, y], [x + 9, y + 9], [x + 5, y + 13], [x - 5, y + 13], [x - 9, y + 9]]); g.closePath(); g.fill(); g.stroke(); g.restore();
+  });
+  if (m.next) { const i = m.lines.length, y = top + i * gap; g.save(); g.setLineDash([3, 8]); g.lineCap = 'round'; g.strokeStyle = '#5b6796'; g.lineWidth = 2.5; way(wire(i)); g.stroke(); g.restore(); gem(nx, y, 7, '#5b6796', 0); say(`Opens at slot level ${m.next}`, nx + 22, y, 16, '#9aa6d4'); }
+
+  // ---- reroll: the die itself is the button, its price beside it
+  if (m.lines.length) { const y = 610, h = zone('reroll', 984, y, 200, 62), can = m.reroll.can; g.save(); if (!can) g.globalAlpha = 0.5; const s = 62 + (h && !calm ? 5 : 0); pic(916, y, s, () => A.dice(g, t, roll < 1 && !calm ? roll : 0)); say(m.reroll.sure ? 'Sure?' : 'Reroll', 956, y - 11, 22, h ? '#ffffff' : '#ffb09c', { w: 900 }); say(`${m.reroll.cost} Dice`, 956, y + 13, 17); g.restore(); const k = m.lines.filter(l => l.lock).length; if (k) say(`${k} locked`, 1246, y, 15, '#ffd75e', { a: 'right' }); }
+  // ---- the quiet ones
+  const foot = [['merge', m.merge ? `Merge ${m.merge.have} of ${m.merge.need}` : 'Merge', 'merge', m.merge?.can ? '#7dff9e' : '#8b96bd'], ['melt', `Shatter +${m.shatter}`, 'shard', '#8b96bd'], ['lock', m.kept ? 'Locked' : 'Lock', 'lock', m.kept ? '#ffd75e' : '#8b96bd']]; let x = 890;
+  for (const [id, text, icon, c] of foot) { const w = wide(text, 16) + 26, h = zone(id, x + w / 2, 676, w + 10, 38); if (A.ICONS[icon]) sign(icon, x + 8, 676, 19, h ? WHITE : c); say(text, x + 24, 677, 16, h ? WHITE : c); if (h || (id === 'merge' && m.merge?.can)) tube([[x, 694], [x + w, 694]], h ? WHITE : c, 0.6, 2); x += w + 22; }
+  const h = zone('shut', 1262, 122, 34, 34); tube([[1255, 115], [1269, 129]], h ? WHITE : '#7683b8', h ? 1 : 0.2, 3); tube([[1269, 115], [1255, 129]], h ? WHITE : '#7683b8', h ? 1 : 0.2, 3);
+  return zones;
+};
 }
 </script>
 <script>
@@ -16722,6 +17184,38 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       },
     },
   };
+  // pulling cards and modules (src/pull.js). n is the third value in ART.show's sounds
+  const PULLS = {
+    gems: { play: o => [84, 88, 91].forEach((m, i) => o.tone('triangle', m, i * 0.06, 0.05, 0.14, 0.05)) },
+    thud: { play: o => (o.tone('sine', [40, 26, 0.18], 0, 0.22, 0.5, 0.2), o.hiss([500, 90], 0, 0.14, 0.25, 'lowpass')) },
+    // n: 1 for one, 2 for ten, which rattles longer and higher
+    shake: {
+      play: (o, n) => {
+        for (let i = 0; i < n * 5; i++) o.hiss([900 + i * 160, 500 + i * 160], i * 0.07 + (i % 2) * 0.02, 0.05, 0.08 + i * 0.012, 'bandpass');
+      },
+    },
+    burst: {
+      play: (o, n) => (
+        o.hiss([4200, 300], 0, 0.16 + n * 0.12, 0.2 + n * 0.08, 'bandpass'),
+        [60, 67, 72].forEach(m => o.tone('triangle', m, 0, 0.14 * n, 0.14, 0.2)),
+        n > 1 && o.tone('sine', [43, 28, 0.3], 0, 0.35, 0.45, 0.3)
+      ),
+    },
+    // one card turns. n goes up by one a card, a Rare counts two more: a scale that always sounds right
+    note: { play: (o, n) => o.tone('triangle', [67, 69, 72, 74, 76, 79, 81, 84, 86, 88, 91, 93][Math.min(11, n)], 0, 0.12, 0.2, 0.15) },
+    // the Epic: quiet, a low swell while it cracks, then a chord that opens. n: 1 in full, 0 the short one
+    epic: {
+      play: (o, n) => {
+        const at = n ? 0.95 : 0.36;
+        if (n) {
+          o.tone('sine', [36, 48, 0.6], 0.3, 0.62, 0.3, 0.05);
+          o.hiss([200, 2400], 0.35, 0.58, 0.12, 'bandpass');
+        }
+        o.hiss([6000, 700], at, 0.35, 0.2, 'bandpass');
+        [61, 68, 73, 77, 80, 85].forEach((m, i) => o.tone(i < 2 ? 'sine' : 'triangle', m, at + i * (n ? 0.05 : 0.025), n ? 0.7 : 0.3, 0.16, 0.5));
+      },
+    },
+  };
   // nobody should hear the same sound twice: pitch, brightness, bass, length and loudness all move a little, and never by nearly the same as last time
   const shifts = {},
     roll = k => {
@@ -16733,7 +17227,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       return { pitch: Math.pow(2, (p * 45) / 1200), tone: r(0.16), long: r(0.09), loud: r(0.1), bass: (Math.random() * 2 - 1) * 2.5 };
     };
   let hissOf = new WeakMap();
-  function voice(c, to, k, at, v = roll(k)) {
+  function voice(c, to, k, at, v = roll(k), n) {
     // one sound, into any audio context
     const low = c.createBiquadFilter(),
       out = filter(c, 'lowpass', 6500 * v.tone, low);
@@ -16750,41 +17244,44 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       out.frequency.value = 3500 * v.tone;
     } else
-      RUN[k].play({
-        tone(wave, m, t, l, a, fade) {
-          const [from, over, secs] = Array.isArray(m) ? m : [m],
-            s = at + t * v.long,
-            o = note(c, out, wave, hz(from) * v.pitch, s, l * v.long, a, 0.004, fade);
-          if (over) {
-            o.frequency.setValueAtTime(hz(from) * v.pitch, s);
-            o.frequency.exponentialRampToValueAtTime(hz(over) * v.pitch, s + secs * v.long);
-          }
-          long = Math.max(long, t + l + fade * 2.5);
+      (RUN[k] || PULLS[k]).play(
+        {
+          tone(wave, m, t, l, a, fade) {
+            const [from, over, secs] = Array.isArray(m) ? m : [m],
+              s = at + t * v.long,
+              o = note(c, out, wave, hz(from) * v.pitch, s, l * v.long, a, 0.004, fade);
+            if (over) {
+              o.frequency.setValueAtTime(hz(from) * v.pitch, s);
+              o.frequency.exponentialRampToValueAtTime(hz(over) * v.pitch, s + secs * v.long);
+            }
+            long = Math.max(long, t + l + fade * 2.5);
+          },
+          hiss([from, over], t, l, a, type = 'lowpass') {
+            if (!hissOf.has(c)) hissOf.set(c, noise(c));
+            const s = c.createBufferSource(),
+              g = c.createGain(),
+              at2 = at + t * v.long,
+              end = at2 + l * v.long;
+            s.buffer = hissOf.get(c);
+            g.gain.setValueAtTime(a, at2);
+            g.gain.exponentialRampToValueAtTime(0.0005, end);
+            const f = filter(c, type, from, g);
+            f.frequency.setValueAtTime(from * v.tone, at2);
+            f.frequency.exponentialRampToValueAtTime(over * v.tone, end);
+            s.connect(f);
+            g.connect(out);
+            s.start(at2, Math.random() * 0.5 * (l < 0.5));
+            s.stop(end + 0.02);
+            long = Math.max(long, t + l);
+          },
         },
-        hiss([from, over], t, l, a, type = 'lowpass') {
-          if (!hissOf.has(c)) hissOf.set(c, noise(c));
-          const s = c.createBufferSource(),
-            g = c.createGain(),
-            at2 = at + t * v.long,
-            end = at2 + l * v.long;
-          s.buffer = hissOf.get(c);
-          g.gain.setValueAtTime(a, at2);
-          g.gain.exponentialRampToValueAtTime(0.0005, end);
-          const f = filter(c, type, from, g);
-          f.frequency.setValueAtTime(from * v.tone, at2);
-          f.frequency.exponentialRampToValueAtTime(over * v.tone, end);
-          s.connect(f);
-          g.connect(out);
-          s.start(at2, Math.random() * 0.5 * (l < 0.5));
-          s.stop(end + 0.02);
-          long = Math.max(long, t + l);
-        },
-      });
+        n,
+      );
     return { long, end };
   }
   const lastRun = {},
-    one = (to, k, t) => {
-      const v = voice(ctx, to, k, t + 0.005);
+    one = (to, k, t, n) => {
+      const v = voice(ctx, to, k, t + 0.005, undefined, n);
       setTimeout(() => v.end.disconnect(), v.long * 1200 + 500);
     };
   G.sound = {
@@ -16863,6 +17360,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (t - last < 0.05) return;
       last = t;
       one(menu, k, t);
+    },
+    // a moment of pulling cards or modules
+    pull(k, n) {
+      if (ctx && ctx.state === 'running' && vol.sounds) one(menu, k, ctx.currentTime, n);
     },
     // something happened in the run. try: play it even if its switch is off
     run(k, always) {
@@ -18870,7 +19371,7 @@ G.makeWalls = M => {
       fuel = -1;
       const tabs = L.tabs(d),
         at = tabs.find(t => t.id === d.labs.tab && !t.shut) || tabs[0],
-        TW = tabs.length > 5 ? 188 : 212;
+        TW = tabs.length > 6 ? 162 : tabs.length > 5 ? 188 : 212;
       tabs.forEach((t, i) => {
         const here = t === at,
           b = plate('ltab.' + t.id, 640 + (i - (tabs.length - 1) / 2) * (TW + 12), 236, TW, 46, {
@@ -18959,6 +19460,10 @@ G.makeWalls = M => {
       stand: 'range',
       tideTank: 'tide',
       cook: 'steam',
+      modDrop: 'modAttack',
+      modRare: 'modAttack',
+      modRarer: 'modAttack',
+      modShatter: 'sell',
       perkGap: 'bombWait',
       perkStrong: 'up',
       perkMore: 'more',
@@ -18982,6 +19487,10 @@ G.makeWalls = M => {
       reach: '#6fdcff',
       tap: '#5ef2ff',
       cheaper: '#ffd98a',
+      modDrop: '#c4cde8',
+      modRare: '#7ab8ff',
+      modRarer: '#7ab8ff',
+      modShatter: '#ff9a7a',
       perkGap: '#ffe95c',
       perkStrong: '#ffe95c',
       perkMore: '#ffe95c',
@@ -19119,7 +19628,9 @@ G.makeWalls = M => {
     close();
     M.go(m);
   };
+  const page = by => hooks[wall]?.turn?.(by);
   const turn = by => {
+    if (page(by)) return;
     const l = M.mapsOpen();
     if ((wall !== 'maps' && wall !== 'milestones') || l.length < 2) return;
     at = l[(l.indexOf(at) + by + l.length) % l.length];
@@ -19202,8 +19713,11 @@ G.makeWalls = M => {
     H.wall(true);
     build();
   }
+  const hooks = {}; // walls with pages of their own: back() closes one and says true, turn(d) goes to the next
   function close() {
     if (!wall) return false;
+    if (hooks[wall]?.back?.()) return true;
+    const was = wall;
     wall = null;
     box.hidden = true;
     box.textContent = '';
@@ -19212,6 +19726,7 @@ G.makeWalls = M => {
     $('base').classList.remove('walled');
     H.wall(false);
     M.closed();
+    app.pull.left(was);
     return true;
   }
   const of = e => e.target.closest('.wb');
@@ -19235,6 +19750,7 @@ G.makeWalls = M => {
     open,
     close,
     turn,
+    page,
     // other files add walls of their own (src/deck.js) with the same pieces
     kit: {
       plate,
@@ -19250,7 +19766,7 @@ G.makeWalls = M => {
         return ticks;
       },
     },
-    add: (k, f) => (BUILD[k] = f),
+    add: (k, f, h) => ((BUILD[k] = f), (hooks[k] = h)),
     // something changed behind it: a lab finished, a list on top of it was closed, or the window has another size
     again: () => wall && build(),
     tick(done) {
@@ -19314,6 +19830,7 @@ G.makeAfter = M => {
       pot: ['Melting Pot', '#c79bff'],
       spill: ['Spillover', '#ff8a6a'],
       spiky: ['Spiky Shell', '#ffa05a'],
+      sun: ['Sunburst', '#ffd35e'],
     };
   const clock = s => {
     s = Math.round(s);
@@ -19411,7 +19928,16 @@ G.makeAfter = M => {
       line('Cash earned', num(r.cash || 0)),
       line('Upgrades bought with cash', num(r.buys || 0)),
       line(`${D.labs.cells} found`, r.cells ? num(r.cells) : ''),
-      line('Stardust found', r.dust ? num(r.dust) : ''),
+      line(
+        'Modules found',
+        r.mods
+          ? r.mods
+              .map((n, i) => n && `${n} ${G.mods2.names[i]}`)
+              .filter(Boolean)
+              .join(', ')
+          : '',
+      ),
+      line(`${G.mods.word} found`, r.dust ? num(r.dust) : ''),
       line('Dice found', r.dice ? num(r.dice) : ''),
       line('Extra coins from gold', r.gold ? num(r.gold) : ''),
       line(
@@ -22533,7 +23059,9 @@ G.makeShape = M => {
       s.offer = [];
       H.leave();
       shop();
-      hint(`${D.ults[k].name} is yours. ${D.ults[k].sky ? 'Switch it on' : 'Place it'} before your next run.`);
+      hint(
+        `${D.ults[k].name} is yours. ${D.ults[k].sky ? 'Switch it on' : 'Place it'} before your next run.${owned().length === 1 && D.modules.v2 && G.mods.open(s) ? ' Your Ultimate module slot is open, too.' : ''}`,
+      );
       app.persist();
     };
   function ultBuy(id, k) {
@@ -23936,16 +24464,28 @@ G.makeShape = M => {
         s.S.found = (s.S.found || 0) + e.n;
         once('cell', () => say(`You found a ${D.labs.cell}! Glowing enemies carry them. They make your research labs work faster.`, 8));
       } else if (e.k === 'dust' || e.k === 'dice') {
-        const n = +G.mods.found(app.save, e.k);
+        const n = +G.mods.found(app.save, e.k, undefined, e.h);
         if (n) {
           s.S[e.k] = (s.S[e.k] || 0) + n;
           R.pop?.('cell', e.x, e.y, 1);
           once('m.' + e.k, () =>
             say(
-              e.k === 'dust' ? 'You found Stardust. It raises the levels of your module slots.' : 'You found a die. Dice change the small bonuses of a module.',
+              e.k === 'dust'
+                ? D.modules.v2
+                  ? 'You found Stardust. Each kind raises the level of its own module slot.'
+                  : 'You found Stardust. It raises the levels of your module slots.'
+                : 'You found a die. Dice change the small bonuses of a module.',
               8,
             ),
           );
+        }
+      } else if (e.k === 'loot') {
+        for (const q of G.mods.loot(app.save, e.h)) {
+          (s.S.mods ??= [0, 0])[q.r]++;
+          R.pop?.('cell', e.x, e.y, 1);
+          G.sound.play('gift');
+          app.persist();
+          say(`The boss dropped a module: ${G.mods.names[q.r]}, ${D.modules.types[q.t].name}.`, 6);
         }
       } else if (e.k === 'mod') {
         const q = G.mods.drop(app.save);
@@ -24826,6 +25366,7 @@ G.makeShape = M => {
     if (q.knob && !Array.isArray(q.text)) return q.text.replace('#', at(k, l));
     if (Array.isArray(q.text)) return q.text[l - 1];
     if (q.hours) return l < q.max ? q.text.replace('#', time(l * q.hours * 3600)) + (more ? `, next ${time((l + 1) * q.hours * 3600)}` : '') : q.last;
+    if (q.tab === 'modules') return q.text.replace('#', pct((q.base || 0) + (q.per || 0) * l)) + (more ? `, next ${pct((q.base || 0) + q.per * (l + 1))}` : '');
     if (q.count)
       return (
         q.text.replace('#', q.count === '%' ? l + '%' : `${l} ${q.count}${l === 1 ? '' : 's'}`) + (more ? `, next ${l + 1}${q.count === '%' ? '%' : ''}` : '')
@@ -25142,7 +25683,7 @@ G.makeShape = M => {
         c.append(head, line);
         c.append(
           Object.assign(el('div', 'pays'), {
-            innerHTML: `<i class="gem"></i>${D.gems.quest}${G.mods.open(d) ? `, ${D.modules.dust.quest} Stardust` : ''}${can ? ' Collect' : ''}`,
+            innerHTML: `<i class="gem"></i>${D.gems.quest}${G.mods.open(d) ? `, ${G.mods.questPay(d, q).n} ${G.mods.questPay(d, q).name}` : ''}${can ? ' Collect' : ''}`,
           }),
         );
         if (can)
@@ -25388,6 +25929,169 @@ G.makeShape = M => {
 })();
 });</script>
 <script>G.later(() => {
+// Pulling cards and modules (balance/pulls/BUILD.md): one, ten and the Epic. ART.show in neon/pulls.js draws it and knows when what happens, this puts it on a wall and plays it.
+// What was pulled is in the save before it starts. A click, space or enter jumps to the end
+(() => {
+  const G = globalThis.G,
+    app = G.app,
+    ART = globalThis.ART,
+    W = app.wall,
+    { plate, words, put, el, build } = W.kit,
+    row = {}; // how many pulls in a row on each wall, without leaving it
+  let now = null; // { items, show, t0, heard, told, over, calm, o }
+  const beat = () => performance.now() / 1000;
+  const clock = () => (app.view.calm ? 0 : beat() % 1000);
+  // items: [{ rarity, epic, front(g, clock), name, text, own, fresh, part: [was, now, of] }]. own: colour of the name. o: { kind: 'cards' or 'mods', wall, title, again: { html, text, can, go }, open(i): a click on one }
+  function start(items, o) {
+    row[o.wall] = (row[o.wall] || 0) + 1;
+    now = {
+      items,
+      o,
+      show: ART.show(o.kind, items, { from: [640, 34], fast: row[o.wall] > 2 ? 1.5 : 1, calm: app.view.calm, face: '"Ants Text",sans-serif' }),
+      t0: beat(),
+      heard: 0,
+      told: new Set(),
+      over: false,
+      cut: 0, // when it was skipped
+    };
+    build();
+  }
+  // under one of them: its name, what it does, "New" and how far it is to the next level
+  function tell(i) {
+    if (now.told.has(i)) return;
+    now.told.add(i);
+    const q = now.items[i],
+      [x, y, w] = now.show.spots[i],
+      h = now.o.kind === 'cards' ? w * 0.69 : w / 2;
+    const e = words(
+      x,
+      y + h + 12,
+      `<b${q.own ? ` style="color:${q.own}"` : ''}>${q.name}</b><span>${q.text}</span>${q.part ? `<i class="pullbar"><i></i></i>` : ''}${q.note ? `<em>${q.note}</em>` : ''}`,
+      'told' + (now.items.length > 1 ? '' : ' one'),
+    );
+    if (q.part) {
+      const [was, is, of] = q.part,
+        b = e.querySelector('.pullbar');
+      b.style.setProperty('--a', was / of);
+      b.style.setProperty('--b', is / of);
+    }
+    if (q.fresh) words(x + w * 0.36, y - h - 4, 'New', 'pullnew');
+  }
+  function jump() {
+    if (!now || now.over || now.cut) return;
+    now.cut = beat();
+  }
+  // the wall's page while something is pulled. Gives the plate that is lit
+  function page() {
+    const me = now,
+      { show, items, o } = me,
+      c = document.createElement('canvas'),
+      g = c.getContext('2d'),
+      dark = el('div', 'pulldark'),
+      u = Math.min(1920, Math.round(1280 * Math.min(2, devicePixelRatio || 1) * app.scale));
+    c.className = 'pull';
+    c.width = u;
+    c.height = Math.round((u * 9) / 16);
+    put(dark, 0, 0);
+    dark.style.left = dark.style.top = ''; // it covers everything
+    put(c, 640, 360, 1280, 720);
+    me.told.clear();
+    const at = (t, skipped) => {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, c.width, c.height);
+      g.setTransform(u / 1280, 0, 0, u / 1280, 0, 0);
+      dark.style.opacity = show.dark(t);
+      show.at(g, t, clock(), skipped);
+    };
+    if (me.over) {
+      at(show.long);
+      items.forEach((_, i) => tell(i));
+      words(640, 34, o.title, 'head');
+      items.forEach((q, i) => {
+        if (!o.open) return;
+        const [x, y, w] = show.spots[i];
+        plate('got.' + i, x, y, w, w, { col: q.own || '#9fb0e8', cls: 'ghost', name: q.name, icon: 'check', text: q.text, go: () => (end(), o.open(i)) });
+      });
+      const A = o.again;
+      if (A)
+        plate('again', 520, 672, 230, 56, {
+          col: A.can ? '#ff7ab8' : '#46507c',
+          cls: 'act',
+          name: 'Again',
+          icon: 'cards',
+          html: A.html,
+          text: A.text,
+          go: A.go,
+        });
+      plate('all', A ? 770 : 640, 672, 230, 56, {
+        col: '#7dff9e',
+        cls: 'act',
+        name: 'Done',
+        icon: 'check',
+        html: '<span>Done</span>',
+        go: () => (end(), build()),
+      });
+      return 'all';
+    }
+    // the whole field is one button while it runs
+    plate('all', 640, 360, 1280, 720, { col: '#fff', cls: 'ghost', name: 'Skip', icon: 'check', text: '', go: jump });
+    const last = items.findIndex(q => q.epic);
+    const go = () => {
+      if (now !== me || !c.isConnected) return;
+      const t = beat() - me.t0,
+        gone = me.cut ? beat() - me.cut : 0;
+      if (me.cut || t >= show.long) {
+        at(show.long, me.cut ? gone : undefined);
+        if (!me.cut || gone >= (last < 0 ? 0 : 0.4)) {
+          me.over = true;
+          return build();
+        }
+      } else {
+        while (me.heard < show.sounds.length && show.sounds[me.heard][0] <= t) {
+          const [, k, n] = show.sounds[me.heard++];
+          G.sound.pull(k, n);
+        }
+        at(t);
+        show.up.forEach((a, i) => t > a + (items[i].epic ? (i === last ? 0.65 : 0.25) : 0) && tell(i));
+      }
+      requestAnimationFrame(go);
+    };
+    at(0);
+    requestAnimationFrame(go);
+    return 'all';
+  }
+  function end() {
+    now = null;
+  }
+  addEventListener(
+    'keydown',
+    e => {
+      if (!now || now.over || W.now !== now.o.wall || ![' ', 'Enter', 'Escape'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!e.repeat) jump();
+    },
+    true,
+  );
+  app.pull = {
+    start,
+    page,
+    on: wall => now?.o.wall === wall,
+    // Esc and the arrow: first to the end, then back to the wall
+    back() {
+      if (!now) return false;
+      if (!now.over) jump();
+      else {
+        end();
+        build();
+      }
+      return true;
+    },
+    left: wall => (row[wall] = 0),
+  };
+})();
+});</script>
+<script>G.later(() => {
 // Cards and money on their walls, the floating gem and the Walking Chest in a run, and the cards around the orb. The rules are G.cards in cards.js
 (() => {
   const G = globalThis.G,
@@ -25448,98 +26152,43 @@ G.makeShape = M => {
   };
 
   // ---- the wall with every card
-  let packs = null; // cards that were just drawn: [{ id, was, now, up }]
   const cost = (n, t) => `<span>${t}</span><span class="cost">${n ? GEM + num(n) : 'Free'}</span>`;
   function buy(n) {
     const got = C.buy(app.save, n);
     if (!got) return no(C.room(app.save) < n ? 'You have every card at its top.' : `You need ${many(C.price(app.save, n) - app.save.gems, 'more gem')}.`);
     app.persist(); // before anything is shown, so loading the page again changes nothing
-    packs = got;
-    G.sound.play('tick');
-    build();
-  }
-  function flip(i, wait = 0) {
-    const p = packs?.[i];
-    if (!p || p.up) return;
-    p.up = 1;
-    const b = $('wall').querySelector(`[data-w="pack.${i}"]`),
-      c = b.querySelector('canvas'),
-      g = c.getContext('2d'),
-      mine = packs,
-      from = performance.now() + wait,
-      long = R.calm ? 1 : 320,
-      z = c.width / 1.2;
-    const go = now => {
-      if (packs !== mine || !c.isConnected) return;
-      const q = Math.max(0, Math.min(1, (now - from) / long));
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, c.width, c.height);
-      g.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
-      ART.flip(g, q, () => face(g, p.id, p.now), 0);
-      if (q < 1) return requestAnimationFrame(go);
-      b.classList.add('up', D.cards[p.id].rare, ...(p.was ? (p.now > p.was ? ['level'] : []) : ['new']));
-      if (!p.was || p.now > p.was) b.append(el('small', '', !p.was ? 'New!' : `Level ${p.now}`));
-      says(i);
-      G.sound.play(!p.was || D.cards[p.id].rare === 'epic' ? 'gift' : p.now > p.was ? 'big' : 'tick');
-      if (packs.every(p => p.up)) $('wall').querySelector('[data-w="all"] span').textContent = 'Done';
-    };
-    requestAnimationFrame(go);
-  }
-  // where the drawn cards lie, with room under each for what it does
-  const spot = n => ({
-    w: n > 1 ? 118 : 220,
-    h: (n > 1 ? 118 : 220) * 1.38,
-    x: i => (n > 1 ? 640 + ((i % 5) - 2) * 244 : 640),
-    y: i => (n > 1 ? 150 + Math.floor(i / 5) * 272 : 262),
-  });
-  function says(i) {
-    const p = packs[i],
-      { h, x, y } = spot(packs.length),
-      to = C.towards(app.save, p.id);
-    words(
-      x(i),
-      y(i) + h / 2 + 12,
-      `<b>${D.cards[p.id].name}</b><span>${C.text(p.id, p.now)}</span><em>${to ? `${to[0]}/${to[1]} to level ${p.now + 1}` : 'Top level'}</em>`,
-      'told' + (packs.length > 1 ? '' : ' one'),
-    );
-  }
-  function opened() {
-    const n = packs.length,
-      { w, h, x, y } = spot(n);
-    words(640, 34, n > 1 ? 'Ten cards' : 'A new card', 'head');
-    packs.forEach((p, i) =>
-      plate('pack.' + i, x(i), y(i), w, h, {
-        col: ART.RARE[D.cards[p.id].rare],
-        cls: 'pack',
-        name: 'A card',
-        icon: 'cards',
-        text: 'Click to turn it over.',
-        pic: art(w, h, (c, g) => {
-          g.translate(c.width / 2, c.height / 2);
-          g.scale(c.width / 1.2, c.width / 1.2);
-          ART.cardBack(g, 0);
-        }),
-        go: () => flip(i),
+    const seen = {};
+    app.pull.start(
+      got.map(p => {
+        const q = D.cards[p.id],
+          to = C.towards(app.save, p.id),
+          again = (seen[p.id] = (seen[p.id] || 0) + 1);
+        return {
+          rarity: q.rare,
+          epic: q.rare === 'epic',
+          front: g => face(g, p.id, p.now),
+          name: q.name,
+          text: C.text(p.id, p.now),
+          fresh: !p.was && again === 1,
+          part: to && [Math.max(0, to[0] - 1), to[0], to[1]],
+          note: p.was && p.now > p.was ? `Level ${p.now}!` : to ? `${to[0]}/${to[1]} to level ${p.now + 1}` : 'Top level',
+        };
       }),
-    );
-    packs.forEach((p, i) => p.up && says(i));
-    plate('all', 640, 648, 220, 62, {
-      col: '#7dff9e',
-      cls: 'turn',
-      name: 'All',
-      icon: 'cards',
-      html: `<span>${n > 1 ? 'Turn all' : 'Turn over'}</span>`,
-      go: () => {
-        if (packs.every(p => p.up)) {
-          packs = null;
-          build();
-        } else packs.filter(p => !p.up).forEach((p, i) => flip(packs.indexOf(p), i * 120));
+      {
+        kind: 'cards',
+        wall: 'cards',
+        title: `${n > 1 ? 'Ten cards' : 'A new card'} <em class="sum"><span>${GEM}${num(app.save.gems)}</span></em>`,
+        again: C.room(app.save) >= n && {
+          html: cost(C.price(app.save, n), 'Again'),
+          text: n > 1 ? 'Ten more cards.' : 'One more card.',
+          can: app.save.gems >= C.price(app.save, n),
+          go: () => buy(n),
+        },
       },
-    });
-    return 'all';
+    );
   }
-  W.add('cards', () => {
-    if (packs) return opened();
+  const cards = () => {
+    if (app.pull.on('cards')) return app.pull.page();
     const d = app.save,
       on = C.worn(d),
       used = Object.keys(on).length,
@@ -25651,7 +26300,8 @@ G.makeShape = M => {
     );
     if (!d.gem.free || C.freeIn(d)) W.kit.ticks.push(() => { const e = $('wall').querySelector('[data-w="free"] .cost'); if (e) C.freeIn(d) > 0 ? (e.textContent = clock(C.freeIn(d))) : e.dataset.open || build(); }); // prettier-ignore
     return acts[0][0];
-  });
+  };
+  W.add('cards', cards, { back: () => app.pull.back() });
   // the free gems, on both walls
   const freeOne = () => {
     const d = app.save,
@@ -25949,7 +26599,7 @@ G.makeShape = M => {
     chosen = id;
   };
   function mine(d) {
-    const uni = Object.keys(N.uni).filter(k => N.uni[k].type === type),
+    const uni = Object.keys(N.uni).filter(k => N.uni[k].type === type && !N.uni[k].two),
       basic = d.mods.list.filter(m => m.t === type).sort((a, b) => X.equipped(d, b.i) - X.equipped(d, a.i) || b.r - a.r || b.i - a.i); // prettier-ignore
     return [...uni, ...basic.map(m => m.i)];
   }
@@ -26252,13 +26902,18 @@ G.makeShape = M => {
     GREY = '#46507c',
     GRADE = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'],
     num = G.num,
+    $ = id => document.getElementById(id),
     PER = 24; // modules on one page
   const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`,
     tiny = (k, c) => `<i class="ic1 ${c}">${svg(k)}</i>`,
     col = r => ART.RARE[X.RARE[r]] || GREY,
+    SIGN = { atk: '#ff9a7a', def: '#7ddcff', eco: '#ffe95c', ult: '#c79bff' },
+    // Stardust: the picture in the slot's colour, with the slot's own sign beside it
+    shard = t => `<i class="shd" style="color:${SIGN[t]}">${svg('stardust')}${svg('mod' + N.types[t].name)}</i>`,
     share = (v, n = 1) => +(v * 100).toFixed(n) + '%';
   let type = 'atk',
-    chosen = null, // the module whose lines are shown
+    chosen = null, // the module whose page is open
+    look = false, // is that page open?
     keep = [], // the lines a reroll leaves alone
     page = 0,
     mix = null, // merging: the numbers of the modules that go in
@@ -26281,7 +26936,8 @@ G.makeShape = M => {
       build();
     },
     shut = () => app.locked2() && (no('After this run.'), true);
-  const choose = id => {
+  const choose = (id, open = false) => {
+    look = open && id !== null;
     if (chosen !== id) keep = [];
     chosen = id;
     mix = null;
@@ -26321,6 +26977,10 @@ G.makeShape = M => {
     return 'all';
   }
   function sockets(d) {
+    slots(d);
+    if (!look) levels(d);
+  }
+  function slots(d) {
     const orb = art(96, 96, (c, g) => {
       g.translate(c.width / 2, c.height / 2);
       g.scale(c.width / 3.4, c.width / 3.4);
@@ -26332,8 +26992,7 @@ G.makeShape = M => {
       const T = N.types[t],
         open = X.open(d, t),
         m = open && X.on(d, t)?.m,
-        u = D.unlocks.find(u => u.id === T.open),
-        later = `Opens at wave ${u.wave} in ${D.maps[u.map].name.replace(/^The /, 'the ')}.`;
+        later = X.later(t);
       const b = plate('slot.' + t, i % 2 ? 390 : 110, i < 2 ? 166 : 322, 176, 146, {
         col: m ? col(m.r) : GREY,
         cls: 'socket' + (t === type ? ' here' : '') + (open ? '' : ' off'),
@@ -26347,53 +27006,77 @@ G.makeShape = M => {
           if (!open) return no(later);
           type = t;
           page = 0;
-          choose(m ? m.i : null);
+          choose(m ? m.i : null, true);
           G.sound.play('tick');
           build();
         },
       });
       b.append(
         el('b', '', m ? N.uni[m.id]?.name || T.name : T.name),
-        el('small', '', open ? (m ? `${Z.rare[m.r]}${m.st ? ` ${m.st}★` : ''}, level ${X.level(d, t)}` : `Slot level ${X.level(d, t)}`) : `Wave ${u.wave}`),
+        el(
+          'small',
+          '',
+          open
+            ? m
+              ? `${Z.rare[m.r]}${m.st ? ` ${m.st}★` : ''}, level ${X.level(d, t)}`
+              : `Slot level ${X.level(d, t)}`
+            : t === 'eco'
+              ? 'With map 2'
+              : 'With an Ultimate',
+        ),
       );
     });
+  }
+  // Level up: under the slots, or on the page of a module
+  function levelUp(d) {
     const c = X.levelCost(d, type),
       m = X.on(d, type)?.m,
       T = N.types[type],
-      l = X.level(d, type),
-      full = m && l >= X.cap(m);
-    plate('level', 250, 440, 400, 58, {
-      col: X.can(d, type) ? '#7dff9e' : GREY,
-      cls: 'act',
+      l = X.level(d, type);
+    return {
       name: `${T.name} slot, level ${l}`,
       icon: 'up',
       text: m
-        ? full
+        ? l >= X.cap(m)
           ? `Your ${Z.rare[m.r]} module can't use more than ${X.cap(m)} levels. A rarer one can.`
           : `Main bonus: +${share(X.main(d, m))} ${T.say}. Next level: +${share(X.main(d, m) + X.base(m) * N.level.adds, 2)}.`
         : `Each level makes the main bonus ${share(N.level.adds)} stronger.`,
       more: 'The level belongs to the slot. Any module you put in gets it.',
-      html: `${svg('up')}<span>${c ? 'Level up' : 'Top level'}</span>${c ? `<span class="cost">${tiny('stardust', 'dust')}${num(c.dust)} &nbsp;${COIN}${num(c.coins)}</span>` : ''}`,
       go: () => {
         if (shut()) return;
-        if (X.levelUp(d, type)) return save('big');
+        if (X.levelUp(d, type)) {
+          rose = 1;
+          return save('big');
+        }
         no(
           !c
             ? 'This is the top level.'
-            : d.mods.dust < c.dust
-              ? `You need ${num(c.dust - d.mods.dust)} more Stardust.`
+            : d.mods.dust[type] < c.dust
+              ? `You need ${num(c.dust - d.mods.dust[type])} more ${X.shards(type)}.`
               : `You need ${num(c.coins - d.coins)} more coins.`,
         );
       },
+    };
+  }
+  function levels(d) {
+    const c = X.levelCost(d, type),
+      m = X.on(d, type)?.m;
+    plate('level', 250, 440, 400, 58, {
+      col: X.can(d, type) ? '#7dff9e' : GREY,
+      cls: 'act',
+      ...levelUp(d),
+      html: `${svg('up')}<span>${c ? 'Level up' : 'Top level'}</span>${c ? `<span class="cost">${shard(type)}${num(c.dust)} &nbsp;${COIN}${num(c.coins)}</span>` : ''}`,
     });
     words(250, 482, m ? main(d, m) : '', 'wm');
   }
   // ---- rerolls. Holding "Again" goes on until something good comes or the dice run out
-  let hold = 0;
+  let hold = 0,
+    fresh = 0, // just rerolled: 1 with a click, 2 while holding
+    rose = 0; // just levelled up
   function roll(d, m) {
     const c = X.rollCost(keep);
-    if (X.reroll(d, m.i, keep)) return true;
-    no(m.s.length ? `You need ${num(c - d.mods.dice)} more Dice. Special enemies drop them on map ${N.from} and later.` : 'Commons have no small bonuses.');
+    if (X.reroll(d, m.i, keep)) return (fresh = 1);
+    no(m.s.length ? `You need ${num(c - d.mods.dice)} more Dice. Special enemies drop them.` : 'Commons have no small bonuses.');
     return false;
   }
   const good = m => X.risks({ s: m.s }, keep);
@@ -26402,7 +27085,7 @@ G.makeShape = M => {
     if (good(m) && d.mods.dice >= X.rollCost(keep) && ask !== 'roll') {
       ask = 'roll';
       build();
-      return no('A rare line would be lost. Lock it first? Click again to reroll anyway.');
+      return no('A rare bonus would be lost. Lock it first? Click again to reroll anyway.');
     }
     ask = '';
     if (roll(d, m)) save('big');
@@ -26428,6 +27111,7 @@ G.makeShape = M => {
           went = true;
           const ok = roll(d, m);
           if (ok) {
+            fresh = 2;
             G.sound.play(good(m) ? 'gift' : 'tick');
             build();
           }
@@ -26439,125 +27123,172 @@ G.makeShape = M => {
       hold = setTimeout(again, 350);
     });
   }
+  // the page of one module, over the right side. ART.modulePage draws all of it and says where its buttons are, those lie over it unseen
+  let hot = '',
+    paint = null;
+  $('wall').addEventListener('pointerover', e => aim(e.target));
+  $('wall').addEventListener('focusin', e => aim(e.target));
+  function aim(e) {
+    const id = e.closest?.('.wb')?.dataset.w || '';
+    if (!look || !paint || id === hot) return;
+    hot = id;
+    paint();
+  }
   function detail(d) {
-    const m = X.basic(d, chosen);
-    if (!m) return void words(545, 346, '<b>Pick a module</b><br>Click one above to see what it does.', 'gear');
-    const on = X.equipped(d, m.i),
+    const m = X.basic(d, chosen),
+      T = N.types[m.t],
+      on = X.equipped(d, m.i),
+      now = X.on(d, m.t)?.m,
       need = X.recipe(m),
-      T = N.types[m.t];
-    words(545, 346, `<b style="color:${col(m.r)}">${name(m)}</b><br>${own(m)}${main(d, m)}, with ${X.used(d, m)} of up to ${X.cap(m)} slot levels.`, 'gear');
-    const next = X.nextLine(d, m);
+      used = X.used(d, m),
+      cap = X.cap(m),
+      k = X.step(m),
+      c = X.levelCost(d, m.t),
+      r = X.rollCost(keep),
+      n = need ? X.foods(d, m).length : 0,
+      halves = m.id && N.uni[m.id].text.split('#'),
+      lines = m.s.map((s, i) => {
+        const w = X.line(m.t, s),
+          [, value, name] = w.match(/^([+-][\d.]+%?) (.*)$/) || [0, '', w];
+        return { grade: s[1], word: Z.grade[s[1]], value, name: name[0].toUpperCase() + name.slice(1), lock: keep.includes(i) };
+      }),
+      show = {
+        art: X.art(m.id, m.t),
+        type: T.name.toLowerCase(),
+        rarity: X.RARE[m.r],
+        stars: m.st || 0,
+        name: m.id ? N.uni[m.id].name : `${T.name} module`,
+        what: m.id ? `${Z.rare[m.r]} ${T.name}` : Z.rare[m.r],
+        plus: Z.rare[m.r].endsWith('+'),
+        ...(m.id && {
+          effect: [halves[0], X.amount(m.id, k), halves[1]],
+          steps: ['Epic', 'Legendary', 'Mythic', 'Ancestral'].map((w, i) => [w.toLowerCase(), w, X.amount(m.id, i)]),
+          step: k,
+        }),
+        main: '+' + share(X.main(d, m)),
+        of: T.say,
+        versus: on || !now ? '' : `${N.uni[now.id]?.name || Z.rare[now.r]}, in use now, gives +${share(X.main(d, now))}`,
+        level: X.level(d, m.t),
+        used,
+        cap,
+        price: c && { shards: num(c.dust), coins: num(c.coins), can: X.can(d, m.t) },
+        lines,
+        next: X.nextLine(d, m),
+        reroll: { cost: r, can: d.mods.dice >= r, sure: ask === 'roll' },
+        merge: need && { have: Math.min(n, need.n), need: need.n, can: n >= need.n },
+        shatter: X.dust(m, d),
+        on,
+        kept: !!m.lock,
+      };
+    const rolling = fresh,
+      rising = rose,
+      from = performance.now(),
+      long = rolling === 2 ? 160 : rolling ? 350 : 300;
+    fresh = rose = 0;
+    let zones = [];
+    const pic = art(1280, 720, (cv, g) => {
+      const z = cv.width / 1280;
+      const once = (q = 1) => {
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, cv.width, cv.height);
+        g.setTransform(z, 0, 0, z, 0, 0);
+        zones = ART.modulePage(g, show, { t: 1, hot, roll: rolling ? q : 1, up: rising ? q : 1, calm: app.view.calm });
+      };
+      const go = () => {
+        if (!cv.isConnected) return;
+        const q = Math.min(1, (performance.now() - from) / long);
+        once(q);
+        if (q < 1) requestAnimationFrame(go);
+      };
+      paint = () => cv.isConnected && once(Math.min(1, (performance.now() - from) / long));
+      once(rolling || rising ? 0 : 1);
+      if (rolling || rising) requestAnimationFrame(go);
+    });
+    pic.className = 'modpage';
+    put(pic, 640, 360, 1280, 720);
+    const says = {
+      equip: {
+        name: on ? 'Take out' : 'Equip',
+        icon: 'check',
+        text: on ? 'Leaves the slot empty.' : now ? `Takes the place of ${name(now)}.` : 'Put it in its slot.',
+        go: () => shut() || (X.equip(d, m.i), save('tick')),
+      },
+      level: levelUp(d),
+      reroll: {
+        name: 'Reroll',
+        icon: 'dice',
+        text: "New small bonuses on every wire that isn't locked. Hold it down to go on until a Legendary one or better comes.",
+        more: `Chances: ${X.odds(m.r).map((v, i) => `${Z.grade[i]} ${share(v)}`).join(', ')}.`, // prettier-ignore
+        go: () => rollOnce(d, m),
+      },
+      merge: {
+        name: 'Merge',
+        icon: 'merge',
+        text: need
+          ? `Takes ${wants(m, need)} and becomes ${Z.rare[X.after(m).r]}${m.r === 9 ? ` with ${many((m.st || 0) + 1, 'star')}` : ''}.`
+          : m.r === 0
+            ? 'Commons do not merge. Shatter them for Stardust.'
+            : m.r >= 9
+              ? 'It has every star.'
+              : 'Only named modules go further than Legendary+.',
+        more: need ? `You have ${n} that fit. This one stays, with its small bonuses.` : '',
+        go: () => {
+          if (!need) return no('This one is as far as it goes.');
+          mix = X.plain(d, m);
+          G.sound.play('tick');
+          build();
+        },
+      },
+      melt: {
+        name: ask === 'melt' ? 'Shatter it?' : 'Shatter',
+        icon: 'sell',
+        text: `Turns it into ${X.dust(m, d)} ${X.shards(m.t)}.`,
+        go: () => {
+          if (shut()) return;
+          if (m.lock || on) return no(on ? 'Take it out first.' : 'It is locked.');
+          if (m.id && ask !== 'melt') {
+            ask = 'melt';
+            build();
+            return no(`${name(m)} is a named module. Click again to shatter it.`);
+          }
+          X.melt(d, m.i);
+          choose(null);
+          save('tick');
+        },
+      },
+      lock: {
+        name: m.lock ? 'Locked' : 'Lock',
+        icon: 'lock',
+        text: m.lock ? 'Click to unlock it.' : 'A locked module is never merged into another one or shattered.',
+        go: () => {
+          m.lock = m.lock ? 0 : 1;
+          save('tick');
+        },
+      },
+      shut: { name: 'Close', icon: 'back', text: 'Back to all modules.', go: () => ((look = false), G.sound.play('tick'), build()) },
+    };
     m.s.forEach((s, i) => {
-      const k = keep.includes(i);
-      plate('line.' + i, 665 + (i % 2) * 244, 452 + Math.floor(i / 2) * 31, 238, 27, {
-        col: ART.RARE[GRADE[s[1]]],
-        cls: 'line slim' + (k ? ' kept' : ''),
+      const kept = keep.includes(i);
+      says['line.' + i] = {
         name: X.line(m.t, s),
         note: Z.grade[s[1]],
         icon: 'lock',
-        text: k ? 'Locked: it stays when you reroll. Click to let it change.' : 'Click to lock it, so it stays when you reroll.',
-        html: `${svg('lock')}<span>${X.line(m.t, s)}</span>`,
+        text: kept ? 'Locked: it stays when you reroll. Click to let it change.' : 'Click to lock it, so it stays when you reroll.',
         go: () => {
-          if (k) keep = keep.filter(n => n !== i);
-          else if (keep.length >= m.s.length - 1) return no('At least one line has to change.');
+          if (kept) keep = keep.filter(q => q !== i);
+          else if (keep.length >= m.s.length - 1) return no('At least one bonus has to change.');
           else keep.push(i);
           ask = '';
           G.sound.play('tick');
           build();
         },
-      });
+      };
     });
-    if (next)
-      plate('line.next', 665 + (m.s.length % 2) * 244, 452 + Math.floor(m.s.length / 2) * 31, 238, 27, {
-        col: GREY,
-        cls: 'line slim none',
-        name: 'One more small bonus',
-        icon: 'lock',
-        text: `Opens when the ${T.name} slot is at level ${next}.`,
-        html: `<span>Slot level ${next}</span>`,
-      });
-    const right = (id, x, y, w, o) => plate(id, 1142 + x, y, w, 37, { cls: 'act', ...o });
-    right('equip', 0, 382, 206, {
-      col: on ? '#7dff9e' : '#7fdcff',
-      name: on ? 'In use' : 'Equip',
-      icon: 'check',
-      text: on ? 'Click to take it out.' : 'Put it in its slot.',
-      html: `<span>${on ? 'Take out' : 'Equip'}</span>`,
-      go: () => shut() || (X.equip(d, m.i), save('tick')),
-    });
-    const n = X.foods(d, m).length;
-    right('merge', 0, 424, 206, {
-      col: need && n >= need.n ? '#7dff9e' : GREY,
-      name: 'Merge',
-      icon: 'merge',
-      text: need
-        ? `Takes ${wants(m, need)} and becomes ${Z.rare[X.after(m).r]}${m.r === 9 ? ` with ${many((m.st || 0) + 1, 'star')}` : ''}.`
-        : m.r === 0
-          ? 'Commons do not merge. Break them down for Stardust.'
-          : m.r >= 9
-            ? 'It has every star.'
-            : 'Only named modules go further than Legendary+.',
-      more: need ? `You have ${n} that fit. This one stays, with its small bonuses.` : '',
-      html: `<span>Merge</span>${need ? `<span class="cost">${Math.min(n, need.n)} of ${need.n}</span>` : ''}`,
-      go: () => {
-        if (!need) return no('This one is as far as it goes.');
-        mix = X.plain(d, m);
-        G.sound.play('tick');
-        build();
-      },
-    });
-    const c = X.rollCost(keep);
-    right('reroll', -34, 466, 138, {
-      col: d.mods.dice >= c && m.s.length ? '#ff9a7a' : GREY,
-      name: 'Reroll',
-      icon: 'dice',
-      text: `New small bonuses for every line that isn't locked, for ${num(c)} Dice.${keep.length < 7 ? ` With one more locked: ${num(X.rollCost([...keep, 0]))}.` : ''}`,
-      more: `Chances: ${X.odds(m.r).map((v, i) => `${Z.grade[i]} ${share(v)}`).join(', ')}.`, // prettier-ignore
-      html: `<span class="cost">${ask === 'roll' ? 'Sure?' : tiny('dice', 'die') + num(c)}</span>`,
-      go: () => rollOnce(d, m),
-    });
-    holding(
-      right('again', 71, 466, 64, {
-        col: d.mods.dice >= c && m.s.length ? '#ff9a7a' : GREY,
-        name: 'Reroll again and again',
-        icon: 'dice',
-        text: 'Hold it down to go on rerolling. It stops at a Legendary line or better.',
-        html: '<span>Hold</span>',
-        go: () => rollOnce(d, m),
-      }),
-      d,
-      m,
-    );
-    right('melt', -50, 508, 106, {
-      col: GREY,
-      name: 'Break down',
-      icon: 'sell',
-      text: `Turns it into ${X.dust(m)} Stardust.`,
-      html: `<span class="cost">${ask === 'melt' ? 'Sure?' : tiny('stardust', 'dust') + '+' + X.dust(m)}</span>`,
-      go: () => {
-        if (shut()) return;
-        if (m.lock || on) return no(on ? 'Take it out first.' : 'It is locked.');
-        if (m.id && ask !== 'melt') {
-          ask = 'melt';
-          build();
-          return no(`${name(m)} is a named module. Click again to break it down.`);
-        }
-        X.melt(d, m.i);
-        choose(null);
-        save('tick');
-      },
-    });
-    right('lock', 56, 508, 94, {
-      col: m.lock ? '#ffe95c' : GREY,
-      name: m.lock ? 'Locked' : 'Lock',
-      icon: 'lock',
-      text: m.lock ? 'Click to unlock it.' : 'A locked module is never merged into another one or broken down.',
-      html: svg('lock'),
-      go: () => {
-        m.lock = m.lock ? 0 : 1;
-        save('tick');
-      },
-    });
+    for (const q of zones)
+      if (says[q.id]) {
+        const b = plate(q.id, q.x, q.y, q.w, q.h, { col: '#9fb0e8', cls: 'ghost', ...says[q.id] });
+        if (q.id === 'reroll') holding(b, d, m);
+      }
   }
   const wants = (m, q) =>
     `${q.n} ${m.id && q.name ? `${Z.rare[q.r]} ${N.uni[m.id].name}` : q.name ? `plain ${Z.rare[q.r]} ${N.types[m.t].name}` : `${Z.rare[q.r]} ${N.types[m.t].name}`} ${q.n === 1 ? 'module' : 'modules'}`;
@@ -26660,18 +27391,23 @@ G.makeShape = M => {
   }
   function wall() {
     const d = app.save;
+    if (app.pull.on('mods')) return app.pull.page();
     if (got) return opened();
     if (!X.open(d, type)) type = 'atk';
     if (chosen !== null && X.basic(d, chosen)?.t !== type) choose(null);
     if (chosen === null) choose(X.on(d, type)?.id ?? null);
     if (mix && chosen !== null && X.recipe(X.basic(d, chosen))) return merging(d);
     mix = null;
-    words(
-      640,
-      34,
-      `Modules <em class="sum"><span>${GEM}${num(d.gems)}</span><span>${tiny('stardust', 'dust')}${num(d.mods.dust)} Stardust</span><span>${tiny('dice', 'die')}${num(d.mods.dice)} Dice</span><span>${COIN}${num(d.coins)}</span></em>`,
-      'head',
-    );
+    const sums = `<span>${GEM}${num(d.gems)}</span>${X.types(d)
+      .map(t => `<span title="${X.shards(t)}">${shard(t)}${num(d.mods.dust[t])}</span>`)
+      .join('')}<span>${tiny('dice', 'die')}${num(d.mods.dice)} Dice</span><span>${COIN}${num(d.coins)}</span>`;
+    if (look && chosen !== null) {
+      detail(d);
+      sockets(d);
+      words(250, 408, sums, 'modsum');
+      return 'equip';
+    }
+    words(640, 34, `Modules <em class="sum">${sums}</em>`, 'head');
     sockets(d);
     const all = mine(d),
       pages = Math.max(1, Math.ceil(all.length / PER));
@@ -26687,7 +27423,7 @@ G.makeShape = M => {
         text: about(d, m),
         pic: pic(72, m),
         go: () => {
-          choose(m.i);
+          choose(m.i, true);
           G.sound.play('tick');
           build();
         },
@@ -26702,14 +27438,46 @@ G.makeShape = M => {
       ].forEach(([k, x, t, by]) =>
         plate(k, x, 202, 34, 60, { col: '#6f8dff', cls: 'arrow', name: by > 0 ? 'More' : 'Back', icon: 'swap', html: t, text: `Page ${page + 1} of ${pages}.`, go: () => ((page = (page + by + pages) % pages), build()) }),
       ); // prettier-ignore
-    detail(d);
     const buy = n => () => {
         const l = X.chest(d, n);
         if (!l) return no(`You need ${many(X.price(n) - d.gems, 'more gem')}.`);
         app.persist(); // before anything is shown, so loading the page again changes nothing
-        got = { title: n > 1 ? 'Ten modules' : 'A new module', list: l };
-        G.sound.play(l.some(q => q.uni) ? 'gift' : 'big');
-        build();
+        const seen = {};
+        app.pull.start(
+          l.map(q => {
+            const m = X.basic(d, q.id) || { t: q.t, r: q.r, id: q.kind, s: [] }, // a Common that didn't fit any more is shattered already
+              copies = m.id ? d.mods.list.filter(o => o.id === m.id).length : 0,
+              here = l.filter(o => o.kind && o.kind === m.id).length;
+            return {
+              rarity: X.RARE[m.r],
+              epic: q.uni,
+              front: (g, t) => ART.module(g, X.art(m.id, m.t), X.RARE[m.r], { t }),
+              name: name(m),
+              own: col(m.r),
+              text: m.id ? X.says(m.id, X.step(m)) : `+${share(X.base(m))} ${N.types[m.t].say}`,
+              note: X.basic(d, q.id) ? '' : 'Shattered, there was no room',
+              fresh: m.id && copies === here && !seen[m.id] && (seen[m.id] = true),
+            };
+          }),
+          {
+            kind: 'mods',
+            wall: 'mods',
+            title: `${n > 1 ? 'Ten modules' : 'A new module'} <em class="sum"><span>${GEM}${num(d.gems)}</span></em>`,
+            again: {
+              html: `<span>Again</span><span class="cost">${GEM}${X.price(n)}</span>`,
+              text: n > 1 ? 'Ten more modules.' : 'One more module.',
+              can: d.gems >= X.price(n),
+              go: buy(n),
+            },
+            open(i) {
+              if (l[i] && X.basic(d, l[i].id)) {
+                type = l[i].t;
+                choose(l[i].id, true);
+              }
+              build();
+            },
+          },
+        );
       },
       [c, r] = Z.chest,
       odds = `Common ${share(c)}, Rare ${share(r)}, a named Epic ${share(1 - c - r)}. An Epic comes within ${many(N.chest.by - d.mods.dry, 'module')} at the latest.`,
@@ -26730,16 +27498,28 @@ G.makeShape = M => {
     ); // prettier-ignore
     return chosen !== null ? 'm.' + chosen : 'one';
   }
-  W.add('mods', () => (N.v2 ? wall() : app.gear1()));
-  // the gift that comes with the first slots
-  setInterval(() => {
-    const d = app.save;
-    if (!N.v2 || !d?.mods.two || app.locked || app.playing || !X.open(d) || d.mods.first) return;
-    const q = X.first(d);
-    app.persist();
-    got = { title: 'A gift: your first module', list: [q] };
-    app.home.refresh?.();
-  }, 1000);
+  W.add('mods', () => (N.v2 ? wall() : app.gear1()), {
+    // Esc, the arrow and a click beside it close a page first
+    back() {
+      if (app.pull.back()) return true;
+      if (!N.v2 || !(got || mix || look)) return false;
+      if (got) got = null;
+      else if (mix) mix = null;
+      else look = false;
+      build();
+      return true;
+    },
+    // to the module beside it
+    turn(by) {
+      if (!N.v2 || !look || got || mix) return false;
+      const l = mine(app.save),
+        i = l.findIndex(m => m.i === chosen);
+      choose(l[(i + by + l.length) % l.length].i, true);
+      G.sound.play('tick');
+      build();
+      return true;
+    },
+  });
 })();
 });</script>
 <script>G.later(() => {
@@ -28373,6 +29153,7 @@ G.makeShape = M => {
     if (a || w) {
       e.preventDefault();
       if (l?.id === 'miles' && fresh && (a || w)[0]) return K.tier((a || w)[0]);
+      if (l?.id === 'wall' && fresh && (a || w)[0] && app.wall.page((a || w)[0])) return;
       const plain = fresh && !field(l);
       use('keys');
       if (field(l) && (w || busy())) {
