@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1105","v":"0.1.54.0","notes":"Tap damage and Bomb damage go up to level 6,000. Attack speed, Armour, Backlash, Coin bonus and Cash bonus have more levels, for coins. The Bomb is ready twice as fast and hits more enemies as you level it. Regen, clicks and the orb are stronger. Ultimate Towers start weaker and end much stronger, and their research does more."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1110","v":"0.1.54.1","notes":"The main menu runs much smoother, above all in Firefox."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -13752,6 +13752,24 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     c.height = Math.max(1, Math.ceil(h));
     return c;
   };
+  // a canvas that stays with the processor: for pictures full of lines and gradients, drawn again and again
+  N.soft = (w, h) => {
+    const c = mk(w, h);
+    c.getContext('2d', { willReadFrequently: true });
+    return c;
+  };
+  // a finished picture that never changes again. Firefox takes a canvas that was drawn on a lot off the graphics card, and then copies all of it for every frame it is used in. A print stays there
+  N.print = c => {
+    try {
+      const o = new OffscreenCanvas(c.width, c.height);
+      o.getContext('2d').drawImage(c, 0, 0);
+      const p = o.transferToImageBitmap();
+      c.width = c.height = 1; // gives its memory back
+      return p;
+    } catch {
+      return c;
+    }
+  };
   const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)),
     rgb = (c, a, k = 0) => `rgba(${c.map(v => Math.round(v + (255 - v) * k)).join()},${a})`,
     seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -14327,14 +14345,14 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // cut off the empty rows above and below: an ant's glow is long and narrow, and the cut-off part costs as much to paint as the rest
     const seen = h.getImageData(0, 0, q * 6, q).data;
     let cut = 0;
-    for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut);)
+    for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut); )
       cut++;
     return Object.assign(A, { halo, q, hw, cut, hh: (hw * (q - cut * 2)) / q });
   };
   N.shade = (px, who, kind, dpr, i) => N.sheet(px, who, kind, tone(ART.KIND[kind], SHADES[i]), dpr, !i, !i); // only the first is drawn at every step of its health, the others borrow those
 
   // ---- the grid: points joined by springs, so every blast rolls through it as a wave
-  const GAP = 0.5;
+  const GAP = (N.GAP = 0.5);
   N.net = F => {
     const c = Math.ceil(F.C / GAP) + 1,
       r = Math.ceil(F.R / GAP) + 1,
@@ -14592,9 +14610,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       .sort((a, b) => b.p * b.r - a.p * a.r)
       .slice(0, LAMPS);
   const balls = {};
-  const ball = col =>
+  const ball = (N.ball = col =>
     (balls[col] ??= (() => {
-      const c = mk(128, 128),
+      const c = N.soft(128, 128),
         g = c.getContext('2d'),
         a = g.createRadialGradient(64, 64, 0, 64, 64, 64),
         v = hex(col);
@@ -14604,7 +14622,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.fillStyle = a;
       g.fillRect(0, 0, 128, 128);
       return c;
-    })());
+    })()));
   // faces of the scenery that point at a lamp brighten, sorted into four steps so a lamp costs only a few fills
   N.shine = (g, F, Z, lamps) => {
     const M = Z.P.M,
@@ -14640,27 +14658,20 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     g.globalCompositeOperation = 'source-over';
   };
   // light spilling on the ground itself, added up small (canvas c, 1/8 size) and laid on once
-  N.spill = (g, c, lamps, T, ox, oy) => {
-    const W = g.canvas.width,
-      k = c.w / W,
-      q = c.getContext('2d');
+  N.pool = (c, lamps, T, ox, oy) => {
+    const q = c.getContext('2d');
     q.setTransform(1, 0, 0, 1, 0, 0);
     q.globalAlpha = 1;
     q.globalCompositeOperation = 'source-over';
     q.clearRect(0, 0, c.width, c.height);
-    q.setTransform(T * k, 0, 0, T * k, ox * k, oy * k);
+    q.setTransform(T, 0, 0, T, ox, oy);
     q.globalCompositeOperation = 'lighter';
     for (const L of lamps) {
       q.globalAlpha = Math.min(0.75, L.p * 0.6);
       q.drawImage(ball(L.col), L.x - L.r, L.y - L.r, L.r * 2, L.r * 2);
     }
-    q.globalAlpha = 1;
-    g.save();
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalCompositeOperation = 'lighter';
-    g.drawImage(c, 0, 0, c.w, c.h, 0, 0, W, g.canvas.height);
-    g.restore();
   };
+
   // the road's edge catches the light too
   N.edges = (g, edge, lamps) => {
     g.save();
@@ -14789,16 +14800,18 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         wide = Math.max(wide, (r - l + 1) * FR);
         return o;
       }),
-      k = mk(wide, y),
-      g = k.getContext('2d');
+      c = mk(wide, y),
+      g = c.getContext('2d');
     list.forEach((A, i) => {
       const [l, t, r, b] = cut[i],
         w = r - l,
         h = b - t;
       for (let row = 0; row < A.rows; row++)
         for (let f = 0; f < FR; f++) g.drawImage(A.c, f * A.s + l, row * A.s + t, w, h, f * (w + 1), at[i] + row * (h + 1), w, h);
-      Object.assign(A, { k, y: at[i], w, h, ox: A.s / 2 - l, oy: A.s / 2 - t, c: null });
+      Object.assign(A, { y: at[i], w, h, ox: A.s / 2 - l, oy: A.s / 2 - t, c: null });
     });
+    const k = N.print(c);
+    for (const A of list) A.k = k;
   }
   // life: the row for its health. hit: it flashes
   const stamp = (g, A, f, hit, life = 0) => g.drawImage(A.k, f * (A.w + 1), A.y + (hit ? A.rows - 1 : life) * (A.h + 1), A.w, A.h, -A.ox, -A.oy, A.w, A.h);
@@ -15639,50 +15652,18 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     glows() {
       return this.fx.glow && this.easy < 2;
     }
-    // at home the ground is painted at most 15 times a second while the camera rests, and in every second picture
-    rest(g, dt, k, bx, by, see) {
-      const { width: W, height: H } = this.cv,
-        key = [W, H, k, bx, by, this.homeKey].join(),
-        B = this.back?.key === key ? this.back : (this.back = { c: mk(W, H), key, age: 9, n: 9 });
-      B.age += dt;
-      B.see = see;
-      if (++B.n > 1 && B.age > (this.home.pause > 0.02 ? 0.3 : 0.06)) {
-        this.world(B.c.getContext('2d'), Math.min(B.age, 0.1), k, bx, by, see);
-        B.age = B.n = 0;
-        g.setTransform(1, 0, 0, 1, 0, 0);
+    // the lamps on the ground: the orb, shots and everything that bursts
+    lit(see) {
+      const lamps = [],
+        { S, F } = this.sim;
+      if (!this.boom) lamps.push({ x: F.ox, y: F.oy, r: 6, p: 0.3 + 0.6 * this.orbKick, col: this.orbCol() });
+      for (const s of this.bubbles) lamps.push({ x: s.x, y: s.y, r: 1.6 + s.r * 1.7, p: (1 - s.t) ** 1.5 * Math.min(1, 0.35 + s.r * 0.4), col: s.col });
+      for (const s of S.shots) {
+        const big = s.kind === 'cannon';
+        lamps.push({ x: s.x, y: s.y, r: big ? 3 : 2.2, p: big ? 0.8 : 0.45, col: s.kind === 'orb' ? this.orbCol() : ART.TOWER[s.kind] || '#ffffff' });
       }
-      g.drawImage(B.c, 0, 0);
-    }
-    // the ground's turn, in a frame that shows no new picture: two small jobs in two frames instead of one long one
-    ahead(dt) {
-      const B = this.back;
-      if (!B || !B.n || B.age + dt < 0.06 || this.home.dusk || this.home.behind) return;
-      const k = this.T * this.dpr;
-      this.world(B.c.getContext('2d'), Math.min(B.age + dt, 0.1), k, this.X * this.dpr, this.Y * this.dpr, B.see);
-      B.n = 0;
-      B.age = -dt; // the next picture counts this frame too
-    }
-    // the ground of the menu with its grid and walls in one picture, a bit smaller than the parts
-    flat(Z) {
-      const q = 0.8,
-        c = mk(Z.bg.width * q, Z.bg.height * q),
-        g = c.getContext('2d'),
-        base = () => g.setTransform(Z.t * q, 0, 0, Z.t * q, Z.pad * Z.t * q, Z.pad * Z.t * q),
-        lay = p => (g.setTransform(1, 0, 0, 1, 0, 0), g.drawImage(p, 0, 0, c.width, c.height)),
-        m = Object.assign({}, N.net(this.sim.F), { F: this.sim.F }),
-        all = [-9, -9, 99, 99];
-      g.fillStyle = Z.A.rock;
-      g.fillRect(0, 0, c.width, c.height);
-      lay(Z.bg);
-      if (this.fx.grid) {
-        base();
-        N.drawNet(g, m, Z.A.wall, all);
-      }
-      lay(Z.rest);
-      base();
-      if (this.fx.grid) N.wideNet(g, m, Z.A.wall, Z.t * q, Z.P.M);
-      lay(Z.walls);
-      return c;
+      for (const z of this.zaps) if (z.bolt) lamps.push({ x: z.tx, y: z.ty, r: 2.6, p: 0.5 * (1 - z.t / 0.14), col: ART.TOWER.storm });
+      return N.lamps(lamps, see);
     }
     // the world under the horde: ground, grids, moving light and the road's edge. see: the part of the map on the screen
     world(g, dt, k, bx, by, see) {
@@ -15692,53 +15673,21 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         F = sim.F,
         W = this.cv.width,
         H = this.cv.height,
-        dimmed = this.home?.dimmed, // an upgrade ring is open: the ground is nearly black, so its light can rest
-        lit = fx.light && !this.easy && !dimmed,
+        lit = fx.light && !this.easy,
         sharp = this.shown === [this.T, this.X, this.Y].join(),
-        near = this.home && this.homeLand,
-        Z = near || (sharp ? this.land : this.all),
+        Z = sharp ? this.land : this.all,
         lay = (c, dx = 0, dy = 0, to, how = 'source-over') => {
           const g = to || out;
           g.setTransform(1, 0, 0, 1, 0, 0);
           g.globalCompositeOperation = how;
-          if (still) return g.drawImage(still[c], 0, 0);
           c = Z[c];
-          if (near) {
-            const q = k / near.t;
-            if (Math.abs(q - 1) < 1e-3) return g.drawImage(c, Math.round(bx - near.pad * k) + dx, Math.round(by - near.pad * k) + dy); // whole pixels are much faster
-            return g.drawImage(c, bx - near.pad * k + dx, by - near.pad * k + dy, c.width * q, c.height * q);
-          }
           if (sharp) return g.drawImage(c, dx, dy);
           const B = this.base,
             q = this.T / B.T;
           g.drawImage(c, (this.X - B.X * q) * this.dpr + dx, (this.Y - B.Y * q) * this.dpr + dy, c.width * q, c.height * q);
         },
         base = () => g.setTransform(k, 0, 0, k, bx, by);
-      let still = null;
       Z.rest ??= N.rest(Z);
-      if (near) {
-        // while the camera rests, the part of the big picture on the screen is kept at the right size
-        const key = [this.homeKey, near.t, k, bx, by, W, H].join(),
-          same = this.stillKey === key;
-        this.stillKey = key;
-        if (!same) this.still = null;
-        else if (!this.still) {
-          const now = {};
-          for (const n of ['bg', 'rest', 'walls']) {
-            const c = (now[n] = mk(W, H));
-            c.getContext('2d').drawImage(Z[n], bx - near.pad * k, by - near.pad * k, (Z[n].width * k) / near.t, (Z[n].height * k) / near.t);
-          }
-          this.still = now;
-        }
-        still = this.still;
-        // while the camera moves, everything comes from one flat picture: no waves, no moving light
-        if (!still && !this.home.dimmed) {
-          const A = (near.flat ??= this.flat(near)),
-            q = k / near.t;
-          g.setTransform(1, 0, 0, 1, 0, 0);
-          return g.drawImage(A, bx - near.pad * k, by - near.pad * k, near.bg.width * q, near.bg.height * q);
-        }
-      }
       if (this.net?.F.C !== F.C || this.net.F.R !== F.R) this.net = N.net(F);
       const m = this.net;
       m.F = F; // the short way may have opened
@@ -15751,34 +15700,19 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           N.wave(m);
         }
       } else if (!m.still) Object.assign(m, N.net(F));
-      if (!still && (near || !sharp)) {
+      if (!sharp) {
         g.fillStyle = Z.A.rock;
         g.fillRect(0, 0, W, H);
       }
       lay('bg');
-      const lamps = [];
-      if (lit) {
-        if (!this.boom) lamps.push({ x: F.ox, y: F.oy, r: 6, p: 0.3 + 0.6 * this.orbKick, col: this.orbCol() });
-        for (const s of this.bubbles) lamps.push({ x: s.x, y: s.y, r: 1.6 + s.r * 1.7, p: (1 - s.t) ** 1.5 * Math.min(1, 0.35 + s.r * 0.4), col: s.col });
-        for (const s of S.shots) {
-          const big = s.kind === 'cannon';
-          lamps.push({ x: s.x, y: s.y, r: big ? 3 : 2.2, p: big ? 0.8 : 0.45, col: s.kind === 'orb' ? this.orbCol() : ART.TOWER[s.kind] || '#ffffff' });
-        }
-        for (const z of this.zaps) if (z.bolt) lamps.push({ x: z.tx, y: z.ty, r: 2.6, p: 0.5 * (1 - z.t / 0.14), col: ART.TOWER.storm });
-      }
-      const L = N.lamps(lamps, see);
-      if (dimmed) return lay('walls');
-      if (lit && !near) return this.floor(g, dt, m, Z, L, lay, base, see, k, bx, by);
+      const L = lit ? this.lit(see) : [];
+      if (lit) return this.floor(g, dt, m, Z, L, lay, base, see, k, bx, by);
       base();
       N.drawNet(g, m, Z.A.wall, see);
       lay('rest');
       base();
       N.wideNet(g, m, Z.A.wall, k, Z.P.M);
-      if (lit) N.shine(g, F, Z, L);
-      if (lit) N.spill(g, this.small[2], L, k, bx, by);
       lay('walls');
-      base();
-      if (lit) N.edges(g, Z.P.edge, L);
     }
     // everything bright adds to the floor's light: d is how much time it adds for
     shed(L, m, wall, d) {
@@ -15898,7 +15832,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.shake = Math.max(0, this.shake - dt * 5);
       this.orbKick = Math.max(0, this.orbKick - dt * 7);
       if (this.boom) this.boom += dt;
-      const sh = this.calm || !this.fx.shake ? 0 : this.shake * T * 0.06,
+      const sh = this.calm || this.home || !this.fx.shake ? 0 : this.shake * T * 0.06,
         sx = Math.sin(time * 71) * sh,
         sy = Math.cos(time * 83) * sh;
       g.setTransform(1, 0, 0, 1, 0, 0);
@@ -15922,15 +15856,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         this.layer = mk(W, H);
         this.small = [2, 4, 8, 20].map(n => N.half(W / n, H / n));
       }
-      if (this.home?.dusk && this.dusk?.of === this.home.dusk && this.dusk.key === [W, H, k, bx, by, this.homeKey].join()) {
-        g.drawImage(this.dusk.c, 0, 0);
-        return this.home.lift(g, this.layer, this.glows() && this.small);
-      }
-      if (this.home?.rests && !sh) this.rest(g, dt, k, bx, by, see);
-      else {
-        this.back = null;
-        this.world(g, dt, k, bx, by, see);
-      }
+      if (this.home && this.dusky(g, k, bx, by)) return;
+      const Q = this.home && this.yard(g, dt, al, k, bx, by); // the main menu paints itself, see yard.js
+      if (!Q) this.world(g, dt, k, bx, by, see);
       const hp = Math.min(1, S.hp / sim.maxHp),
         power = (this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('orbDmg'))) / 3));
       if (this.prep) {
@@ -16436,7 +16364,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       // everything that shines goes on its own see-through picture, which is laid on top at the end together with its glow
       const out = g,
-        glows = this.glows();
+        glows = this.glows() && !Q;
+      if (Q) this.things(g, Q, 'c');
       if (glows) {
         g = this.layer.getContext('2d');
         g.setTransform(1, 0, 0, 1, 0, 0);
@@ -16446,8 +16375,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       base();
       g.lineCap = g.lineJoin = 'round';
-      if (this.home) this.home.draw(g);
-      else
+      if (!Q)
         for (const t of S.towers) {
           if (t.pot) continue;
           const still = t.halt > S.t;
@@ -16507,6 +16435,23 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalCompositeOperation = 'lighter';
       }
       if (!this.home && !this.boom) this.guests?.(g);
+      // in the menu there is no picture of its own for what shines, so lines get their glow from wide, faint ones around them
+      const aura =
+        Q && this.glows()
+          ? line => {
+              const { lineWidth: w, globalAlpha: a } = g;
+              for (const [m, v] of [
+                [5, 0.08],
+                [2.6, 0.16],
+              ]) {
+                g.lineWidth = w * m;
+                g.globalAlpha = a * v;
+                line();
+              }
+              g.lineWidth = w;
+              g.globalAlpha = a;
+            }
+          : () => {};
       // shots. Many at a time from the orb are drawn thinner
       const slim = Math.max(0.55, 1.05 - 0.05 * sim.stat('shots'));
       for (const s of S.shots) {
@@ -16516,7 +16461,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         const l = Math.hypot(s.x - s.px, s.y - s.py) || 1,
           dx = (s.x - s.px) / l,
           dy = (s.y - s.py) / l,
+          cx = x - dx * 0.4,
+          cy = y - dy * 0.4,
           big = (s.kind === 'cannon' ? 1.55 : s.kind === 'pebble' ? 0.75 : s.kind === 'orb' ? slim : 1) * (0.9 + power * 0.35);
+        if (Q && this.glows()) {
+          const b = N.ball(s.kind === 'orb' ? this.orbCol() : ART.TOWER[s.kind] || '#dde4fb');
+          g.globalAlpha = 0.5;
+          g.drawImage(b, cx - big, cy - big, big * 2, big * 2);
+          g.globalAlpha = 1;
+        }
         for (const [L, w, f] of [
           [1.05, 0.1, s.kind === 'orb' ? (this.orbSkin ? '#ffd9a0' : '#58c8ff') : ART.TOWER[s.kind] || '#dde4fb'],
           [0.5, 0.06, '#fff'],
@@ -16550,6 +16503,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalAlpha = (1 - p.t) ** 0.8;
         g.strokeStyle = p.col;
         g.lineWidth = 0.13;
+        aura(() => g.stroke(p.q.p));
         g.stroke(p.q.p);
         g.strokeStyle = 'rgba(255,255,255,.6)';
         g.lineWidth = 0.04;
@@ -16568,7 +16522,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalAlpha = (1 - s.t) ** 0.8;
         g.strokeStyle = s.col;
         g.lineWidth = wide;
-        this.torn(g, s.x, s.y, s.r * (1 - (1 - s.t) ** 3), s.t, s.turn);
+        const burst = () => this.torn(g, s.x, s.y, s.r * (1 - (1 - s.t) ** 3), s.t, s.turn);
+        aura(burst);
+        burst();
       }
       this.bubbles.length = sn;
       g.globalAlpha = 1;
@@ -16589,6 +16545,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         for (let i = 1; i < 5; i++)
           g.lineTo(z.x + ((z.tx - z.x) * i) / 5 + (Math.random() - 0.5) * 0.28, z.y + ((z.ty - z.y) * i) / 5 + (Math.random() - 0.5) * 0.28);
         g.lineTo(z.tx, z.ty);
+        aura(() => g.stroke());
         g.stroke();
         g.strokeStyle = '#fff';
         g.lineWidth = 0.035;
@@ -16621,11 +16578,14 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.strokeStyle = `rgb(${r.col})`;
         g.lineWidth = r.w * (1 - q * 0.7);
         if (r.torn) {
-          this.torn(g, r.x, r.y, r.r * e, q, r.r * 7);
+          const burst = () => this.torn(g, r.x, r.y, r.r * e, q, r.r * 7);
+          aura(burst);
+          burst();
           continue;
         }
         g.beginPath();
         g.arc(r.x, r.y, r.r * e, 0, TAU);
+        aura(() => g.stroke());
         g.stroke();
       }
       this.rings.length = n;
@@ -16649,6 +16609,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.beginPath();
         g.moveTo(p.x - c, p.y - q);
         g.lineTo(p.x + c, p.y + q);
+        aura(() => g.stroke());
         g.stroke();
       }
       this.bits.length = n;
@@ -16659,17 +16620,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
         g.drawImage(this.layer, 0, 0);
-        if (!this.home?.dimmed) N.bloom(g, this.layer, [0.34, 0.26, 0.22], this.small);
+        N.bloom(g, this.layer, [0.34, 0.26, 0.22], this.small);
       }
-      if (this.home) {
-        this.home.shade(g);
-        if (this.home.dusk) {
-          const c = this.dusk?.c.width === W && this.dusk.c.height === H ? this.dusk.c : mk(W, H);
-          c.getContext('2d').drawImage(this.cv, 0, 0);
-          this.dusk = { c, of: this.home.dusk, key: [W, H, k, bx, by, this.homeKey].join() };
-        }
-        return this.home.lift(g, this.layer, glows && this.small);
-      }
+      if (Q) return this.yardTop(g, Q, k, bx, by);
       base();
       this.signs(g, sim);
       if (sim.map.lanes?.drums) this.drums(g, sim);
@@ -17212,6 +17165,388 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
     }
   };
+})();
+</script>
+<script>
+// How the main menu is painted. A graphics card is quick at laying down pictures it already has, and slow when a picture has to travel back and forth between it and the processor.
+// Browsers decide by themselves where a canvas lives, and Firefox moves one full of lines and gradients off the graphics card for good. So here every canvas has one job:
+// the big picture on the screen only ever gets finished pictures laid on it, and everything with lines in it is drawn on small canvases that stay with the processor (N.soft) and go over once, when they changed.
+// And only what changed is put together again: the screen is cut into squares of 64 pixels, and marks says which ones need it.
+(() => {
+  const D = G.data,
+    N = G.neon,
+    TAU = Math.PI * 2,
+    TILE = 512, // the ground is kept in tiles this big, so a small change doesn't send a whole screen over
+    SQ = 64,
+    GLOW = [0.34, 0.26, 0.22];
+  const marks = (W, H) => {
+      const c = Math.ceil(W / SQ),
+        r = Math.ceil(H / SQ);
+      return { c, r, W, H, on: new Uint8Array(c * r) };
+    },
+    mark = (M, x0, y0, x1, y1) => {
+      const a = Math.max(0, Math.floor(x0 / SQ)),
+        b = Math.min(M.c - 1, Math.floor(x1 / SQ)),
+        e = Math.min(M.r - 1, Math.floor(y1 / SQ));
+      for (let j = Math.max(0, Math.floor(y0 / SQ)); j <= e; j++) for (let i = a; i <= b; i++) M.on[j * M.c + i] = 1;
+    },
+    // the marked squares as few rectangles [x, y, w, h] that never lie on each other
+    boxes = M => {
+      const out = [],
+        open = new Map(); // rectangles that reach down to the row above
+      for (let j = 0; j < M.r; j++)
+        for (let i = 0; i < M.c; i++) {
+          if (!M.on[j * M.c + i]) continue;
+          const from = i;
+          while (i < M.c && M.on[j * M.c + i]) i++;
+          const key = from + ',' + i,
+            o = open.get(key),
+            y = j * SQ,
+            h = Math.min(SQ, M.H - y);
+          if (o && o[1] + o[3] === y) o[3] += h;
+          else {
+            const q = [from * SQ, y, Math.min(i * SQ, M.W) - from * SQ, h];
+            out.push(q);
+            open.set(key, q);
+          }
+        }
+      return out;
+    },
+    both = (a, b) => {
+      const x = Math.max(a[0], b[0]),
+        y = Math.max(a[1], b[1]),
+        w = Math.min(a[0] + a[2], b[0] + b[2]) - x,
+        h = Math.min(a[1] + a[3], b[1] + b[3]) - y;
+      return w > 0 && h > 0 && [x, y, w, h];
+    },
+    plain = g => {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+    };
+  // ---- a thing of the menu as two pictures: itself (c) and its glow (h), drawn for k pixels a tile. draw(g) draws it around 0, 0, half is how many tiles it reaches
+  const AIR = 44, // pixels around it for its glow
+    smalls = {};
+  G.photo = (p, { k, half, draw, glow, fresh, late }) => {
+    const s = Math.ceil(half * k) * 2,
+      w = s + AIR * 2;
+    if (p?.s !== s) p = { c: N.soft(s, s), h: N.soft(w, w), s, w, k };
+    if (p.glow !== glow) fresh = late = true;
+    p.glow = glow;
+    p.fresh = !!fresh || !p.done;
+    if (!p.fresh) return p;
+    const g = p.c.getContext('2d');
+    plain(g);
+    g.clearRect(0, 0, s, s);
+    g.setTransform(k, 0, 0, k, s / 2, s / 2);
+    g.lineCap = g.lineJoin = 'round';
+    g.save();
+    draw(g);
+    g.restore();
+    // the glow is soft, so nobody sees when it's a little late
+    if (glow && (late || !p.done)) {
+      const h = p.h.getContext('2d'),
+        [a, b, c, d] = (smalls[w] ??= [2, 4, 8, 20].map(n => Object.assign(N.soft(w / n, w / n), { w: Math.ceil(w / n), h: Math.ceil(w / n) }))),
+        shrink = (from, to, inset) => {
+          const q = to.getContext('2d');
+          q.globalCompositeOperation = 'copy';
+          q.globalAlpha = 1;
+          if (inset) q.drawImage(from, (AIR * to.w) / w, (AIR * to.h) / w, (s * to.w) / w, (s * to.h) / w);
+          else q.drawImage(from, 0, 0, to.w, to.h);
+        },
+        add = (into, from, v) => {
+          const q = into.getContext('2d');
+          q.globalCompositeOperation = 'lighter';
+          q.globalAlpha = v;
+          q.drawImage(from, 0, 0, into.width, into.height);
+        };
+      shrink(p.c, a, true);
+      shrink(a, b);
+      shrink(b, c);
+      shrink(c, d);
+      add(c, d, glow[2] / glow[1]);
+      add(b, c, glow[1] / glow[0]);
+      h.globalCompositeOperation = 'copy';
+      h.globalAlpha = glow[0];
+      h.drawImage(b, 0, 0, w, w);
+    }
+    p.done = true;
+    return p;
+  };
+  Object.assign(G.Renderer.prototype, {
+    GLOW,
+    // the ground with its grid and walls in one picture, for when the camera moves: no waves, no moving light
+    flat(Z) {
+      const q = 0.8,
+        c = N.soft(Z.bg.width * q, Z.bg.height * q),
+        g = c.getContext('2d'),
+        base = () => g.setTransform(Z.t * q, 0, 0, Z.t * q, Z.pad * Z.t * q, Z.pad * Z.t * q),
+        lay = p => (g.setTransform(1, 0, 0, 1, 0, 0), g.drawImage(p, 0, 0, c.width, c.height)),
+        m = Object.assign({}, N.net(this.sim.F), { F: this.sim.F }),
+        all = [-9, -9, 99, 99];
+      g.fillStyle = Z.A.rock;
+      g.fillRect(0, 0, c.width, c.height);
+      lay(Z.bg);
+      if (this.fx.grid) {
+        base();
+        N.drawNet(g, m, Z.A.wall, all);
+      }
+      lay(Z.rest);
+      base();
+      if (this.fx.grid) N.wideNet(g, m, Z.A.wall, Z.t * q, Z.P.M);
+      lay(Z.walls);
+      return N.print(c);
+    },
+    // everything under the enemies. Gives back how the rest of the picture has to be laid down (see yardTop)
+    yard(g, dt, al, k, bx, by) {
+      const H = this.home,
+        Z = this.homeLand;
+      Z.rest ??= N.rest(Z);
+      if (H.rests && H.plain && !H.behind) return this.patch(g, dt, al, k, bx, by);
+      if (this.quilt) this.quilt.whole = false;
+      const A = (Z.flat ??= this.flat(Z)),
+        q = k / Z.t;
+      plain(g);
+      g.drawImage(A, bx - Z.pad * k, by - Z.pad * k, Z.bg.width * q, Z.bg.height * q);
+      return { k, bx, by };
+    },
+    // the resting menu: brings the ground up to date, restores it wherever something moved and leaves the rest of the last picture alone
+    patch(g, dt, al, k, bx, by) {
+      const { width: W, height: H } = this.cv,
+        key = [W, H, k, bx, by, this.homeKey, this.easy, JSON.stringify(this.fx)].join(),
+        S = this.sim.S;
+      let Q = this.quilt;
+      if (Q?.key !== key) Q = this.quilt = this.sewn(key, k, bx, by);
+      const { now } = Q,
+        spot = (M, x, y, r) => mark(M, bx + (x - r) * k, by + (y - r) * k, bx + (x + r) * k, by + (y + r) * k);
+      now.on.fill(Q.whole ? 0 : 1);
+      this.stir(Q, dt, k, bx, by);
+      Q.photos = H && this.home.photos(this.glows());
+      for (const p of Q.photos) {
+        p.X = Math.round(bx + p.x * k);
+        p.Y = Math.round(by + p.y * k);
+        if (p.fresh) mark(now, p.X - p.w / 2, p.Y - p.w / 2, p.X + p.w / 2, p.Y + p.w / 2);
+      }
+      // what moves by itself: where the last picture showed it, and where it is now
+      for (let i = 0; i < now.on.length; i++) now.on[i] |= Q.was.on[i];
+      const M = Q.was;
+      M.on.fill(0);
+      for (const e of S.enemies) spot(M, e.px + (e.x - e.px) * al, e.py + (e.y - e.py) * al, Math.max(1.2, D.enemies[e.type].r * 3.4));
+      for (const s of S.shots) spot(M, s.px + (s.x - s.px) * al, s.py + (s.y - s.py) * al, 2.2);
+      for (const l of [this.shards, this.bits]) for (const p of l) spot(M, p.x, p.y, 1.3 + Math.hypot(p.vx, p.vy) * dt);
+      for (const l of [this.bubbles, this.rings, this.booms, this.tides, S.gold, S.craters])
+        for (const p of l) if (p.x != null) spot(M, p.x, p.y, (p.r || 1) * 1.2 + 1);
+      for (const z of this.zaps) {
+        const x = [z.x, z.tx].sort((a, b) => a - b),
+          y = [z.y, z.ty].sort((a, b) => a - b);
+        mark(M, bx + (x[0] - 1) * k, by + (y[0] - 1) * k, bx + (x[1] + 1) * k, by + (y[1] + 1) * k);
+      }
+      for (let i = 0; i < now.on.length; i++) now.on[i] |= M.on[i];
+      Q.boxes = boxes(now);
+      plain(g);
+      for (const b of Q.boxes)
+        for (const t of Q.tiles) {
+          const p = both(b, t.box);
+          if (p) g.drawImage(t.c, p[0] - t.box[0], p[1] - t.box[1], p[2], p[3], ...p);
+        }
+      Q.whole = true;
+      return Q;
+    },
+    // the ground of the resting menu, cut into tiles
+    sewn(key, k, bx, by) {
+      const { width: W, height: H } = this.cv,
+        Z = this.homeLand,
+        Q = { key, k, bx, by, now: marks(W, H), was: marks(W, H), stir: marks(W, H), tiles: [], age: 9, lamps: new Map() };
+      for (let y = 0; y < H; y += TILE)
+        for (let x = 0; x < W; x += TILE) {
+          const box = [x, y, Math.min(TILE, W - x), Math.min(TILE, H - y)],
+            t = { box, c: N.soft(box[2], box[3]), glow: N.soft((TILE + 16) / 8, (TILE + 16) / 8) };
+          for (const n of ['bg', 'rest', 'walls']) {
+            t[n] = N.soft(box[2], box[3]);
+            t[n].getContext('2d').drawImage(Z[n], bx - Z.pad * k - x, by - Z.pad * k - y, (Z[n].width * k) / Z.t, (Z[n].height * k) / Z.t);
+          }
+          Q.tiles.push(t);
+        }
+      return Q;
+    },
+    // its grid moves 30 times a second. Painted again is only where that shows, or where the light changed
+    stir(Q, dt, k, bx, by) {
+      const { sim, fx } = this,
+        S = sim.S,
+        F = sim.F,
+        Z = this.homeLand,
+        lit = fx.light && !this.easy,
+        first = !Q.x;
+      Q.age += dt;
+      if (Q.age < 0.031 && !first) return;
+      if (this.net?.F.C !== F.C || this.net.F.R !== F.R) this.net = N.net(F);
+      const m = this.net,
+        M = Q.stir,
+        n = m.x.length,
+        spot = (x, y, r) => mark(M, bx + (x - r) * k, by + (y - r) * k, bx + (x + r) * k, by + (y + r) * k);
+      m.F = F;
+      if (fx.grid && !this.calm) {
+        m.left = Math.min(0.1, m.left + Math.min(0.1, Q.age));
+        for (; m.left > 1 / 30; m.left -= 1 / 30) {
+          for (const s of S.shots) N.push(m, s.x, s.y, 0.7, s.kind === 'cannon' ? 0.03 : 0.012);
+          N.push(m, F.ox, F.oy, 2.2, -0.012);
+          N.wave(m);
+          N.wave(m);
+        }
+      } else if (!m.still) Object.assign(m, N.net(F));
+      Q.age = 0;
+      M.on.fill(first ? 1 : 0);
+      Q.x ??= new Float32Array(n);
+      Q.y ??= new Float32Array(n);
+      for (let i = 0; i < n; i++)
+        if (first || Math.abs(m.x[i] - Q.x[i]) + Math.abs(m.y[i] - Q.y[i]) > 0.004) {
+          Q.x[i] = m.x[i];
+          Q.y[i] = m.y[i];
+          if (!first) spot((i % m.c) * N.GAP + m.x[i], Math.floor(i / m.c) * N.GAP + m.y[i], N.GAP * 2.2);
+        }
+      // lamps that shine just like last time change nothing
+      const L = lit ? this.lit([-bx / k, -by / k, (Q.now.W - bx) / k, (Q.now.H - by) / k]) : [],
+        was = Q.lamps;
+      Q.lamps = new Map(L.map(l => [[l.x.toFixed(2), l.y.toFixed(2), l.r.toFixed(2), l.p.toFixed(2), l.col].join(), l]));
+      for (const [a, b] of [
+        [Q.lamps, was],
+        [was, Q.lamps],
+      ])
+        for (const [key, l] of a) if (!b.has(key)) spot(l.x, l.y, l.r + 1.2);
+      const list = boxes(M);
+      for (const t of Q.tiles) {
+        // all that changed on a tile, as one part
+        let a = null;
+        for (const b of list) {
+          const p = both(b, t.box);
+          if (p)
+            a = a
+              ? [Math.min(a[0], p[0]), Math.min(a[1], p[1]), Math.max(a[2], p[0] + p[2]), Math.max(a[3], p[1] + p[3])]
+              : [p[0], p[1], p[0] + p[2], p[1] + p[3]];
+        }
+        if (!a) continue;
+        const [x, y] = [a[0], a[1]],
+          w = a[2] - x,
+          h = a[3] - y,
+          [X, Y] = t.box,
+          g = t.c.getContext('2d'),
+          part = [(x - bx) / k, (y - by) / k, (a[2] - bx) / k, (a[3] - by) / k],
+          near = L.filter(l => l.x > part[0] - l.r - 1.2 && l.x < part[2] + l.r + 1.2 && l.y > part[1] - l.r - 1.2 && l.y < part[3] + l.r + 1.2),
+          lay = c => (plain(g), g.drawImage(c, x - X, y - Y, w, h, x - X, y - Y, w, h)),
+          base = () => g.setTransform(k, 0, 0, k, bx - X, by - Y);
+        mark(Q.now, x, y, a[2] - 1, a[3] - 1);
+        g.save();
+        plain(g);
+        g.beginPath();
+        g.rect(x - X, y - Y, w, h);
+        g.clip();
+        g.fillStyle = Z.A.rock;
+        g.fillRect(x - X, y - Y, w, h);
+        lay(t.bg);
+        base();
+        N.drawNet(g, m, Z.A.wall, part);
+        lay(t.rest);
+        base();
+        N.wideNet(g, m, Z.A.wall, k, Z.P.M);
+        if (near.length) {
+          N.shine(g, F, Z, near);
+          N.pool(t.glow, near, k / 8, (bx - X + 8) / 8, (by - Y + 8) / 8);
+          plain(g);
+          g.globalCompositeOperation = 'lighter';
+          g.drawImage(t.glow, -8, -8, TILE + 16, TILE + 16);
+        }
+        lay(t.walls);
+        base();
+        if (near.length) N.edges(g, Z.P.edge, near);
+        g.restore();
+      }
+    },
+    // the things of the menu. what: 'c' they themselves, 'h' their glow
+    things(g, Q, what) {
+      plain(g);
+      if (what === 'h') g.globalCompositeOperation = 'lighter';
+      if (Q.boxes) {
+        for (const p of Q.photos) {
+          const s = p[what].width,
+            at = [p.X - s / 2, p.Y - s / 2, s, s];
+          for (const b of Q.boxes) {
+            const q = both(b, at);
+            if (q) g.drawImage(p[what], q[0] - at[0], q[1] - at[1], q[2], q[3], ...q);
+          }
+        }
+      } else {
+        const { k, bx, by } = Q;
+        for (const p of (Q.photos ??= this.home.photos(this.glows()))) {
+          const s = (p[what].width * k) / p.k;
+          g.drawImage(p[what], bx + p.x * k - s / 2, by + p.y * k - s / 2, s, s);
+        }
+      }
+      g.globalCompositeOperation = 'source-over';
+    },
+    // what is opened stands in the light, everything else goes dark
+    shade(g, k, bx, by) {
+      const { width: W, height: H } = this.cv,
+        { at, dim } = this.home.opened,
+        w = 256,
+        q = w / W,
+        c = (this.dim ??= N.soft(w, w)),
+        d = c.getContext('2d'),
+        h = Math.ceil(H * q),
+        x = (bx + at.x * k) * q,
+        y = (by + at.y * k) * q,
+        a = d.createRadialGradient(x, y, k * 1.1 * q, x, y, Math.max(W, H) * 0.6 * q);
+      for (const [n, v] of [[0, 0.35], [0.3, 0.74], [1, 0.88]]) a.addColorStop(n, `rgba(3,4,12,${v * dim})`); // prettier-ignore
+      d.clearRect(0, 0, w, w);
+      d.fillStyle = a;
+      d.fillRect(0, 0, w, h);
+      plain(g);
+      g.drawImage(c, 0, 0, w, H * q, 0, 0, W, H);
+    },
+    lift(g, k, bx, by) {
+      const p = this.home.lifted(this.glows()),
+        x = bx + p.x * k,
+        y = by + p.y * k,
+        put = (c, how) => {
+          const s = (c.width * k) / p.k;
+          g.globalCompositeOperation = how;
+          if (s === c.width) g.drawImage(c, Math.round(x - s / 2), Math.round(y - s / 2));
+          else g.drawImage(c, x - s / 2, y - s / 2, s, s);
+        };
+      put(p.c, 'source-over');
+      if (this.glows()) put(p.h, 'lighter');
+      g.globalCompositeOperation = 'source-over';
+      const s = (p.w * k) / p.k / 2 + 2;
+      return [x - s, y - s, s * 2, s * 2].map(Math.floor);
+    },
+    // an upgrade ring is open: the world behind it holds still, so only the opened thing gets a new picture
+    dusky(g, k, bx, by) {
+      const { width: W, height: H } = this.cv,
+        o = this.home.dusk,
+        key = [W, H, k, bx, by, this.homeKey].join(),
+        d = this.dusk;
+      if (!o || d?.of !== o || d.key !== key) return false;
+      plain(g);
+      const b = both(d.box, [0, 0, W, H]);
+      if (b) g.drawImage(d.c, ...b, ...b);
+      d.box = this.lift(g, k, bx, by);
+      return true;
+    },
+    // laid on top of the enemies at the end
+    yardTop(g, Q, k, bx, by) {
+      if (this.glows()) this.things(g, Q, 'h');
+      if (this.home.plain) return;
+      const { width: W, height: H } = this.cv,
+        o = this.home.dusk;
+      this.shade(g, k, bx, by);
+      if (o) {
+        const c = this.dusk?.c.width === W && this.dusk.c.height === H ? this.dusk.c : Object.assign(document.createElement('canvas'), { width: W, height: H });
+        c.getContext('2d').drawImage(this.cv, 0, 0);
+        this.dusk = { c, of: o, key: [W, H, k, bx, by, this.homeKey].join(), box: [0, 0, W, H] };
+      }
+      const b = this.lift(g, k, bx, by);
+      if (o) this.dusk.box = b;
+    },
+  });
 })();
 </script>
 <script>
@@ -18553,6 +18888,7 @@ G.home = M => {
       list = [];
     objs = {
       orb: {
+        half: 1.9,
         x: F.ox,
         y: F.oy,
         r: 1.1,
@@ -18819,65 +19155,56 @@ G.home = M => {
   const screen = o => ({ x: R.X + o.x * R.T, y: R.Y + o.y * R.T });
 
   // ---- drawing on the map
-  // Things with hundreds of lines are kept as pictures. A few times a second one gets a new one, never two in the same frame
-  const SLOW = 0.1, // seconds a picture lasts
-    HALF = 1.5, // tiles from its middle to its side
-    pics = {};
-  let drew = 0; // when the last one was made
-  const picture = o => {
-    const px = Math.ceil(HOME().T * R.dpr * HALF * 2),
-      p = (pics[o.slow] ??= { c: mk(1, 1), at: -9 }),
-      now = R.time;
-    if (p.of !== o || p.c.width !== px || now < p.at || (!R.calm && now - p.at > SLOW && drew !== now)) {
-      if (p.c.width !== px) p.c.width = p.c.height = px;
-      drew = p.at = now;
-      p.of = o;
-      const g = p.c.getContext('2d'),
-        q = px / HALF / 2;
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, px, px);
-      g.setTransform(q, 0, 0, q, px / 2, px / 2);
-      g.lineCap = g.lineJoin = 'round';
-      g.save();
-      o.draw(g, o);
-      g.restore();
+  // Every thing is kept as a picture (G.photo in yard.js), so the big picture only needs to be put together again where something moved.
+  // Things with hundreds of lines get a new one 30 times a second, the others for every picture
+  const pics = {};
+  let turn = 0; // how many of the slow ones got a new picture in this frame, at most three
+  const photo = (o, id, glow, k) => {
+    const p = pics[id],
+      now = R.time,
+      gone = p ? now - p.at : 9,
+      kick = o.kick > 0.01;
+    o.kick = kick ? o.kick * 0.88 : 0;
+    const same = p && p.of === o && gone >= 0,
+      due = o.slow ? gone > 0.031 && (gone > 0.09 || turn < 3) : gone > 0.012,
+      fresh = !same || (gone && (kick || p.kick)) || (due && R.fx.menu),
+      late = !same || kick || now - p.shone > 0.1;
+    if (fresh && o.slow) turn++;
+    const q = (pics[id] = G.photo(p, {
+      k,
+      half: (o.half || 1.06) * (o.size || 1), // tiles from its middle to its side
+      glow,
+      fresh,
+      late,
+      draw(g) {
+        const z = (o.size || 1) * (1 + 0.16 * o.kick);
+        g.scale(z, z);
+        o.draw(g, o);
+      },
+    }));
+    if (q.fresh) {
+      q.at = now;
+      q.kick = kick;
+      if (late) q.shone = now;
     }
-    return p.c;
+    q.of = o;
+    q.x = o.x;
+    q.y = o.y;
+    return q;
   };
-  const put = (g, o, sharp) => {
-    o.kick = (o.kick || 0) * 0.88;
-    const z = (o.size || 1) * (1 + 0.16 * o.kick);
-    g.save();
-    g.lineCap = g.lineJoin = 'round';
-    g.translate(o.x, o.y);
-    g.scale(z, z);
-    if (o.slow && !sharp) g.drawImage(picture(o), -HALF, -HALF, HALF * 2, HALF * 2);
-    else o.draw(g, o);
-    g.restore();
-  };
-  const GAIT = [0.012, 0.03, 0.045, 0.08, 0.15];
-  const PACE = G.saveKey + '.menu';
+  // Seconds from one picture of the resting menu to the next. It starts with every picture the screen can show, takes one step down when the computer can't keep up, and tries again a while later
+  const GAIT = [0, 0.012, 0.026, 0.045];
   let gait = 0,
-    took = []; // the last frames' times
-  // the next visit starts one step better than where this one ended
-  const keepPace = n => {
-    try {
-      localStorage.setItem(PACE, n);
-    } catch {}
-  };
-  try {
-    gait = clamp((+localStorage.getItem(PACE) || 0) - 1, 0, GAIT.length - 1);
-    keepPace(gait);
-  } catch {}
+    took = [], // the last frames' times
+    calm = 0, // seconds without a late second
+    trust = 6; // how many of those it takes to try the faster step again
+  const NEAR = [0.16, 0.12, 0.1]; // the opened thing is big, so its glow is weaker
   R.homeScene = {
     get art() {
       return art;
     },
     get tile() {
       return HOME().T;
-    },
-    get dimmed() {
-      return dim > 0.9;
     },
     get rests() {
       return k >= 1;
@@ -18886,15 +19213,22 @@ G.home = M => {
     get behind() {
       return k >= 1 && !!app.wall?.now;
     },
-    // seconds from one picture of the resting menu to the next: fewer pictures on a slow computer, and hardly any with the moving menu switched off
-    // raw: how long the last frame took. A second in which many frames came late makes the menu take one step down. True while there are steps left, so a slow menu doesn't make the runs plainer
+    // raw: how long the last frame took. True while there are steps left, so a slow menu doesn't make the runs plainer
     late(raw) {
       if (k < 1 || app.wall?.now) return false;
       took.push(raw);
       if (took.length >= 50) {
         const a = took.sort((x, y) => x - y),
-          usual = Math.min(21, Math.max(16.7, a[5])); // 60 a second, or what the screen can show
-        if (a.reduce((x, y) => x + y) / a.length > usual * 1.25 && gait < GAIT.length - 1) keepPace(++gait);
+          mean = a.reduce((x, y) => x + y) / a.length,
+          usual = Math.min(21, Math.max(gait ? 16.7 : 6.5, a[5])); // what the screen can show, or 60 a second
+        if (mean > usual * 1.25 && gait < GAIT.length - 1) {
+          if (calm < 3 && gait < 2) trust = Math.min(120, trust * 2); // it tried, and it was too much
+          gait++;
+          calm = 0;
+        } else if ((calm += (mean * a.length) / 1000) > trust && gait) {
+          gait--;
+          calm = 0;
+        }
         took = [];
       }
       return gait < GAIT.length - 1;
@@ -18902,45 +19236,26 @@ G.home = M => {
     get pause() {
       if (k < 1) return 0;
       if (app.wall?.now) return 0.5;
-      if (Object.values(objs).some(o => o.kick > 0.05)) return Math.min(0.03, GAIT[gait]);
       return R.fx.menu ? GAIT[gait] : 0.5;
     },
     get dusk() {
       return k >= 1 && !!at && dim > 0.98 && objs;
     },
     keep: KEEP,
-    draw(g) {
-      for (const o of Object.values(objs)) if (o !== lifted || dim < 0.02) put(g, o);
+    get plain() {
+      return dim < 0.02 || !lifted;
     },
-    // what is opened stands in the light, everything else goes dark
-    shade(g) {
-      if (dim < 0.02 || !lifted) return;
-      const { x, y } = screen(lifted),
-        q = R.dpr,
-        W = R.cv.width,
-        H = R.cv.height,
-        a = g.createRadialGradient(x * q, y * q, R.T * q * 1.1, x * q, y * q, Math.max(W, H) * 0.6);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.globalAlpha = 1;
-      for (const [d, v] of [[0, 0.35], [0.3, 0.74], [1, 0.88]]) a.addColorStop(d, `rgba(3,4,12,${v * dim})`); // prettier-ignore
-      g.fillStyle = a;
-      g.fillRect(0, 0, W, H);
+    get opened() {
+      return { at: lifted, dim };
     },
-    lift(g, layer, small) {
-      if (dim < 0.02 || !lifted) return;
-      const q = R.dpr,
-        W = R.cv.width,
-        H = R.cv.height;
-      const l = layer.getContext('2d');
-      l.setTransform(1, 0, 0, 1, 0, 0);
-      l.globalAlpha = 1;
-      l.globalCompositeOperation = 'source-over';
-      l.clearRect(0, 0, W, H);
-      l.setTransform(R.T * q, 0, 0, R.T * q, R.X * q, R.Y * q);
-      put(l, lifted, true);
-      g.drawImage(layer, 0, 0);
-      if (small) N.bloom(g, layer, [0.16, 0.12, 0.1], small);
+    photos(glows) {
+      turn = 0;
+      const out = [];
+      for (const [id, o] of Object.entries(objs)) if (o !== lifted || dim < 0.02) out.push(photo(o, id, glows && R.GLOW, HOME().T * R.dpr));
+      return out;
     },
+    // the opened thing, sharp at the size it has when the camera is there
+    lifted: glows => photo(lifted, '^', glows && NEAR, AIM(lifted).T * R.dpr),
   };
 
   // ---- coins: each kind is worth 1,000 of the one before
@@ -19601,6 +19916,10 @@ G.home = M => {
     },
     // a wall opens in front (src/walls.js): the camera pulls back
     wall: on => live && goTo(on ? WHOLE() : HOME()),
+    // how far the enemies are between two steps
+    get part() {
+      return left / G.DT;
+    },
     // before the map is drawn
     frame(dt) {
       if (!live) return;
@@ -25690,9 +26009,9 @@ G.makeShape = M => {
     app.slide?.(dt);
     if ($('whole').hidden === (!!R.zoom && !app.peeking && (app.playing || app.arranging))) $('whole').hidden = !$('whole').hidden;
     // the menu needs far fewer pictures than a run, and behind a wall hardly any. Between them the last one just stays on the screen
-    if (H.live && R.home && unseen + dt < R.home.pause) R.ahead((unseen += dt));
+    if (H.live && R.home && unseen + dt < R.home.pause) unseen += dt;
     else if (!app.paused) {
-      R.draw(moving ? Math.min(1, acc / G.DT) : 1, H.live && R.home?.behind ? 0 : Math.min(0.1, unseen + dt));
+      R.draw(moving ? Math.min(1, acc / G.DT) : H.live ? H.part : 1, H.live && R.home?.behind ? 0 : Math.min(0.1, unseen + dt));
       unseen = 0;
     }
     const t2 = performance.now();
