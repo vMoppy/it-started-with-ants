@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1110","v":"0.1.54.1","notes":"The main menu runs much smoother, above all in Firefox."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1139","v":"0.1.55.0","notes":"Runs are much smoother, above all in Firefox. The Maps screen opens almost at once. The moving light and glow come back by themselves if your computer was only busy for a moment."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -5253,8 +5253,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
   };
   const always = map => map.roads.map((_, n) => n).filter(n => !map.routes.flat().includes(n)),
     dug = map => map.grid.map(r => r.replace(/s/g, '+')),
-    someRoads = (map, grid, use, routes) =>
-      G.buildField({ ...map, pads: pads(map), grid, roads: use.map(n => map.roads[n]), routes: routes.map(q => q.map(n => use.indexOf(n))) });
+    someRoads = (map, grid, use, routes, plain) =>
+      G.buildField({ ...map, pads: pads(map), grid, roads: use.map(n => map.roads[n]), routes: routes.map(q => q.map(n => use.indexOf(n))) }, plain);
   const laneField = (id, isOpen, cuts) => {
     const all = store(),
       key = tag(id, cuts) + (isOpen ? '+' : '');
@@ -5272,6 +5272,13 @@ body:has(.modpage) :is(#mute,#full){display:none}
       rock: shut.length ? roads({ roads: shut }) : null,
       doors: map.lanes.apart ? ways.map(q => door(map, q)) : null,
     });
+  };
+  // Only the walls of a map as it starts, for a picture of it. Working out where the crowd flows takes far longer, and a picture doesn't show it
+  const walls = {};
+  G.outline = id => {
+    const map = G.data.maps[id],
+      ways = map.lanes && map.routes.slice(0, map.lanes.shut.length);
+    return store()[id] || (walls[id] ??= ways ? someRoads(map, map.grid, [...new Set(ways.flat()), ...always(map)], ways, true) : G.buildField(map, true));
   };
   // Everything a map needs, in small steps, so it can be worked out ahead without a stutter
   G.warm = (id, cuts) => {
@@ -5316,7 +5323,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
     };
   };
   G.roadShape = roads;
-  G.buildField = map => {
+  // plain: without the flow, see outline
+  G.buildField = (map, plain) => {
     const g = map.grid,
       R = g.length,
       C = g[0].length;
@@ -5376,7 +5384,16 @@ body:has(.modpage) :is(#mute,#full){display:none}
       if (k < N - W && free[k + W]) o.push(k + W);
       return o;
     };
-    const nbs = cells.map(nb);
+    // the same neighbours in one flat list, four places a cell: reading a small list for each is several times slower, above all in Firefox
+    const total = cells.length,
+      at = Int32Array.from(cells),
+      near = new Int32Array(total * 4),
+      count = new Uint8Array(total);
+    cells.forEach((k, q) => {
+      const l = nb(k);
+      count[q] = l.length;
+      l.forEach((a, i) => (near[q * 4 + i] = a));
+    });
     // long tunnels settle slowly from a rough guess, so maps with lanes start from the walking distance to the orb
     let rate = 1.96;
     if (map.lanes) {
@@ -5397,14 +5414,20 @@ body:has(.modpage) :is(#mute,#full){display:none}
       for (const k of cells) phi[k] = Math.max(0, far[k]) / most;
       rate = 1.985;
     }
-    for (let it = 0; it < 6000; it++) {
+    for (let it = plain ? 6000 : 0; it < 6000; it++) {
       let worst = 0;
-      for (let q = 0; q < cells.length; q++) {
-        const n = nbs[q];
-        let s = 0;
-        for (const a of n) s += phi[a];
-        const k = cells[q],
-          d = rate * (s / n.length - phi[k]);
+      for (let q = 0; q < total; q++) {
+        const n = count[q],
+          p = q * 4,
+          k = at[q];
+        // added up in the same order as ever, so every map stays the same to the last digit
+        let s;
+        if (n === 4) s = phi[near[p]] + phi[near[p + 1]] + phi[near[p + 2]] + phi[near[p + 3]];
+        else {
+          s = 0;
+          for (let i = 0; i < n; i++) s += phi[near[p + i]];
+        }
+        const d = rate * (s / n - phi[k]);
         phi[k] += d;
         if (d > worst || -d > worst) worst = Math.abs(d);
       }
@@ -14135,9 +14158,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           : all,
       W = R.cv.width,
       H = R.cv.height,
-      bg = mk(W, H),
+      bg = N.soft(W, H),
       g = bg.getContext('2d'),
-      lines = mk(W, H),
+      lines = N.soft(W, H),
       l = lines.getContext('2d'),
       k = R.T * R.dpr,
       set = q => q.setTransform(k, 0, 0, k, R.X * R.dpr, R.Y * R.dpr),
@@ -14226,15 +14249,15 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       };
     if (A.place === 'nest' && !F.rock) P.strata.forEach((s, i) => s.forEach(q => run(q, 0.035, (0.42 - i * 0.06) * 0.62, 0)));
     P.edge.forEach(q => run(q, 0.085, 1, 0.12));
-    const walls = mk(W, H),
+    const walls = N.soft(W, H),
       o = walls.getContext('2d');
     o.drawImage(lines, 0, 0);
-    N.bloom(o, lines, [0.55, 0.5, 0.5], [2, 4, 8, 20].map(n => N.half(W / n, H / n))); // prettier-ignore
+    N.bloom(o, lines, [0.55, 0.5, 0.5], [2, 4, 8, 20].map(n => Object.assign(N.soft(W / n, H / n), { w: Math.ceil(W / n), h: Math.ceil(H / n) }))); // prettier-ignore
     return { bg, walls, P, A, faces, k, x: R.X * R.dpr, y: R.Y * R.dpr };
   };
   // the ground with the road cut out of it. Laid over the grid, it keeps the grid on the road: far cheaper than clipping every frame
   N.rest = Z => {
-    const c = mk(Z.bg.width, Z.bg.height),
+    const c = N.soft(Z.bg.width, Z.bg.height),
       g = c.getContext('2d');
     g.drawImage(Z.bg, 0, 0);
     g.setTransform(Z.k, 0, 0, Z.k, Z.x, Z.y);
@@ -14306,7 +14329,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   N.sheet = (px, who, kind, color, dpr, wantHalo, lives) => {
     const s = Math.ceil(px * Math.max(...ART.reach(who, kind)) * 2),
       rows = lives ? 6 : 2,
-      c = mk(s * 6, s * rows),
+      c = N.soft(s * 6, s * rows),
       g = c.getContext('2d'),
       wide = Math.max(0.034, (0.5 * Math.min(2, dpr)) / px),
       pale =
@@ -14329,7 +14352,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       hw = s + pad * 2,
       z = Math.min(1, 72 / hw),
       q = Math.ceil(hw * z),
-      halo = mk(q * 6, q),
+      halo = N.soft(q * 6, q),
       h = halo.getContext('2d');
     h.shadowColor = color;
     h.shadowOffsetX = q * 6;
@@ -14347,7 +14370,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     let cut = 0;
     for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut); )
       cut++;
-    return Object.assign(A, { halo, q, hw, cut, hh: (hw * (q - cut * 2)) / q });
+    return Object.assign(A, { halo: N.print(halo), q, hw, cut, hh: (hw * (q - cut * 2)) / q });
   };
   N.shade = (px, who, kind, dpr, i) => N.sheet(px, who, kind, tone(ART.KIND[kind], SHADES[i]), dpr, !i, !i); // only the first is drawn at every step of its health, the others borrow those
 
@@ -14391,6 +14414,37 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   };
   // see: the part of the map on the screen, [left, top, right, bottom] in tiles
   // lit: a second picture that gets the same lines in plain white, for the floor's light to color
+  // which points of the grid lie on the road or close to it (on), and which on turret ground (off)
+  N.reach = m => {
+    if (m.road === m.F.wall) return;
+    m.road = m.F.wall;
+    const wall = Array.from(m.x, (_, k) => m.F.wall((k % m.c) * GAP, Math.floor(k / m.c) * GAP));
+    m.on = Uint8Array.from(wall, v => v > -0.9);
+    m.off = Uint8Array.from(wall, v => v < 0.1);
+  };
+  // the wide grid past the map's sides: line(x0, y0, x1, y1)
+  N.beyond = (m, M, line) => {
+    const { c, r, off } = m,
+      step = 5 * GAP,
+      right = (c - 1) * GAP,
+      low = (r - 1) * GAP;
+    for (let j = 4 - 5 * Math.ceil(M / step); j * GAP <= low + M; j += 5) {
+      const v = j * GAP;
+      if (j < 0 || j >= r) line(-M, v, right + M, v);
+      else {
+        if (off[j * c]) line(-M, v, 0, v);
+        line(right, v, right + M, v);
+      }
+    }
+    for (let i = 4 - 5 * Math.ceil(M / step); i * GAP <= right + M; i += 5) {
+      const v = i * GAP;
+      if (i < 0 || i >= c) line(v, -M, v, low + M);
+      else {
+        if (off[i]) line(v, -M, v, 0);
+        line(v, low, v, low + M);
+      }
+    }
+  };
   N.drawNet = (g, m, wall, see, lit) => {
     const { c, r, x, y } = m,
       lo = (v, m) => Math.max(0, Math.min(m - 3, Math.floor(v / GAP) - 3)),
@@ -14408,10 +14462,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         py[k] = j * GAP + y[k];
       }
     // only on the road and close to it, and in one straight stroke where nothing moves
-    if (m.road !== m.F.wall) {
-      m.road = m.F.wall;
-      m.on = Uint8Array.from(px, (_, k) => m.F.wall((k % c) * GAP, Math.floor(k / c) * GAP) > -0.9);
-    }
+    N.reach(m);
     const on = m.on,
       flat = k => Math.abs(x[k]) + Math.abs(y[k]) < 0.004,
       long = (k, d, n) => {
@@ -14480,10 +14531,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       step = E * GAP,
       right = (c - 1) * GAP,
       low = (r - 1) * GAP;
-    if (m.ground !== m.F.wall) {
-      m.ground = m.F.wall;
-      m.off = Uint8Array.from(x, (_, k) => m.F.wall((k % c) * GAP, Math.floor(k / c) * GAP) < 0.1);
-    }
+    N.reach(m);
     const off = m.off;
     // the parts of one line that lie on turret ground
     const line = (k, d, n) => {
@@ -14579,7 +14627,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
   };
   N.floodPicture = L => {
-    const { r, g, b, img, small, pic } = L,
+    const { r, g, b, img } = L,
       d = img.data;
     for (let p = 0, k = 0; p < r.length; p++, k += 4) {
       const m = Math.max(r[p], g[p], b[p]);
@@ -14593,6 +14641,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       d[k + 2] = 255 * Math.min(1, b[p] / m + w);
       d[k + 3] = 255 * (1 - Math.exp(-m * 1.5));
     }
+    L.count = (L.count || 0) + 1;
+  };
+  // the same as a canvas
+  N.floodCanvas = L => {
+    if (L.drawn === L.count) return;
+    L.drawn = L.count;
+    const { img, small, pic } = L;
     small.getContext('2d').putImageData(img, 0, 0);
     const o = pic.getContext('2d');
     o.globalCompositeOperation = 'copy';
@@ -14624,11 +14679,11 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       return c;
     })()));
   // faces of the scenery that point at a lamp brighten, sorted into four steps so a lamp costs only a few fills
-  N.shine = (g, F, Z, lamps) => {
+  // give(color, strength, faces) for each step
+  N.facing = (F, Z, lamps, give) => {
     const M = Z.P.M,
       wide = F.C + M * 2,
       high = F.R + M * 2;
-    g.globalCompositeOperation = 'lighter';
     for (const L of lamps) {
       const v = hex(L.col),
         step = [[], [], [], []],
@@ -14644,17 +14699,27 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             if (q > 0.08) step[Math.min(3, Math.floor(q * 4))].push(f);
           }
       step.forEach((s, n) => {
-        if (!s.length) return;
-        g.fillStyle = rgb(v, [0.12, 0.28, 0.5, 0.8][n], n * 0.1);
-        g.beginPath();
-        for (const { p } of s) {
-          g.moveTo(p[0][0], p[0][1]);
-          for (let k = 1; k < p.length; k++) g.lineTo(p[k][0], p[k][1]);
-          g.closePath();
-        }
-        g.fill();
+        if (s.length)
+          give(
+            v.map(c => c + (255 - c) * n * 0.1),
+            [0.12, 0.28, 0.5, 0.8][n],
+            s,
+          );
       });
     }
+  };
+  N.shine = (g, F, Z, lamps) => {
+    g.globalCompositeOperation = 'lighter';
+    N.facing(F, Z, lamps, (c, a, list) => {
+      g.fillStyle = rgb(c, a);
+      g.beginPath();
+      for (const { p } of list) {
+        g.moveTo(p[0][0], p[0][1]);
+        for (let k = 1; k < p.length; k++) g.lineTo(p[k][0], p[k][1]);
+        g.closePath();
+      }
+      g.fill();
+    });
     g.globalCompositeOperation = 'source-over';
   };
   // light spilling on the ground itself, added up small (canvas c, 1/8 size) and laid on once
@@ -14709,8 +14774,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     if (!col) return ART.orb(g, level, t, health);
     const s = Math.ceil(T * 4.4);
     if (pad?.width !== s) {
-      pad = mk(s, s);
-      tint = mk(s, s);
+      pad = N.soft(s, s);
+      tint = N.soft(s, s);
     }
     const p = pad.getContext('2d'),
       q = tint.getContext('2d');
@@ -14729,6 +14794,285 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
   };
   N.hex = hex;
   N.rgb = rgb;
+})();
+</script>
+<script>
+// The ground of a run, painted by the graphics card itself (WebGL 2): the ground picture, the light that flows over it, the bending grid and the road's edge in one go.
+// As canvas drawing this took half of every frame, and in Firefox most of the rest too, because its canvas can't tint one picture with another on the graphics card and sends full screens back and forth instead.
+// Without a real graphics card, or when it gives up, R.world in render.js paints the same thing with the canvas.
+(() => {
+  const N = G.neon,
+    EDGE = 3;
+  const QUAD = `#version 300 es
+precision highp float;precision highp int;
+const vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));
+void main(){gl_Position=vec4(P[gl_VertexID],0.,1.);}`,
+    HEAD = `#version 300 es
+precision highp float;precision highp int;
+precision highp sampler2D;
+uniform vec2 size,at;uniform vec4 view;uniform float k;
+uniform sampler2D bg,rest,walls,light;uniform vec4 lamp;uniform float lit;
+out vec4 o;
+vec2 px(){return vec2(gl_FragCoord.x,size.y-gl_FragCoord.y);}
+vec4 from(sampler2D t){vec2 q=(px()-view.xy)/view.zw;return q.x<0.||q.y<0.||q.x>1.||q.y>1.?vec4(0.):texture(t,q);}
+// the light is a small picture, so it is read smoothly over 4 x 4 of its points
+vec4 glow(){if(lit<.5)return vec4(0.);vec2 n=vec2(textureSize(light,0)),p=((px()-at)/k+${EDGE}.)*lamp.x-.5,f=fract(p);p-=f;
+vec2 a=f*f,b=a*f,w0=(1.-3.*f+3.*a-b)/6.,w1=(4.-6.*a+3.*b)/6.,w3=b/6.,w2=1.-w0-w1-w3,s0=w0+w1,s1=w2+w3,c0=(p-.5+w1/s0)/n+.0,c1=(p+1.5+w3/s1)/n;
+vec4 r=(texture(light,vec2(c0.x,c0.y))*s0.x+texture(light,vec2(c1.x,c0.y))*s1.x)*s0.y+(texture(light,vec2(c0.x,c1.y))*s0.x+texture(light,vec2(c1.x,c1.y))*s1.x)*s1.y;return r;}
+`,
+    PICTURE = `uniform int step;uniform vec3 rock;
+void main(){
+if(step==0){vec4 b=from(bg);o=vec4(b.rgb+rock*(1.-b.a)+glow().rgb*.2,1.);}
+else if(step==1){o=from(rest);}
+else{vec4 w=from(walls),l=glow();vec3 c=min(from(bg).rgb*3.,1.);
+o=vec4(w.rgb+(1.-w.a)*(c*(1.-l.a)+c*l.rgb)*l.a+l.rgb*w.a,w.a);}}`,
+    // one bit of the grid: from halfway to the point before to halfway to the next one, bent around the point itself
+    NET = `#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform sampler2D net;uniform vec2 size,at;uniform float k,gap,thin;uniform int kind;
+out float side;flat out float half_;flat out float power;
+vec4 node(ivec2 q){ivec2 n=textureSize(net,0);return texelFetch(net,clamp(q,ivec2(0),n-1),0);}
+vec2 spot(ivec2 q){q=clamp(q,ivec2(0),textureSize(net,0)-1);return vec2(q)*gap+node(q).xy;}
+void main(){
+ivec2 n=textureSize(net,0);int cells=n.x*n.y,id=gl_InstanceID%cells;bool down=gl_InstanceID>=cells;
+ivec2 q=ivec2(id%n.x,id/n.x),d=down?ivec2(0,1):ivec2(1,0);int line=down?q.x:q.y;
+vec4 me=node(q),was=node(q-d),next=node(q+d);bool big=line%4==0;
+float w=big?.042:.024;power=big?.5:.34;bool shown=me.z+was.z+next.z>.5;
+if(kind==1){float e=abs(me.x)+abs(me.y);w=.036;power=e<.08?0.:e<.2?.35:e<.4?.6:.9;shown=power>0.&&q.x>0&&q.y>0&&q.x<n.x-1&&q.y<n.y-1;}
+if(kind==2){w+=.01;power=1.;}
+if(kind==3){w=thin;power=.07;shown=line%5==4&&me.w>.5;}
+vec2 b=spot(q),a=(spot(q-d)+b)*.5,c=(b+spot(q+d))*.5;
+if(kind==3){if(was.w<.5)a=b;if(next.w<.5)c=b;}
+float t=float(gl_VertexID/2)/4.;vec2 p=mix(mix(a,b,t),mix(b,c,t),t),v=mix(b-a,c-b,t);if(dot(v,v)<1e-9)v=c-a;if(dot(v,v)<1e-9)v=vec2(d);v=normalize(v);
+half_=w*k*.5;side=(gl_VertexID%2==0?1.:-1.)*(half_+1.);p=p*k+at+vec2(-v.y,v.x)*side;
+gl_Position=shown?vec4(p.x/size.x*2.-1.,1.-p.y/size.y*2.,0.,1.):vec4(2.,2.,0.,1.);}`,
+    INK = `in float side;flat in float half_;flat in float power;uniform vec3 ink;uniform int kind;
+void main(){float a=clamp(min(side+.5,half_)-max(side-.5,-half_),0.,1.)*power;
+if(kind==2){o=vec4(glow().rgb*a*(1.-from(rest).a)*(1.-from(walls).a),0.);}else o=vec4(ink*a,a);}`,
+    FACE = `#version 300 es
+precision highp float;uniform vec2 size,at;uniform float k;layout(location=0) in vec2 p;layout(location=1) in vec4 c;out vec4 col;
+void main(){vec2 q=p*k+at;gl_Position=vec4(q.x/size.x*2.-1.,1.-q.y/size.y*2.,0.,1.);col=c;}`,
+    PLAIN = `#version 300 es
+precision mediump float;in vec4 col;out vec4 o;void main(){o=vec4(col.rgb*col.a,col.a);}`;
+  let S = null, // the graphics card's side of it: null not asked yet, false there is none
+    lost = 0;
+  function begin() {
+    const cv = document.createElement('canvas'),
+      gl = cv.getContext('webgl2', {
+        alpha: false,
+        antialias: true,
+        depth: false,
+        premultipliedAlpha: true,
+        failIfMajorPerformanceCaveat: !G.softGL,
+        powerPreference: 'high-performance',
+      });
+    if (!gl) return false;
+    const make = (v, f) => {
+      const p = gl.createProgram();
+      for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); gl.attachShader(p, q); } // prettier-ignore
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('floor: ' + (gl.getProgramInfoLog(p) || gl.getError()));
+      const u = {};
+      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--; ) {
+        const n = gl.getActiveUniform(p, i).name;
+        u[n] = gl.getUniformLocation(p, n);
+      }
+      return { p, u };
+    };
+    try {
+      S = {
+        cv,
+        gl,
+        picture: make(QUAD, HEAD + PICTURE),
+        net: make(NET, HEAD + INK),
+        face: make(FACE, PLAIN),
+        none: gl.createVertexArray(),
+        faces: gl.createVertexArray(),
+        buf: gl.createBuffer(),
+        seen: [],
+        room: new Float32Array(6 * 4096),
+      };
+    } catch (e) {
+      console.warn(e.message);
+      return false;
+    }
+    cv.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      S = ++lost > 2 ? false : null; // the next frame begins anew, or leaves it to the canvas for good
+    });
+    gl.bindVertexArray(S.faces);
+    gl.bindBuffer(gl.ARRAY_BUFFER, S.buf);
+    for (const [i, n, o] of [[0, 2, 0], [1, 4, 8]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 24, o); } // prettier-ignore
+    S.light = sheet(gl, gl.LINEAR);
+    S.bend = sheet(gl, gl.NEAREST);
+    gl.disable(gl.DITHER);
+    gl.enable(gl.BLEND);
+    return S;
+  }
+  function sheet(gl, how) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, how], [gl.TEXTURE_MAG_FILTER, how], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); // prettier-ignore
+    return t;
+  }
+  // a map's pictures go over once. The last few are kept
+  function sent(Z) {
+    const { gl, seen } = S;
+    let q = seen.find(q => q.bg === Z.bg && q.walls === Z.walls && q.rest === Z.rest);
+    if (!q) {
+      q = { bg: Z.bg, walls: Z.walls, rest: Z.rest, t: {} };
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      for (const n of ['bg', 'rest', 'walls']) {
+        q.t[n] = sheet(gl, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, Z[n]);
+      }
+    } else seen.splice(seen.indexOf(q), 1);
+    seen.push(q);
+    if (seen.length > 3) for (const t of Object.values(seen.shift().t)) gl.deleteTexture(t);
+    return q.t;
+  }
+  // Paints the ground onto g and says true, or false if the canvas has to do it.
+  // Z: the map's pictures, view: where they lie [x, y, w, h], k, bx, by: pixels a tile and the map's corner, m: the grid, L: the floor's light or null, lamps: for the rocks' faces
+  G.floor = (g, { W, H, Z, view, k, bx, by, m, L, lamps, F }) => {
+    if (S === null) S = begin();
+    if (way.canvas || !S || Math.max(W, H, Z.bg.width, Z.bg.height) > S.gl.getParameter(S.gl.MAX_TEXTURE_SIZE)) return false;
+    const { cv, gl } = S,
+      wall = Z.A.wall.map(v => v / 255),
+      rock = [1, 3, 5].map(i => parseInt(Z.A.rock.slice(i, i + 2), 16) / 255),
+      tint = q => wall.map(v => v + (1 - v) * q);
+    if (cv.width !== W || cv.height !== H) Object.assign(cv, { width: W, height: H });
+    gl.viewport(0, 0, W, H);
+    const T = sent(Z),
+      put = (i, t) => (gl.activeTexture(gl.TEXTURE0 + i), gl.bindTexture(gl.TEXTURE_2D, t));
+    put(0, T.bg);
+    put(1, T.rest);
+    put(2, T.walls);
+    put(3, S.light);
+    if (L && (S.lit !== L || S.count !== L.count)) {
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, L.w, L.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(L.img.data.buffer));
+      S.lit = L;
+      S.count = L.count;
+    }
+    // how far each point of the grid is from its place, whether it's by the road, and whether on turret ground
+    put(4, S.bend);
+    const n = m.c * m.r;
+    N.reach(m);
+    if (S.net4?.length !== n * 4) S.net4 = new Float32Array(n * 4);
+    for (let i = 0, q = S.net4; i < n; i++) {
+      q[i * 4] = m.x[i];
+      q[i * 4 + 1] = m.y[i];
+      q[i * 4 + 2] = m.on[i];
+      q[i * 4 + 3] = m.off[i];
+    }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, m.c, m.r, 0, gl.RGBA, gl.FLOAT, S.net4);
+    const use = ({ p, u }) => {
+        gl.useProgram(p);
+        gl.uniform2f(u.size, W, H);
+        gl.uniform2f(u.at, bx, by);
+        gl.uniform1f(u.k, k);
+        if (u.view) gl.uniform4f(u.view, ...view);
+        if (u.lamp) gl.uniform4f(u.lamp, L ? L.q : 1, 0, 0, 0);
+        if (u.lit) gl.uniform1f(u.lit, L ? 1 : 0);
+        for (const [i, t] of ['bg', 'rest', 'walls', 'light', 'net'].entries()) if (u[t]) gl.uniform1i(u[t], i);
+        return u;
+      },
+      over = () => gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA),
+      add = () => gl.blendFunc(gl.ONE, gl.ONE),
+      picture = i => {
+        const u = use(S.picture);
+        gl.bindVertexArray(S.none);
+        if (u.rock) gl.uniform3f(u.rock, ...rock);
+        gl.uniform1i(u.step, i);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      net = (kind, ink) => {
+        const u = use(S.net);
+        gl.bindVertexArray(S.none);
+        gl.uniform1i(u.kind, kind);
+        gl.uniform1f(u.gap, N.GAP);
+        gl.uniform1f(u.thin, Math.max(0.045, 1.2 / k));
+        gl.uniform3f(u.ink, ...ink);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 10, n * 2);
+      };
+    over();
+    picture(0);
+    net(0, tint(0.1));
+    net(1, tint(0.45));
+    picture(1);
+    net(3, tint(0.35));
+    // past the map's sides the wide grid just goes on; faces of the scenery that point at a lamp brighten
+    let q = 0;
+    const need = c => {
+        if ((q + c) * 6 <= S.room.length) return;
+        const old = S.room;
+        S.room = new Float32Array(old.length * 2);
+        S.room.set(old);
+      },
+      dot = (x, y, c) => (S.room.set([x, y, ...c], q * 6), q++),
+      ship = from => {
+        use(S.face);
+        gl.bindVertexArray(S.faces);
+        gl.bindBuffer(gl.ARRAY_BUFFER, S.buf);
+        gl.bufferData(gl.ARRAY_BUFFER, S.room.subarray(0, q * 6), gl.DYNAMIC_DRAW);
+        gl.drawArrays(gl.TRIANGLES, from, q - from);
+      },
+      faint = [...tint(0.35), 0.07],
+      w = Math.max(0.045, 1.2 / k) / 2;
+    N.beyond(m, Z.P.M, (x0, y0, x1, y1) => {
+      const [a, b] = x0 === x1 ? [w, 0] : [0, w];
+      need(6);
+      for (const [x, y] of [[x0 - a, y0 - b], [x0 + a, y0 + b], [x1 - a, y1 - b], [x1 - a, y1 - b], [x0 + a, y0 + b], [x1 + a, y1 + b]]) dot(x, y, faint); // prettier-ignore
+    });
+    if (q) ship(0);
+    if (L) {
+      q = 0;
+      N.facing(F, Z, lamps, (c, a, list) => {
+        const col = [...c.map(v => v / 255), a];
+        for (const { p } of list) {
+          need(p.length * 3);
+          for (let i = 2; i < p.length; i++) for (const v of [p[0], p[i - 1], p[i]]) dot(v[0], v[1], col);
+        }
+      });
+      add();
+      if (q) ship(0);
+    }
+    over();
+    picture(2);
+    if (L) {
+      add();
+      net(2, [1, 1, 1]);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.drawImage(cv, 0, 0);
+    return true;
+  };
+  // Where the page itself is painted without the graphics card, fetching the ground from it takes longer than painting it here. So when it's slow, both get a try and the faster one stays
+  let way = { canvas: false, took: [] };
+  const middle = l => l.sort((a, b) => a - b)[l.length >> 1];
+  G.floor.took = (ms, size) => {
+    if (!S || (way.done && way.size === size)) return;
+    if (way.size !== size) way = { size, canvas: false, took: [] };
+    if (way.took.push(ms) < 12) return;
+    const t = middle(way.took.slice(4)); // the first ones also send the pictures over
+    way.took = [];
+    if (!way.canvas) {
+      way.gl = t;
+      way.canvas = t > 8;
+      way.done = !way.canvas;
+    } else {
+      way.canvas = t < way.gl;
+      way.done = true;
+    }
+  };
+  G.floor.on = () => !!S && !way.canvas;
+  G.floor.again = () => {
+    S = null;
+    way = { canvas: false, took: [] };
+  }; // for tests
 })();
 </script>
 <script>
@@ -14800,7 +15144,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         wide = Math.max(wide, (r - l + 1) * FR);
         return o;
       }),
-      c = mk(wide, y),
+      c = N.soft(wide, y),
       g = c.getContext('2d');
     list.forEach((A, i) => {
       const [l, t, r, b] = cut[i],
@@ -14919,7 +15263,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         dpr = (this.dpr = Math.min(full, Math.max(Math.min(full, 1), (full * this.quality) / 2))); // k: how much bigger the page draws everything
       this.cv.width = Math.round(w * dpr);
       this.cv.height = Math.round(h * dpr);
-      this.layer = null;
       const F = sim.F;
       const [top, low] = this.inset || [0, 0],
         [r0, r1] = usedRows(sim.map); // the path and the ground right beside it stay clear of the bars above and below
@@ -15700,13 +16043,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           N.wave(m);
         }
       } else if (!m.still) Object.assign(m, N.net(F));
+      const L = lit ? this.lit(see) : [],
+        light = lit ? this.flow(dt, m, Z) : null,
+        far = sharp ? 1 : this.T / this.base.T,
+        view = sharp ? [0, 0] : [(this.X - this.base.X * far) * this.dpr, (this.Y - this.base.Y * far) * this.dpr];
+      if (G.floor(g, { W, H, Z, view: [...view, Z.bg.width * far, Z.bg.height * far], k, bx, by, m, L: light, lamps: L, F })) return base();
       if (!sharp) {
         g.fillStyle = Z.A.rock;
         g.fillRect(0, 0, W, H);
       }
       lay('bg');
-      const L = lit ? this.lit(see) : [];
-      if (lit) return this.floor(g, dt, m, Z, L, lay, base, see, k, bx, by);
+      if (lit) return this.floor(g, m, Z, light, L, lay, base, see, k, bx, by);
       base();
       N.drawNet(g, m, Z.A.wall, see);
       lay('rest');
@@ -15737,24 +16084,29 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             if (h > 0.12) N.glint(L, i / 2 + m.x[p], j / 2 + m.y[p], 0.75, wall, Math.min(1, h) * 2.4 * d);
           }
     }
-    // the ground during a run: the light flows over it, colors the grid and the road's edge, and spills onto the rocks
-    floor(g, dt, m, Z, lamps, lay, base, see, k, bx, by) {
+    // the floor's light one or more steps on
+    flow(dt, m, Z) {
       const { sim } = this,
-        F = sim.F,
-        W = this.cv.width,
-        H = this.cv.height;
+        F = sim.F;
       if (this.flood?.on !== sim || this.flood.F.C !== F.C || this.flood.F.R !== F.R) this.flood = Object.assign(N.flood(F), { on: sim });
       const L = this.flood,
         wall = (Z.A.hex ??= '#' + Z.A.wall.map(v => v.toString(16).padStart(2, '0')).join(''));
       L.left = Math.min(0.1, L.left + dt);
-      if (L.left > 1 / 30 || !L.shown) {
+      if (L.left > 1 / 30 || !L.count) {
         for (; L.left > 1 / 30; L.left -= 1 / 30) {
           this.shed(L, m, wall, 1 / 30);
           N.flow(L);
         }
         N.floodPicture(L);
-        L.shown = true;
       }
+      return L;
+    }
+    // Without the graphics card's own version (floor.js): the ground during a run: the light flows over it, colors the grid and the road's edge, and spills onto the rocks
+    floor(g, m, Z, L, lamps, lay, base, see, k, bx, by) {
+      const F = this.sim.F,
+        W = this.cv.width,
+        H = this.cv.height;
+      N.floodCanvas(L);
       if (this.lines?.width !== W || this.lines.height !== H) {
         this.lines = mk(W, H);
         this.spilt = N.half(W / 2, H / 2);
@@ -15852,13 +16204,13 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         see = [-bx / k, -by / k, (W - bx) / k, (H - by) / k], // the part of the map on the screen, in tiles
         near = !!this.zoom || !!this.cam,
         seen = (x, y, m = 0.9) => !near || (x > see[0] - m && x < see[2] + m && y > see[1] - m && y < see[3] + m);
-      if (this.layer?.width !== W || this.layer.height !== H) {
-        this.layer = mk(W, H);
-        this.small = [2, 4, 8, 20].map(n => N.half(W / n, H / n));
-      }
       if (this.home && this.dusky(g, k, bx, by)) return;
       const Q = this.home && this.yard(g, dt, al, k, bx, by); // the main menu paints itself, see yard.js
-      if (!Q) this.world(g, dt, k, bx, by, see);
+      if (!Q) {
+        const t = performance.now();
+        this.world(g, dt, k, bx, by, see);
+        G.floor.took(performance.now() - t, W + 'x' + H);
+      }
       const hp = Math.min(1, S.hp / sim.maxHp),
         power = (this.power = Math.min(1, Math.log10(Math.max(1, sim.stat('orbDmg'))) / 3));
       if (this.prep) {
@@ -16362,29 +16714,28 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.setLineDash([]);
         }
       }
-      // everything that shines goes on its own see-through picture, which is laid on top at the end together with its glow
-      const out = g,
-        glows = this.glows() && !Q;
+      // everything that shines: pictures with their glow around them, or laid on top at the end (see yard.js and shine.js)
+      const glows = this.glows(),
+        at = [k, bx, by],
+        stands = []; // the turrets and the orb, whose glow comes last
       if (Q) this.things(g, Q, 'c');
-      if (glows) {
-        g = this.layer.getContext('2d');
+      this.nth = (this.nth || 0) + 1;
+      const place = (id, o) => {
         g.setTransform(1, 0, 0, 1, 0, 0);
-        g.globalAlpha = 1;
-        g.globalCompositeOperation = 'source-over';
-        g.clearRect(0, 0, W, H);
-      }
+        stands.push([(o = this.stand(id, k, o)), g.globalAlpha]);
+        this.lay(g, at, o, 'c');
+        base();
+      };
       base();
       g.lineCap = g.lineJoin = 'round';
       if (!Q)
         for (const t of S.towers) {
           if (t.pot) continue;
           const still = t.halt > S.t;
-          if (still) {
-            g.save();
-            g.globalAlpha = 0.35;
-          }
-          this.tower(g, t);
-          if (still) g.restore();
+          if (still) g.globalAlpha = 0.35;
+          place(t, this.pose(t));
+          g.globalAlpha = 1;
+          this.chosen(g, t);
           if (still || t.pelt > 0.05) this.pelted(g, t, still ? (t.halt - S.t) / D.enemies.ranger.spit.stop : 0);
         }
       g.globalCompositeOperation = 'lighter';
@@ -16393,11 +16744,21 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalCompositeOperation = 'source-over';
         g.globalAlpha = 1;
         const z = 1.15 * (1 + this.orbKick * 0.06);
+        place('orb', {
+          x: F.ox,
+          y: F.oy,
+          half: 2.1,
+          key: 1 + Math.min(4, Math.floor(power * 5)),
+          pace: this.orbKick > 0.02 ? 60 : 30,
+          draw: g => {
+            g.scale(z, z);
+            N.orb(g, 1 + Math.min(4, Math.floor(power * 5)), time, hp, this.orbSkin?.body, k * 1.15);
+            this.cardRing?.(g, S.cards, 1.35, 0.35);
+          },
+        });
         g.save();
         g.translate(F.ox, F.oy);
         g.scale(z, z);
-        N.orb(g, 1 + Math.min(4, Math.floor(power * 5)), time, hp, this.orbSkin?.body, k * z);
-        this.cardRing?.(g, S.cards, 1.35, 0.35);
         if (S.film > 0 && sim.cd.bubble) {
           // the Bubble card: a thin soap bubble that gets clearer as it's used up
           const part = Math.min(1, S.film / (sim.cd.bubble * sim.maxHp)),
@@ -16435,23 +16796,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalCompositeOperation = 'lighter';
       }
       if (!this.home && !this.boom) this.guests?.(g);
-      // in the menu there is no picture of its own for what shines, so lines get their glow from wide, faint ones around them
-      const aura =
-        Q && this.glows()
-          ? line => {
-              const { lineWidth: w, globalAlpha: a } = g;
-              for (const [m, v] of [
-                [5, 0.08],
-                [2.6, 0.16],
-              ]) {
-                g.lineWidth = w * m;
-                g.globalAlpha = a * v;
-                line();
-              }
-              g.lineWidth = w;
-              g.globalAlpha = a;
-            }
-          : () => {};
+      // lines get their glow from wide, faint ones around them
+      const aura = line => glows && this.aura(g, g.lineWidth, line);
       // shots. Many at a time from the orb are drawn thinner
       const slim = Math.max(0.55, 1.05 - 0.05 * sim.stat('shots'));
       for (const s of S.shots) {
@@ -16461,28 +16807,21 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         const l = Math.hypot(s.x - s.px, s.y - s.py) || 1,
           dx = (s.x - s.px) / l,
           dy = (s.y - s.py) / l,
-          cx = x - dx * 0.4,
-          cy = y - dy * 0.4,
+          tint = ART.TOWER[s.kind] || '#dde4fb',
           big = (s.kind === 'cannon' ? 1.55 : s.kind === 'pebble' ? 0.75 : s.kind === 'orb' ? slim : 1) * (0.9 + power * 0.35);
-        if (Q && this.glows()) {
-          const b = N.ball(s.kind === 'orb' ? this.orbCol() : ART.TOWER[s.kind] || '#dde4fb');
-          g.globalAlpha = 0.5;
-          g.drawImage(b, cx - big, cy - big, big * 2, big * 2);
-          g.globalAlpha = 1;
-        }
-        for (const [L, w, f] of [
-          [1.05, 0.1, s.kind === 'orb' ? (this.orbSkin ? '#ffd9a0' : '#58c8ff') : ART.TOWER[s.kind] || '#dde4fb'],
-          [0.5, 0.06, '#fff'],
-        ]) {
-          g.fillStyle = f;
-          g.beginPath();
-          g.moveTo(x + dx * 0.12 * big, y + dy * 0.12 * big);
-          g.lineTo(x - dy * w * big, y + dx * w * big);
-          g.lineTo(x - dx * L * big, y - dy * L * big);
-          g.lineTo(x + dy * w * big, y - dx * w * big);
-          g.fill();
-        }
+        this.shot(
+          g,
+          at,
+          x,
+          y,
+          dx,
+          dy,
+          big,
+          s.kind === 'orb' ? (this.orbSkin ? '#ffd9a0' : '#58c8ff') : tint,
+          glows ? (s.kind === 'orb' ? this.orbCol() : tint) : '',
+        );
       }
+      g.globalCompositeOperation = 'source-over';
       // the pieces of the ones that fell
       let hn = 0;
       for (const p of this.shards) {
@@ -16494,23 +16833,12 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         p.vy *= 0.06 ** dt;
         p.a += p.spin * dt;
         if (!seen(p.x, p.y)) continue;
-        const z = p.z * (1 - p.t * 0.25);
-        g.save();
-        g.translate(p.x, p.y);
-        g.rotate(p.a);
-        g.scale(z * p.flip, z);
-        g.globalCompositeOperation = 'source-over';
         g.globalAlpha = (1 - p.t) ** 0.8;
-        g.strokeStyle = p.col;
-        g.lineWidth = 0.13;
-        aura(() => g.stroke(p.q.p));
-        g.stroke(p.q.p);
-        g.strokeStyle = 'rgba(255,255,255,.6)';
-        g.lineWidth = 0.04;
-        g.stroke(p.q.p);
-        g.restore();
+        this.shard(g, at, p, p.z * (1 - p.t * 0.25), glows);
       }
       this.shards.length = hn;
+      base();
+      g.globalCompositeOperation = 'lighter';
       // shock waves of light where something burst
       let sn = 0;
       for (const s of this.bubbles) {
@@ -16591,8 +16919,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.rings.length = n;
       n = 0;
       g.globalCompositeOperation = 'source-over';
-      g.lineCap = 'round';
-      g.lineWidth = 0.055;
       for (const p of this.bits) {
         if ((p.t += dt) > p.life) continue;
         this.bits[n++] = p;
@@ -16602,25 +16928,21 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         p.vy *= 0.94;
         g.globalAlpha = 1 - p.t / p.life;
         const v = Math.hypot(p.vx, p.vy) || 1,
-          l = p.size * Math.min(1.7, 0.3 + v * 0.25), // fast sparks are long
-          c = (p.vx / v) * l,
-          q = (p.vy / v) * l;
-        g.strokeStyle = p.col;
-        g.beginPath();
-        g.moveTo(p.x - c, p.y - q);
-        g.lineTo(p.x + c, p.y + q);
-        aura(() => g.stroke());
-        g.stroke();
+          l = p.size * Math.min(1.7, 0.3 + v * 0.25); // fast sparks are long
+        this.spark(g, at, p.x, p.y, l, p.vx / v, p.vy / v, p.col, glows);
       }
       this.bits.length = n;
       g.globalAlpha = 1;
+      this.tidy();
       if (glows) {
-        g = out;
         g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = 'lighter';
+        for (const [o, a] of stands) {
+          g.globalAlpha = a;
+          this.lay(g, at, o, 'h');
+        }
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
-        g.drawImage(this.layer, 0, 0);
-        N.bloom(g, this.layer, [0.34, 0.26, 0.22], this.small);
       }
       if (Q) return this.yardTop(g, Q, k, bx, by);
       base();
@@ -17059,15 +17381,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         y = t.r + 0.5;
       if (t.type === 'wall') {
         this.wall(g, t);
-        if (this.placing?.moving !== t && this.picked !== t) return;
-        g.strokeStyle = 'rgba(255,214,90,.6)';
-        g.lineWidth = 0.05;
-        g.beginPath();
-        g.arc(x, y, this.sim.tool('tollReach'), 0, TAU);
-        g.stroke();
         return;
       }
-      const sel = this.placing?.moving === t || this.picked === t;
       if (D.towers[t.type].ult) {
         const id = t.type,
           sky = D.towers[id].sky,
@@ -17093,7 +17408,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.save();
         g.translate(x, y);
         g.scale(0.62, 0.62);
-        const at = this.picked?.pot ? this.picked : null; // one of the turrets in the pot
         if (id === 'pot') {
           const P = this.placing,
             inside = this.sim.inPot;
@@ -17108,20 +17422,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           );
         } else ART.ultimate(g, id, lv, this.time, t.a || 0, Math.max(0, Math.min(1, how)));
         g.restore();
-        if (id === 'pot' && at) {
-          g.strokeStyle = 'rgba(190,215,255,.5)';
-          g.lineWidth = 0.05;
-          g.beginPath();
-          g.arc(x, y, this.sim.tw(at.type).range * this.sim.tool('potReach'), 0, TAU);
-          g.stroke();
-        }
-        if (sel) {
-          g.strokeStyle = 'rgba(190,215,255,.5)';
-          g.lineWidth = 0.05;
-          g.beginPath();
-          g.arc(x, y, id === 'midas' ? this.sim.ult(id, 0) : this.sim.reachOf(id), 0, TAU);
-          g.stroke();
-        }
         return;
       }
       const power = this.power || 0,
@@ -17133,13 +17433,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.scale(1 - back, 1 - back);
       G.drawTower(g, t.type, 1 + Math.min(2, Math.floor(power * 3)), T.digs ? (this.sim.S.t > 0 && !this.sim.S.over ? this.sim.S.t : 0) : this.time + t.c, t.a);
       g.restore();
-      if (sel) {
-        g.strokeStyle = '#fff';
-        g.lineWidth = 0.05;
-        g.beginPath();
-        g.arc(x, y, 0.58, 0, TAU);
-        g.stroke();
-      }
       const fi = (D.forms[t.type] || []).findIndex(f => this.sim.fm[f.id]);
       if (fi >= 0) {
         g.lineCap = 'round';
@@ -17157,12 +17450,46 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.stroke();
         }
       } // one dot or two: which form it has
-      if (sel) {
-        g.strokeStyle = 'rgba(190,215,255,.5)';
-        g.beginPath();
-        g.arc(x, y, this.sim.tw(t.type).range, 0, TAU);
-        g.stroke();
+    }
+    // rings around the turret the player picked: how far it reaches
+    chosen(g, t) {
+      const id = t.type,
+        T = D.towers[id],
+        { sim, picked } = this,
+        ring = (r, col) => {
+          g.strokeStyle = col;
+          g.lineWidth = 0.05;
+          g.beginPath();
+          g.arc(t.c + 0.5, t.r + 0.5, r, 0, TAU);
+          g.stroke();
+        },
+        pale = 'rgba(190,215,255,.5)';
+      if (id === 'pot' && picked?.pot) ring(sim.tw(picked.type).range * sim.tool('potReach'), pale);
+      if (T.sky || (this.placing?.moving !== t && picked !== t)) return;
+      if (id === 'wall') ring(sim.tool('tollReach'), 'rgba(255,214,90,.6)');
+      else if (T.ult) ring(id === 'midas' ? sim.ult(id, 0) : sim.reachOf(id), pale);
+      else {
+        ring(0.58, '#fff');
+        ring(sim.tw(id).range, pale);
       }
+    }
+    // a turret for shine.js: where its picture goes, how far it reaches, and what changes how it looks at once
+    pose(t) {
+      const T = D.towers[t.type],
+        spot = t.type === 'wall' && (t.w?.c === t.c && t.w.r === t.r ? t.w : this.sim.wallSpot(t.c + 0.5, t.r + 0.5, 99)),
+        a = this.sim.S.t * 0.21 - 0.9,
+        [x, y] = spot ? [spot.x, spot.y] : T.sky ? [this.sim.F.ox + Math.cos(a) * 1.9, this.sim.F.oy + Math.sin(a) * 1.9] : [t.c + 0.5, t.r + 0.5],
+        cd = T.ult ? 0 : 1 / this.sim.tw(t.type).rate;
+      return {
+        x,
+        y,
+        half: spot ? spot.half + 0.6 : T.ult ? 1 : 0.8,
+        key: [(t.a * 40) | 0, T.ult ? 0 : (Math.min(0.12, Math.max(0, t.cd - cd + 0.15) * 0.8) * 60) | 0, t.cd > cd + 0.1, this.power].join(),
+        draw: g => {
+          g.translate(-x, -y);
+          this.tower(g, t);
+        },
+      };
     }
   };
 })();
@@ -17547,6 +17874,156 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (o) this.dusk.box = b;
     },
   });
+})();
+</script>
+<script>
+// What shines in a run: turrets, the orb, shots and sparks. They used to be drawn on a see-through picture as big as the screen, which then went over to the graphics card in full for every frame.
+// Now each turret and the orb is a small picture of its own with its glow (G.photo in yard.js), and everything that flies is a ready-made picture that already has its glow around it.
+(() => {
+  const N = G.neon,
+    TAU = Math.PI * 2;
+  const RIM = 0.0275, // half as wide as a spark is
+    LONG = [1, 1.6, 2.4, 3.4, 4.8, 6.8, 9.6, 13.5]; // how long sparks can be, in half widths
+  const pics = new Map(); // ready-made pictures. x0 and y0: where they start, w and h: how big they are, all in the measure of the thing
+  const made = (key, x0, y0, w, h, px, draw) => {
+    let p = pics.get(key);
+    if (p) return p;
+    if (pics.size > 700) pics.clear();
+    const c = N.soft(Math.ceil(w * px), Math.ceil(h * px)),
+      g = c.getContext('2d');
+    g.setTransform(px, 0, 0, px, -x0 * px, -y0 * px);
+    g.lineCap = g.lineJoin = 'round';
+    draw(g);
+    p = { c: N.print(c), x0, y0, w, h };
+    pics.set(key, p);
+    return p;
+  };
+  // the glow of a line is two wide, faint ones around it
+  const aura = (g, w, line) => {
+    for (const [m, v] of [
+      [5, 0.08],
+      [2.6, 0.16],
+    ]) {
+      // prettier-ignore
+      g.lineWidth = w * m;
+      g.globalAlpha = v;
+      line();
+    }
+    g.lineWidth = w;
+    g.globalAlpha = 1;
+    line();
+  };
+  const fine = px => (px < 60 ? 64 : px < 120 ? 128 : 256); // how many pixels a tile gets in these pictures
+
+  Object.assign(G.Renderer.prototype, {
+    aura,
+    // a spark from its middle (x, y): l long to each side, pointing at c, s
+    spark(g, base, x, y, l, c, s, col, glow) {
+      const [k, bx, by] = base,
+        long = l / RIM;
+      let i = 0;
+      while (i < LONG.length - 1 && LONG[i + 1] < long * 1.1) i++;
+      const f = fine(k),
+        p = made(`s${i}${f}${glow ? 1 : 0}${col}`, -LONG[i] * RIM - 0.19, -0.19, LONG[i] * RIM * 2 + 0.38, 0.38, f, q => {
+          const line = () => (q.beginPath(), q.moveTo(-LONG[i] * RIM, 0), q.lineTo(LONG[i] * RIM + 0.001, 0), q.stroke());
+          q.strokeStyle = col;
+          if (glow) aura(q, RIM * 2, line);
+          q.lineWidth = RIM * 2;
+          line();
+        }),
+        z = (long + 1) / (LONG[i] + 1); // the little that's missing to its true length
+      g.setTransform(k * c * z, k * s * z, -k * s, k * c, bx + x * k, by + y * k);
+      g.drawImage(p.c, p.x0, p.y0, p.w, p.h);
+    },
+    shot(g, base, x, y, dx, dy, big, col, light) {
+      const [k, bx, by] = base,
+        f = fine(k),
+        p = made(`b${f}${light}${col}`, -1.4, -1, 2, 2, f, q => {
+          if (light) {
+            q.globalAlpha = 0.5;
+            q.drawImage(N.ball(light), -1.4, -1, 2, 2);
+            q.globalAlpha = 1;
+          }
+          for (const [L, w, c] of [
+            [1.05, 0.1, col],
+            [0.5, 0.06, '#fff'],
+          ]) {
+            // prettier-ignore
+            q.fillStyle = c;
+            q.beginPath();
+            q.moveTo(0.12, 0);
+            q.lineTo(0, w);
+            q.lineTo(-L, 0);
+            q.lineTo(0, -w);
+            q.fill();
+          }
+        }),
+        z = k * big;
+      g.setTransform(z * dx, z * dy, -z * dy, z * dx, bx + x * k, by + y * k);
+      g.drawImage(p.c, p.x0, p.y0, p.w, p.h);
+    },
+    // a piece of a fallen enemy. z: how big, it turns by a
+    shard(g, base, p, z, glow) {
+      const [k, bx, by] = base,
+        f = fine(k * p.z * 0.5) * 2,
+        c = Math.cos(p.a) * k * z,
+        s = Math.sin(p.a) * k * z,
+        o = made((p.q.id ??= 'p' + ++count) + f + (glow ? 1 : 0) + p.col, -0.8, -0.8, 1.6, 1.6, f, q => {
+          const line = () => q.stroke(p.q.p);
+          q.strokeStyle = p.col;
+          if (glow) aura(q, 0.13, line);
+          q.lineWidth = 0.13;
+          line();
+          q.strokeStyle = 'rgba(255,255,255,.6)';
+          q.lineWidth = 0.04;
+          line();
+        });
+      g.setTransform(c * p.flip, s * p.flip, -s, c, bx + p.x * k, by + p.y * k);
+      g.drawImage(o.c, o.x0, o.y0, o.w, o.h);
+    },
+    // ---- turrets and the orb. id: whose picture. key: a new picture at once when this changes (at most 60 a second), otherwise pace times a second
+    stand(id, k, { x, y, half, key, pace = 30, draw }) {
+      const now = performance.now() / 1000,
+        all = (this.stood ??= new Map()),
+        o = all.get(id) || { p: null, at: 0, shone: 0 },
+        glow = this.glows() && this.GLOW,
+        since = now - o.at,
+        moves = (this.cam || this.loose != null) && o.p; // while the camera moves, the picture it has is stretched
+      if (!moves || k / o.p.k > 1.7 || k / o.p.k < 0.6) {
+        const same = o.p && o.p.k === k && o.half === half && o.p.glow === glow,
+          fresh = !same || since > 1 / pace - 0.004 || (key !== o.key && since > 0.013),
+          late = !same || now - o.shone > 0.1;
+        if (fresh) {
+          o.p = G.photo(o.p, { k, half, glow, fresh, late, draw });
+          o.p.k = k;
+          o.half = half;
+          o.key = key;
+          o.at = now;
+          if (late) o.shone = now;
+        }
+      }
+      o.x = x;
+      o.y = y;
+      o.seen = this.nth;
+      all.set(id, o);
+      return o;
+    },
+    // lays one down: itself ('c') or its glow ('h')
+    lay(g, [k, bx, by], o, what) {
+      const p = o.p[what],
+        s = (p.width * k) / o.p.k,
+        x = bx + o.x * k - s / 2,
+        y = by + o.y * k - s / 2;
+      if (x > this.cv.width || y > this.cv.height || x + s < 0 || y + s < 0) return;
+      if (s === p.width) g.drawImage(p, Math.round(x), Math.round(y));
+      else g.drawImage(p, x, y, s, s);
+    },
+    // forgets the pictures of turrets that are gone
+    tidy() {
+      for (const [id, o] of this.stood || []) if (o.seen !== this.nth) this.stood.delete(id);
+    },
+  });
+  let count = 0;
 })();
 </script>
 <script>
@@ -20039,7 +20516,7 @@ G.makeWalls = M => {
     c.height = Math.max(1, Math.round(h * d));
     c.style.width = px(w);
     c.style.height = px(h);
-    paint(c, c.getContext('2d'));
+    paint(c, c.getContext('2d', { willReadFrequently: true })); // stays with the processor, which draws many small lines far faster
     return c;
   };
   const shown = id => G.goals.shown(id, app.save),
@@ -20258,7 +20735,7 @@ G.makeWalls = M => {
           how = need && where ? `Wave ${num(need)} in ${low(where)}` : c.soon?.after,
           known = c.open || !c.m;
         if (i) tube(X(i - 1) + w / 2, X(i) - w / 2, y, c.open ? 1e4 : 0, '#7dff9e');
-        const pic = c.m && (pics[key] ??= art(w - 8, h - 8, cv => ART.mapPic(cv, D.maps[c.m], G.field(c.m), c.open ? 'open' : 'locked', 0)));
+        const pic = c.m && (pics[key] ??= art(w - 8, h - 8, cv => ART.mapPic(cv, D.maps[c.m], G.outline(c.m), c.open ? 'open' : 'locked', 0)));
         plate('map.' + (c.m || i), X(i), y, w, h, {
           col: c.open ? D.maps[c.m].colors.edge : GREY,
           cls: 'mapcard' + (c.m === at ? ' here' : ''),
@@ -21306,7 +21783,7 @@ G.makeAfter = M => {
       const c = el('canvas', 'map');
       c.width = 640;
       c.height = 380;
-      ART.mapPic(c, D.maps[u.id], G.field(u.id), 'open', 0);
+      ART.mapPic(c, D.maps[u.id], G.outline(u.id), 'open', 0);
       return c;
     }
     return span(svg(g.icon));
@@ -26026,6 +26503,14 @@ G.makeShape = M => {
       } else if (R.slow > 90 && R.easy < 3) {
         R.thin = ++R.easy > 2;
         R.slow = 0;
+        R.trust = R.trust ? R.trust * 3 : 20;
+      } else if (R.easy) {
+        // back again after a while without trouble, and later each time
+        R.fine = raw < 18 ? (R.fine || 0) + raw / 1000 : Math.max(0, (R.fine || 0) - 1);
+        if (R.fine > R.trust) {
+          R.thin = --R.easy > 2;
+          R.fine = 0;
+        }
       }
     } // struggling: draw at a lower resolution, then without the moving light, without the glow, and with fewer sparks, never fewer ants
   }
