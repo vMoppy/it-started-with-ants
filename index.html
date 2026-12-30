@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0531","v":"0.1.52.3","notes":"Shooters now go for your turrets too. After five hits a turret stops for 2 seconds. Aim at shooters first, slow them, or place turrets further from the road. All the Ultimate Towers you own can stand in the same run. Presets open with the second map. Enemies and your own ants and giants are drawn a bit smaller. Fixed: a bright bar on the boss ant."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0704","v":"0.1.53.0","notes":"New turret ground on every map. Light on the road now flows and mixes. Enemies redrawn, and they break apart. New explosions. Module tiers are now grey, green, blue, purple, yellow and red. Common cards are gray and rare cards are blue. Every map's song unlocks at wave 2,500; songs you already earned stay yours."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -3085,11 +3085,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
     songs: [
       { id: 'glow' },
       { id: 'late' },
-      { id: 'ants', map: 'map1', wave: 3500 },
-      { id: 'squirrel', map: 'map2', wave: 2250 },
-      { id: 'gnome', map: 'map3', wave: 1500 },
-      { id: 'goblin', map: 'map4', wave: 1000 },
-      { id: 'orc', map: 'map5', wave: 750 },
+      { id: 'ants', map: 'map1', wave: 2500 },
+      { id: 'squirrel', map: 'map2', wave: 2500 },
+      { id: 'gnome', map: 'map3', wave: 2500 },
+      { id: 'goblin', map: 'map4', wave: 2500 },
+      { id: 'orc', map: 'map5', wave: 2500 },
     ],
     skinGain: 0.01,
     skins: [
@@ -9241,7 +9241,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 16,
+  const VERSION = 17,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -9281,6 +9281,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       repeat: false,
     },
     ach: {},
+    songs: [], // songs earned when they opened at an earlier wave
     perks: { first: '', order: [], ban: [], auto: true }, // First pick, Priority slots, and Auto pick's switch (src/perks.js)
     pins: [],
     wear: {},
@@ -9353,6 +9354,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     13: labRepeat,
     14: newSkills,
     15: newModules,
+    16: keepSongs,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -9367,6 +9369,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.52.4: every map's song opens at wave 2,500. Whoever earned one earlier keeps it
+  function keepSongs(d) {
+    const was = { ants: ['map1', 3500], squirrel: ['map2', 2250], gnome: ['map3', 1500], goblin: ['map4', 1000], orc: ['map5', 750] };
+    d.songs = Object.keys(was).filter(k => (d.maps?.[was[k][0]]?.best || 0) >= was[k][1]);
     return d;
   }
   // v0.1.50.0: modules like The Tower's. G.mods2.turn does the work, for every save. The step is here so that no older version opens one of these
@@ -10697,7 +10705,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       for (const m in D.maps) for (const k of D.skins) if ((d.maps[m]?.best || 0) >= k.wave) o.push({ map: m, kind: k.id });
       return o;
     },
-    songs: d => D.songs.filter(s => !s.map || (d.maps[s.map]?.best || 0) >= s.wave),
+    songs: d => D.songs.filter(s => !s.map || (d.maps[s.map]?.best || 0) >= s.wave || (Array.isArray(d.songs) && d.songs.includes(s.id))),
     owns: (d, m, kind) => (d.maps[m]?.best || 0) >= D.skins.find(k => k.id === kind).wave,
     boost: d => ({
       gain: goals.gains(d),
@@ -12807,12 +12815,35 @@ const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), css = (v, 
 const box = (who, kind) => { let a = 9, b = 9, c = -9, d = -9; for (let i = 0; i < 6; i++) for (const q of make(who, kind, i / 6 * TAU).plates) for (const [x, y] of q) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
 const fits = {}, fit = (who, kind) => fits[who + kind] ??= (() => { const [a, b, c, d] = box(who, kind); const big = kind === 'boss' ? 1.1 : 1; return { k: big * Math.min(1.36 / Math.sqrt((c - a) * (d - b)), 1.75 / Math.max(c - a, d - b)), x: (a + c) / 2, y: (b + d) / 2 }; })();
 // how far a drawing reaches from its middle, legs, shield and light included, so its picture can be cut to size
-ART.reach = (who, kind) => { const Z = fit(who, kind); let w = 0, h = 0; const at = (x, y) => { w = Math.max(w, Math.abs(x - Z.x)); h = Math.max(h, Math.abs(y - Z.y)); }; for (let i = 0; i < 6; i++) { const B = make(who, kind, i / 6 * TAU), c = B.core; for (const q of [...B.plates, ...B.limbs]) for (const p of q) at(...p); if (kind === 'ranger') { at(c[0] + .2, c[1] + .2); at(c[0] - .2, c[1] - .2); } } if (kind === 'shielder') { at(Z.x + .95 / Z.k, Z.y); at(Z.x, Z.y + .7 / Z.k); } return [w * Z.k + .1, h * Z.k + .1]; };
+ART.reach = (who, kind) => { const Z = fit(who, kind); let w = 0, h = 0; const at = (x, y) => { w = Math.max(w, Math.abs(x - Z.x)); h = Math.max(h, Math.abs(y - Z.y)); }; for (let i = 0; i < 6; i++) { const B = make(who, kind, i / 6 * TAU), c = B.core; for (const q of [...B.plates, ...B.limbs]) for (const p of q) at(...p); if (kind === 'ranger') { at(c[0] + .2, c[1] + .2); at(c[0] - .2, c[1] - .2); } } if (kind === 'shielder') { at(Z.x + .95 / Z.k, Z.y); at(Z.x, Z.y + .7 / Z.k); } return [w * Z.k + .15, h * Z.k + .15]; };
 ART.inside = .1; // how much color the insides hold: .1 is a neon tube, .4 a lit panel
 ART.upright = { squirrel: true, gnome: true, goblin: true, orc: true }; // these never turn upside down: they face left or right and lean a little
+ART.line = 3.7; // how thick the neon is, in times `wide`
+// One body: every part is drawn, then all of them are emptied together, so only the tube round the whole thing is left, equally bright everywhere
+const joined = (g, who, kind, step, wide, white, color, inside) => {
+  const Z = fit(who, kind), B = make(who, kind, step * TAU), c = white ? [255, 255, 255] : rgb(color || ART.KIND[kind]), z = Z.k * ART.trim, W = Math.min(wide, .042) * ART.line / z * (kind === 'tank' ? .8 : 1);
+  const trace = (l, open) => { g.beginPath(); for (const q of l) { q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (!open) g.closePath(); } }, line = (w, v) => { g.lineWidth = W * w; g.strokeStyle = v.length ? css(v) : v; g.stroke(); }, tube = (l, v, w, open) => { trace(l, open); line(w, v); line(w * .3, mix(v, .55)); };
+  g.save(); g.scale(z, z); g.translate(-Z.x, -Z.y); g.lineCap = 'round'; g.lineJoin = 'miter'; g.miterLimit = 3;
+  // a breath of dark parts it from its neighbors
+  trace(B.plates); g.lineWidth = W * 2.9; g.strokeStyle = 'rgba(3,2,10,.55)'; g.stroke();
+  if (who !== 'goblin') tube(B.limbs, c, .62, true);
+  trace(B.plates); line(2, c); line(1.3, mix(c, .5)); line(.85, c);
+  // dark in the middle, lit by its own tube towards the edge
+  const dark = g.createRadialGradient(Z.x, Z.y, 0, Z.x, Z.y, .85 / Z.k); dark.addColorStop(0, css(c.map(v => v * inside * .3))); dark.addColorStop(1, css(c.map(v => v * Math.min(.95, inside * 1.35)))); g.fillStyle = dark; for (const q of B.plates) { trace([q]); g.fill(); } trace(B.plates); line(.3, dark);
+  for (const q of B.plates) if (q.pale) { const v = mix(c, .5); trace([q]); g.fillStyle = css(v.map(n => n * Math.max(.15, inside))); g.fill(); tube([q], v, .8); }
+  if (kind === 'tank') tube(B.wires, c, .65, true);
+  if (B.eyes) tube(B.eyes, mix(c, .75), .75, true);
+  if (kind === 'ranger') { const [x, y] = B.core, a = g.createRadialGradient(x, y, 0, x, y, .2); a.addColorStop(0, '#fff'); a.addColorStop(.4, css(mix(c, .55))); a.addColorStop(1, css(c, 0)); g.fillStyle = a; g.beginPath(); g.arc(x, y, .2, 0, TAU); g.fill(); }
+  if (kind === 'shielder') { g.translate(Z.x, Z.y); g.scale(1 / z, 1 / z); g.beginPath(); g.arc(0, 0, .86, -.85, .85); g.lineWidth = W * z * .9; g.strokeStyle = css(c); g.stroke(); g.lineWidth = W * z * .3; g.strokeStyle = css(mix(c, .55)); g.stroke(); }
+  g.restore();
+};
+ART.trim = .95; // the tube lies outside the shape, so the shape is a little smaller
+// the parts of a beaten enemy: { x, y: where the part sat, p: its outline round its own middle }, for a body of size 1
+const bits = {}; ART.pieces = (who, kind) => bits[who + kind] ??= (() => { const Z = fit(who, kind), z = Z.k * ART.trim; return make(who, kind, 0).plates.map(q => { let x = 0, y = 0; for (const p of q) { x += p[0] / q.length; y += p[1] / q.length; } const p = new Path2D; for (const [a, b] of q) p.lineTo((a - x) * z, (b - y) * z); p.closePath(); return { x: (x - Z.x) * z, y: (y - Z.y) * z, p }; }); })();
 // life: how much light is left inside, 1 at full health down to 0. The lines never dim, so a hurt crowd is as easy to see as a fresh one. Leave it out for the plain look
 ART.enemy = (g, who, kind, step = 0, wide = .04, white = false, color, life) => {
   const inside = life == null ? ART.inside : .01 + .6 * life ** 1.4;
+  if (kind !== 'boss') return joined(g, who, kind, step, wide, white, color, inside);
   const Z = fit(who, kind), B = make(who, kind, step * TAU), c = white ? [255, 255, 255] : rgb(color || ART.KIND[kind]), hot = mix(c, .55), line = c, path = (q, open) => { g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (!open) g.closePath(); };
   g.save(); g.scale(Z.k, Z.k); g.translate(-Z.x, -Z.y); wide /= Z.k; g.lineCap = 'round'; g.lineJoin = 'miter'; g.miterLimit = 3;
   const glow = (q, open, k = 1) => { path(q, open); g.strokeStyle = css(line); g.lineWidth = wide * 2.6 * k; g.stroke(); g.strokeStyle = css(hot); g.lineWidth = wide * .8 * k; g.stroke(); };
@@ -13060,7 +13091,7 @@ A.gem = (g, t = 0) => {
   g.strokeStyle = '#ffd3e6'; g.lineWidth = .05; shape(g, ...Array.from({ length: 8 }, (_, i) => P(R, i, 8, o))); g.stroke(); g.fillStyle = 'rgba(255,255,255,.85)'; shape(g, [-.14, -.12], [.02, -.18], [-.05, -.02], [-.17, .03]); g.fill(); g.fillStyle = '#fff'; spark(g, .27, -.3, .16 + .03 * S(t * 3)); g.restore();
 };
 // ---------- cards ----------
-A.RARE = { common: '#8fc2ff', rare: '#ffc861', epic: '#ff6cf0' };
+A.RARE = { common: '#b6bccb', rare: '#58a8ff', epic: '#ff6cf0' };
 // what each one shows: rarity, icon, the picture's color
 A.CARDS = { heavyHitter: ['common', 'hammer', '#ff6b5e'], quickHands: ['common', 'quick', '#ffe95c'], thickShell: ['common', 'shell', '#a9c8ff'], greenThumb: ['common', 'sprout', '#7dff9e'], longSight: ['common', 'eye', '#6fdcff'], coinPurse: ['common', 'purse', '#ffd98a'], deepPockets: ['common', 'note', '#7ef0c8'], loadedSpring: ['common', 'spring', '#ffb03b'], brightStar: ['common', 'brightStar', '#79dcff'], sharpEdges: ['common', 'edges', '#ff7b8e'], padding: ['common', 'padding', '#b9b4ff'],
   crowdControl: ['rare', 'crowd', '#ff9142'], bountyBoard: ['rare', 'bounty', '#ffd98a'], secondWind: ['rare', 'secondWind', '#ff7aa8'], luckyFind: ['rare', 'clover', '#7dff9e'], headStart: ['rare', 'headStart', '#ffb861'], lightFeet: ['rare', 'feather', '#dfe8ff'], coldSnap: ['rare', 'flake', '#a9dcff'], luckySeven: ['rare', 'seven', '#ffe95c'], warDrum: ['rare', 'drum', '#ff8a5c'], keenEye: ['rare', 'keenEye', '#ffe95c'], overcharge: ['rare', 'overcharge', '#5ef2ff'],
@@ -13137,7 +13168,7 @@ Object.assign(A.ICONS, {
   heavyLegs: `M3 1.500h6.500v9l5 2.500c1 .6 1.500 1.300 1.500 2.500H3zM3 5.500h6.500M2 18.500h9.500${ring(18.3, 18.8, 4)}M13.500 5.500h2.300a2.500 2.500 0 012.500 2.500v1.500M18.300 12v2.800M9.500 5.500h1.500M17 17.200l1-.7`,
   stardust: 'M10 2.500l1.900 6L18 10.500l-6.100 1.900-1.900 6-1.900-6L2 10.500l6.100-2zM19 14l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1zM19 2.500v4M17 4.500h4M5 18.500v3M3.500 20h3', dice: `M12 1.500l9 5v11l-9 5-9-5v-11zM3 6.500l9 5 9-5M12 11.500v11M12 6.400v.2M7.500 12.500v.2M6 16.500v.2M16.500 14.700v.2`,
 });
-A.RARE = { ...A.RARE, legendary: '#ff7a3c', mythic: '#6dffd9', ancestral: '#b6ff5c' };
+A.TIER = { common: '#b6bccb', rare: '#56e08c', epic: '#58a8ff', legendary: '#b77bff', mythic: '#ffdc4a', ancestral: '#ff4b5c' }; // Moppy's order: grey, green, blue, purple, yellow, red
 // what each one shows: type, icon, the picture's color
 A.MODULES = { loneWolf: ['attack', '#a9c8ff'], mixedCompany: ['attack', '#ffe95c'], spillover: ['attack', '#ff7b5e'], homeGround: ['defence', '#79dcff'], overgrowth: ['defence', '#7dff9e'], spikyShell: ['defence', '#ff9a5c'], crowdMoney: ['economy', '#ffd35e'], earlyBird: ['economy', '#ffb35c'], piggyBank: ['economy', '#ff9cc6'], twinStars: ['ultimate', '#d79bff'], sharedSpark: ['ultimate', '#5ef2ff'], oldFriends: ['ultimate', '#ff7aa8'],
   hardLanding: ['ultimate', '#ffb067'], secondHelping: ['ultimate', '#ff8a5c'], sweetSap: ['ultimate', '#ffc94d'], sunburst: ['attack', '#ffe27a'], familyBusiness: ['attack', '#ff9a5c'], fullMoon: ['defence', '#bfe6ff'], heavyBricks: ['defence', '#ff8f7a'], softGold: ['economy', '#ffd35e'], perkCollector: ['attack', '#7dffcf'], stickyShots: ['defence', '#b6f25c'], heavyLegs: ['defence', '#8fb8ff'] };
@@ -13149,7 +13180,7 @@ const outline = (g, type, k = 1) => {
   const n = type === 'economy' ? 10 : 16, dip = type === 'economy' ? 1 : .8; shape(g, ...Array.from({ length: n }, (_, i) => { const a = i * TAU / n, r = (type === 'economy' ? .84 : 1) * (i % 2 ? dip : 1) * k; return [S(a) * r, -C(a) * r]; }));
 };
 A.module = (g, id, rarity, { stars = 0, t = 0 } = {}) => {
-  const own = A.MODULES[id], type = own ? own[0] : id, n = ORDER.indexOf(rarity), col = A.RARE[rarity] || '#46507a', art = own ? own[1] : col; g.save(); pen(g, col, .055);
+  const own = A.MODULES[id], type = own ? own[0] : id, n = ORDER.indexOf(rarity), col = A.TIER[rarity] || '#46507a', art = own ? own[1] : col; g.save(); pen(g, col, .055);
   if (n < 0) { g.setLineDash([.14, .12]); outline(g, type); both(g); g.setLineDash([]); g.globalAlpha = .5; A.glyph(g, TYPE[type], col, .7, 1.7); g.restore(); return; } // an empty socket
   if (n > 2) { const G = g.createRadialGradient(0, 0, .5, 0, 0, 1.3); G.addColorStop(0, col + '66'); G.addColorStop(1, col + '00'); g.fillStyle = G; dot(g, 0, 0, 1.3); g.fill(); g.fillStyle = DARK; }
   outline(g, type); both(g); g.save(); g.clip(); const G = g.createRadialGradient(0, 0, 0, 0, 0, .95); G.addColorStop(0, art + '55'); G.addColorStop(1, art + '0c'); g.fillStyle = G; g.fillRect(-1, -1, 2, 2);
@@ -13162,7 +13193,7 @@ A.module = (g, id, rarity, { stars = 0, t = 0 } = {}) => {
 };
 // ---------- the case: a cut box whose lid slides up in two halves, a light on it for each type ----------
 A.crate = (g, open = 0, rarity = 'rare', t = 0) => {
-  const col = '#8fa4ff', glow = A.RARE[rarity] || col, o = Math.min(1, open), f = '#10163a'; g.save();
+  const col = '#8fa4ff', glow = A.TIER[rarity] || col, o = Math.min(1, open), f = '#10163a'; g.save();
   if (o) { const G = g.createRadialGradient(0, -.2, 0, 0, -.35, 1.15); G.addColorStop(0, glow + 'dd'); G.addColorStop(.35, glow + '55'); G.addColorStop(1, glow + '00'); g.globalAlpha = o; g.fillStyle = G; dot(g, 0, -.25, 1.15); g.fill(); const F = g.createLinearGradient(0, -.05, 0, -1.1); F.addColorStop(0, glow); F.addColorStop(1, glow + '00'); g.fillStyle = F; g.globalAlpha = .4 * o; for (let i = -2; i <= 2; i++) { shape(g, [i * .1 - .04, -.05], [i * .1 + .04, -.05], [i * .42 + .1, -1.15], [i * .42 - .1, -1.15]); g.fill(); } g.globalAlpha = 1; }
   pen(g, col, .055, o ? '#050713' : f); shape(g, [-.7, -.12], [-.46, -.36], [.46, -.36], [.7, -.12]); both(g);
   if (o) { g.save(); g.fillStyle = glow; g.globalAlpha = .8 * o; shape(g, [-.56, -.14], [-.4, -.3], [.4, -.3], [.56, -.14]); g.fill(); g.restore(); }
@@ -13202,7 +13233,7 @@ const shape = (g, ...p) => { g.beginPath(); for (const q of p) g.lineTo(...q); g
 const spark = (g, x, y, r, a = 0) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = a + (i * TAU) / 8, k = i % 2 ? r * 0.24 : r; g.lineTo(x + S(q) * k, y - C(q) * k); } g.closePath(); g.fill(); };
 const cut = v => Math.max(0, Math.min(1, v)), part = (t, a, b) => cut((t - a) / (b - a)), ease = q => 1 - (1 - q) ** 3, soft = q => q * q * (3 - 2 * q), back = q => 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2;
 const rnd = n => { const v = S(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, mix = (a, b, q) => a + (b - a) * q;
-const hue = r => A.RARE[r] || A.RARE.common;
+const hue = (r, pal = A.RARE) => pal[r] || pal.common; // cards and modules have colors of their own
 const glow = (g, x, y, r, col, a) => { if (a <= 0) return; g.save(); g.globalAlpha *= Math.min(1, a); const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, col + 'ee'); G.addColorStop(0.35, col + '66'); G.addColorStop(1, col + '00'); g.fillStyle = G; dot(g, x, y, r); g.fill(); g.restore(); };
 
 // ---------- the card pack: foil with a saw edge at both ends and the orb on it. The top strip tears off from left to right ----------
@@ -13226,10 +13257,10 @@ A.pack = (g, { tear = 0, leak = 0, rarity = 'common', big = 0, t = 0 } = {}) => 
   g.restore();
 };
 // ---------- chests ----------
-A.leak = (g, k, rarity) => { if (!k) return; const col = hue(rarity); g.save(); glow(g, 0, -0.12, 1, col, k * 0.7); g.globalAlpha = k; g.lineCap = 'round'; for (const [c, w] of [[col, 0.09], ['#ffffff', 0.03]]) { g.strokeStyle = c; g.lineWidth = w; line(g, [-0.7, -0.11], [0.7, -0.11]); line(g, [0, -0.42], [0, -0.11]); } g.restore(); };
+A.leak = (g, k, rarity) => { if (!k) return; const col = hue(rarity, A.TIER); g.save(); glow(g, 0, -0.12, 1, col, k * 0.7); g.globalAlpha = k; g.lineCap = 'round'; for (const [c, w] of [[col, 0.09], ['#ffffff', 0.03]]) { g.strokeStyle = c; g.lineWidth = w; line(g, [-0.7, -0.11], [0.7, -0.11]); line(g, [0, -0.42], [0, -0.11]); } g.restore(); };
 const TYPES = [['attack', '#ff7b5e', 'modAttack'], ['defence', '#79dcff', 'modDefence'], ['economy', '#ffd35e', 'modEconomy'], ['ultimate', '#d79bff', 'modUltimate']];
 A.bigCrate = (g, open = 0, rarity = 'rare', t = 0, leak = 0) => { // twice as wide, gold edges, a round lock and a lamp for each of the ten
-  const col = '#ffc861', lit = hue(rarity), o = cut(open); g.save();
+  const col = '#ffc861', lit = hue(rarity, A.TIER), o = cut(open); g.save();
   if (o) { glow(g, 0, -0.35, 1.9, lit, o); g.save(); const F = g.createLinearGradient(0, -0.2, 0, -2); F.addColorStop(0, lit); F.addColorStop(1, lit + '00'); g.fillStyle = F; g.globalAlpha = 0.4 * o; for (let i = -3; i <= 3; i++) { shape(g, [i * 0.2 - 0.06, -0.2], [i * 0.2 + 0.06, -0.2], [i * 0.5 + 0.16, -2], [i * 0.5 - 0.16, -2]); g.fill(); } g.restore(); }
   pen(g, col, 0.055, o ? '#050713' : '#141b45'); shape(g, [-1.02, -0.14], [-0.74, -0.44], [0.74, -0.44], [1.02, -0.14]); both(g); if (o) { g.save(); g.globalAlpha = 0.85 * o; g.fillStyle = lit; shape(g, [-0.85, -0.16], [-0.66, -0.37], [0.66, -0.37], [0.85, -0.16]); g.fill(); g.restore(); }
   pen(g, col, 0.055, '#10163a'); shape(g, [-1.08, -0.14], [1.08, -0.14], [1.08, 0.44], [0.86, 0.7], [-0.86, 0.7], [-1.08, 0.44]); both(g); g.strokeStyle = '#8fa4ff'; g.lineWidth = 0.03; line(g, [-1.06, 0.06], [1.06, 0.06]); for (const s of [-1, 1]) line(g, [s * 0.76, 0.06], [s * 0.76, 0.68]);
@@ -13255,8 +13286,8 @@ A.shards = (g, type, t = 0) => {
 };
 // ---------- the Epic's pieces ----------
 A.rays = (g, k, t = 0, col = A.RARE.epic) => { if (k <= 0) return; g.save(); const G = g.createRadialGradient(0, 0, 0.1, 0, 0, 1); G.addColorStop(0, col + 'cc'); G.addColorStop(0.5, col + '44'); G.addColorStop(1, col + '00'); g.fillStyle = G; for (const [n, w, d, a] of [[9, 0.13, 0.35, 0.8], [13, 0.05, -0.22, 0.7]]) { g.globalAlpha = k * a; g.beginPath(); for (let i = 0; i < n; i++) { const q = (i * TAU) / n + t * d; g.moveTo(0, 0); g.lineTo(C(q - w), S(q - w)); g.lineTo(C(q + w), S(q + w)); g.closePath(); } g.fill(); } g.restore(); };
-A.cracks = (g, q, seed = 1) => { // lightning-like cracks from the middle out, cut off by the caller's clip
-  if (q <= 0) return; const col = A.RARE.epic, all = []; for (let i = 0; i < 7; i++) { let a = (i * TAU) / 7 + rnd(seed + i) * 0.6, x = 0, y = 0; const p = [[0, 0]]; for (let k = 0; k < 5; k++) { a += (rnd(seed * 7 + i * 5 + k) - 0.5) * 1.1; x += C(a) * 0.2; y += S(a) * 0.2; p.push([x, y]); } const n = q * 5, w = Math.floor(n), l = p.slice(0, w + 1); if (p[w + 1]) l.push([mix(p[w][0], p[w + 1][0], n - w), mix(p[w][1], p[w + 1][1], n - w)]); all.push(l); }
+A.cracks = (g, q, seed = 1, col = A.RARE.epic) => { // lightning-like cracks from the middle out, cut off by the caller's clip
+  if (q <= 0) return; const all = []; for (let i = 0; i < 7; i++) { let a = (i * TAU) / 7 + rnd(seed + i) * 0.6, x = 0, y = 0; const p = [[0, 0]]; for (let k = 0; k < 5; k++) { a += (rnd(seed * 7 + i * 5 + k) - 0.5) * 1.1; x += C(a) * 0.2; y += S(a) * 0.2; p.push([x, y]); } const n = q * 5, w = Math.floor(n), l = p.slice(0, w + 1); if (p[w + 1]) l.push([mix(p[w][0], p[w + 1][0], n - w), mix(p[w][1], p[w + 1][1], n - w)]); all.push(l); }
   g.save(); g.lineCap = g.lineJoin = 'round'; for (const [c, w, a] of [[col, 0.12, 0.35], [col, 0.05, 1], ['#ffffff', 0.02, 1]]) { g.strokeStyle = c; g.lineWidth = w; g.globalAlpha = a; for (const l of all) line(g, ...l); } glow(g, 0, 0, 0.5 * q, col, q); g.restore();
 };
 A.burst = (g, q, col = A.RARE.epic, seed = 1, n = 34) => { if (q <= 0 || q >= 1) return; g.save(); g.lineCap = 'round'; const e = ease(q); for (let i = 0; i < n; i++) { const a = rnd(seed + i) * TAU, far = 0.35 + rnd(seed * 3 + i) * 0.75, r = 0.15 + far * e, l = 0.13 * (1 - q); g.globalAlpha = (1 - q) ** 0.7; g.strokeStyle = i % 4 ? col : '#ffffff'; g.lineWidth = 0.022 * (1.2 - q); line(g, [C(a) * r, S(a) * r + 0.12 * q * q], [C(a) * (r + l), S(a) * (r + l) + 0.12 * q * q]); if (i % 5 === 0) { g.fillStyle = '#fff'; spark(g, C(a) * r * 0.8, S(a) * r * 0.8, 0.045 * (1 - q), q * 3); } } g.globalAlpha = 1 - q; g.strokeStyle = col; g.lineWidth = 0.05 * (1 - q); dot(g, 0, 0, 0.2 + 0.9 * e); g.stroke(); g.restore(); };
@@ -13268,7 +13299,7 @@ A.burst = (g, q, col = A.RARE.epic, seed = 1, n = 34) => { if (q <= 0 || q >= 1)
 // at() draws one moment. After `long` it draws the end state, so call it until then and put the wall's own buttons on top.
 // skipped: seconds since a click jumped to the end (pass t = long): Epics still flash for 0.4 seconds
 A.show = (kind, items, o = {}) => {
-  const n = items.length, ten = n > 1, mods = kind === 'mods', v = o.fast || 1, calm = !!o.calm, [fx, fy] = o.from || [640, 34];
+  const n = items.length, ten = n > 1, mods = kind === 'mods', pal = mods ? A.TIER : A.RARE, v = o.fast || 1, calm = !!o.calm, [fx, fy] = o.from || [640, 34];
   const W = ten ? (mods ? 150 : 118) : mods ? 250 : 220, Z = mods ? W / 2.5 : W / 1.2, CX = 640, CY = ten ? 330 : 280; // Z: points for one unit of a picture
   const spots = items.map((_, i) => (ten ? [640 + ((i % 5) - 2) * 244, 150 + Math.floor(i / 5) * 272, W] : [640, 262, W]));
   const order = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'], best = items.reduce((a, q) => (order.indexOf(q.rarity) > order.indexOf(a) ? q.rarity : a), 'common');
@@ -13283,7 +13314,7 @@ A.show = (kind, items, o = {}) => {
   const side = (g, i, face, clock) => (face ? items[i].front(g, clock) : mods ? A.moduleBack(g, clock) : A.cardBack(g, clock));
   const clip = g => { if (mods) shape(g, ...Array.from({ length: 8 }, (_, i) => [S((i + 0.5) * TAU / 8) * 0.95, C((i + 0.5) * TAU / 8) * 0.95])); else { g.beginPath(); g.rect(-0.48, -0.68, 0.96, 1.36); } g.clip(); };
   const flipped = (g, i, q, clock) => { const k = Math.abs(C(q * Math.PI)), b = 1 + 0.14 * S(q * Math.PI); g.save(); if (calm) { g.globalAlpha *= Math.max(0.02, k); } else g.scale(Math.max(0.02, k) * b, b); side(g, i, q >= 0.5, clock); g.restore(); };
-  const rest = (g, i, clock) => { const [x, y] = spots[i]; if (items[i].epic) glow(g, x, y, W * 1.05, A.RARE.epic, 0.5 + (calm ? 0 : 0.08 * S(clock * 2))); g.save(); g.translate(x, y); g.scale(Z, Z); side(g, i, true, clock); g.restore(); };
+  const rest = (g, i, clock) => { const [x, y] = spots[i]; if (items[i].epic) glow(g, x, y, W * 1.05, pal.epic, 0.5 + (calm ? 0 : 0.08 * S(clock * 2))); g.save(); g.translate(x, y); g.scale(Z, Z); side(g, i, true, clock); g.restore(); };
   const box = (g, t, clock) => { // the pack or chest
     const gone = part(t, T.open + 0.12 / v, T.open + (ten ? 0.5 : 0.4) / v); if (gone >= 1) return; const q = part(t, T.shake, T.open), drop = ten ? part(t, 0, 0.32 / v) : 1, open = ease(part(t, T.open, T.open + 0.18 / v)), hard = calm || t >= T.open ? 0 : ten ? 2 + 11 * q * q : 7 * Math.abs(S(q * TAU)) * (0.5 + 0.5 * q);
     const squash = ten && !calm ? S(part(t, 0.32 / v, 0.5 / v) * Math.PI) * 0.12 : 0, s = (ten ? (mods ? 170 : 250) : mods ? 180 : 210) * (1 + 0.08 * q); g.save(); g.globalAlpha = (1 - gone) * (calm && ten ? drop : 1); g.translate(CX + S(clock * 71) * hard, CY + C(clock * 53) * hard * 0.5 - (calm ? 0 : 620 * (1 - drop * drop)) + gone * 90); g.rotate(S(clock * 59) * hard * 0.004); g.scale(s * (1 + squash), s * (1 - squash));
@@ -13293,24 +13324,24 @@ A.show = (kind, items, o = {}) => {
   const epic = (g, i, t, clock) => {
     const [a, d, full] = turn[i], q = t - a, [x, y] = spots[i], [inn, c0, c1, f0, f1, out] = full ? [0.3, 0.2, 0.72, 0.75, 1.15, 1.5] : [0.14, 0.06, 0.26, 0.26, 0.46, 0.52], m = soft(part(q, 0, inn)) * (1 - soft(part(q, out, d))), big = 1 + (full ? (ten ? 2.1 : 0.5) : 0.8) * m, X = mix(x, 640, m), Y = mix(y, full ? 300 : 330, m), hit = part(q, (f0 + f1) / 2, (f0 + f1) / 2 + (full ? 0.7 : 0.35));
     g.save(); g.fillStyle = '#04050d'; g.globalAlpha = 0.72 * m; g.fillRect(-2000, -2000, 5280, 4720); g.restore();
-    g.save(); g.translate(X, Y); const R = W * big * (full ? 1.9 : 1.3); if (!calm) { g.save(); g.scale(R, R); A.rays(g, part(q, c0, c1) * (1 - part(q, out, d)), clock); g.restore(); } glow(g, 0, 0, R * 0.7, A.RARE.epic, 0.25 + 0.6 * part(q, c0, f1)); const z = Z * big; g.save(); g.scale(z, z); const f = soft(part(q, f0, f1)); if (!calm && f < 0.5) g.translate(S(clock * 67) * 0.012 * part(q, c0, c1), 0); flipped(g, i, f, clock);
-    if (f < 0.5) { g.save(); if (!calm) g.scale(Math.max(0.02, Math.abs(C(f * Math.PI))), 1); clip(g); A.cracks(g, part(q, c0, c1), i + 2); g.restore(); } g.restore();
-    if (hit > 0) { g.save(); g.scale(R * 0.62, R * 0.62); if (calm) { g.globalAlpha = 1 - hit; g.strokeStyle = A.RARE.epic; g.lineWidth = 0.04; dot(g, 0, 0, 0.5 + hit * 0.4); g.stroke(); } else A.burst(g, hit, A.RARE.epic, i + 5, full ? 46 : 22); g.restore(); } g.restore();
-    if (full && items[i].name) { const k = part(q, 1.02, 1.17) * (1 - part(q, out, out + 0.15)); if (k > 0) { g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.fillStyle = '#fff'; g.shadowColor = A.RARE.epic; g.shadowBlur = 18; const f = o.face || '"Ants Text",sans-serif'; g.font = `900 40px ${f}`; g.fillText(items[i].name, 640, 300 + W * big * (mods ? 0.44 : 0.7) + 48 + 10 * (1 - k)); g.shadowBlur = 0; g.font = `700 20px ${f}`; g.fillStyle = '#ffd6fa'; g.fillText(items[i].text || '', 640, 300 + W * big * (mods ? 0.44 : 0.7) + 80 + 10 * (1 - k)); g.restore(); } }
+    g.save(); g.translate(X, Y); const R = W * big * (full ? 1.9 : 1.3); if (!calm) { g.save(); g.scale(R, R); A.rays(g, part(q, c0, c1) * (1 - part(q, out, d)), clock, pal.epic); g.restore(); } glow(g, 0, 0, R * 0.7, pal.epic, 0.25 + 0.6 * part(q, c0, f1)); const z = Z * big; g.save(); g.scale(z, z); const f = soft(part(q, f0, f1)); if (!calm && f < 0.5) g.translate(S(clock * 67) * 0.012 * part(q, c0, c1), 0); flipped(g, i, f, clock);
+    if (f < 0.5) { g.save(); if (!calm) g.scale(Math.max(0.02, Math.abs(C(f * Math.PI))), 1); clip(g); A.cracks(g, part(q, c0, c1), i + 2, pal.epic); g.restore(); } g.restore();
+    if (hit > 0) { g.save(); g.scale(R * 0.62, R * 0.62); if (calm) { g.globalAlpha = 1 - hit; g.strokeStyle = pal.epic; g.lineWidth = 0.04; dot(g, 0, 0, 0.5 + hit * 0.4); g.stroke(); } else A.burst(g, hit, pal.epic, i + 5, full ? 46 : 22); g.restore(); } g.restore();
+    if (full && items[i].name) { const k = part(q, 1.02, 1.17) * (1 - part(q, out, out + 0.15)); if (k > 0) { g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.fillStyle = '#fff'; g.shadowColor = pal.epic; g.shadowBlur = 18; const f = o.face || '"Ants Text",sans-serif'; g.font = `900 40px ${f}`; g.fillText(items[i].name, 640, 300 + W * big * (mods ? 0.44 : 0.7) + 48 + 10 * (1 - k)); g.shadowBlur = 0; g.font = `700 20px ${f}`; g.fillStyle = mods ? '#dbe6ff' : '#ffd6fa'; g.fillText(items[i].text || '', 640, 300 + W * big * (mods ? 0.44 : 0.7) + 80 + 10 * (1 - k)); g.restore(); } }
   };
   const at = (g, t, clock = t, skipped) => {
     let live = -1; const flying = part(t, T.deal, T.land);
     if (!ten && !calm) for (let i = 0; i < 6; i++) { const q = part(t, i * 0.025 / v, (0.2 + i * 0.025) / v); if (q <= 0 || q >= 1) continue; g.save(); g.translate(mix(fx, CX, soft(q)), mix(fy, CY, q * q) + S(i * 2) * 20 * (1 - q)); g.scale(34, 34); A.gem(g, clock + i); g.restore(); }
-    box(g, t, clock); if (t >= T.open && !calm) { const q = part(t, T.open, T.open + (ten ? 0.55 : 0.4) / v); g.save(); g.translate(CX, CY - 40); const s = ten ? 420 : 210; g.scale(s, s); A.burst(g, q, hue(best), 3, ten ? 60 : 24); g.restore(); }
+    box(g, t, clock); if (t >= T.open && !calm) { const q = part(t, T.open, T.open + (ten ? 0.55 : 0.4) / v); g.save(); g.translate(CX, CY - 40); const s = ten ? 420 : 210; g.scale(s, s); A.burst(g, q, hue(best, pal), 3, ten ? 60 : 24); g.restore(); }
     if (flying > 0) for (let i = 0; i < n; i++) {
       const [x, y] = spots[i], [a, d] = turn[i]; if (t >= a && items[i].epic && t < a + d) { live = i; continue; }
       const own = ten ? part(t, T.deal + (i * 0.02) / v, T.deal + (0.4 + i * 0.02) / v) : flying, e = ease(own); if (own <= 0) continue;
-      if (t < T.land && e < 1) { const X = mix(CX, x, e), Y = mix(CY - 40, y, e) - (calm ? 0 : S(own * Math.PI) * (ten ? 60 : 130)); if (ten && !calm) { g.save(); g.lineCap = 'round'; for (const [c, w, al] of [[hue(best), 26, 0.35], ['#ffffff', 5, 0.8]]) { g.strokeStyle = c; g.lineWidth = w * (1 - own); g.globalAlpha = al * (1 - own); line(g, [mix(CX, X, 0.35), mix(CY - 40, Y, 0.35)], [X, Y]); } g.restore(); } g.save(); g.globalAlpha = calm ? e : 1; g.translate(calm ? x : X, calm ? y : Y); if (!calm) g.rotate((1 - e) * (i % 2 ? 2 : -2) * (ten ? 1 : 0.3)); const s = Z * (calm ? 1 : 0.35 + 0.65 * e); g.scale(s, s); side(g, i, false, clock); g.restore(); continue; }
+      if (t < T.land && e < 1) { const X = mix(CX, x, e), Y = mix(CY - 40, y, e) - (calm ? 0 : S(own * Math.PI) * (ten ? 60 : 130)); if (ten && !calm) { g.save(); g.lineCap = 'round'; for (const [c, w, al] of [[hue(best, pal), 26, 0.35], ['#ffffff', 5, 0.8]]) { g.strokeStyle = c; g.lineWidth = w * (1 - own); g.globalAlpha = al * (1 - own); line(g, [mix(CX, X, 0.35), mix(CY - 40, Y, 0.35)], [X, Y]); } g.restore(); } g.save(); g.globalAlpha = calm ? e : 1; g.translate(calm ? x : X, calm ? y : Y); if (!calm) g.rotate((1 - e) * (i % 2 ? 2 : -2) * (ten ? 1 : 0.3)); const s = Z * (calm ? 1 : 0.35 + 0.65 * e); g.scale(s, s); side(g, i, false, clock); g.restore(); continue; }
       const f = items[i].epic ? (t >= a + d ? 1 : 0) : part(t, a, a + d); if (f >= 1) rest(g, i, clock); else { g.save(); g.translate(x, y); g.scale(Z, Z); flipped(g, i, soft(f), clock); g.restore(); }
-      const r = part(t, a + d * 0.6, a + d * 0.6 + 0.32 / v); if (!items[i].epic && r > 0 && r < 1) { const k = items[i].rarity === 'common' ? 0.75 : 1; g.save(); g.strokeStyle = hue(items[i].rarity); g.globalAlpha = 1 - r; g.lineWidth = 7 * k * (1 - r); dot(g, x, y, W * (0.5 + 0.45 * k * ease(r))); g.stroke(); g.restore(); }
+      const r = part(t, a + d * 0.6, a + d * 0.6 + 0.32 / v); if (!items[i].epic && r > 0 && r < 1) { const k = items[i].rarity === 'common' ? 0.75 : 1; g.save(); g.strokeStyle = hue(items[i].rarity, pal); g.globalAlpha = 1 - r; g.lineWidth = 7 * k * (1 - r); dot(g, x, y, W * (0.5 + 0.45 * k * ease(r))); g.stroke(); g.restore(); }
     }
     if (live >= 0) epic(g, live, t, clock);
-    if (skipped >= 0 && skipped < 0.4) for (const i of epics) { const [x, y] = spots[i], q = skipped / 0.4; glow(g, x, y, W * 1.6, A.RARE.epic, 1 - q); if (!calm) { g.save(); g.translate(x, y); g.scale(W, W); A.burst(g, Math.max(0.01, q), A.RARE.epic, i, 18); g.restore(); } }
+    if (skipped >= 0 && skipped < 0.4) for (const i of epics) { const [x, y] = spots[i], q = skipped / 0.4; glow(g, x, y, W * 1.6, pal.epic, 1 - q); if (!calm) { g.save(); g.translate(x, y); g.scale(W, W); A.burst(g, Math.max(0.01, q), pal.epic, i, 18); g.restore(); } }
   };
   return { long, at, up, spots, sounds: sounds.sort((a, b) => a[0] - b[0]), dark: t => (ten ? 0.75 * part(t, 0, 0.25 / v) : 0) };
 };
@@ -13327,7 +13358,7 @@ const TAU = Math.PI * 2, A = globalThis.ART, S = Math.sin, C = Math.cos, DIM = '
 const GRADE = ['common', 'rare', 'epic', 'legendary', 'mythic', 'ancestral'], OPENS = [41, 101, 141, 161, 201, 241];
 const cut = v => Math.max(0, Math.min(1, v));
 A.modulePage = (g, m, { t = 0, hot = '', roll = 1, up = 1, calm = 0, font = '"Ants Text",sans-serif' } = {}) => {
-  const zones = [], col = A.RARE[m.rarity] || DIM, own = A.SHARDS[m.type], X = 668, Y = 372, R = 152;
+  const zones = [], col = A.TIER[m.rarity] || DIM, own = A.SHARDS[m.type], X = 668, Y = 372, R = 152;
   const zone = (id, x, y, w, h) => (zones.push({ id, x, y, w, h }), hot === id);
   const say = (s, x, y, size, c = WHITE, { a = 'left', w = 800, glow = 0 } = {}) => { g.save(); g.font = `${w} ${size}px ${font}`; g.textAlign = a; g.textBaseline = 'middle'; g.fillStyle = c; if (glow) { g.shadowColor = c; g.shadowBlur = glow; } g.fillText(s, x, y); const n = g.measureText(s).width; g.restore(); return n; };
   const wide = (s, size, w = 800) => { g.save(); g.font = `${w} ${size}px ${font}`; const n = g.measureText(s).width; g.restore(); return n; };
@@ -13347,7 +13378,7 @@ A.modulePage = (g, m, { t = 0, hot = '', roll = 1, up = 1, calm = 0, font = '"An
   if (m.effect) { const [a, b, c] = m.effect; let size = 19; while (wide(a + c, size, 700) + wide(b, size + 4, 900) > 724 && size > 13) size -= 0.5; let x = 516; x += say(a, x, 87, size, '#dce4ff', { w: 700 }); x += say(b, x, 86, size + 4, col, { w: 900 }); say(c, x, 87, size, '#dce4ff', { w: 700 });
     // how strong it is now and what comes, on one tube
     const x0 = 524, x1 = 1040, at = i => x0 + ((x1 - x0) * i) / (m.steps.length - 1); tube([[x0, 122], [x1, 122]], DIM, 0, 2); if (m.step) tube([[x0, 122], [at(m.step), 122]], col, 1, 3);
-    m.steps.forEach(([r, word, v], i) => { const c = i <= m.step ? A.RARE[r] : DIM, now = i === m.step; gem(at(i), 122, now ? 10 : 6, c, i <= m.step); say(v, at(i) + (now ? 16 : 12), 109, now ? 20 : 15, now ? WHITE : i < m.step ? c : '#8b96bd'); if (now) say(word, at(i) + 16, 136, 14, c); }); }
+    m.steps.forEach(([r, word, v], i) => { const c = i <= m.step ? A.TIER[r] : DIM, now = i === m.step; gem(at(i), 122, now ? 10 : 6, c, i <= m.step); say(v, at(i) + (now ? 16 : 12), 109, now ? 20 : 15, now ? WHITE : i < m.step ? c : '#8b96bd'); if (now) say(word, at(i) + 16, 136, 14, c); }); }
   // ---- a plug that points at the slots: in or out
   { const h = zone('equip', 1180, 42, 158, 50), c = m.on ? '#9fb0e8' : '#7dff9e', d = h && !calm ? -4 : 0, x = 1101 + d; const p = [[x, 42], [x + 22, 19], [1258 + d, 19], [1250 + d, 42], [1258 + d, 65], [x + 22, 65]]; way(p); g.closePath(); g.fillStyle = m.on ? '#12183a' : h ? '#1c5a38' : '#0f3524'; g.fill(); tube(p, c, h || !m.on ? 1 : 0.3, 3, 1); say(m.on ? 'Take out' : 'Equip', 1186 + d, 43, m.on ? 20 : 24, c, { a: 'center', w: 900 }); }
 
@@ -13371,7 +13402,7 @@ A.modulePage = (g, m, { t = 0, hot = '', roll = 1, up = 1, calm = 0, font = '"An
   const along = (p, q) => { const l = p.slice(1).map((v, i) => Math.hypot(v[0] - p[i][0], v[1] - p[i][1])); let d = q * l.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) { if (d <= l[i]) return [p[i][0] + ((p[i + 1][0] - p[i][0]) * d) / (l[i] || 1), p[i][1] + ((p[i + 1][1] - p[i][1]) * d) / (l[i] || 1)]; d -= l[i]; } return p.at(-1); };
   if (!m.lines.length && !m.next) { say('A Common has no small bonuses.', nx - 10, Y - 14, 18, TALK); say('Rares and better do.', nx - 10, Y + 12, 18, TALK); }
   m.lines.forEach((l, i) => {
-    const c = A.RARE[GRADE[l.grade]], y = top + i * gap, p = wire(i), h = zone('line.' + i, 1068, y, 396, gap - 4), k = [0.25, 0.5, 0.8, 1, 1, 1][l.grade], q = l.lock ? 1 : cut(roll * 1.25 - i * 0.03), wait = q < 0.8;
+    const c = A.TIER[GRADE[l.grade]], y = top + i * gap, p = wire(i), h = zone('line.' + i, 1068, y, 396, gap - 4), k = [0.25, 0.5, 0.8, 1, 1, 1][l.grade], q = l.lock ? 1 : cut(roll * 1.25 - i * 0.03), wait = q < 0.8;
     if (h) { const G = g.createLinearGradient(nx, 0, 1266, 0); G.addColorStop(0, c + '38'); G.addColorStop(1, c + '00'); g.fillStyle = G; g.fillRect(nx, y - gap / 2 + 3, 382, gap - 6); }
     tube(p, l.lock ? '#ffd75e' : c, wait ? 0.1 : k, 2 + l.grade * 0.5);
     if (wait && !calm) { const [x, Y1] = along(p, q / 0.8); g.save(); g.fillStyle = '#fff'; g.shadowColor = '#ff9a7a'; g.shadowBlur = 16; g.beginPath(); g.arc(x, Y1, 5, 0, TAU); g.fill(); g.restore(); }
@@ -13529,8 +13560,8 @@ A.anthill = (g, t = 0, news = false) => {
 const TAU = Math.PI * 2, C = Math.cos, S = Math.sin, dice = s => () => (s = (s * 16807 + 11) % 2147483647) / 2147483647;
 let sun, col; const reach = (x, y) => Math.max(.1, 1 - Math.hypot(x - sun[0], y - sun[1]) / 17);
 // how light a face is: turned to the orb is bright, turned away is nearly black
-const face = (g, pts, nx, ny, x, y, k = 1, tone = col) => { const dx = sun[0] - x, dy = sun[1] - y, d = Math.hypot(dx, dy) || 1, l = Math.max(0, (nx * dx + ny * dy) / d), v = Math.min(1, (.17 + .66 * l * l) * (.3 + .7 * reach(x, y)) * k); g.fillStyle = `rgb(${tone.map(c => Math.round(5 + c * v)).join()})`; g.strokeStyle = '#04040b'; g.lineWidth = .035; g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.closePath(); g.fill(); g.stroke(); if (ART.faces) { let X = 0, Y = 0; for (const p of pts) { X += p[0]; Y += p[1]; } ART.faces.push({ p: pts, x: X / pts.length, y: Y / pts.length, nx, ny, tone, k }); } return l * (.25 + .75 * reach(x, y)); };
-const rim = (g, a, b, l, w = .04) => { if (l < .12) return; g.strokeStyle = `rgba(${col.map(c => Math.round(c + (255 - c) * .35)).join()},${Math.min(.85, l * 1.1)})`; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
+const face = (g, pts, nx, ny, x, y, k = 1, tone = col) => { const dx = sun[0] - x, dy = sun[1] - y, d = Math.hypot(dx, dy) || 1, l = Math.max(0, (nx * dx + ny * dy) / d), v = Math.min(1, (.17 + .66 * l * l) * (.3 + .7 * reach(x, y)) * k); let cx = 0, cy = 0, R = 0; for (const p of pts) { cx += p[0] / pts.length; cy += p[1] / pts.length; } for (const p of pts) R = Math.max(R, Math.hypot(p[0] - cx, p[1] - cy)); const ux = -dx / d, uy = -dy / d, L = g.createLinearGradient(cx - ux * R, cy - uy * R, cx + ux * R, cy + uy * R), q = m => `rgb(${tone.map(c => Math.round(5 + Math.min(255, c * v * m))).join()})`; L.addColorStop(0, q(1.15)); L.addColorStop(.45, q(.42)); L.addColorStop(1, q(.16)); g.fillStyle = L; g.strokeStyle = q(1.55); g.lineWidth = .026; g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.closePath(); g.fill(); g.stroke(); if (ART.faces) { let X = 0, Y = 0; for (const p of pts) { X += p[0]; Y += p[1]; } ART.faces.push({ p: pts, x: X / pts.length, y: Y / pts.length, nx, ny, tone, k }); } return l * (.25 + .75 * reach(x, y)); };
+const rim = (g, a, b, l, w = .04) => { if (l < .12) return; g.strokeStyle = `rgba(${col.map(c => Math.round(c + (255 - c) * .35)).join()},${Math.min(1, l * 1.5)})`; g.lineCap = 'round'; g.lineWidth = w * 1.35; g.shadowColor = `rgba(${col.join()},.9)`; g.shadowBlur = 7; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.shadowBlur = 0; };
 // a chunk with a flat top: outer ring of faces round an inner one
 const chunk = (g, x, y, out, inn, k = 1, tone) => { const n = out.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = out[i], b = out[j], ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey) || 1, q = face(g, [a, b, inn[j], inn[i]], ey / l, -ex / l, x, y, k, tone); rim(g, a, b, q); } face(g, inn, 0, 0, x, y, k * 2.4, tone); };
 const LAND = {
@@ -14078,11 +14109,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.fillRect(x - q, y - q, q * 2, q * 2);
     }
     g.globalCompositeOperation = 'source-over';
-    for (const [w, o] of [
-      [2.6, 0.05],
-      [1.3, 0.07],
-      [0.6, 0.1],
-    ]) {
+    // light at the road's edge, in many faint steps so none of them shows
+    for (let i = 0; i < 26; i++) {
+      const w = 3.4 * (1 - i / 26) ** 1.35 + 0.08,
+        o = 0.013 + (0.012 * i) / 26;
       g.strokeStyle = rgb(earth, o);
       g.lineWidth = w;
       g.stroke(P.brink);
@@ -14256,7 +14286,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // cut off the empty rows above and below: an ant's glow is long and narrow, and the cut-off part costs as much to paint as the rest
     const seen = h.getImageData(0, 0, q * 6, q).data;
     let cut = 0;
-    for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut); )
+    for (const row = i => seen.subarray(i * q * 24, (i + 1) * q * 24).some((v, n) => n % 4 === 3 && v > 2); cut < q / 2 - 2 && !row(cut) && !row(q - 1 - cut);)
       cut++;
     return Object.assign(A, { halo, q, hw, cut, hh: (hw * (q - cut * 2)) / q });
   };
@@ -14301,7 +14331,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     }
   };
   // see: the part of the map on the screen, [left, top, right, bottom] in tiles
-  N.drawNet = (g, m, wall, see) => {
+  // lit: a second picture that gets the same lines in plain white, for the floor's light to color
+  N.drawNet = (g, m, wall, see, lit) => {
     const { c, r, x, y } = m,
       lo = (v, m) => Math.max(0, Math.min(m - 3, Math.floor(v / GAP) - 3)),
       hi = (v, m) => Math.min(m, Math.max(3, Math.ceil(v / GAP) + 4)),
@@ -14339,17 +14370,23 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             g.quadraticCurveTo(px[k + d], py[k + d], (px[k + d] + px[k + 2 * d]) / 2, (py[k + d] + py[k + 2 * d]) / 2);
         }
       };
+    const out = g;
     for (const [every, w, a] of [
       [false, 0.024, 0.34],
       [true, 0.042, 0.5],
     ]) {
-      g.strokeStyle = rgb(wall, a, 0.1);
-      g.lineWidth = w;
-      g.beginPath();
+      g = new Path2D();
       for (let j = J0; j < J1; j++) if ((j % 4 === 0) === every) long(j * c + I0, 1, I1 - I0);
       for (let i = I0; i < I1; i++) if ((i % 4 === 0) === every) long(J0 * c + i, c, J1 - J0);
-      g.stroke();
+      out.strokeStyle = rgb(wall, a, 0.1);
+      out.lineWidth = w;
+      out.stroke(g);
+      if (!lit) continue;
+      lit.strokeStyle = '#fff';
+      lit.lineWidth = w + 0.01;
+      lit.stroke(g);
     }
+    g = out;
     // stretched parts light up. Each point draws the bit of line between its two midpoints
     const bit = (k, d) => {
       g.moveTo((px[k - d] + px[k]) / 2, (py[k - d] + py[k]) / 2);
@@ -14427,6 +14464,85 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     g.stroke();
   };
 
+  // ---- the floor's light: a small picture of colored light that spreads, mixes and fades by itself. Everything bright on the map adds to it
+  const EDGE = 3; // tiles past the map's sides
+  N.flood = F => {
+    const q = Math.min(4, Math.sqrt(13000 / ((F.C + EDGE * 2) * (F.R + EDGE * 2)))), // points a tile
+      w = Math.ceil((F.C + EDGE * 2) * q),
+      h = Math.ceil((F.R + EDGE * 2) * q),
+      n = w * h,
+      small = mk(w, h);
+    return { F, q, w, h, r: new Float32Array(n), g: new Float32Array(n), b: new Float32Array(n), old: new Float32Array(n), small, img: small.getContext('2d').createImageData(w, h), pic: N.half(w * 3, h * 3), left: 0 }; // prettier-ignore
+  };
+  const LIT = {};
+  // k: how much light, r: how far it reaches in tiles
+  N.glint = (L, x, y, r, col, k) => {
+    const c = (LIT[col] ??= hex(col).map(v => v / 255));
+    x = (x + EDGE) * L.q - 0.5;
+    y = (y + EDGE) * L.q - 0.5;
+    r *= L.q;
+    const i0 = Math.max(0, Math.ceil(x - r)),
+      i1 = Math.min(L.w - 1, Math.floor(x + r)),
+      j1 = Math.min(L.h - 1, Math.floor(y + r));
+    for (let j = Math.max(0, Math.ceil(y - r)); j <= j1; j++)
+      for (let i = i0; i <= i1; i++) {
+        const e = 1 - ((i - x) ** 2 + (j - y) ** 2) / (r * r);
+        if (e <= 0) continue;
+        const v = e * e * k,
+          p = j * L.w + i;
+        L.r[p] += c[0] * v;
+        L.g[p] += c[1] * v;
+        L.b[p] += c[2] * v;
+      }
+  };
+  // one step of 1/30 s
+  N.flow = L => {
+    const { w, h } = L,
+      keep = 0.2 ** (1 / 30),
+      m = (0.22 * L.q * L.q) / 16; // above 0.25 it would flicker
+    for (const n of ['r', 'g', 'b']) {
+      const a = L[n],
+        o = L.old;
+      for (let j = 1; j < h - 1; j++)
+        for (let p = j * w + 1, end = p + w - 2; p < end; p++) o[p] = (a[p] + (a[p - 1] + a[p + 1] + a[p - w] + a[p + w] - 4 * a[p]) * m) * keep;
+      L[n] = o;
+      L.old = a;
+    }
+    // where a crowd piles up, the light stops growing
+    const { r, g, b } = L;
+    for (let p = 0; p < r.length; p++) {
+      const v = Math.max(r[p], g[p], b[p]);
+      if (v < 1.2) continue;
+      const k = 1 - Math.min(0.5, (v - 1.2) / 6);
+      r[p] *= k;
+      g[p] *= k;
+      b[p] *= k;
+    }
+  };
+  N.floodPicture = L => {
+    const { r, g, b, img, small, pic } = L,
+      d = img.data;
+    for (let p = 0, k = 0; p < r.length; p++, k += 4) {
+      const m = Math.max(r[p], g[p], b[p]);
+      if (m < 0.004) {
+        d[k + 3] = 0;
+        continue;
+      }
+      const w = Math.min(0.3, Math.max(0, m - 1.3) * 0.1);
+      d[k] = 255 * Math.min(1, r[p] / m + w);
+      d[k + 1] = 255 * Math.min(1, g[p] / m + w);
+      d[k + 2] = 255 * Math.min(1, b[p] / m + w);
+      d[k + 3] = 255 * (1 - Math.exp(-m * 1.5));
+    }
+    small.getContext('2d').putImageData(img, 0, 0);
+    const o = pic.getContext('2d');
+    o.globalCompositeOperation = 'copy';
+    o.imageSmoothingQuality = 'high';
+    o.drawImage(small, 0, 0, L.w, L.h, 0, 0, pic.w, pic.h);
+  };
+  // lays the light over the map; g is set to tiles
+  N.layFlood = (g, L) => g.drawImage(L.pic, 0, 0, L.pic.w, L.pic.h, -EDGE, -EDGE, L.w / L.q, L.h / L.q);
+
   // ---- moving light: every blast, shot and bolt is a small lamp { x, y, r: reach, p: strength, col }
   const LAMPS = 10; // the most at once: the strongest win
   N.lamps = (list, see) =>
@@ -14443,22 +14559,6 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         v = hex(col);
       a.addColorStop(0, rgb(v, 0.55, 0.2));
       a.addColorStop(0.3, rgb(v, 0.25));
-      a.addColorStop(1, rgb(v, 0));
-      g.fillStyle = a;
-      g.fillRect(0, 0, 128, 128);
-      return c;
-    })());
-  // the bubble of light left where something fell
-  const shells = {};
-  N.shell = col =>
-    (shells[col] ??= (() => {
-      const c = mk(128, 128),
-        g = c.getContext('2d'),
-        a = g.createRadialGradient(64, 64, 0, 64, 64, 64),
-        v = hex(col);
-      a.addColorStop(0, rgb(v, 0.05));
-      a.addColorStop(0.7, rgb(v, 0.22));
-      a.addColorStop(0.95, rgb(v, 0.85, 0.3));
       a.addColorStop(1, rgb(v, 0));
       g.fillStyle = a;
       g.fillRect(0, 0, 128, 128);
@@ -14731,6 +14831,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.easy = 0; // how much a slow device leaves out: 1 the moving light, 2 the glow too
       this.bubbles = [];
       this.bits = [];
+      this.shards = []; // the parts of the ones that fell
       this.rings = [];
       this.slams = []; // where a giant's fists came down
       this.zaps = [];
@@ -15069,7 +15170,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.drawImage(this.bg, 0, 0);
         g.restore();
         this.bg = this.land.bg = c;
-        this.land.rest = null;
+        this.land.rest = this.land.bright = null;
       });
     }
     ground() {
@@ -15103,15 +15204,47 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
     }
     // a blast: a bubble of light that shows for a moment, lights up what is around it, and sends a wave through the grid
-    blast(x, y, r, col, f = 0.085 * r) {
-      if (this.bubbles.length < (this.thin ? 25 : 70)) this.bubbles.push({ x, y, r, col, t: 0 });
+    // calm: only its light and the wave
+    blast(x, y, r, col, f = 0.085 * r, calm = false) {
+      if (this.bubbles.length < (this.thin ? 25 : 70)) this.bubbles.push({ x, y, r, col, t: 0, calm, turn: Math.random() * TAU });
       this.push(x, y, r * 1.2, f);
     }
     push(x, y, r, f) {
       if (this.fx.grid && this.net && !this.calm && this.pushes++ < 90) N.push(this.net, x, y, r, f);
     }
-    ring(x, y, r, col, life = 0.3, w = 0.08) {
-      if (this.rings.length < 40) this.rings.push({ x, y, r, col, t: 0, life, w });
+    ring(x, y, r, col, life = 0.3, w = 0.08, torn = 0) {
+      if (this.rings.length < 40) this.rings.push({ x, y, r, col, t: 0, life, w, torn });
+    }
+    // a shock wave: a ring torn into pieces that turn against each other and get shorter. q: 0..1, how far it is
+    torn(g, x, y, r, q, turn = 0) {
+      const n = r > 1.5 ? 9 : 5,
+        one = TAU / n;
+      g.beginPath();
+      for (let i = 0; i < n; i++) {
+        const a = turn + i * one + (i % 2 ? 0.5 : -0.35) * q;
+        g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+        g.arc(x, y, r, a, a + one * 0.75 * (0.35 + 0.75 * (1 - q)));
+      }
+      g.stroke();
+    }
+    // a beaten enemy comes apart into the pieces it was drawn from
+    shatter(e, far) {
+      if (!this.fx.sparks || this.thin || e.type === 'boss' || !this.who || !ART.KIND[e.type]) return;
+      const S = ART.pieces(this.who, e.type),
+        z = 3.4 * D.enemies[e.type].r,
+        up = ART.upright[this.who],
+        a = up ? 0 : e.a,
+        flip = up && Math.cos(e.a) < 0 ? -1 : 1,
+        c = Math.cos(a),
+        s = Math.sin(a);
+      if (this.shards.length > 150) return;
+      for (const q of S) {
+        const x = (q.x * flip * c - q.y * s) * z,
+          y = (q.x * flip * s + q.y * c) * z,
+          l = Math.hypot(x, y) + 0.08,
+          v = far * (0.8 + Math.random() * 0.6);
+        this.shards.push({ q, z, flip, col: ART.KIND[e.type], x: e.x + x, y: e.y + y, vx: (x / l) * v + (Math.random() - 0.5) * 1.6, vy: (y / l) * v + (Math.random() - 0.5) * 1.6, a, spin: (Math.random() - 0.5) * 11, t: 0 }); // prettier-ignore
+      }
     }
     events(ev) {
       let thrown = 0;
@@ -15258,16 +15391,16 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
             this.shake = 2.2;
             this.drops = this.drops.filter(d => d.t < D.bomb.fuse * 0.8);
             this.blast(e.x, e.y, big, col, 0.42);
-            this.ring(e.x, e.y, big, '255,235,190', 0.45, 0.5);
-            this.ring(e.x, e.y, big * 0.75, rgb, 0.6, 0.35);
-            this.ring(e.x, e.y, big * 1.35, '140,215,255', 0.5, 0.1);
+            this.ring(e.x, e.y, big, '255,235,190', 0.45, 0.4, 1);
+            this.ring(e.x, e.y, big * 0.75, rgb, 0.65, 0.35, 1);
+            this.ring(e.x, e.y, big * 1.35, rgb, 0.6, 0.12, 1);
             this.rings.push({ x: e.x, y: e.y, r: big, fill: { ice: ['#f0fcff', '#5fd4ff'], hole: ['#f6e8ff', '#a45cff'] }[e.main] || 1, t: 0, life: 0.38 });
             for (let i = 0; i < 3; i++)
               this.burst(e.x, e.y, ['#fff1c9', col, e.main === 'ice' ? '#c8f6ff' : e.main === 'hole' ? '#ff5fd2' : '#ff7a35'][i], 16, 8 - i * 1.5, 0.15);
           } else {
             this.shake = Math.max(this.shake, 0.8);
             this.blast(e.x, e.y, big, col, 0.16);
-            this.ring(e.x, e.y, big, '255,190,150', 0.35, 0.22);
+            this.ring(e.x, e.y, big, '255,190,150', 0.35, 0.22, 1);
             this.burst(e.x, e.y, '#ffd0b0', 12, 5, 0.1);
           }
         } else if (e.k === 'hole') {
@@ -15290,7 +15423,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           }
           const tank = e.type === 'tank' || e.type === 'boss';
           this.burst(e.x, e.y, ART.KIND[e.type], tank ? 16 : 6, tank ? 4 : 2.6);
-          this.blast(e.x, e.y, tank ? 1.4 : 0.6, ART.KIND[e.type], tank ? 0.09 : 0.03);
+          this.blast(e.x, e.y, tank ? 1.4 : 0.6, ART.KIND[e.type], tank ? 0.09 : 0.03, !tank);
+          this.shatter(e, tank ? 3.6 : 2.6);
         } else if (e.k === 'fire') {
           if (e.kind === 'orb') {
             this.orbKick = 1;
@@ -15350,7 +15484,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // a damage number. Taps in the same second add up, and at most 12 show at once: the largest ones
     // how many a drop has beaten so far: one number that grows, bigger from 25, 50 and 100 on
     count(e) {
-      const o = this.tally?.id === e.id ? this.tally : (this.tally = { id: e.id, n: 0, x: e.x, y: e.y, t: 0 });
+      const o = this.tally && this.tally.id === e.id ? this.tally : (this.tally = { id: e.id, n: 0, x: e.x, y: e.y, t: 0 });
       if (e.kills <= o.n) return;
       const step = n => [25, 50, 100].filter(v => n >= v).length;
       if (step(e.kills) > step(o.n)) {
@@ -15449,6 +15583,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.booms.length =
         this.tides.length =
         this.bits.length =
+        this.shards.length =
         this.rings.length =
         this.zaps.length =
         this.flyers.length =
@@ -15511,6 +15646,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     // the world under the horde: ground, grids, moving light and the road's edge. see: the part of the map on the screen
     world(g, dt, k, bx, by, see) {
       const { sim, fx } = this,
+        out = g,
         S = sim.S,
         F = sim.F,
         W = this.cv.width,
@@ -15520,8 +15656,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         sharp = this.shown === [this.T, this.X, this.Y].join(),
         near = this.home && this.homeLand,
         Z = near || (sharp ? this.land : this.all),
-        lay = (c, dx = 0, dy = 0) => {
+        lay = (c, dx = 0, dy = 0, to, how = 'source-over') => {
+          const g = to || out;
           g.setTransform(1, 0, 0, 1, 0, 0);
+          g.globalCompositeOperation = how;
           if (still) return g.drawImage(still[c], 0, 0);
           c = Z[c];
           if (near) {
@@ -15589,6 +15727,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       }
       const L = N.lamps(lamps, see);
       if (dimmed) return lay('walls');
+      if (lit && !near) return this.floor(g, dt, m, Z, L, lay, base, see, k, bx, by);
       base();
       N.drawNet(g, m, Z.A.wall, see);
       lay('rest');
@@ -15599,6 +15738,107 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       lay('walls');
       base();
       if (lit) N.edges(g, Z.P.edge, L);
+    }
+    // everything bright adds to the floor's light: d is how much time it adds for
+    shed(L, m, wall, d) {
+      const S = this.sim.S,
+        F = this.sim.F;
+      for (const e of S.enemies) {
+        const col = ART.KIND[e.type];
+        if (!col) continue;
+        const big = e.type === 'tank' || e.type === 'boss';
+        N.glint(L, e.x, e.y, big ? 1.1 : 0.75, col, (big ? 2.1 : 1.5) * d);
+      }
+      for (const s of S.shots) N.glint(L, s.x, s.y, 0.85, s.kind === 'orb' ? this.orbCol() : ART.TOWER[s.kind] || '#ffffff', 9 * d);
+      for (const s of this.bubbles) N.glint(L, s.x, s.y, 0.8 + s.r * 0.85, s.col, (1 - s.t) * 6 * d);
+      for (const z of this.zaps) if (z.bolt) N.glint(L, z.tx, z.ty, 1.2, ART.TOWER.storm, 7 * d);
+      if (!this.boom) N.glint(L, F.ox, F.oy, 3.2, this.orbCol(), (0.35 + 5 * this.orbKick) * d);
+      // the bent grid gives off a little light of the map's own color
+      if (this.fx.grid)
+        for (let j = 1; j < m.r; j += 2)
+          for (let i = 1; i < m.c; i += 2) {
+            const p = j * m.c + i,
+              h = Math.abs(m.x[p]) + Math.abs(m.y[p]);
+            if (h > 0.12) N.glint(L, i / 2 + m.x[p], j / 2 + m.y[p], 0.75, wall, Math.min(1, h) * 2.4 * d);
+          }
+    }
+    // the ground during a run: the light flows over it, colors the grid and the road's edge, and spills onto the rocks
+    floor(g, dt, m, Z, lamps, lay, base, see, k, bx, by) {
+      const { sim } = this,
+        F = sim.F,
+        W = this.cv.width,
+        H = this.cv.height;
+      if (this.flood?.on !== sim || this.flood.F.C !== F.C || this.flood.F.R !== F.R) this.flood = Object.assign(N.flood(F), { on: sim });
+      const L = this.flood,
+        wall = (Z.A.hex ??= '#' + Z.A.wall.map(v => v.toString(16).padStart(2, '0')).join(''));
+      L.left = Math.min(0.1, L.left + dt);
+      if (L.left > 1 / 30 || !L.shown) {
+        for (; L.left > 1 / 30; L.left -= 1 / 30) {
+          this.shed(L, m, wall, 1 / 30);
+          N.flow(L);
+        }
+        N.floodPicture(L);
+        L.shown = true;
+      }
+      if (this.lines?.width !== W || this.lines.height !== H) {
+        this.lines = mk(W, H);
+        this.spilt = N.half(W / 2, H / 2);
+      }
+      const a = this.lines.getContext('2d'),
+        P = this.spilt,
+        b = P.getContext('2d'),
+        small = () => b.setTransform((k * P.w) / W, 0, 0, (k * P.w) / W, (bx * P.w) / W, (by * P.w) / W);
+      // on the rocks: their own picture, colored by the light
+      b.globalCompositeOperation = 'copy';
+      small();
+      N.layFlood(b, L);
+      b.setTransform(1, 0, 0, 1, 0, 0);
+      b.globalCompositeOperation = 'multiply';
+      if (!Z.bright) {
+        // the ground, half as big and three times as bright, made once
+        const c = (Z.bright = N.half(Z.bg.width / 2, Z.bg.height / 2)),
+          q = c.getContext('2d');
+        q.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 3; i++) q.drawImage(Z.bg, 0, 0, c.w, c.h);
+      }
+      const B = this.base,
+        q = Z === this.land && this.shown === [this.T, this.X, this.Y].join() ? 1 : this.T / B.T,
+        s = P.w / W,
+        at = q === 1 ? [0, 0] : [(this.X - B.X * q) * this.dpr * s, (this.Y - B.Y * q) * this.dpr * s];
+      b.drawImage(Z.bright, 0, 0, Z.bright.w, Z.bright.h, ...at, Z.bg.width * q * s, Z.bg.height * q * s);
+      b.globalCompositeOperation = 'destination-in';
+      small();
+      N.layFlood(b, L);
+      // a breath of it between the lines
+      base();
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = 0.2;
+      N.layFlood(g, L);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      a.setTransform(1, 0, 0, 1, 0, 0);
+      a.globalCompositeOperation = 'source-over';
+      a.clearRect(0, 0, W, H);
+      a.setTransform(k, 0, 0, k, bx, by);
+      N.drawNet(g, m, Z.A.wall, see, a);
+      lay('rest');
+      lay('rest', 0, 0, a, 'destination-out');
+      lay('walls', 0, 0, a);
+      a.globalCompositeOperation = 'source-in';
+      a.setTransform(k, 0, 0, k, bx, by);
+      N.layFlood(a, L);
+      base();
+      N.wideNet(g, m, Z.A.wall, k, Z.P.M);
+      N.shine(g, F, Z, lamps);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = 'lighter';
+      g.drawImage(P, 0, 0, P.w, P.h, 0, 0, W, H);
+      g.globalCompositeOperation = 'source-over';
+      lay('walls');
+      g.globalCompositeOperation = 'lighter';
+      g.drawImage(this.lines, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      base();
     }
     orbCol() {
       return this.orbSkin ? '#' + this.orbSkin.body.map(v => v.toString(16).padStart(2, '0')).join('') : '#58c8ff';
@@ -16249,20 +16489,45 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.fill();
         }
       }
-      // bubbles of light where something fell
+      // the pieces of the ones that fell
+      let hn = 0;
+      for (const p of this.shards) {
+        if ((p.t += dt / 0.7) > 1) continue;
+        this.shards[hn++] = p;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.06 ** dt;
+        p.vy *= 0.06 ** dt;
+        p.a += p.spin * dt;
+        if (!seen(p.x, p.y)) continue;
+        const z = p.z * (1 - p.t * 0.25);
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.a);
+        g.scale(z * p.flip, z);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = (1 - p.t) ** 0.8;
+        g.strokeStyle = p.col;
+        g.lineWidth = 0.13;
+        g.stroke(p.q.p);
+        g.strokeStyle = 'rgba(255,255,255,.6)';
+        g.lineWidth = 0.04;
+        g.stroke(p.q.p);
+        g.restore();
+      }
+      this.shards.length = hn;
+      // shock waves of light where something burst
       let sn = 0;
       for (const s of this.bubbles) {
         if ((s.t += dt * 3.4) > 1) continue;
         this.bubbles[sn++] = s;
         if (!seen(s.x, s.y, s.r)) continue;
-        const R = s.r * (0.45 + 0.55 * (1 - (1 - s.t) ** 3));
-        g.globalAlpha = (1 - s.t) ** 1.4;
-        g.drawImage(N.shell(s.col), s.x - R, s.y - R, R * 2, R * 2);
-        g.globalAlpha = (1 - s.t) ** 2 * 0.8;
-        g.fillStyle = '#fff';
-        g.beginPath();
-        g.arc(s.x, s.y, s.r * 0.3 * (1 - s.t), 0, TAU);
-        g.fill();
+        if (s.calm) continue;
+        const wide = (0.05 + 0.13 * (1 - s.t)) * Math.min(1.4, 0.6 + s.r * 0.35);
+        g.globalAlpha = (1 - s.t) ** 0.8;
+        g.strokeStyle = s.col;
+        g.lineWidth = wide;
+        this.torn(g, s.x, s.y, s.r * (1 - (1 - s.t) ** 3), s.t, s.turn);
       }
       this.bubbles.length = sn;
       g.globalAlpha = 1;
@@ -16295,10 +16560,17 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         this.rings[n++] = r;
         if (r.fill) {
           const q = r.t / r.life;
-          g.globalAlpha = 0.75 * (1 - q);
-          g.fillStyle = r.fill.length ? r.fill[q < 0.3 ? 0 : 1] : q < 0.3 ? '#fff3d6' : '#ff9a4d';
+          const R = r.r * (0.35 + 0.65 * Math.sqrt(q)),
+            [hot, col] = r.fill.length ? r.fill : ['#fff3d6', '#ff9a4d'],
+            a = g.createRadialGradient(r.x, r.y, 0, r.x, r.y, R);
+          a.addColorStop(0, hot);
+          a.addColorStop(0.35 * (1 - q), hot);
+          a.addColorStop(0.7, col + '99');
+          a.addColorStop(1, col + '00');
+          g.globalAlpha = 0.85 * (1 - q);
+          g.fillStyle = a;
           g.beginPath();
-          g.arc(r.x, r.y, r.r * (0.35 + 0.65 * Math.sqrt(q)), 0, TAU);
+          g.arc(r.x, r.y, R, 0, TAU);
           g.fill();
           continue;
         }
@@ -16307,6 +16579,10 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         g.globalAlpha = 1 - q;
         g.strokeStyle = `rgb(${r.col})`;
         g.lineWidth = r.w * (1 - q * 0.7);
+        if (r.torn) {
+          this.torn(g, r.x, r.y, r.r * e, q, r.r * 7);
+          continue;
+        }
         g.beginPath();
         g.arc(r.x, r.y, r.r * e, 0, TAU);
         g.stroke();
@@ -16315,7 +16591,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       n = 0;
       g.globalCompositeOperation = 'source-over';
       g.lineCap = 'round';
-      g.lineWidth = 0.045;
+      g.lineWidth = 0.055;
       for (const p of this.bits) {
         if ((p.t += dt) > p.life) continue;
         this.bits[n++] = p;
@@ -16325,8 +16601,9 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         p.vy *= 0.94;
         g.globalAlpha = 1 - p.t / p.life;
         const v = Math.hypot(p.vx, p.vy) || 1,
-          c = (p.vx / v) * p.size,
-          q = (p.vy / v) * p.size;
+          l = p.size * Math.min(1.7, 0.3 + v * 0.25), // fast sparks are long
+          c = (p.vx / v) * l,
+          q = (p.vy / v) * l;
         g.strokeStyle = p.col;
         g.beginPath();
         g.moveTo(p.x - c, p.y - q);
@@ -21170,7 +21447,8 @@ G.makeAfter = M => {
       }
       for (const k of D.skins) if (got(k.wave)) out.push([span(svg('looks')), M.skin(m, k.id), 'New look. ' + at(k.wave)]);
       for (const s of D.songs)
-        if (s.map === m && got(s.wave)) out.push([span(svg('music')), G.sound.SONGS.find(q => q.id === s.id).name, 'New song. ' + at(s.wave)]);
+        if (s.map === m && got(s.wave) && !d.songs?.includes(s.id))
+          out.push([span(svg('music')), G.sound.SONGS.find(q => q.id === s.id).name, 'New song. ' + at(s.wave)]);
     }
     return { out, gifts };
   }
@@ -22804,7 +23082,7 @@ G.makeShape = M => {
   function goal() {
     const b = map().best,
       u = D.unlocks.filter(u => (u.map || 'map1') === app.save.map && !app.save.got[u.id]).sort((a, b) => a.wave - b.wave)[0],
-      k = [...D.skins, ...D.songs.filter(q => q.map === app.save.map).map(q => ({ id: 'song', wave: q.wave }))]
+      k = [...D.skins, ...D.songs.filter(q => q.map === app.save.map && !app.save.songs?.includes(q.id)).map(q => ({ id: 'song', wave: q.wave }))]
         .filter(k => k.wave > b)
         .sort((a, b) => a.wave - b.wave)[0],
       next =
@@ -23228,7 +23506,7 @@ G.makeShape = M => {
       }
     for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.', 'looks');
     for (const q of D.songs)
-      if (q.map === m)
+      if (q.map === m && !app.save.songs?.includes(q.id))
         add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`, 'music');
     {
       for (const w in D.gems.waves) add(w, `${G.cards.waveGems(w, m)} gems`, 'They are paid by themselves.', 'gem');
@@ -25798,6 +26076,7 @@ G.makeShape = M => {
         R.quality -= 0.5;
         R.slow = 0;
         fit();
+        R.draw(1, 0); // a new size empties the picture, so it's painted again at once, or the screen would flash black
       } else if (R.slow > 90 && R.easy < 3) {
         R.thin = ++R.easy > 2;
         R.slow = 0;
@@ -28263,7 +28542,7 @@ G.makeShape = M => {
     PER = 24; // modules on one page
   const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`,
     tiny = (k, c) => `<i class="ic1 ${c}">${svg(k)}</i>`,
-    col = r => ART.RARE[X.RARE[r]] || GREY,
+    col = r => ART.TIER[X.RARE[r]] || GREY,
     share = (v, n = 1) => +(v * 100).toFixed(n) + '%';
   let type = 'atk',
     chosen = null, // the module whose lines are shown
@@ -28598,7 +28877,7 @@ G.makeShape = M => {
     PER = 24; // modules on one page
   const many = (n, one, more = one + 's') => `${num(n)} ${n === 1 ? one : more}`,
     tiny = (k, c) => `<i class="ic1 ${c}">${svg(k)}</i>`,
-    col = r => ART.RARE[X.RARE[r]] || GREY,
+    col = r => ART.TIER[X.RARE[r]] || GREY,
     SIGN = { atk: '#ff9a7a', def: '#7ddcff', eco: '#ffe95c', ult: '#c79bff' },
     // Stardust: the picture in the slot's colour, with the slot's own sign beside it
     shard = t => `<i class="shd" style="color:${SIGN[t]}">${svg('stardust')}${svg('mod' + N.types[t].name)}</i>`,
