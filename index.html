@@ -367,7 +367,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 :is(.wb.wide,.wb.room){grid-auto-flow:column;justify-content:start;justify-items:start;text-align:left;gap:calc(14*var(--u));padding:0 calc(18*var(--u))}.wb.wide span{white-space:nowrap}.wb.wide q{quotes:none;min-width:1.5em;line-height:1.5em;border-radius:.75em;background:#7dff9e;color:#04240f;text-align:center}.room small{display:block;color:#b9c6ee;font-size:max(12px,calc(15*var(--u)));margin-top:.2em}.wb.empty{border-style:dashed}
 .wbar{display:block;height:calc(7*var(--u));border-radius:9px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f,0)),#26305c 0)}.room .wbar{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(9*var(--u))}
 .room.fast u{position:absolute;right:calc(10*var(--u));top:calc(8*var(--u));gap:calc(4*var(--u))}.room.fast s{text-decoration:none;padding:.15em .4em;border-radius:.4em;border:1.5px solid #3b6b58;font-size:max(12px,calc(14*var(--u)))}.room.fast s.on{background:var(--c);color:#04240f}
-.wb.res{overflow:hidden}.wb.res .cost{font-size:1.05em;font-weight:900}.wb.poor{border-width:max(1.5px,calc(2*var(--u)));border-color:color-mix(in srgb,var(--c) 55%,#1a2040);box-shadow:0 calc(7*var(--u)) 0 calc(-1*var(--u)) #10142b}.wb.poor.sel{border-color:#fff}.wb.poor .cost{color:#8b96bd}.wb.poor>svg{opacity:.6}.wb.done{opacity:.6}
+.wb.res{overflow:hidden}.wb.res.low{line-height:1.05;gap:calc(3*var(--u))}.wb.res.low>svg{font-size:calc(24*var(--u))}.wb.res .cost{font-size:1.05em;font-weight:900}.wb.poor{border-width:max(1.5px,calc(2*var(--u)));border-color:color-mix(in srgb,var(--c) 55%,#1a2040);box-shadow:0 calc(7*var(--u)) 0 calc(-1*var(--u)) #10142b}.wb.poor.sel{border-color:#fff}.wb.poor .cost{color:#8b96bd}.wb.poor>svg{opacity:.6}.wb.done{opacity:.6}
 #winfo{--c:#fff;position:absolute;left:50%;bottom:calc(50% - 344*var(--u));transform:translateX(-50%);width:calc(800*var(--u));height:calc(98*var(--u));display:flex;gap:calc(18*var(--u));align-items:center;text-align:left;font-weight:700;color:#b9c6ee}#winfo>span svg{font-size:calc(46*var(--u));color:var(--c);filter:drop-shadow(0 0 calc(7*var(--u)) var(--c))}#winfo>div{flex:1}#winfo canvas{flex:none}#winfo p{margin:0}#winfo b{color:#fff;font-size:1.2em;font-weight:900}#winfo small{font-size:.95em;margin-left:.6em}#winfo .now{font-size:1.1em;color:#fff}#winfo .why{font-size:max(12px,calc(15*var(--u)))}#winfo .wbar{margin:calc(5*var(--u)) 0;width:70%}
 #stage:has(#wall:not([hidden])) #toast{left:auto!important;right:12px;transform:none}
 /* the lists behind a wall wear the same clothes */
@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0207","v":"0.1.50.0","notes":"New modules from wave 15 on map 1. Bosses drop them, gems buy them, and you merge them into better ones. Your old modules became new ones, at least as strong. Four new perks. The Bomb has levels, skills and three kinds. New quest screen with 8 places, and quest rerolls as a research. Head Start is now a card. The Colossus's giants stay in his range, go for bosses first and attack visibly. New research: Colossus range. Maps 4 and up open at wave 350. Storm Spire hunts shooters, Squirrel Tower hunts shielders."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0222","v":"0.1.51.0","notes":"Six new researches for Ultimate Towers: Firm grip for the Gravity Ballista, Wide gold for Midas, Hotter glass for the Magnifying Glass, Steady tide for the Moon, Long ladle for the Melting Pot and Thick stones for the Wall. In the labs, the researches of one tower now stand together. The Old Oak uses your turret or orb damage, whichever is higher."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1517,6 +1517,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       wallWait: 150, // seconds from the moment the Wall is up to the next one
       wallClose: 4, // seconds it takes to grow in from both sides
       wallTouch: 0.003, // each enemy that touches it costs it this share of its health a second
+      wallTough: 0, // Thick stones: how much less it takes
       wallHit: 0.5, // how much of an enemy's usual hits on the orb it takes
       wallCrush: 10, // what falls on the crowd, in times its full health
       wallMost: 160, // enemies under it
@@ -2578,6 +2579,81 @@ body:has(.modpage) :is(#mute,#full){display:none}
           grow: 1.7,
           p: [2e8, 2e10, 2e12],
           text: 'Turrets in the pot shoot # faster',
+        },
+        pullWeak: {
+          ult: 'ballista',
+          knob: 'pullWeak',
+          to: 0.75,
+          show: 'pct',
+          name: 'Firm grip',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Pulling the same enemy again is # as strong',
+        },
+        goldWide: {
+          ult: 'midas',
+          knob: 'goldWide',
+          to: 2,
+          name: 'Wide gold',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'The gold reaches # tiles to each side',
+        },
+        hottest: {
+          ult: 'lens',
+          knob: 'hottest',
+          to: 5,
+          name: 'Hotter glass',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'The beam gets up to ×# as hot',
+        },
+        tideAgain: {
+          ult: 'moon',
+          knob: 'tideAgain',
+          to: 0.9,
+          show: 'pct',
+          name: 'Steady tide',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'Each further tide washes an enemy # as far as the last',
+        },
+        potReach: {
+          ult: 'pot',
+          knob: 'potReach',
+          to: 1.5,
+          name: 'Long ladle',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'The giant turret reaches ×# as far',
+        },
+        wallTough: {
+          ult: 'wall',
+          knob: 'wallTough',
+          to: 0.3,
+          show: 'pct',
+          name: 'Thick stones',
+          tab: 'ultimates',
+          max: 25,
+          first: 3600,
+          grow: 1.7,
+          p: [2e8, 2e10, 2e12],
+          text: 'The Wall takes # less damage',
         },
         giantRange: {
           ult: 'turncoat',
@@ -6250,7 +6326,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         heat,
         weak, // what the Understudy's turret does besides damage is weaker too: slowing, stealing, its own health
         dmg: T.dmg * heat,
-        range: T.range * (t.pot ? D.ult.potReach : 1),
+        range: T.range * (t.pot ? this.tool('potReach') : 1),
         slow: (T.slow || 0) * (t.pot ? D.ult.potChill : 1) * weak,
       });
     }
@@ -8169,7 +8245,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         // paints the busiest stretch in reach
         const R = this.ult('midas', 0),
           n = Math.round(this.ult('midas', 2) * 4),
-          wide = D.ult.goldWide ** 2;
+          wide = this.tool('goldWide') ** 2;
         let best = null,
           m = 0;
         for (const L of this.lines()) {
@@ -8246,7 +8322,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
             this.ult('moon', 2) *
             this.might('moon') *
             (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tideTank') : 1) *
-            N.tideAgain ** (e.tides || 0) *
+            this.tool('tideAgain') ** (e.tides || 0) *
             (0.8 + 0.4 * this.rnd());
           e.tides = (e.tides || 0) + 1;
           e.cd = -1;
@@ -8337,7 +8413,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         b.x = e.x;
         b.y = e.y;
         if (!i) t.a = Math.atan2(e.y - y, e.x - x);
-        b.heat = Math.min(D.ult.hottest, b.heat + (this.ult('lens', 1) / 100) * DT);
+        b.heat = Math.min(this.tool('hottest'), b.heat + (this.ult('lens', 1) / 100) * DT);
         this.hurt(e, this.ult('lens', 0) * (i ? D.ult.sideBeam : 1) * b.heat * this.might('lens') * Math.max(this.dmg, this.power('orbDmg')) * DT, 'lens');
       });
     }
@@ -8379,6 +8455,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
       const max = (this.ult('wall', 2) / 100) * this.maxHp * this.might('wall'),
         can = this.F.lanes && w.block.some(v => !v);
+      const tough = 1 - this.tool('wallTough'); // Thick stones
       let lost = 0;
       for (const e of S.enemies) {
         if (e.hp <= 0) continue;
@@ -8403,8 +8480,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
         }
         if (w.up && q > edge - 0.4 && !T.stops)
           lost +=
-            (U.enemyDmg(e.w, this.map) * T.dmg * (e.soft || 1) * this.bite * this.mods.taken * this.stat('armour') * N.wallHit) / D.orb.hitEvery / max +
-            N.wallTouch;
+            (U.enemyDmg(e.w, this.map) * T.dmg * (e.soft || 1) * this.bite * this.mods.taken * this.stat('armour') * N.wallHit * tough) / D.orb.hitEvery / max +
+            N.wallTouch * tough;
       }
       if (!w.up) return;
       const h = w.hp - lost * DT,
@@ -8552,7 +8629,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
                 if ((c / 4 + 0.125 - p[0]) ** 2 + (r / 4 + 0.125 - p[1]) ** 2 < w * w) a[r * W + c] = 1;
         return a;
       })());
-      const d = this.ult('oak', 1) * this.dmg * this.might('oak') * 0.2,
+      const d = this.ult('oak', 1) * Math.max(this.dmg, this.power('orbDmg')) * this.might('oak') * 0.2,
         slow = this.ult('oak', 2) / 100;
       let sap = 0;
       for (const e of S.enemies) {
@@ -8602,7 +8679,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
       e.held += DT;
       e.pt = S.t;
       const v =
-        N.pullSpeed * (1 - (0.4 * m) / R) * (e.weak ? N.pullWeak : 1) * (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tankPull') : 1) * DT;
+        N.pullSpeed *
+        (1 - (0.4 * m) / R) *
+        (e.weak ? this.tool('pullWeak') : 1) *
+        (e.type === 'boss' ? D.boss.pull : e.type === 'tank' ? this.tool('tankPull') : 1) *
+        DT;
       e.x += ((b.x - e.x) / m) * v;
       e.y += ((b.y - e.y) / m) * v;
     }
@@ -8647,7 +8728,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
       if (S.gold.length) {
         const au = this.goldPay,
-          w = N.goldWide ** 2,
+          w = this.tool('goldWide') ** 2,
           tough = this.tool('goldTough');
         for (const g of S.gold) {
           g.t -= DT;
@@ -15451,6 +15532,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       g.globalAlpha = 1;
       const mid = S.ults.midas && S.towers.find(t => t.type === 'midas' && t !== this.placing?.moving);
       if (mid) this.halo(g, mid.c + 0.5, mid.r + 0.5, sim.ring);
+      const goldW = S.gold.length ? sim.tool('goldWide') / D.ult.goldWide : 1;
       for (const v of S.gold) {
         const q = Math.min(1, v.t, ((v.all || D.ult.goldTime) - v.t) * 2);
         g.lineCap = g.lineJoin = 'round';
@@ -15458,7 +15540,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           [2.7, `rgba(255,200,50,${0.16 * q})`],
           [2.1, `rgba(255,205,70,${0.2 * q})`],
         ]) {
-          g.lineWidth = w;
+          g.lineWidth = w * goldW;
           g.strokeStyle = c;
           g.beginPath();
           v.pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
@@ -15526,7 +15608,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.strokeStyle = `rgba(170,205,255,${0.16 + 0.08 * Math.sin(time * 2 + t.c)})`;
           g.lineWidth = 0.05;
           g.beginPath();
-          g.arc(t.c + 0.5, t.r + 0.5, sim.tw('frost').range * (t.pot ? D.ult.potReach : 1), 0, TAU);
+          g.arc(t.c + 0.5, t.r + 0.5, sim.tw('frost').range * (t.pot ? sim.tool('potReach') : 1), 0, TAU);
           g.fill();
           g.stroke();
         }
@@ -16426,7 +16508,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       for (const t of sim.S.towers)
         if (!D.towers[t.type].ult) {
           g.beginPath();
-          g.arc(t.c + 0.5, t.r + 0.5, sim.tw(t.type).range * (t.pot ? D.ult.potReach : 1), 0, TAU);
+          g.arc(t.c + 0.5, t.r + 0.5, sim.tw(t.type).range * (t.pot ? sim.tool('potReach') : 1), 0, TAU);
           g.fill();
           g.stroke();
         }
@@ -16525,7 +16607,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
               : id === 'turncoat'
                 ? (t.k || 0) / this.sim.ult(id, 0)
                 : id === 'lens'
-                  ? ((t.beams?.[0].heat || 1) - 1) / (D.ult.hottest - 1)
+                  ? ((t.beams?.[0].heat || 1) - 1) / (this.sim.tool('hottest') - 1)
                   : 0;
         const lv = 1 + Math.min(2, Math.floor(sum / 15));
         if (sky) {
@@ -16559,7 +16641,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           g.strokeStyle = 'rgba(190,215,255,.5)';
           g.lineWidth = 0.05;
           g.beginPath();
-          g.arc(x, y, this.sim.tw(at.type).range * D.ult.potReach, 0, TAU);
+          g.arc(x, y, this.sim.tw(at.type).range * this.sim.tool('potReach'), 0, TAU);
           g.stroke();
         }
         if (sel) {
@@ -20083,25 +20165,30 @@ G.makeWalls = M => {
           });
         ticks.push(() => b.classList.toggle('can', L.tabs(d)[i].can));
       });
-      const list = at.list,
+      // the researches for one tower stand together, in its color
+      const towers = Object.keys(D.ults),
+        list = at.id === 'ultimates' ? [...at.list].sort((a, b) => towers.indexOf(D.labs.list[a].ult) - towers.indexOf(D.labs.list[b].ult)) : at.list,
         mine = at.id === 'perks' && L.lv(d, 'perkFirst') + L.lv(d, 'perkBan') > 0, // the page where perks are chosen
         many = list.length + mine,
         per = many > 12 ? 8 : many > 6 && many < 9 ? 4 : 6,
         rowsN = Math.ceil(many / per),
-        ph = 132,
-        gy = 152,
+        ph = rowsN > 2 ? 104 : 132,
+        gy = rowsN > 2 ? 116 : 152,
         gx = per > 6 ? 154 : 196;
-      const spot = i => [640 + ((i % per) - (Math.min(per, many - i + (i % per)) - 1) / 2) * gx, (rowsN > 1 ? 366 : 420) + Math.floor(i / per) * gy];
+      const spot = i => [
+        640 + ((i % per) - (Math.min(per, many - i + (i % per)) - 1) / 2) * gx,
+        (rowsN > 2 ? 334 : rowsN > 1 ? 366 : 420) + Math.floor(i / per) * gy,
+      ];
       if (!many) words(640, 420, 'Everything here is done, or needs something you do not have yet.', 'wm dimmed');
       list.forEach((k, i) => {
         const q = D.labs.list[k],
           l = L.lv(d, k),
           why = L.why(d, k),
           cost = why === 'max' ? 0 : L.cost(d, k, l + 1),
-          col = COL[k] || (q.ult ? '#c79bff' : '#a9c8ff'),
+          col = COL[k] || (q.ult ? D.ults[q.ult].color : '#a9c8ff'),
           b = plate('lab.' + k, ...spot(i), gx - 16, ph, {
             col: why === 'on' ? '#5ff0b0' : col,
-            cls: 'res' + (why === 'max' ? ' done' : ''),
+            cls: 'res' + (rowsN > 2 ? ' low' : '') + (why === 'max' ? ' done' : ''),
             name: q.name,
             note:
               (q.once ? '' : `Level ${l} of ${q.max}. `) +
@@ -20170,6 +20257,14 @@ G.makeWalls = M => {
       perkAuto: 'auto',
       perkOrder: 'perks',
       stir: 'speed',
+      hottest: 'heat',
+      tideAgain: 'tideTime',
+      potReach: 'range',
+      giantRange: 'range',
+      goldWide: 'coins',
+      wallTough: 'shelter',
+      rootWide: 'tree',
+      rootStart: 'tree',
     },
     COL = {
       dmg: '#ff6b5e',
