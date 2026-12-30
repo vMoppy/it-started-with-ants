@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0254","v":"0.1.52.2","notes":"The Economy module slot opens together with Attack and Defence."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0531","v":"0.1.52.3","notes":"Shooters now go for your turrets too. After five hits a turret stops for 2 seconds. Aim at shooters first, slow them, or place turrets further from the road. All the Ultimate Towers you own can stand in the same run. Presets open with the second map. Enemies and your own ants and giants are drawn a bit smaller. Fixed: a bright bar on the boss ant."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -1138,8 +1138,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
         mass: 1,
         look: 'ranger',
         stops: 5,
+        // shooters stop turrets (balance/shooters/BUILD.md): every so many seconds each shoots the nearest turret in reach. That many hits, less the ones that faded (per second), and it stands still, then can't be hit for a while
+        spit: { reach: 3, every: 2, hits: 5, fade: 0.15, stop: 2, rest: 6 },
         colors: ['#c08bff'],
-        news: 'Purple ants shoot the orb from a distance.',
+        news: 'Purple ants shoot your turrets, and the orb from a distance.',
       },
       shielder: {
         hp: 3,
@@ -1434,8 +1436,6 @@ body:has(.modpage) :is(#mute,#full){display:none}
       costs: [5, 50, 150, 300, 800, 1250, 1750, 2500],
       offer: 3,
       levels: 15,
-      secondSlot: 400,
-      thirdSlot: 'map6' /* one more on every map once this map is open */,
       hottest: 4, // the Magnifying Glass gets this many times as hot
       sideBeam: 0.25, // an extra beam, against the first
       moonSlow: 0.3, // how much slower enemies walk in its light,
@@ -2918,7 +2918,12 @@ body:has(.modpage) :is(#mute,#full){display:none}
         now: 'New: auto-tap! Hold on the map and it taps for you.',
       },
       { id: 'backlash', wave: 125, goal: 'Backlash', does: 'Enemies that hit your orb get hurt. Buy it at the orb.' },
-      { id: 'map2', wave: 150, goal: 'the second map', also: 'Free gems and the Walking Chest come with it.' },
+      {
+        id: 'map2',
+        wave: 150,
+        goal: 'the second map',
+        also: 'Free gems, the Walking Chest and presets come with it. A preset saves your setup, and you swap it with one click.',
+      },
       { id: 'storm', wave: 200, goal: 'the Storm Spire' },
       { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', does: 'Give something up before a run, and every enemy pays more.' },
       {
@@ -5952,6 +5957,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       this.F = G.field(this.S.map, this.S.open, this.S.cuts);
       Z.ults ??= {};
       Z.ultSlots ??= 1;
+      if (!Z.duel) Z.ultSlots = Math.max(Z.ultSlots, Object.keys(Z.ults).length); // room for each one the player owns
       Z.balls ??= [];
       Z.gold ??= [];
       Z.giants ??= [];
@@ -7374,6 +7380,44 @@ body:has(.modpage) :is(#mute,#full){display:none}
         (e.moonlit && this.moon ? 1 - this.ult('moon', 1) / 100 : 1)
       );
     }
+    // frozen and held enemies don't hit or shoot, slowed ones do it that much slower
+    pace(e) {
+      const t = this.S.t;
+      return e.frz > t || e.hu > t ? 0 : e.slT > t ? 1 - (this.mo.legs ? Math.min(D.modules.uni.legs.most, e.sl * this.mo.legs) : e.sl) : 1;
+    }
+    // shooters shoot at turrets on their way. Never at Ultimate Towers, the Mining Turret or a turret in the Melting Pot
+    pester() {
+      const S = this.S,
+        P = D.enemies.ranger.spit;
+      let Q = null;
+      for (const t of S.towers) if (t.pelt) t.pelt = Math.max(0, t.pelt - P.fade * DT);
+      for (const e of S.enemies) {
+        if (e.type !== 'ranger' || e.hp <= 0 || this.out(e)) continue;
+        if ((e.sc = (e.sc ?? 1) - DT * this.pace(e)) > 0) continue;
+        Q ??= S.towers.filter(t => !t.pot && !D.towers[t.type].ult && !D.towers[t.type].digs);
+        let b = null,
+          m = P.reach ** 2;
+        for (const t of Q) {
+          const d = (t.c + 0.5 - e.x) ** 2 + (t.r + 0.5 - e.y) ** 2;
+          if (d < m && !(t.rest > S.t)) {
+            m = d;
+            b = t;
+          }
+        }
+        if (!b) {
+          e.sc = 0.3; // looks again soon
+          continue;
+        }
+        e.sc = P.every;
+        b.pelt = (b.pelt || 0) + 1;
+        this.ev.push({ k: 'spit', x: e.x, y: e.y, tx: b.c + 0.5, ty: b.r + 0.5 });
+        if (b.pelt < P.hits - 0.001) continue;
+        b.pelt = 0;
+        b.halt = S.t + P.stop;
+        b.rest = b.halt + P.rest;
+        this.ev.push({ k: 'halt', x: b.c + 0.5, y: b.r + 0.5 });
+      }
+    }
     walk() {
       const S = this.S,
         E = S.enemies,
@@ -7418,7 +7462,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         dy /= l;
         let gx = dx * cw - dy * sw,
           gy = dx * sw + dy * cw;
-        const slow = e.frz > S.t || e.hu > S.t ? 0 : e.slT > S.t ? 1 - (this.mo.legs ? Math.min(D.modules.uni.legs.most, e.sl * this.mo.legs) : e.sl) : 1; // frozen and held enemies don't hit, slowed ones hit that much slower
+        const slow = this.pace(e);
         const at = od < (T.stops || reach + T.r + 0.5) && !(T.stops && F.last && F.far(e.x, e.y) > F.last);
         if (at && !(e.gd > S.t) && !(e.wash > 0) && attackers < this.jam) {
           attackers++;
@@ -7774,7 +7818,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
           continue;
         }
         if (T.digs) continue;
-        t.cd -= DT;
+        const still = t.halt > S.t; // stopped by shooters: nothing new starts, what is on its way goes on
+        if (!still) t.cd -= DT;
         const quick = (t.pot ? fast * (1 + this.tool('stir')) : fast) * (this.mo.spark && this.near(t) ? 1 + this.mo.spark : 1);
         // those that don't aim one shot at a time are that much faster instead
         const twice = (t.pot && this.mo.second) || 0;
@@ -7794,7 +7839,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
           this.raid(t, T, quick * (1 + twice));
           continue;
         }
-        if (t.cd > 0) continue;
+        if (still || t.cd > 0) continue;
         const x = t.c + 0.5,
           y = t.r + 0.5,
           multi = t.type === 'arrow' && (this.fm.hunter || this.fm.volley),
@@ -7920,7 +7965,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         if (!e) {
           m.to = 0;
           m.on = false;
-          if ((m.cd -= DT) <= 0 && t.cd <= 0) {
+          if ((m.cd -= DT) <= 0 && t.cd <= 0 && !(t.halt > S.t)) {
             m.cd = 0.2;
             let b = null,
               q = T.range * T.range;
@@ -7994,7 +8039,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const S = this.S,
         L = (t.mush ??= []),
         nap = this.fm.spores ? U.form.spores(this.fm.spores) : 0;
-      if (t.cd <= 0) {
+      if (t.cd <= 0 && !(t.halt > S.t)) {
         const at = this.soil(t, T);
         if (!at.length) t.cd = 1;
         else {
@@ -8104,7 +8149,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       }
       if (hitters) for (const e of hitters) this.hurt(e, T.dmg * this.dmg * back, 'orc');
       t.hp = Math.min(1, t.hp + (this.mend / this.maxHp) * DT);
-      if (t.cd <= 0) {
+      if (t.cd <= 0 && !(t.halt > S.t)) {
         t.cd = 0;
         if (held.length) {
           t.cd = 1 / T.rate / fast;
@@ -8145,7 +8190,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         }
         return b;
       };
-      if (t.cd <= 0) {
+      if (t.cd <= 0 && !(t.halt > S.t)) {
         const seen = new Set();
         let e = near(x, y, T.range, seen);
         if (e) {
@@ -9157,6 +9202,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       this.moon = S.ults.moon ? S.towers.find(t => t.type === 'moon') : null;
       if (this.moon) this.moonrise(this.moon);
       this.walk();
+      this.pester();
       const wall = S.ults.wall && S.towers.find(t => t.type === 'wall');
       if (wall) this.walled(wall);
       this.toll = wall?.w.up > 0 ? wall.w : null;
@@ -12727,7 +12773,7 @@ const BOSS = {
   // a soldier in armor: a ribbed, spiked abdomen, a broad head and jaws as long as the head
   ant(p) {
     const legs = []; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const q = S(p + i * 2.1 + (s > 0 ? Math.PI : 0)) * .1, x = .06 + (i - 1) * .16, f = (i - 1) * .34; legs.push([[x, s * .22], [x + f * .8 + q * .5, s * .6], [x + f * 1.4 + q, s * .84]]); } const m = .05 * S(p);
-    return { plates: [[[-1.22, 0], [-1.02, -.3], [-.86, -.24], [-.78, 0], [-.86, .24], [-1.02, .3]], [[-.98, -.34], [-.84, -.6], [-.68, -.44], [-.5, -.5], [-.44, 0], [-.5, .5], [-.68, .44], [-.84, .6], [-.98, .34], [-.74, 0]], [[-.4, -.42], [-.2, -.5], [-.12, -.2], [-.12, .2], [-.2, .5], [-.4, .42], [-.34, 0]], [[-.1, 0], [.02, -.32], [.24, -.32], [.36, 0], [.24, .32], [.02, .32]], [[.36, -.2], [.42, -.46], [.74, -.42], [.88, -.14], [.88, .14], [.74, .42], [.42, .46], [.36, .2]], ...both(s => [[.78, s * .4], [1.02, s * (.5 + m)], [1.36, s * (.2 + m)], [1.12, s * (.24 + m)], [1.08, s * (.1 + m)], [.9, s * .16]])],
+    return { plates: [[[-1.22, 0], [-1.02, -.3], [-.86, -.24], [-.78, 0], [-.86, .24], [-1.02, .3]], [[-.98, -.34], [-.84, -.6], [-.68, -.44], [-.5, -.5], [-.44, 0], [-.5, .5], [-.68, .44], [-.84, .6], [-.98, .34], [-.74, 0]], [[-.4, -.42], [-.2, -.5], [-.12, -.2], [-.12, .2], [-.2, .5], [-.4, .42], [-.34, 0]], [[-.1, 0], [.02, -.32], [.24, -.32], [.36, 0], [.24, .32], [.02, .32]], [[.36, -.2], [.42, -.46], [.74, -.42], [.88, -.14], [.88, .14], [.74, .42], [.42, .46], [.36, .2]], ...both(s => [[.78, s * .4], [1.02, s * (.5 + m)], [1.36, s * (.22 + m)], [1.12, s * (.29 + m)], [1.07, s * (.19 + m)], [.9, s * .16]])],
       wires: [[[-.62, -.3], [-.56, 0], [-.62, .3]], [[.52, -.28], [.72, -.18]], [[.52, .28], [.72, .18]]], limbs: legs, core: [.13, 0], heart: .1 };
   },
   // a brute on two legs: a chest like a barrel, long teeth and a tail of blades
@@ -14896,7 +14942,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       this.who = who;
     }
     *sew(who, px) {
-      const unit = (px / 0.62) * 3.78, // pixels for an enemy one tile in radius
+      const unit = (px / 0.62) * 3.4, // pixels for an enemy one tile in radius. Only the drawing: hits and clicks go by r
         dpr = this.dpr,
         ants = {},
         some = [];
@@ -15085,6 +15131,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         if (e.k === 'orbhit' && e.far) {
           this.zaps.push({ x: e.x, y: e.y, tx: this.sim.F.ox, ty: this.sim.F.oy, t: 0, ray: 1 });
         }
+        if (e.k === 'spit' && this.zaps.length < 60) this.zaps.push({ x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0, ray: 1 });
         if (e.k === 'arc') {
           for (let i = 1; i < e.pts.length; i++) this.zaps.push({ x: e.pts[i - 1][0], y: e.pts[i - 1][1], tx: e.pts[i][0], ty: e.pts[i][1], t: 0, bolt: 1 });
           this.burst(...e.pts[1], '#ecd2ff', 5, 2.5, 0.06);
@@ -15911,6 +15958,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         base();
         g.save();
         g.translate(ox, oy);
+        g.scale(0.9, 0.9);
         ART.traitor(g, Math.max(0, o.t / o.life), time);
         g.restore();
         g.globalAlpha = Math.min(1, o.t);
@@ -16118,7 +16166,18 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       base();
       g.lineCap = g.lineJoin = 'round';
       if (this.home) this.home.draw(g);
-      else for (const t of S.towers) t.pot || this.tower(g, t);
+      else
+        for (const t of S.towers) {
+          if (t.pot) continue;
+          const still = t.halt > S.t;
+          if (still) {
+            g.save();
+            g.globalAlpha = 0.35;
+          }
+          this.tower(g, t);
+          if (still) g.restore();
+          if (still || t.pelt > 0.05) this.pelted(g, t, still ? (t.halt - S.t) / D.enemies.ranger.spit.stop : 0);
+        }
       g.globalCompositeOperation = 'lighter';
       // the orb
       if (!this.boom && !this.home) {
@@ -16677,6 +16736,30 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
         i = j + 1;
       }
       label('Protect the orb', F.ox, F.oy - 1.15, '#c9f3ff', 'center');
+    }
+    // hits by shooters: five marks under a turret that fill up, and a ring that runs out while it's stopped
+    pelted(g, t, left) {
+      const n = D.enemies.ranger.spit.hits,
+        x = t.c + 0.5,
+        y = t.r + 0.5;
+      g.save();
+      g.globalAlpha = 1;
+      g.lineCap = 'round';
+      g.lineWidth = 0.1;
+      if (left) {
+        g.strokeStyle = '#c08bff';
+        g.beginPath();
+        g.arc(x, y, 0.6, -Math.PI / 2, -Math.PI / 2 + TAU * left);
+        g.stroke();
+      } else
+        for (let i = 0; i < n; i++) {
+          const a = Math.PI / 2 + ((n - 1) / 2 - i) * 0.38;
+          g.strokeStyle = i < Math.ceil(t.pelt - 0.05) ? '#c08bff' : 'rgba(192,139,255,.28)';
+          g.beginPath();
+          g.arc(x, y, 0.6, a - 0.08, a + 0.08);
+          g.stroke();
+        }
+      g.restore();
     }
     tower(g, t) {
       const own = G.looks.turret[t.type];
@@ -20011,7 +20094,7 @@ G.makeWalls = M => {
             d.back.share >= D.back.share.max ? '' : K.shareCost(d),
           ],
           G.queen.open(d, at) && ['queen', 'queen', 'Queen', '#ff7aa8', 'Give something up before a run, and every enemy pays more.', busy || only, M.queen],
-          d.got.stay && ['presets', 'presets', 'Presets', '#b9a6ff', 'Switch your towers, forms and Auto settings all at once.', busy || only, M.presets],
+          G.presetsOpen(d) && ['presets', 'presets', 'Presets', '#b9a6ff', 'Switch your towers, forms and Auto settings all at once.', busy || only, M.presets],
           G.goals.skins(d).length && [
             'looks',
             'looks',
@@ -21456,6 +21539,8 @@ G.makeRoots = M => {
 <script>G.later(() => {
 // Presets. save.presets[i] = { name, own: { part: what it holds }, from: { part: j } }: from says that the part is the same as in preset j, and there are no chains.
 // A part that a preset doesn't hold stays as it is when the preset is used. For a new part, add a row to PARTS
+// open from the second map on, and for whoever saved one before that
+G.presetsOpen = d => !!d.got.map2 || (Array.isArray(d.presets) && d.presets.some(Boolean));
 G.makePresets = M => {
   const { app, $, D, el, num } = M,
     NAMES = ['Farming', 'Pushing', 'Preset 3', 'Preset 4', 'Preset 5'],
@@ -21986,7 +22071,7 @@ G.makeShape = M => {
     if (Q.what(id, cuts, c, r) === 'dig' && held(c, r)) return show('A turret stands here. Move it first.');
     const l = Q.turn(id, cuts, c, r, most);
     if (typeof l === 'string') return l && show(l);
-    G.sound.play(l.length > cuts.length ? 'place' : 'click');
+    G.sound.play(l.length > cuts.length ? 'place' : 'tick');
     cuts = l;
     show();
   }
@@ -23141,7 +23226,6 @@ G.makeShape = M => {
         const n = D.shape.waves.filter(q => q === w).length;
         add(w, `${n} ${n === 1 ? 'piece' : 'pieces'} for shaping`, 'Dig the road wider or fill it in on this map.', 'pickaxe');
       }
-    if (D.ultsReady) add(D.ult.secondSlot, 'A second ultimate', 'Use two ultimates at once on this map.', 'ultimates');
     for (const k of D.skins) add(k.wave, 'New look: ' + M.skin[k.id], 'Gives 1% more coins, worn or not.', 'looks');
     for (const q of D.songs)
       if (q.map === m)
@@ -23975,7 +24059,7 @@ G.makeShape = M => {
       return c;
     };
   const owned = () => Object.keys(app.save.ults).filter(k => D.ults[k]),
-    slotsHere = () => 1 + (map().best >= D.ult.secondSlot) + !!app.save.got[D.ult.thirdSlot];
+    slotsHere = () => Math.max(1, owned().length); // every Ultimate Tower you own can stand on every map, one of each
   const ultVal = (id, k, l) => {
     const s = D.ults[id].stats[k],
       v = U.ultStat(id, k, l) * (/^ tiles/.test(s.unit) ? D.tile : 1);
@@ -24546,7 +24630,7 @@ G.makeShape = M => {
     $('queenB').textContent = fed ? `Queen: ${fed} fed` : 'Feed the Queen';
     $('queenB').classList.toggle('on', fed > 0);
     $('upsB').hidden = !app.save.runs;
-    $('presetB').hidden = !app.save.got.stay;
+    $('presetB').hidden = !G.presetsOpen(app.save);
     app.shape?.button();
     kinds();
     if (!needsOne()) setupSay();
@@ -24603,7 +24687,7 @@ G.makeShape = M => {
               ? `You have ${most === 1 ? 'your only' : `all ${most} of your`} ${T.name}${most === 1 ? '' : 's'}.` +
                   (T.ult ? '' : ' Raise how many you can have under Upgrades: click that turret.')
               : T.ult
-                ? 'Your ultimate slot is taken. Remove that one first.'
+                ? 'No more Ultimate Towers fit in here.'
                 : `All ${s.slots} tower spots are used. Raise Max turrets under Upgrades, or remove one here.`,
             999,
           );
@@ -25404,6 +25488,8 @@ G.makeShape = M => {
             9,
           ),
         );
+      else if (e.k === 'halt')
+        once('halt', () => say('Shooters stopped a turret for 2 seconds. Aim at shooters first, slow them, or place turrets further from the road.', 7));
       else if (e.k === 'wave' && e.w === s.asNo(s.map.lanes?.wave) - 5 && s.S.towers.some(t => s.breaks(t.c, t.r)))
         say(`The ${s.map.lanes.name} opens at wave ${e.w + 5}. Towers standing on it will go.${s.S.got.stay ? ' They come back next run.' : ''}`, 9);
       else if (e.k === 'wave') {
@@ -25733,7 +25819,12 @@ G.makeShape = M => {
         return w && Math.abs(dy * w.dx - dx * w.dy) < w.half + 0.3 ? Math.abs(dx * w.dx + dy * w.dy) : Math.hypot(dx, dy);
       },
       t = s.S.towers.filter(t => !t.pot && far(t) < 0.6).sort((a, b) => far(a) - far(b))[0];
-    if (t) return choose(chosen === t ? null : t);
+    if (t) {
+      choose(chosen === t ? null : t);
+      const left = Math.ceil((t.halt || 0) - s.S.t);
+      if (left > 0) say(`Hit too often by shooters. Back in ${left} second${left > 1 ? 's' : ''}.`, 2);
+      return;
+    }
     if (chosen) choose(null);
     if (app.arranging) return tipOn(x, y);
     if (s.fed.has('hands')) return say('You fed your hands to the Queen, so tapping does nothing in this run.', 3);
