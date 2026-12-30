@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.0718","v":"0.1.53.1","notes":"Seven new songs. New sounds for turrets, the Bomb, enemies, bosses and menus. Every sound has its own switch: Settings, Choose sounds. Fixed a stray line behind ants and squirrels."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1015","v":"0.1.53.2","notes":"New sounds for Ultimate Towers, enemies, coins, shortcuts and for opening cards and modules."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -13309,7 +13309,8 @@ A.show = (kind, items, o = {}) => {
   let now = T.land + (ten ? 0.05 : 0);
   plain.forEach((i, k) => { turn[i] = [now, D]; up[i] = now + D; sounds.push([now + D / 2, 'note', items[i].rarity === 'common' ? k : k + 2]); now += ten ? 0.1 / v : D; });
   if (ten && plain.length) now += D;
-  epics.forEach((i, k) => { const full = !k; turn[i] = [now, full ? 1.8 : 0.7, full]; up[i] = now + (full ? 1.15 : 0.45); sounds.push([now, 'epic', full ? 1 : 0]); now += full ? 1.8 : 0.7; });
+  const high = Math.max(0, ...sounds.filter(q => q[1] === 'note').map(q => q[2])); // the sound for epics belongs to modules with an effect of their own; an Epic card gets a higher note
+  epics.forEach((i, k) => { const full = !k; turn[i] = [now, full ? 1.8 : 0.7, full]; up[i] = now + (full ? 1.15 : 0.45); if (mods) sounds.push([now, 'epic', full ? 1 : 0]); else sounds.push([up[i], 'note', high + 3 + k]); now += full ? 1.8 : 0.7; });
   const long = now + 0.25 / v;
   const side = (g, i, face, clock) => (face ? items[i].front(g, clock) : mods ? A.moduleBack(g, clock) : A.cardBack(g, clock));
   const clip = g => { if (mods) shape(g, ...Array.from({ length: 8 }, (_, i) => [S((i + 0.5) * TAU / 8) * 0.95, C((i + 0.5) * TAU / 8) * 0.95])); else { g.beginPath(); g.rect(-0.48, -0.68, 0.96, 1.36); } g.clip(); };
@@ -17382,7 +17383,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     ],
   };
   MENU.ultimate = MENU.big; // until the file is there
-  // The recorded sounds, all in one file, sounds/sfx.mp3: [start, length] in seconds after its marker. Until it has loaded, the sounds worked out below play instead.
+  // The recorded sounds, all in one file, sounds/sfx2.mp3: [start, length] in seconds after its marker. Until it has loaded, the sounds worked out below play instead.
   // From audio/game-sounds-v1 in the project's folder, with the rules of a busy fight. buy climbs a step for each purchase, kills and swarm go by how many
   const TAKES = {
     arrow: {
@@ -17500,6 +17501,165 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       ],
     },
     ultimate: { vol: 0.8, takes: [[53.1211, 7.7524]] },
+    ants: {
+      vol: 0.5,
+      takes: [
+        [60.9335, 0.5299],
+        [61.5235, 0.4768],
+        [62.0602, 0.4894],
+        [62.6097, 0.4452],
+      ],
+    },
+    squirrel: {
+      vol: 0.45,
+      takes: [
+        [63.1149, 0.7099],
+        [63.8848, 0.7011],
+        [64.6459, 0.6631],
+        [65.369, 0.701],
+      ],
+    },
+    gnome: {
+      vol: 0.45,
+      takes: [
+        [66.13, 0.7588],
+        [66.9487, 0.7512],
+        [67.7599, 0.7373],
+        [68.5572, 0.7589],
+      ],
+    },
+    goblin: {
+      vol: 0.45,
+      takes: [
+        [69.3761, 0.7896],
+        [70.2257, 0.7459],
+        [71.0316, 0.7512],
+        [71.8428, 0.7716],
+      ],
+    },
+    clap: {
+      vol: 0.42,
+      takes: [
+        [72.6744, 1.05],
+        [73.7844, 1.05],
+      ],
+    },
+    ice: {
+      vol: 0.42,
+      takes: [
+        [74.8944, 1.0745],
+        [76.0289, 1.0745],
+      ],
+    },
+    acorn: {
+      vol: 0.42,
+      takes: [
+        [77.1634, 0.6627],
+        [77.8861, 0.67],
+      ],
+    },
+    nap: {
+      vol: 0.4,
+      takes: [
+        [78.6161, 1.3993],
+        [80.0754, 1.4018],
+      ],
+    },
+    gold: {
+      vol: 0.42,
+      takes: [
+        [81.5372, 1.4228],
+        [83.02, 1.3678],
+      ],
+    },
+    melt: {
+      vol: 0.4,
+      takes: [
+        [84.4477, 1.0875],
+        [85.5952, 1.0885],
+      ],
+    },
+    snow: { vol: 0.4, takes: [[86.7437, 1.4315]] },
+    steam: { vol: 0.4, takes: [[88.2352, 0.9834]] },
+    burn: { vol: 0.4, takes: [[89.2787, 1.5258]] },
+    crush: {
+      vol: 0.5,
+      takes: [
+        [90.8644, 0.9662],
+        [91.8906, 0.9],
+      ],
+    },
+    giant: { vol: 0.5, takes: [[92.8506, 2.8361]] },
+    chain: {
+      vol: 0.4,
+      takes: [
+        [95.7467, 0.5804],
+        [96.3871, 0.6454],
+        [97.0925, 0.6141],
+        [97.7666, 0.5766],
+      ],
+    },
+    hole: { vol: 0.8, takes: [[98.4032, 3.3712]] },
+    low: { vol: 0.6, takes: [[101.8344, 0.8228]] },
+    place: {
+      vol: 0.5,
+      takes: [
+        [102.7172, 0.4899],
+        [103.2671, 0.5368],
+        [103.8639, 0.4876],
+      ],
+    },
+    cell: { vol: 0.45, takes: [[104.4115, 0.9424]] },
+    open: { vol: 0.6, takes: [[105.4139, 1.4372]] },
+    news: { vol: 0.55, takes: [[106.9111, 2.0647]] },
+    best: { vol: 0.6, takes: [[109.0358, 2.1133]] },
+    big: {
+      vol: 0.5,
+      takes: [
+        [111.209, 1.7017],
+        [112.9707, 1.7017],
+      ],
+    },
+    gems: { vol: 0.5, takes: [[114.7324, 0.8776]] },
+    thud: { vol: 0.5, takes: [[115.67, 0.5283]] },
+    shake: {
+      vol: 0.5,
+      takes: [
+        [116.2583, 0.647],
+        [116.9653, 1.0581],
+      ],
+    },
+    burst: {
+      vol: 0.55,
+      takes: [
+        [118.0834, 1.1604],
+        [119.3038, 1.2679],
+      ],
+    },
+    note: {
+      vol: 0.5,
+      takes: [
+        [120.6317, 0.7766],
+        [121.4683, 0.7219],
+        [122.2502, 0.7818],
+        [123.092, 0.7424],
+        [123.8944, 0.8269],
+        [124.7813, 0.8253],
+        [125.6666, 0.8385],
+        [126.5651, 0.8346],
+        [127.4597, 0.7937],
+        [128.3134, 0.8569],
+        [129.2303, 0.8472],
+        [130.1375, 0.8392],
+      ],
+    },
+    epic: {
+      vol: 0.7,
+      takes: [
+        [131.0367, 3.6879],
+        [134.7846, 4.8976],
+      ],
+    },
   };
   const NEW = 2.2, // makes the recorded sounds as loud beside the music as when they were chosen
     // turrets and the orb share a few places: how long one counts as sounding, and how soon the same kind may sound again
@@ -17918,7 +18078,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     if (file || performance.now() < asked) return;
     asked = performance.now() + 15000;
     try {
-      const r = await fetch('sounds/sfx.mp3');
+      const r = await fetch('sounds/sfx2.mp3');
       if (!r.ok) return;
       const b = await ctx.decodeAudioData(await r.arrayBuffer()),
         d = b.getChannelData(0);
@@ -17934,6 +18094,8 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
     const l = TAKES[k].takes.length;
     if (k === 'kills') return Math.min(l, Math.max(1, n || 1)) - 1;
     if (k === 'swarm') return n < 50 ? 0 : 1;
+    if (k === 'shake' || k === 'burst') return n > 1 ? 1 : 0;
+    if (k === 'note' || k === 'epic') return Math.min(l - 1, n || 0);
     if (k === 'buy') {
       climb.n = t - climb.at > 1.5 ? 0 : Math.min(l - 1, climb.n + 1);
       climb.at = t;
@@ -17951,7 +18113,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
           skip = k === 'bomb' ? 0.2 : 0, // its breath in: the bang belongs to the picture
           s = ctx.createBufferSource();
         s.buffer = file;
-        s.playbackRate.value = k === 'buy' ? 1 : 0.98 + Math.random() * 0.04;
+        s.playbackRate.value = ['buy', 'note', 'epic', 'shake', 'burst'].includes(k) ? 1 : 0.98 + Math.random() * 0.04;
         s.connect(level(ctx, T.vol * NEW * loud, to));
         s.start(k === 'swarm' ? t + 0.25 : t, zero + at + skip, long - skip);
         return;
@@ -18084,7 +18246,7 @@ ART.land = (g, who, spots, at, color) => { sun = at; col = color; const order = 
       if (!always && t - (lastRun[k] ?? -9) < gap) return false;
       lastRun[k] = t;
       if (k === 'kills') dead = 0;
-      if (shot) {
+      if (shot || RUN[k].form) {
         starts.push(t);
         places.push(t + (LASTS[k] || 0.35));
       }
