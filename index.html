@@ -592,7 +592,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 <div id="tip" class="panel" hidden></div>
 <div id="say" class="panel off" role="status"></div>
 </main>
-<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261230.1139","v":"0.1.55.0","notes":"Runs are much smoother, above all in Firefox. The Maps screen opens almost at once. The moving light and glow come back by themselves if your computer was only busy for a moment."},pictures:{}};</script>
+<script>globalThis.G={saveKey:'iswa.save',build:{"id":"20261231.0614","v":"0.1.56.0","notes":"Balance update: later waves on maps 2 to 5 pay up to 3 times the coins. New maps, More shots, turrets that stay, modules and the Storm Spire open at other waves. First gems at waves 10 and 25. Stronger Thick Shell, Padding, Second Wind and Bubble. Light Feet gets your turrets going again sooner. Coin research gives more. Bosses drop fewer modules after 15 in a day."},pictures:{}};</script>
 <script>
 // The one place that knows where the game is running: on a web page, or inside an app from a store. Saving, updating, full screen and closing all go through G.host,
 // so a store version needs nothing changed anywhere else.
@@ -738,6 +738,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
       softFade: 120,
       deep: 400,
       deepMost: 3,
+      deepPay: 2, // from map 2 on coins grow by this much more, evenly up to wave deepPayAt
+      deepPayAt: 1000,
       cross: 25,
       cap: 420,
       flatAt: 600,
@@ -2130,9 +2132,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
           [200, 1e16],
           [300, 1e20],
         ],
+        loot: { full: 15, then: 0.25 }, // so many modules a day at the full chance, after that a part of it
         opens: {
           id: 'mods',
-          wave: 15,
+          wave: 10,
           goal: 'modules',
           does: 'Special parts for your orb. Bosses drop them, and gems buy them. Your first one is a gift.',
         }, // the unlock, in place of the one on map 5
@@ -2486,7 +2489,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         coin: {
           tab: 'economy',
           name: 'Coins from enemies',
-          per: 0.001,
+          per: 0.0035,
           max: 100,
           first: 120,
           grow: 2.1,
@@ -2915,10 +2918,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
         now: 'New: the Bomb! Press its button, then click the crowd.',
       },
       { id: 'shape', wave: 2500, goal: 'shaping the nest', does: 'Before a run, dig the road wider or fill it in, on every map.' },
-      { id: 'stay', wave: 10, goal: 'towers that stay', does: 'Your turrets stay where they are when a run ends.' },
+      { id: 'stay', wave: 15, goal: 'towers that stay', does: 'Your turrets stay where they are when a run ends.' },
       { id: 'lab1', wave: 25, lab: true, goal: 'the research lab', does: 'Research makes things a little stronger for good, also while the game is closed.' },
       { id: 'speeds', wave: 30, goal: 'game speeds', does: 'Buy a faster game speed in the vault and keep it for good.' },
-      { id: 'shots', wave: 30, goal: 'More shots for the orb', does: 'The orb can shoot at several enemies at once. Buy it at the orb.' },
+      { id: 'shots', wave: 60, goal: 'More shots for the orb', does: 'The orb can shoot at several enemies at once. Buy it at the orb.' },
       { id: 'quests', wave: 35, goal: 'daily quests', does: 'Small goals, two new ones every 8 hours. They pay gems.' },
       { id: 'cannon', wave: 40, goal: 'the Cannon' },
       { id: 'again.map1', wave: 50, goal: 'automatic runs', does: 'Press Auto at the top of a run, and the next one starts by itself.' },
@@ -2938,7 +2941,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         goal: 'the second map',
         also: 'Free gems, the Walking Chest and presets come with it. A preset saves your setup, and you swap it with one click.',
       },
-      { id: 'storm', wave: 200, goal: 'the Storm Spire' },
+      { id: 'storm', wave: 175, goal: 'the Storm Spire' },
       { id: 'queen.map1', wave: 250, goal: 'feeding the Queen', does: 'Give something up before a run, and every enemy pays more.' },
       {
         id: 'rest.map1',
@@ -2963,7 +2966,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       { id: 'queen.map2', map: 'map2', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       { id: 'fire', map: 'map2', wave: 100, goal: 'the Fire Tower' },
       { id: 'again.map2', map: 'map2', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
-      { id: 'map3', map: 'map2', wave: 250, goal: 'the third map' },
+      { id: 'map3', map: 'map2', wave: 300, goal: 'the third map' },
       {
         id: 'older',
         map: 'map3',
@@ -2981,7 +2984,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         goal: 'Restful nights',
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
-      { id: 'map4', map: 'map3', wave: 350, goal: 'the fourth map' },
+      { id: 'map4', map: 'map3', wave: 450, goal: 'the fourth map' },
       { id: 'again.map4', map: 'map4', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
       { id: 'queen.map4', map: 'map4', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       {
@@ -2993,7 +2996,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         does: 'The orb earns 2.5 points more of your coins while the game is closed.',
       },
       { id: 'goblin', map: 'map4', wave: 250, goal: 'the Goblin Tower' },
-      { id: 'map5', map: 'map4', wave: 350, goal: 'the fifth map' },
+      { id: 'map5', map: 'map4', wave: 600, goal: 'the fifth map' },
       { id: 'again.map5', map: 'map5', wave: 100, goal: 'automatic runs here', does: 'Automatic runs work on this map too.' },
       { id: 'queen.map5', map: 'map5', wave: 125, goal: 'feeding the Queen here', does: 'Give something up before a run here, for bigger rewards.' },
       {
@@ -4801,6 +4804,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     quest: 4, // for one daily quest
     boxes: [5, 10, 10, 15, 20], // in the weekly boxes, with their Orb Shards
     waves: { 50: 20, 100: 30, 250: 40, 500: 50, 1000: 60, 2000: 80, 3000: 100 }, // once on every map
+    early: { 10: 10, 25: 10 }, // the same, only on the first map
     more: 0.25, // a map pays this much more than the one before
     // for each step of an achievement, by how many steps it has. about 3,000 in all
     goals: {
@@ -4842,9 +4846,9 @@ body:has(.modpage) :is(#mute,#full){display:none}
   D.cards = {
     heavyHitter: card('common', 'Heavy Hitter', 1.06, 1.4, 'x', 'All damage #.'),
     quickHands: card('common', 'Quick Hands', 1.03, 1.2, 'x', 'The orb and your turrets attack # as fast.'),
-    thickShell: card('common', 'Thick Shell', 1.06, 1.4, 'x', 'Orb health #.'),
+    thickShell: card('common', 'Thick Shell', 1.1, 1.7, 'x', 'Orb health #.'),
     greenThumb: card('common', 'Green Thumb', 1.1, 1.7, 'x', 'Orb Health Regen #.'),
-    padding: card('common', 'Padding', 0.03, 0.15, '%', 'Your orb takes # less damage.'),
+    padding: card('common', 'Padding', 0.04, 0.25, '%', 'Your orb takes # less damage.'),
     sharpEdges: card('common', 'Sharp Edges', 1.1, 1.7, 'x', 'Turret damage #.', { got: 'arrow', by: 'the Arrow Tower' }),
     longSight: card('common', 'Long Sight', 1.02, 1.12, 'x', 'Range # for turrets and the orb.'),
     coinPurse: card('common', 'Coin Purse', 1.04, 1.25, 'x', 'Coins from enemies #.'),
@@ -4855,14 +4859,18 @@ body:has(.modpage) :is(#mute,#full){display:none}
     overcharge: card('rare', 'Overcharge', 1.06, 1.4, 'x', 'Your orb attacks # as fast.'),
     crowdControl: card('rare', 'Crowd Control', 0.1, 0.6, '%', 'The more enemies on the map, the more damage. Up to +# with 400.'),
     bountyBoard: card('rare', 'Bounty Board', 1.2, 2.2, 'x', 'Special enemies pay # coins.'),
-    secondWind: card('rare', 'Second Wind', 0.1, 0.4, '%', 'Once a run, a deadly hit leaves # health, and nothing hurts the orb for 3 seconds.'),
+    secondWind: card('rare', 'Second Wind', 0.15, 0.7, '%', 'Once a run, a deadly hit leaves # health, and nothing hurts the orb for 3 seconds.'),
     headStart: card('rare', 'Head Start', 0.01, 0.1, '%', 'Perks come # sooner, and runs begin with ## of the levels you bought with cash in your best run.', {
       map: 'map1',
       wave: 75,
       free: [0.1, 0.4], // the share of levels, card() is how much sooner perks come
     }),
     luckyFind: card('rare', 'Lucky Find', 0.03, 0.15, '%', 'A # chance that something you buy with cash is free.'),
-    lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Move # turrets for free in every run.', { got: 'stay', by: 'turrets that stay' }),
+    lightFeet: card('rare', 'Light Feet', 1, 7, 'n', 'Whatever stops or slows your turrets wears off ## sooner. Moves for free in every run: #.', {
+      got: 'stay',
+      by: 'turrets that stay',
+      shake: [0.2, 0.8], // how much sooner, level 1 and level 7
+    }),
     coldSnap: card('rare', 'Cold Snap', 1, 3.5, 's', "Every 60 seconds all enemies freeze for # and can't hit. Tanks half as long."),
     luckySeven: card('rare', 'Lucky Seven', 1.5, 3, 'x', 'Every 7th wave pays # coins and cash.', { map: 'map3', wave: 77 }),
     warDrum: card('rare', 'War Drum', 1.06, 1.4, 'x', 'Your turrets attack # as fast.', { map: 'map5', wave: 100 }),
@@ -4880,7 +4888,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       by: 'the Arrow Tower',
     }),
     lastStand: card('epic', 'Last Stand', 0.15, 0.6, '%', 'While your orb is below half health, the orb, your turrets and your clicks hit # harder.'),
-    bubble: card('epic', 'Bubble', 0.03, 0.15, '%', "Every 60 seconds a new bubble soaks up damage, up to # of your orb's health.", { map: 'map4', wave: 150 }),
+    bubble: card('epic', 'Bubble', 0.05, 0.3, '%', "Every 60 seconds a new bubble soaks up damage, up to # of your orb's health.", { map: 'map4', wave: 150 }),
   };
   D.pastRuns = 50; // how many runs the log book keeps
   D.card = { wind: 3, snap: 60, crowd: 400, seven: 7, rush: 0.1, last: 0.5, bubble: 60 };
@@ -5036,7 +5044,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const { run, lots } = D.stats[k];
       return Math.max(lots ? D.runLeast : 1, Math.round(run[0] * z * Math.pow(run[1], r / z)));
     },
-    coins: (w, m) => (Math.pow(1 + w / 42, 3.25) * (m.pay || 1)) / many(m),
+    // from the second map on, enemies pay more the deeper they come: x1 at first, x3 from wave 1,000 (Moppy: new maps to push, older ones to farm)
+    coins: (w, m) => ((Math.pow(1 + w / 42, 3.25) * (m.pay || 1)) / many(m)) * (m.pay > 1 ? 1 + D.waves.deepPay * Math.min(1, w / D.waves.deepPayAt) : 1),
     runPay: (w, m) => {
       let n = 0;
       for (let i = 1; i <= w; i++) n += G.rules.waveSize(i, m) * G.rules.coins(i, m);
@@ -5097,6 +5106,11 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const { from, to, as } = D.cards[id],
         v = from + ((to - from) * (l - 1)) / (D.deck.copies.length - 1);
       return as === 'n' ? Math.round(v) : v;
+    },
+    // the share by which Light Feet cuts what stops or slows a turret, by the card's level
+    shake: l => {
+      const [a, b] = D.cards.lightFeet.shake;
+      return a + ((b - a) * (l - 1)) / 6;
     },
     freeLevels: l => {
       const [a, b] = D.cards.headStart.free;
@@ -6478,6 +6492,10 @@ body:has(.modpage) :is(#mute,#full){display:none}
     get freeMoves() {
       return Math.max(0, (this.cd.lightFeet || 0) - (this.S.freed || 0));
     }
+    // Light Feet: how much sooner turrets are over what stops or slows them
+    get shake() {
+      return this.cd.lightFeet ? U.shake(this.S.cards.lightFeet) : 0;
+    }
     payMove() {
       const S = this.S;
       if (this.freeMoves) S.freed = (S.freed || 0) + 1;
@@ -7452,7 +7470,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
         this.ev.push({ k: 'spit', x: e.x, y: e.y, tx: b.c + 0.5, ty: b.r + 0.5 });
         if (b.pelt < P.hits - 0.001) continue;
         b.pelt = 0;
-        b.halt = S.t + P.stop;
+        b.halt = S.t + P.stop * (1 - this.shake); // anything new that stops or slows turrets has to use this too
         b.rest = b.halt + P.rest;
         this.ev.push({ k: 'halt', x: b.c + 0.5, y: b.r + 0.5 });
       }
@@ -9280,7 +9298,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
 // Saves. Rules: every save has a version, old ones are upgraded step by step, a backup is kept, and names are only ever added.
 (() => {
   const G = (globalThis.G ??= {});
-  const VERSION = 18,
+  const VERSION = 19,
     RUN = 2;
   const fresh = () => ({
     v: VERSION,
@@ -9395,6 +9413,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
     15: newModules,
     16: keepSongs,
     17: manyLevels,
+    18: keepOpen,
   };
   // 8 to 9 (v0.1.25.0): the smaller damage steps of v0.1.24.0 were taken back an hour later, so those levels become what they were
   function sameDamage(d) {
@@ -9409,6 +9428,13 @@ body:has(.modpage) :is(#mute,#full){display:none}
       d.run.perm = all(p);
       d.run.up = extra(p, d.run.up);
     }
+    return d;
+  }
+  // v0.1.56.0: these open at later waves. Whoever got that far before keeps them
+  function keepOpen(d) {
+    const was = { stay: ['map1', 10], shots: ['map1', 30], map3: ['map2', 250], map4: ['map3', 350], map5: ['map4', 350] };
+    if (!isObj(d.got)) d.got = {};
+    for (const k in was) if ((d.maps?.[was[k][0]]?.best || 0) >= was[k][1]) d.got[k] = 1;
     return d;
   }
   // v0.1.54.0: Tap and Bomb damage have 6,000 levels instead of 520. Everyone gets the lowest level that is at least as strong as theirs
@@ -9915,12 +9941,15 @@ body:has(.modpage) :is(#mute,#full){display:none}
   // path starts above each map's best wave, because the old one already paid more. Never change this step. It counts with waves the size they were then (every 8 seconds)
   function oldGifts(d) {
     const W = G.data.waves,
-      now = W.flow;
+      now = W.flow,
+      deep = W.deepPay;
     W.flow = 8;
+    W.deepPay = 0; // came with v0.1.56.0
     try {
       oldGiftsThen(d);
     } finally {
       W.flow = now;
+      W.deepPay = deep;
     }
   }
   function oldGiftsThen(d) {
@@ -10864,7 +10893,8 @@ body:has(.modpage) :is(#mute,#full){display:none}
       d.gemsEver += n;
       return n;
     },
-    waveGems: (w, m) => Math.round((N.waves[w] || 0) * more(m)),
+    waveGems: (w, m) => Math.round((N.waves[w] || 0) * more(m)) || (m === 'map1' && N.early[w]) || 0,
+    gemWaves: m => Object.keys(m === 'map1' ? { ...N.early, ...N.waves } : N.waves),
     goalGems: (id, i) => {
       const g = D.goals[id];
       return N.goals[g.kind]?.[g.steps.length]?.[i] ?? N.goals[g.kind]?.each ?? 0;
@@ -10876,7 +10906,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       const P = d.gem;
       for (const m in D.maps) {
         const best = d.maps[m]?.best || 0;
-        for (const w in N.waves)
+        for (const w of cards.gemWaves(m))
           if (best >= w && !P.waves[m]?.[w]) {
             (P.waves[m] ??= {})[w] = 1;
             out.gems += cards.waveGems(w, m);
@@ -11050,7 +11080,7 @@ body:has(.modpage) :is(#mute,#full){display:none}
       else on.push(id);
       return true;
     },
-    text: (id, l) => (id === 'headStart' ? cards.head(l) : D.cards[id].text.replace('#', G.rules.cardText(id, l)).replace(/\b1 turrets/, '1 turret')),
+    text: (id, l) => (id === 'headStart' ? cards.head(l) : D.cards[id].text.replace('##', Math.round(G.rules.shake(l) * 100) + '%').replace('#', G.rules.cardText(id, l)).replace(/\b1 turrets/, '1 turret')),
     dayOf,
   });
 })();
@@ -11508,18 +11538,23 @@ body:has(.modpage) :is(#mute,#full){display:none}
     },
     // a boss is beaten. h: luck from the run's seed and the boss's wave. How likely it drops a Common, and a Rare
     odd: d => [D.labs.list.modDrop.base + G.labs.of(d, 'modDrop'), G.labs.lv(d, 'modRare') ? D.labs.list.modRarer.base + G.labs.of(d, 'modRarer') : 0],
-    loot(d, h) {
-      const out = [];
+    loot(d, h, now = Date.now()) {
+      const out = [],
+        M = d.mods,
+        day = dayOf(now);
       if (!two.open(d)) return out;
       // the first boss always drops one for defence
       if (d.mods.first < 2) {
         d.mods.first = 2;
         return [two.give(d, 'def', 0)];
       }
+      if (M.day !== day) Object.assign(M, { day, today: {} });
+      const part = (M.today.loot || 0) < Z.loot.full ? 1 : Z.loot.then;
       two.odd(d).forEach((c, r) => {
         const a = Math.imul(h ^ (h >>> 15), 2246822519 + r * 1000002) >>> 0;
-        if ((a % 100000) / 100000 < c) out.push(two.give(d, two.kindOf(d, a >>> 17), r));
+        if ((a % 100000) / 100000 < c * part) out.push(two.give(d, two.kindOf(d, a >>> 17), r));
       });
+      if (out.length) M.today.loot = (M.today.loot || 0) + out.length;
       return out;
     },
     // ---- merging: the first one stays with its substats, the others are used up
@@ -23923,7 +23958,7 @@ G.makeShape = M => {
       if (q.map === m && !app.save.songs?.includes(q.id))
         add(q.wave, 'New song: ' + G.sound.SONGS.find(s => s.id === q.id).name, `Gives ${D.songGain * 100}% more coins. Play it in Settings.`, 'music');
     {
-      for (const w in D.gems.waves) add(w, `${G.cards.waveGems(w, m)} gems`, 'They are paid by themselves.', 'gem');
+      for (const w of G.cards.gemWaves(m)) add(w, `${G.cards.waveGems(w, m)} gems`, 'They are paid by themselves.', 'gem');
       for (const id in D.cards)
         if (D.cards[id].map === m)
           add(D.cards[id].wave, 'New card: ' + D.cards[id].name, 'It joins the cards you can draw, and the first one is yours.', 'cards');
